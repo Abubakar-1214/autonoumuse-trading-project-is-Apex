@@ -1,0 +1,1074 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "regime": "trend_stressed",
+  "hypotheses": {
+    "trend_continuation": {
+      "kind": "continuation",
+      "state": "inactive",
+      "direction": "none",
+      "features": {
+        "channel_high": 1.12728,
+        "channel_low": 1.06623,
+        "efficiency_ratio": 0.4305,
+        "atr": 0.00647,
+        "close": 1.06659
+      },
+      "invalidation": {
+        "available": false,
+        "reason": "koi breakout nahi \u2014 channel ke andar"
+      },
+      "horizons": {
+        "1w": {
+          "days": 5,
+          "expires_days": 5,
+          "overall": {
+            "available": true,
+            "n": 99,
+            "hit_rate_gross": 0.404,
+            "hit_rate_net": 0.394,
+            "mean_net_pct": -0.111,
+            "median_net_pct": -0.1533,
+            "baseline_up_rate": 0.486,
+            "edge_net": -0.092
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 8,
+              "min_samples": 30,
+              "reason": "sirf 8 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 21,
+              "min_samples": 30,
+              "reason": "sirf 21 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": false,
+              "n": 20,
+              "min_samples": 30,
+              "reason": "sirf 20 samples; 30 chahiye"
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 20,
+              "min_samples": 30,
+              "reason": "sirf 20 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": false,
+              "n": 19,
+              "min_samples": 30,
+              "reason": "sirf 19 samples; 30 chahiye"
+            }
+          },
+          "this_regime": {
+            "available": false,
+            "n": 19,
+            "min_samples": 30,
+            "reason": "sirf 19 samples; 30 chahiye",
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 49,
+              "hit_rate_net": 0.367,
+              "edge_net": -0.118
+            },
+            "second_half": {
+              "n": 50,
+              "hit_rate_net": 0.42,
+              "edge_net": -0.066
+            },
+            "same_side": true
+          }
+        },
+        "1m": {
+          "days": 21,
+          "expires_days": 21,
+          "overall": {
+            "available": true,
+            "n": 95,
+            "hit_rate_gross": 0.442,
+            "hit_rate_net": 0.442,
+            "mean_net_pct": -0.1693,
+            "median_net_pct": -0.2498,
+            "baseline_up_rate": 0.481,
+            "edge_net": -0.039
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 8,
+              "min_samples": 30,
+              "reason": "sirf 8 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 21,
+              "min_samples": 30,
+              "reason": "sirf 21 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": false,
+              "n": 20,
+              "min_samples": 30,
+              "reason": "sirf 20 samples; 30 chahiye"
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 19,
+              "min_samples": 30,
+              "reason": "sirf 19 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": false,
+              "n": 16,
+              "min_samples": 30,
+              "reason": "sirf 16 samples; 30 chahiye"
+            }
+          },
+          "this_regime": {
+            "available": false,
+            "n": 16,
+            "min_samples": 30,
+            "reason": "sirf 16 samples; 30 chahiye",
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 47,
+              "hit_rate_net": 0.362,
+              "edge_net": -0.12
+            },
+            "second_half": {
+              "n": 48,
+              "hit_rate_net": 0.521,
+              "edge_net": 0.039
+            },
+            "same_side": false
+          }
+        },
+        "3m": {
+          "days": 63,
+          "expires_days": 63,
+          "overall": {
+            "available": true,
+            "n": 89,
+            "hit_rate_gross": 0.438,
+            "hit_rate_net": 0.438,
+            "mean_net_pct": -0.3333,
+            "median_net_pct": -0.6133,
+            "baseline_up_rate": 0.479,
+            "edge_net": -0.041
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 2,
+              "min_samples": 30,
+              "reason": "sirf 2 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 8,
+              "min_samples": 30,
+              "reason": "sirf 8 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 3,
+              "min_samples": 30,
+              "reason": "sirf 3 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 17,
+              "min_samples": 30,
+              "reason": "sirf 17 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": false,
+              "n": 19,
+              "min_samples": 30,
+              "reason": "sirf 19 samples; 30 chahiye"
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 19,
+              "min_samples": 30,
+              "reason": "sirf 19 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": false,
+              "n": 15,
+              "min_samples": 30,
+              "reason": "sirf 15 samples; 30 chahiye"
+            }
+          },
+          "this_regime": {
+            "available": false,
+            "n": 15,
+            "min_samples": 30,
+            "reason": "sirf 15 samples; 30 chahiye",
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 44,
+              "hit_rate_net": 0.318,
+              "edge_net": -0.161
+            },
+            "second_half": {
+              "n": 45,
+              "hit_rate_net": 0.556,
+              "edge_net": 0.076
+            },
+            "same_side": false
+          }
+        }
+      }
+    },
+    "momentum_persistence": {
+      "kind": "continuation",
+      "state": "active",
+      "direction": "short",
+      "features": {
+        "roc_pct": -4.79,
+        "z": -1.85,
+        "window_start": "2026-09-30",
+        "window_end": "2026-12-13",
+        "start_price": 1.13267,
+        "skipped_days": 5,
+        "atr": 0.00647
+      },
+      "invalidation": {
+        "available": true,
+        "price": 1.13267,
+        "basis": "momentum window ka start price; is se ooper momentum ka sign palat jata hai",
+        "distance_atr": 10.22
+      },
+      "horizons": {
+        "1w": {
+          "days": 5,
+          "expires_days": 5,
+          "overall": {
+            "available": true,
+            "n": 855,
+            "hit_rate_gross": 0.494,
+            "hit_rate_net": 0.481,
+            "mean_net_pct": 0.0634,
+            "median_net_pct": -0.0374,
+            "baseline_up_rate": 0.486,
+            "edge_net": -0.005
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": true,
+              "n": 115,
+              "hit_rate_gross": 0.47,
+              "hit_rate_net": 0.461,
+              "mean_net_pct": -0.0957,
+              "median_net_pct": -0.1236,
+              "baseline_up_rate": 0.483,
+              "edge_net": -0.022
+            },
+            "range_normal": {
+              "available": true,
+              "n": 108,
+              "hit_rate_gross": 0.519,
+              "hit_rate_net": 0.509,
+              "mean_net_pct": 0.1854,
+              "median_net_pct": 0.0194,
+              "baseline_up_rate": 0.515,
+              "edge_net": -0.006
+            },
+            "range_stressed": {
+              "available": true,
+              "n": 147,
+              "hit_rate_gross": 0.66,
+              "hit_rate_net": 0.646,
+              "mean_net_pct": 0.4643,
+              "median_net_pct": 0.3416,
+              "baseline_up_rate": 0.566,
+              "edge_net": 0.081
+            },
+            "transition_calm": {
+              "available": true,
+              "n": 87,
+              "hit_rate_gross": 0.402,
+              "hit_rate_net": 0.391,
+              "mean_net_pct": -0.077,
+              "median_net_pct": -0.27,
+              "baseline_up_rate": 0.429,
+              "edge_net": -0.038
+            },
+            "transition_normal": {
+              "available": true,
+              "n": 98,
+              "hit_rate_gross": 0.48,
+              "hit_rate_net": 0.449,
+              "mean_net_pct": 0.118,
+              "median_net_pct": -0.0386,
+              "baseline_up_rate": 0.539,
+              "edge_net": -0.09
+            },
+            "transition_stressed": {
+              "available": true,
+              "n": 118,
+              "hit_rate_gross": 0.568,
+              "hit_rate_net": 0.551,
+              "mean_net_pct": 0.0996,
+              "median_net_pct": 0.0755,
+              "baseline_up_rate": 0.477,
+              "edge_net": 0.074
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 76,
+              "hit_rate_gross": 0.25,
+              "hit_rate_net": 0.237,
+              "mean_net_pct": -0.3215,
+              "median_net_pct": -0.3365,
+              "baseline_up_rate": 0.333,
+              "edge_net": -0.096
+            },
+            "trend_normal": {
+              "available": true,
+              "n": 30,
+              "hit_rate_gross": 0.367,
+              "hit_rate_net": 0.367,
+              "mean_net_pct": -0.1383,
+              "median_net_pct": -0.1541,
+              "baseline_up_rate": 0.554,
+              "edge_net": -0.187
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 66,
+              "hit_rate_gross": 0.47,
+              "hit_rate_net": 0.47,
+              "mean_net_pct": -0.1587,
+              "median_net_pct": -0.163,
+              "baseline_up_rate": 0.548,
+              "edge_net": -0.078
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 66,
+            "hit_rate_gross": 0.47,
+            "hit_rate_net": 0.47,
+            "mean_net_pct": -0.1587,
+            "median_net_pct": -0.163,
+            "baseline_up_rate": 0.548,
+            "edge_net": -0.078,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 427,
+              "hit_rate_net": 0.464,
+              "edge_net": -0.022
+            },
+            "second_half": {
+              "n": 428,
+              "hit_rate_net": 0.498,
+              "edge_net": 0.012
+            },
+            "same_side": false
+          }
+        },
+        "1m": {
+          "days": 21,
+          "expires_days": 21,
+          "overall": {
+            "available": true,
+            "n": 839,
+            "hit_rate_gross": 0.507,
+            "hit_rate_net": 0.501,
+            "mean_net_pct": 0.087,
+            "median_net_pct": 0.0017,
+            "baseline_up_rate": 0.481,
+            "edge_net": 0.019
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": true,
+              "n": 115,
+              "hit_rate_gross": 0.348,
+              "hit_rate_net": 0.339,
+              "mean_net_pct": -0.3895,
+              "median_net_pct": -0.9035,
+              "baseline_up_rate": 0.483,
+              "edge_net": -0.144
+            },
+            "range_normal": {
+              "available": true,
+              "n": 108,
+              "hit_rate_gross": 0.519,
+              "hit_rate_net": 0.509,
+              "mean_net_pct": 0.1792,
+              "median_net_pct": 0.3004,
+              "baseline_up_rate": 0.385,
+              "edge_net": 0.125
+            },
+            "range_stressed": {
+              "available": true,
+              "n": 147,
+              "hit_rate_gross": 0.558,
+              "hit_rate_net": 0.551,
+              "mean_net_pct": -0.0029,
+              "median_net_pct": 0.2178,
+              "baseline_up_rate": 0.652,
+              "edge_net": -0.1
+            },
+            "transition_calm": {
+              "available": true,
+              "n": 87,
+              "hit_rate_gross": 0.586,
+              "hit_rate_net": 0.586,
+              "mean_net_pct": 0.3955,
+              "median_net_pct": 0.4973,
+              "baseline_up_rate": 0.52,
+              "edge_net": 0.066
+            },
+            "transition_normal": {
+              "available": true,
+              "n": 97,
+              "hit_rate_gross": 0.474,
+              "hit_rate_net": 0.474,
+              "mean_net_pct": 0.1093,
+              "median_net_pct": -0.1626,
+              "baseline_up_rate": 0.503,
+              "edge_net": -0.029
+            },
+            "transition_stressed": {
+              "available": true,
+              "n": 116,
+              "hit_rate_gross": 0.621,
+              "hit_rate_net": 0.612,
+              "mean_net_pct": 0.579,
+              "median_net_pct": 0.6078,
+              "baseline_up_rate": 0.503,
+              "edge_net": 0.109
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 73,
+              "hit_rate_gross": 0.384,
+              "hit_rate_net": 0.384,
+              "mean_net_pct": -0.5464,
+              "median_net_pct": -0.3814,
+              "baseline_up_rate": 0.309,
+              "edge_net": 0.074
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 28,
+              "min_samples": 30,
+              "reason": "sirf 28 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 58,
+              "hit_rate_gross": 0.517,
+              "hit_rate_net": 0.5,
+              "mean_net_pct": 0.3245,
+              "median_net_pct": 0.0412,
+              "baseline_up_rate": 0.671,
+              "edge_net": -0.171
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 58,
+            "hit_rate_gross": 0.517,
+            "hit_rate_net": 0.5,
+            "mean_net_pct": 0.3245,
+            "median_net_pct": 0.0412,
+            "baseline_up_rate": 0.671,
+            "edge_net": -0.171,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 419,
+              "hit_rate_net": 0.482,
+              "edge_net": 0.001
+            },
+            "second_half": {
+              "n": 420,
+              "hit_rate_net": 0.519,
+              "edge_net": 0.038
+            },
+            "same_side": true
+          }
+        },
+        "3m": {
+          "days": 63,
+          "expires_days": 63,
+          "overall": {
+            "available": true,
+            "n": 798,
+            "hit_rate_gross": 0.486,
+            "hit_rate_net": 0.482,
+            "mean_net_pct": -0.3796,
+            "median_net_pct": -0.1577,
+            "baseline_up_rate": 0.479,
+            "edge_net": 0.003
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": true,
+              "n": 106,
+              "hit_rate_gross": 0.585,
+              "hit_rate_net": 0.585,
+              "mean_net_pct": 0.0188,
+              "median_net_pct": 0.4503,
+              "baseline_up_rate": 0.52,
+              "edge_net": 0.065
+            },
+            "range_normal": {
+              "available": true,
+              "n": 106,
+              "hit_rate_gross": 0.387,
+              "hit_rate_net": 0.387,
+              "mean_net_pct": -0.8853,
+              "median_net_pct": -1.6861,
+              "baseline_up_rate": 0.383,
+              "edge_net": 0.004
+            },
+            "range_stressed": {
+              "available": true,
+              "n": 145,
+              "hit_rate_gross": 0.393,
+              "hit_rate_net": 0.379,
+              "mean_net_pct": -1.6052,
+              "median_net_pct": -0.5884,
+              "baseline_up_rate": 0.628,
+              "edge_net": -0.248
+            },
+            "transition_calm": {
+              "available": true,
+              "n": 86,
+              "hit_rate_gross": 0.5,
+              "hit_rate_net": 0.5,
+              "mean_net_pct": -0.0014,
+              "median_net_pct": 0.0207,
+              "baseline_up_rate": 0.523,
+              "edge_net": -0.023
+            },
+            "transition_normal": {
+              "available": true,
+              "n": 90,
+              "hit_rate_gross": 0.411,
+              "hit_rate_net": 0.4,
+              "mean_net_pct": -0.5123,
+              "median_net_pct": -0.5279,
+              "baseline_up_rate": 0.507,
+              "edge_net": -0.107
+            },
+            "transition_stressed": {
+              "available": true,
+              "n": 106,
+              "hit_rate_gross": 0.623,
+              "hit_rate_net": 0.623,
+              "mean_net_pct": 0.3539,
+              "median_net_pct": 1.0842,
+              "baseline_up_rate": 0.511,
+              "edge_net": 0.112
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 72,
+              "hit_rate_gross": 0.319,
+              "hit_rate_net": 0.319,
+              "mean_net_pct": -1.1274,
+              "median_net_pct": -0.7173,
+              "baseline_up_rate": 0.411,
+              "edge_net": -0.092
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 21,
+              "min_samples": 30,
+              "reason": "sirf 21 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 56,
+              "hit_rate_gross": 0.696,
+              "hit_rate_net": 0.696,
+              "mean_net_pct": 1.1777,
+              "median_net_pct": 2.917,
+              "baseline_up_rate": 0.662,
+              "edge_net": 0.034
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 56,
+            "hit_rate_gross": 0.696,
+            "hit_rate_net": 0.696,
+            "mean_net_pct": 1.1777,
+            "median_net_pct": 2.917,
+            "baseline_up_rate": 0.662,
+            "edge_net": 0.034,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 399,
+              "hit_rate_net": 0.504,
+              "edge_net": 0.024
+            },
+            "second_half": {
+              "n": 399,
+              "hit_rate_net": 0.461,
+              "edge_net": -0.018
+            },
+            "same_side": false
+          }
+        }
+      }
+    },
+    "reversal": {
+      "kind": "reversal",
+      "state": "inactive",
+      "direction": "none",
+      "features": {
+        "sma": 1.08272,
+        "stretch_atr": -2.49,
+        "atr": 0.00647,
+        "close": 1.06659
+      },
+      "invalidation": {
+        "available": false,
+        "reason": "stretch 2.5 ATR ke andar hai"
+      },
+      "horizons": {
+        "1w": {
+          "days": 5,
+          "expires_days": 5,
+          "overall": {
+            "available": true,
+            "n": 186,
+            "hit_rate_gross": 0.543,
+            "hit_rate_net": 0.538,
+            "mean_net_pct": 0.1218,
+            "median_net_pct": 0.0576,
+            "baseline_up_rate": 0.486,
+            "edge_net": 0.052
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 4,
+              "min_samples": 30,
+              "reason": "sirf 4 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 26,
+              "min_samples": 30,
+              "reason": "sirf 26 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 54,
+              "hit_rate_gross": 0.444,
+              "hit_rate_net": 0.444,
+              "mean_net_pct": -0.0328,
+              "median_net_pct": -0.0752,
+              "baseline_up_rate": 0.333,
+              "edge_net": 0.111
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 29,
+              "min_samples": 30,
+              "reason": "sirf 29 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 41,
+              "hit_rate_gross": 0.561,
+              "hit_rate_net": 0.561,
+              "mean_net_pct": 0.2173,
+              "median_net_pct": 0.0686,
+              "baseline_up_rate": 0.548,
+              "edge_net": 0.013
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 41,
+            "hit_rate_gross": 0.561,
+            "hit_rate_net": 0.561,
+            "mean_net_pct": 0.2173,
+            "median_net_pct": 0.0686,
+            "baseline_up_rate": 0.548,
+            "edge_net": 0.013,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 93,
+              "hit_rate_net": 0.548,
+              "edge_net": 0.063
+            },
+            "second_half": {
+              "n": 93,
+              "hit_rate_net": 0.527,
+              "edge_net": 0.041
+            },
+            "same_side": true
+          }
+        },
+        "1m": {
+          "days": 21,
+          "expires_days": 21,
+          "overall": {
+            "available": true,
+            "n": 181,
+            "hit_rate_gross": 0.569,
+            "hit_rate_net": 0.569,
+            "mean_net_pct": 0.1712,
+            "median_net_pct": 0.2545,
+            "baseline_up_rate": 0.481,
+            "edge_net": 0.088
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 4,
+              "min_samples": 30,
+              "reason": "sirf 4 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 26,
+              "min_samples": 30,
+              "reason": "sirf 26 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 54,
+              "hit_rate_gross": 0.481,
+              "hit_rate_net": 0.481,
+              "mean_net_pct": -0.1699,
+              "median_net_pct": -0.1222,
+              "baseline_up_rate": 0.309,
+              "edge_net": 0.172
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 28,
+              "min_samples": 30,
+              "reason": "sirf 28 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 37,
+              "hit_rate_gross": 0.568,
+              "hit_rate_net": 0.568,
+              "mean_net_pct": 0.0655,
+              "median_net_pct": 0.1887,
+              "baseline_up_rate": 0.671,
+              "edge_net": -0.103
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 37,
+            "hit_rate_gross": 0.568,
+            "hit_rate_net": 0.568,
+            "mean_net_pct": 0.0655,
+            "median_net_pct": 0.1887,
+            "baseline_up_rate": 0.671,
+            "edge_net": -0.103,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 90,
+              "hit_rate_net": 0.656,
+              "edge_net": 0.174
+            },
+            "second_half": {
+              "n": 91,
+              "hit_rate_net": 0.484,
+              "edge_net": 0.002
+            },
+            "same_side": true
+          }
+        },
+        "3m": {
+          "days": 63,
+          "expires_days": 63,
+          "overall": {
+            "available": true,
+            "n": 176,
+            "hit_rate_gross": 0.483,
+            "hit_rate_net": 0.477,
+            "mean_net_pct": -0.5689,
+            "median_net_pct": -0.3703,
+            "baseline_up_rate": 0.479,
+            "edge_net": -0.002
+          },
+          "by_regime": {
+            "range_calm": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "range_normal": {
+              "available": false,
+              "n": 4,
+              "min_samples": 30,
+              "reason": "sirf 4 samples; 30 chahiye"
+            },
+            "range_stressed": {
+              "available": false,
+              "n": 0,
+              "min_samples": 30,
+              "reason": "sirf 0 samples; 30 chahiye"
+            },
+            "transition_calm": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_normal": {
+              "available": false,
+              "n": 12,
+              "min_samples": 30,
+              "reason": "sirf 12 samples; 30 chahiye"
+            },
+            "transition_stressed": {
+              "available": false,
+              "n": 25,
+              "min_samples": 30,
+              "reason": "sirf 25 samples; 30 chahiye"
+            },
+            "trend_calm": {
+              "available": true,
+              "n": 53,
+              "hit_rate_gross": 0.453,
+              "hit_rate_net": 0.434,
+              "mean_net_pct": -1.0966,
+              "median_net_pct": -0.4574,
+              "baseline_up_rate": 0.411,
+              "edge_net": 0.023
+            },
+            "trend_normal": {
+              "available": false,
+              "n": 27,
+              "min_samples": 30,
+              "reason": "sirf 27 samples; 30 chahiye"
+            },
+            "trend_stressed": {
+              "available": true,
+              "n": 35,
+              "hit_rate_gross": 0.457,
+              "hit_rate_net": 0.457,
+              "mean_net_pct": -0.8009,
+              "median_net_pct": -1.3584,
+              "baseline_up_rate": 0.662,
+              "edge_net": -0.205
+            }
+          },
+          "this_regime": {
+            "available": true,
+            "n": 35,
+            "hit_rate_gross": 0.457,
+            "hit_rate_net": 0.457,
+            "mean_net_pct": -0.8009,
+            "median_net_pct": -1.3584,
+            "baseline_up_rate": 0.662,
+            "edge_net": -0.205,
+            "regime": "trend_stressed"
+          },
+          "stability": {
+            "available": true,
+            "first_half": {
+              "n": 88,
+              "hit_rate_net": 0.614,
+              "edge_net": 0.134
+            },
+            "second_half": {
+              "n": 88,
+              "hit_rate_net": 0.341,
+              "edge_net": -0.139
+            },
+            "same_side": false
+          }
+        }
+      }
+    }
+  },
+  "cost_bps_round_trip": 1.51,
+  "context": {
+    "available": true,
+    "as_of": "2026-12-19",
+    "label": "crowded",
+    "score": 0.656,
+    "squeeze_side": "long",
+    "note": "crowding trigger nahi, context hai \u2014 timing yahan se nahi aati"
+  },
+  "spec": {
+    "breakout_lookback": 55,
+    "atr_window": 14,
+    "sma_window": 21,
+    "momentum_lookback": 63,
+    "momentum_skip": 5,
+    "momentum_min_z": 0.5,
+    "stretch_atr": 2.5,
+    "reversal_buffer_atr": 1.0,
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "min_samples": 30,
+    "min_bars": 320
+  },
+  "limits": {
+    "not_a_forecast": "yeh empirical frequencies hain (is pair ki history mein signal ke baad kya hua) \u2014 calibrated probability 09_calibration ka kaam hai",
+    "regime_conditioned": "har evidence table us waqt ke regime par conditioned hai; ek regime ka pattern doosre par apply nahi hota",
+    "costs": "net = signed forward return \u2212 round-trip spread (bar ke spread points \u00d7 point size)",
+    "separate_hypotheses": "teen hypotheses alag rules aur alag history rakhti hain; koi merged score nahi",
+    "in_sample": "yeh usi daily-bar window ka in-sample evidence hai, forward test nahi",
+    "online": "har signal aur regime label sirf us waqt tak ke data se banta hai"
+  },
+  "schema": "apex.trend.state/v1",
+  "schema_version": 1
+}

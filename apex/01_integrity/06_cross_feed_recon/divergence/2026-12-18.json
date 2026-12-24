@@ -1,0 +1,504 @@
+{
+  "instrument": "EURUSD",
+  "left_source": "ecb",
+  "right_source": "mt5",
+  "band": {
+    "name": "eurusd_fixing_vs_quote",
+    "bps": 25.0,
+    "basis": "fixing_versus_live_quote"
+  },
+  "compared": 50,
+  "divergences": 13,
+  "max_abs_bps": 86.32,
+  "mean_abs_bps": 19.457,
+  "unmatched_dates": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-11",
+    "2026-10-18",
+    "2026-10-25",
+    "2026-11-01",
+    "2026-11-08",
+    "2026-11-15",
+    "2026-11-22",
+    "2026-11-29",
+    "2026-12-06",
+    "2026-12-13"
+  ],
+  "rows": [
+    {
+      "date": "2026-10-12",
+      "left": 1.1181,
+      "right": 1.11593,
+      "diff": -0.00217,
+      "diff_bps": -19.408,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-13",
+      "left": 1.1188,
+      "right": 1.12007,
+      "diff": 0.00127,
+      "diff_bps": 11.351,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-14",
+      "left": 1.1195,
+      "right": 1.1194,
+      "diff": -0.0001,
+      "diff_bps": -0.893,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-15",
+      "left": 1.1208,
+      "right": 1.12121,
+      "diff": 0.00041,
+      "diff_bps": 3.658,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-16",
+      "left": 1.1253,
+      "right": 1.12388,
+      "diff": -0.00142,
+      "diff_bps": -12.619,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-19",
+      "left": 1.1225,
+      "right": 1.12135,
+      "diff": -0.00115,
+      "diff_bps": -10.245,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-20",
+      "left": 1.1215,
+      "right": 1.12257,
+      "diff": 0.00107,
+      "diff_bps": 9.541,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-21",
+      "left": 1.1234,
+      "right": 1.12336,
+      "diff": -4e-05,
+      "diff_bps": -0.356,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-22",
+      "left": 1.1205,
+      "right": 1.12208,
+      "diff": 0.00158,
+      "diff_bps": 14.101,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-23",
+      "left": 1.1193,
+      "right": 1.12023,
+      "diff": 0.00093,
+      "diff_bps": 8.309,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-26",
+      "left": 1.1188,
+      "right": 1.11734,
+      "diff": -0.00146,
+      "diff_bps": -13.05,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-27",
+      "left": 1.115,
+      "right": 1.11263,
+      "diff": -0.00237,
+      "diff_bps": -21.256,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-28",
+      "left": 1.1133,
+      "right": 1.11551,
+      "diff": 0.00221,
+      "diff_bps": 19.851,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-10-29",
+      "left": 1.113,
+      "right": 1.11822,
+      "diff": 0.00522,
+      "diff_bps": 46.9,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-10-30",
+      "left": 1.1172,
+      "right": 1.11592,
+      "diff": -0.00128,
+      "diff_bps": -11.457,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-02",
+      "left": 1.1216,
+      "right": 1.11915,
+      "diff": -0.00245,
+      "diff_bps": -21.844,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-03",
+      "left": 1.1179,
+      "right": 1.12066,
+      "diff": 0.00276,
+      "diff_bps": 24.689,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-04",
+      "left": 1.1267,
+      "right": 1.12343,
+      "diff": -0.00327,
+      "diff_bps": -29.023,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-05",
+      "left": 1.1224,
+      "right": 1.12277,
+      "diff": 0.00037,
+      "diff_bps": 3.297,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-06",
+      "left": 1.1165,
+      "right": 1.11391,
+      "diff": -0.00259,
+      "diff_bps": -23.197,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-09",
+      "left": 1.1193,
+      "right": 1.12219,
+      "diff": 0.00289,
+      "diff_bps": 25.82,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-10",
+      "left": 1.1214,
+      "right": 1.11684,
+      "diff": -0.00456,
+      "diff_bps": -40.663,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-11",
+      "left": 1.1127,
+      "right": 1.10937,
+      "diff": -0.00333,
+      "diff_bps": -29.927,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-12",
+      "left": 1.1081,
+      "right": 1.10496,
+      "diff": -0.00314,
+      "diff_bps": -28.337,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-13",
+      "left": 1.1052,
+      "right": 1.1021,
+      "diff": -0.0031,
+      "diff_bps": -28.049,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-16",
+      "left": 1.1014,
+      "right": 1.09977,
+      "diff": -0.00163,
+      "diff_bps": -14.799,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-17",
+      "left": 1.0989,
+      "right": 1.09924,
+      "diff": 0.00034,
+      "diff_bps": 3.094,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-18",
+      "left": 1.0968,
+      "right": 1.09711,
+      "diff": 0.00031,
+      "diff_bps": 2.826,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-19",
+      "left": 1.0992,
+      "right": 1.0967500000000001,
+      "diff": -0.00245,
+      "diff_bps": -22.289,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-20",
+      "left": 1.099,
+      "right": 1.09668,
+      "diff": -0.00232,
+      "diff_bps": -21.11,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-23",
+      "left": 1.0939,
+      "right": 1.09074,
+      "diff": -0.00316,
+      "diff_bps": -28.887,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-24",
+      "left": 1.0963,
+      "right": 1.09616,
+      "diff": -0.00014,
+      "diff_bps": -1.277,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-25",
+      "left": 1.0935,
+      "right": 1.09698,
+      "diff": 0.00348,
+      "diff_bps": 31.824,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-11-26",
+      "left": 1.0975,
+      "right": 1.09693,
+      "diff": -0.00057,
+      "diff_bps": -5.194,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-27",
+      "left": 1.0957,
+      "right": 1.09337,
+      "diff": -0.00233,
+      "diff_bps": -21.265,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-11-30",
+      "left": 1.0894,
+      "right": 1.08823,
+      "diff": -0.00117,
+      "diff_bps": -10.74,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-01",
+      "left": 1.0907,
+      "right": 1.0857,
+      "diff": -0.005,
+      "diff_bps": -45.842,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-12-02",
+      "left": 1.0856,
+      "right": 1.08436,
+      "diff": -0.00124,
+      "diff_bps": -11.422,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-03",
+      "left": 1.0827,
+      "right": 1.08125,
+      "diff": -0.00145,
+      "diff_bps": -13.392,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-04",
+      "left": 1.0801,
+      "right": 1.08273,
+      "diff": 0.00263,
+      "diff_bps": 24.35,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-07",
+      "left": 1.0865,
+      "right": 1.0871,
+      "diff": 0.0006,
+      "diff_bps": 5.522,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-08",
+      "left": 1.0846,
+      "right": 1.08649,
+      "diff": 0.00189,
+      "diff_bps": 17.426,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-09",
+      "left": 1.088,
+      "right": 1.08898,
+      "diff": 0.00098,
+      "diff_bps": 9.007,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-10",
+      "left": 1.0855,
+      "right": 1.07613,
+      "diff": -0.00937,
+      "diff_bps": -86.32,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-12-11",
+      "left": 1.082,
+      "right": 1.07836,
+      "diff": -0.00364,
+      "diff_bps": -33.641,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-12-14",
+      "left": 1.0754,
+      "right": 1.07427,
+      "diff": -0.00113,
+      "diff_bps": -10.508,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-15",
+      "left": 1.0733,
+      "right": 1.07591,
+      "diff": 0.00261,
+      "diff_bps": 24.318,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-16",
+      "left": 1.0704,
+      "right": 1.06709,
+      "diff": -0.00331,
+      "diff_bps": -30.923,
+      "status": "divergence"
+    },
+    {
+      "date": "2026-12-17",
+      "left": 1.0711,
+      "right": 1.07293,
+      "diff": 0.00183,
+      "diff_bps": 17.085,
+      "status": "in_tolerance"
+    },
+    {
+      "date": "2026-12-18",
+      "left": 1.0704,
+      "right": 1.06805,
+      "diff": -0.00235,
+      "diff_bps": -21.954,
+      "status": "in_tolerance"
+    }
+  ],
+  "note": "13 of 50 dates outside 25.0 bps; max 86.32 bps \u2014 a divergence is not by itself an error",
+  "sustained": {
+    "min_run": 3,
+    "runs": [
+      [
+        "2026-10-29"
+      ],
+      [
+        "2026-11-04"
+      ],
+      [
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13"
+      ],
+      [
+        "2026-11-23"
+      ],
+      [
+        "2026-11-25"
+      ],
+      [
+        "2026-12-01"
+      ],
+      [
+        "2026-12-10",
+        "2026-12-11"
+      ],
+      [
+        "2026-12-16"
+      ]
+    ],
+    "sustained": [
+      [
+        "2026-11-09",
+        "2026-11-10",
+        "2026-11-11",
+        "2026-11-12",
+        "2026-11-13"
+      ]
+    ],
+    "signal": true
+  },
+  "profiles": {
+    "ecb": {
+      "comparisons": 50,
+      "divergences": 13,
+      "max_abs_bps": 86.32,
+      "instruments": [
+        "EURUSD"
+      ],
+      "agreement_rate": 0.74
+    },
+    "mt5": {
+      "comparisons": 50,
+      "divergences": 13,
+      "max_abs_bps": 86.32,
+      "instruments": [
+        "EURUSD"
+      ],
+      "agreement_rate": 0.74
+    }
+  },
+  "generated_at": "2026-12-18T20:49:30+05:00"
+}

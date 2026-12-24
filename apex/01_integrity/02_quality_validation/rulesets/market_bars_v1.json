@@ -1,0 +1,25 @@
+{
+  "ruleset": "market.bars.v1",
+  "version": 1,
+  "applies_to": {
+    "data_domain": "market",
+    "payload_shape": "bars"
+  },
+  "completeness": {
+    "min_observations": 1,
+    "max_null_ratio": 0.2
+  },
+  "value_range": {
+    "min": 0.0,
+    "max": 20000.0,
+    "max_jump_pct": 2.0
+  },
+  "consistency": {
+    "unique_dates": true,
+    "require_monotonic_dates": true,
+    "ohlc_bounds": true
+  },
+  "staleness": {
+    "max_lag_days": 1
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-19",
+  "months": 108,
+  "first_month": "2016-12",
+  "last_month": "2025-12",
+  "staleness_days": 353,
+  "is_stale": true,
+  "models": {
+    "relative_ppp": {
+      "model": "relative_ppp",
+      "available": true,
+      "base_period": "2016-12",
+      "period": "2025-12",
+      "actual": 1.17087,
+      "implied_fair_value": 1.00504,
+      "gap_pct": 16.5,
+      "means": "the currency is above (rich) or below (cheap) its relative-price path"
+    },
+    "long_run_mean": {
+      "model": "long_run_mean",
+      "available": true,
+      "period": "2025-12",
+      "actual": 1.17087,
+      "window": 108,
+      "mean": 1.12144,
+      "sigma": 0.05542,
+      "z_score": 0.89,
+      "gap_pct": 4.41,
+      "means": "the currency is above (rich) or below (cheap) its own multi-year average"
+    }
+  },
+  "verdict": {
+    "status": "rich",
+    "average_gap_pct": 10.46,
+    "gap_range_pct": [
+      4.41,
+      16.5
+    ],
+    "models_agree": true,
+    "models_used": 2
+  },
+  "horizon_years": [
+    1,
+    3
+  ],
+  "not_an_entry_signal": true,
+  "spec": {
+    "base_period": "2016-01",
+    "mean_window": 120,
+    "cheap_pct": -5.0,
+    "rich_pct": 5.0,
+    "max_stale_days": 180,
+    "horizon_years": [
+      1,
+      3
+    ]
+  },
+  "limits": {
+    "horizon": "valuation is a one-to-three-year statement; it says nothing about the next week and is not a timing signal",
+    "consumer_prices": "HICP and CPI are consumer prices, not tradeable-goods prices; traded-goods prices converge far faster than the index used here",
+    "real_rate_differences": "relative prices ignore interest-rate differentials, which can keep a currency away from PPP for years",
+    "sample": "the base month is a choice; a different base gives a different fair value"
+  },
+  "note": "two models, both reported; disagreement between them is part of the answer, not something to average away. The valuation month (2025-12) is 353 days old; a one-to-three-year statement tolerates that, an entry decision would not.",
+  "schema": "apex.valuation.range/v1",
+  "schema_version": 1
+}

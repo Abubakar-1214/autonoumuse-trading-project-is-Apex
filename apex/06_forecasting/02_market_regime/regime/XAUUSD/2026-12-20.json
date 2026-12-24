@@ -1,0 +1,212 @@
+{
+  "pair": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "regime": "range_normal",
+  "trend": "range",
+  "vol_regime": "normal",
+  "features": {
+    "efficiency_ratio": 0.1028,
+    "vol_ann_pct": 26.18
+  },
+  "history": [
+    {
+      "date": "2026-11-26",
+      "efficiency_ratio": 0.3405,
+      "trend": "transition",
+      "vol": 27.37,
+      "vol_regime": "normal",
+      "regime": "transition_normal"
+    },
+    {
+      "date": "2026-11-27",
+      "efficiency_ratio": 0.2384,
+      "trend": "transition",
+      "vol": 29.11,
+      "vol_regime": "stressed",
+      "regime": "transition_stressed"
+    },
+    {
+      "date": "2026-11-29",
+      "efficiency_ratio": 0.3366,
+      "trend": "transition",
+      "vol": 26.7,
+      "vol_regime": "normal",
+      "regime": "transition_normal"
+    },
+    {
+      "date": "2026-11-30",
+      "efficiency_ratio": 0.4026,
+      "trend": "trend",
+      "vol": 26.98,
+      "vol_regime": "normal",
+      "regime": "trend_normal"
+    },
+    {
+      "date": "2026-12-01",
+      "efficiency_ratio": 0.4076,
+      "trend": "trend",
+      "vol": 26.97,
+      "vol_regime": "normal",
+      "regime": "trend_normal"
+    },
+    {
+      "date": "2026-12-02",
+      "efficiency_ratio": 0.3447,
+      "trend": "transition",
+      "vol": 27.76,
+      "vol_regime": "stressed",
+      "regime": "transition_stressed"
+    },
+    {
+      "date": "2026-12-03",
+      "efficiency_ratio": 0.3419,
+      "trend": "transition",
+      "vol": 28.12,
+      "vol_regime": "stressed",
+      "regime": "transition_stressed"
+    },
+    {
+      "date": "2026-12-04",
+      "efficiency_ratio": 0.2092,
+      "trend": "transition",
+      "vol": 28.22,
+      "vol_regime": "stressed",
+      "regime": "transition_stressed"
+    },
+    {
+      "date": "2026-12-06",
+      "efficiency_ratio": 0.1505,
+      "trend": "range",
+      "vol": 27.96,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-07",
+      "efficiency_ratio": 0.0974,
+      "trend": "range",
+      "vol": 26.82,
+      "vol_regime": "normal",
+      "regime": "range_normal"
+    },
+    {
+      "date": "2026-12-08",
+      "efficiency_ratio": 0.1206,
+      "trend": "range",
+      "vol": 26.88,
+      "vol_regime": "normal",
+      "regime": "range_normal"
+    },
+    {
+      "date": "2026-12-09",
+      "efficiency_ratio": 0.0679,
+      "trend": "range",
+      "vol": 27.71,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-10",
+      "efficiency_ratio": 0.1572,
+      "trend": "range",
+      "vol": 31.06,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-11",
+      "efficiency_ratio": 0.0898,
+      "trend": "range",
+      "vol": 31.84,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-13",
+      "efficiency_ratio": 0.002,
+      "trend": "range",
+      "vol": 30.27,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-14",
+      "efficiency_ratio": 0.0497,
+      "trend": "range",
+      "vol": 28.29,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-15",
+      "efficiency_ratio": 0.1399,
+      "trend": "range",
+      "vol": 27.47,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-16",
+      "efficiency_ratio": 0.0694,
+      "trend": "range",
+      "vol": 27.46,
+      "vol_regime": "stressed",
+      "regime": "range_stressed"
+    },
+    {
+      "date": "2026-12-17",
+      "efficiency_ratio": 0.0545,
+      "trend": "range",
+      "vol": 27.24,
+      "vol_regime": "normal",
+      "regime": "range_normal"
+    },
+    {
+      "date": "2026-12-18",
+      "efficiency_ratio": 0.1028,
+      "trend": "range",
+      "vol": 26.18,
+      "vol_regime": "normal",
+      "regime": "range_normal"
+    }
+  ],
+  "transitions": {
+    "count": 348,
+    "bars": 1479,
+    "flip_rate": 0.235,
+    "spells": {
+      "range": 6.2,
+      "trend": 5.4,
+      "transition": 2.4
+    },
+    "last_change_bars_ago": 12,
+    "transition_alert": false
+  },
+  "transition_uncertainty": "regime badalna process hai; `transition_alert` sirf haal ka signal hai, switch ka elaan nahi",
+  "bands": {
+    "trend_er": 0.35,
+    "range_er": 0.2,
+    "calm_quantile": 0.33,
+    "stressed_quantile": 0.66,
+    "note": "vol bands isi series ke quantiles hain \u2014 absolute thresholds nahi"
+  },
+  "spec": {
+    "er_window": 21,
+    "trend_er": 0.35,
+    "range_er": 0.2,
+    "vol_window": 21,
+    "vol_lookback": 252,
+    "calm_quantile": 0.33,
+    "stressed_quantile": 0.66,
+    "transition_lookback": 5,
+    "min_bars": 300
+  },
+  "limits": {
+    "online_only": "har label sirf us waqt tak ke data se; hindsight label nahi",
+    "two_axes": "trend aur vol alag naape jate hain, ek score mein mila kar nahi",
+    "min_history": "vol regime ke liye 60 pichhli vol readings chahiye"
+  },
+  "schema": "apex.regime.state/v1",
+  "schema_version": 1
+}

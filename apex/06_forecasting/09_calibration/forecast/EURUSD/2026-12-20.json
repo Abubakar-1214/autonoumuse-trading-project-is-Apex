@@ -1,0 +1,498 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "regime": "trend_stressed",
+  "state_labels": {
+    "1w": "flat",
+    "1m": "down",
+    "3m": "down",
+    "12m": "down"
+  },
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "forecast": {
+        "available": true,
+        "as_of_bar": "2026-12-18",
+        "days": 5,
+        "vol_daily_pct": 0.41,
+        "scale_pct": 0.917,
+        "conditioning": {
+          "signal": "momentum_persistence",
+          "direction": "short",
+          "basis": "conditional",
+          "table_n": 412,
+          "fallback_reason": null
+        },
+        "quantiles_pct": {
+          "10": -1.2767,
+          "25": -0.8015,
+          "50": -0.0909,
+          "75": 0.4354,
+          "90": 0.9595
+        },
+        "bands_pct": {
+          "50": [
+            -0.8015,
+            0.4354
+          ],
+          "80": [
+            -1.2767,
+            0.9595
+          ]
+        },
+        "p_up": 0.459,
+        "pool": {
+          "n": 1474,
+          "outcomes_through": "2026-12-18"
+        }
+      },
+      "calibration": {
+        "available": true,
+        "n": 1220,
+        "effective_n": 244.0,
+        "period": [
+          "2023-01-17",
+          "2026-12-13"
+        ],
+        "coverage": {
+          "50": {
+            "nominal": 0.5,
+            "realized": 0.477,
+            "below": 0.253,
+            "above": 0.27
+          },
+          "80": {
+            "nominal": 0.8,
+            "realized": 0.763,
+            "below": 0.112,
+            "above": 0.125
+          }
+        },
+        "random_walk_coverage": {
+          "50": 0.52,
+          "80": 0.802
+        },
+        "brier": {
+          "model": 0.2536,
+          "unconditional": 0.2511,
+          "random_walk": 0.25,
+          "skill_vs_random_walk": -0.0144,
+          "skill_vs_unconditional": -0.0101
+        },
+        "pinball": {
+          "model": 0.00231,
+          "random_walk": 0.00228
+        },
+        "calibration_error": 0.037,
+        "conditional_share": 0.541,
+        "by_regime": {
+          "min_samples": 30,
+          "cells": {
+            "range_calm": {
+              "n": 248,
+              "coverage_80": 0.657,
+              "brier_model": 0.2583,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0333
+            },
+            "range_normal": {
+              "n": 144,
+              "coverage_80": 0.743,
+              "brier_model": 0.2611,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0443
+            },
+            "range_stressed": {
+              "n": 155,
+              "coverage_80": 0.8,
+              "brier_model": 0.2539,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0156
+            },
+            "transition_calm": {
+              "n": 154,
+              "coverage_80": 0.766,
+              "brier_model": 0.2529,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0118
+            },
+            "transition_normal": {
+              "n": 124,
+              "coverage_80": 0.79,
+              "brier_model": 0.2539,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0158
+            },
+            "transition_stressed": {
+              "n": 117,
+              "coverage_80": 0.932,
+              "brier_model": 0.2473,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": 0.0108
+            },
+            "trend_calm": {
+              "n": 160,
+              "coverage_80": 0.744,
+              "brier_model": 0.244,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": 0.0241
+            },
+            "trend_normal": {
+              "n": 51,
+              "coverage_80": 0.686,
+              "brier_model": 0.2571,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0284
+            },
+            "trend_stressed": {
+              "n": 67,
+              "coverage_80": 0.866,
+              "brier_model": 0.2517,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0069
+            }
+          },
+          "thin": {}
+        }
+      }
+    },
+    "1m": {
+      "days": 21,
+      "forecast": {
+        "available": true,
+        "as_of_bar": "2026-12-18",
+        "days": 21,
+        "vol_daily_pct": 0.41,
+        "scale_pct": 1.879,
+        "conditioning": {
+          "signal": "momentum_persistence",
+          "direction": "short",
+          "basis": "conditional",
+          "table_n": 396,
+          "fallback_reason": null
+        },
+        "quantiles_pct": {
+          "10": -2.8291,
+          "25": -1.6504,
+          "50": -0.2126,
+          "75": 1.3045,
+          "90": 2.2752
+        },
+        "bands_pct": {
+          "50": [
+            -1.6504,
+            1.3045
+          ],
+          "80": [
+            -2.8291,
+            2.2752
+          ]
+        },
+        "p_up": 0.467,
+        "pool": {
+          "n": 1458,
+          "outcomes_through": "2026-12-18"
+        }
+      },
+      "calibration": {
+        "available": true,
+        "n": 1188,
+        "effective_n": 56.6,
+        "period": [
+          "2023-02-05",
+          "2026-11-24"
+        ],
+        "coverage": {
+          "50": {
+            "nominal": 0.5,
+            "realized": 0.485,
+            "below": 0.252,
+            "above": 0.263
+          },
+          "80": {
+            "nominal": 0.8,
+            "realized": 0.754,
+            "below": 0.127,
+            "above": 0.119
+          }
+        },
+        "random_walk_coverage": {
+          "50": 0.45,
+          "80": 0.779
+        },
+        "brier": {
+          "model": 0.2658,
+          "unconditional": 0.2568,
+          "random_walk": 0.25,
+          "skill_vs_random_walk": -0.0631,
+          "skill_vs_unconditional": -0.0349
+        },
+        "pinball": {
+          "model": 0.00507,
+          "random_walk": 0.00477
+        },
+        "calibration_error": 0.046,
+        "conditional_share": 0.53,
+        "by_regime": {
+          "min_samples": 30,
+          "cells": {
+            "range_calm": {
+              "n": 248,
+              "coverage_80": 0.681,
+              "brier_model": 0.2682,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0729
+            },
+            "range_normal": {
+              "n": 143,
+              "coverage_80": 0.685,
+              "brier_model": 0.2729,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0916
+            },
+            "range_stressed": {
+              "n": 155,
+              "coverage_80": 0.781,
+              "brier_model": 0.2678,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0713
+            },
+            "transition_calm": {
+              "n": 153,
+              "coverage_80": 0.745,
+              "brier_model": 0.2558,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0231
+            },
+            "transition_normal": {
+              "n": 114,
+              "coverage_80": 0.86,
+              "brier_model": 0.2775,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1102
+            },
+            "transition_stressed": {
+              "n": 115,
+              "coverage_80": 0.878,
+              "brier_model": 0.2607,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.043
+            },
+            "trend_calm": {
+              "n": 152,
+              "coverage_80": 0.632,
+              "brier_model": 0.2575,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.03
+            },
+            "trend_normal": {
+              "n": 49,
+              "coverage_80": 0.959,
+              "brier_model": 0.2532,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0129
+            },
+            "trend_stressed": {
+              "n": 59,
+              "coverage_80": 0.881,
+              "brier_model": 0.2778,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1112
+            }
+          },
+          "thin": {}
+        }
+      }
+    },
+    "3m": {
+      "days": 63,
+      "forecast": {
+        "available": true,
+        "as_of_bar": "2026-12-18",
+        "days": 63,
+        "vol_daily_pct": 0.344,
+        "scale_pct": 2.731,
+        "conditioning": {
+          "signal": "momentum_persistence",
+          "direction": "short",
+          "basis": "conditional",
+          "table_n": 355,
+          "fallback_reason": null
+        },
+        "quantiles_pct": {
+          "10": -3.2448,
+          "25": -1.8912,
+          "50": 0.5997,
+          "75": 3.1659,
+          "90": 4.298
+        },
+        "bands_pct": {
+          "50": [
+            -1.8912,
+            3.1659
+          ],
+          "80": [
+            -3.2448,
+            4.298
+          ]
+        },
+        "p_up": 0.538,
+        "pool": {
+          "n": 1374,
+          "outcomes_through": "2026-12-18"
+        }
+      },
+      "calibration": {
+        "available": true,
+        "n": 1062,
+        "effective_n": 16.9,
+        "period": [
+          "2023-05-14",
+          "2026-10-06"
+        ],
+        "coverage": {
+          "50": {
+            "nominal": 0.5,
+            "realized": 0.465,
+            "below": 0.315,
+            "above": 0.219
+          },
+          "80": {
+            "nominal": 0.8,
+            "realized": 0.743,
+            "below": 0.159,
+            "above": 0.098
+          }
+        },
+        "random_walk_coverage": {
+          "50": 0.562,
+          "80": 0.778
+        },
+        "brier": {
+          "model": 0.2882,
+          "unconditional": 0.2641,
+          "random_walk": 0.25,
+          "skill_vs_random_walk": -0.1527,
+          "skill_vs_unconditional": -0.0913
+        },
+        "pinball": {
+          "model": 0.00932,
+          "random_walk": 0.00852
+        },
+        "calibration_error": 0.057,
+        "conditional_share": 0.54,
+        "by_regime": {
+          "min_samples": 30,
+          "cells": {
+            "range_calm": {
+              "n": 197,
+              "coverage_80": 0.944,
+              "brier_model": 0.2743,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0973
+            },
+            "range_normal": {
+              "n": 137,
+              "coverage_80": 0.628,
+              "brier_model": 0.2999,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1996
+            },
+            "range_stressed": {
+              "n": 147,
+              "coverage_80": 0.694,
+              "brier_model": 0.2873,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1491
+            },
+            "transition_calm": {
+              "n": 136,
+              "coverage_80": 0.868,
+              "brier_model": 0.2928,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1711
+            },
+            "transition_normal": {
+              "n": 99,
+              "coverage_80": 0.586,
+              "brier_model": 0.2761,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1046
+            },
+            "transition_stressed": {
+              "n": 102,
+              "coverage_80": 0.873,
+              "brier_model": 0.3023,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.2092
+            },
+            "trend_calm": {
+              "n": 146,
+              "coverage_80": 0.616,
+              "brier_model": 0.3006,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.2024
+            },
+            "trend_normal": {
+              "n": 41,
+              "coverage_80": 0.659,
+              "brier_model": 0.2567,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.0269
+            },
+            "trend_stressed": {
+              "n": 57,
+              "coverage_80": 0.579,
+              "brier_model": 0.2856,
+              "brier_random_walk": 0.25,
+              "skill_vs_random_walk": -0.1424
+            }
+          },
+          "thin": {}
+        }
+      }
+    }
+  },
+  "spec": {
+    "vol_window": 21,
+    "vol_window_rule": "max(vol_window, horizon)",
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "quantiles": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "min_samples": 250,
+    "conditional_min_samples": 60,
+    "min_calibration_n": 30,
+    "regime_min_samples": 30,
+    "min_bars": 320,
+    "signal": "momentum_persistence"
+  },
+  "limits": {
+    "gross_of_costs": "quantiles gross log-returns ke hain (percent); spread cost alag lagti hai",
+    "bars_not_calendar": "horizon h = h trading bars, calendar din nahi",
+    "overlapping": "h-bar forward outcomes overlap karte hain \u2014 coverage ka effective_n = n / h",
+    "point_in_time": "har forecast sirf un outcomes se banta hai jo us bar par pehle se maloom the (j + h <= i)",
+    "not_a_signal": "yeh distribution hai, direction call nahi \u2014 skill Brier/coverage table se padha jaye",
+    "baseline": "random walk: P(up) = 0.5 aur normal sigma*sqrt(h) quantiles",
+    "vol_scale": "sigma = realized daily vol (log returns) over max(21, h) bars, point-in-time; band = sigma * sqrt(h) * empirical eps",
+    "conditional": "quantiles 04 ke momentum direction ke cell se; cell thin ho to unconditional pool"
+  },
+  "schema": "apex.forecast.state/v1",
+  "schema_version": 1
+}

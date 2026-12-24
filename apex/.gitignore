@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Runtime data — regenerate it by running the connectors, never commit it.
+00_acquisition/*/objects/
+00_acquisition/*/index/
+00_acquisition/*/state/
+00_acquisition/*/logs/
+00_acquisition/*/health/
+00_acquisition/*/audit/
+00_acquisition/*/dead_letter/
+00_acquisition/*/jobs/

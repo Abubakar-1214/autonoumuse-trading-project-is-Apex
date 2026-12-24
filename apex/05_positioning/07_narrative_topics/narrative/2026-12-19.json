@@ -1,0 +1,128 @@
+{
+  "as_of": "2026-12-19",
+  "available": true,
+  "events": [
+    {
+      "event_id": "3918a7d602988347403b06fc",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "period": "2026-11",
+      "topic": "inflation",
+      "published_at": "2026-12-10T13:30:11Z",
+      "duplicate_period": false,
+      "surprise": {
+        "available": true,
+        "actual": 3.4,
+        "consensus": 3.3,
+        "previous": 3.1,
+        "delta": 0.1,
+        "delta_pct": 3.03,
+        "direction": "positive_surprise"
+      },
+      "credibility": {
+        "available": true,
+        "tier": "official",
+        "weight": 1.0,
+        "conflicts": 1,
+        "requires_review": false,
+        "corroborating_sources": 2,
+        "score": 0.85,
+        "needs_human": true
+      }
+    },
+    {
+      "event_id": "f2387d4f71d178ae6ec54326",
+      "event_type": "policy_rate",
+      "currency": "EUR",
+      "period": "2026-12",
+      "topic": "policy",
+      "published_at": "2026-12-11T13:15:00Z",
+      "duplicate_period": false,
+      "surprise": {
+        "available": true,
+        "actual": 4.0,
+        "consensus": 4.0,
+        "previous": 4.0,
+        "delta": 0.0,
+        "delta_pct": 0.0,
+        "direction": "in_line"
+      },
+      "credibility": {
+        "available": true,
+        "tier": "official",
+        "weight": 1.0,
+        "conflicts": 0,
+        "requires_review": false,
+        "corroborating_sources": 0,
+        "score": 1.0,
+        "needs_human": false
+      }
+    }
+  ],
+  "topics": [
+    {
+      "topic": "inflation",
+      "currencies": [
+        "USD"
+      ],
+      "events": 1,
+      "surprises": [
+        {
+          "currency": "USD",
+          "event_type": "cpi_yoy",
+          "delta": 0.1,
+          "direction": "positive_surprise"
+        }
+      ],
+      "credibility_mean": 0.85
+    },
+    {
+      "topic": "policy",
+      "currencies": [
+        "EUR"
+      ],
+      "events": 1,
+      "surprises": [
+        {
+          "currency": "EUR",
+          "event_type": "policy_rate",
+          "delta": 0.0,
+          "direction": "in_line"
+        }
+      ],
+      "credibility_mean": 1.0
+    }
+  ],
+  "event_count": 2,
+  "duplicates": {
+    "count": 0,
+    "keys": [],
+    "note": "same currency + type + period dobara aaya \u2014 naya nahi hai"
+  },
+  "headlines": {
+    "headlines": 5,
+    "repeated_clusters": 0,
+    "repeated": []
+  },
+  "narrative_shift": {
+    "available": false,
+    "reason": "shift ke liye kam az kam 5 windows chahiye; capture mein 2 din hain",
+    "windows_seen": 2
+  },
+  "needs_human": [
+    "3918a7d602988347403b06fc"
+  ],
+  "spec": {
+    "min_windows": 5,
+    "conflict_penalty": 0.15,
+    "review_penalty": 0.25
+  },
+  "limits": {
+    "no_sentiment": "yeh sentiment score nahi \u2014 topic, novelty aur source tier hai",
+    "single_day": "ek din ka capture; narrative drift nahi naapa ja sakta",
+    "headlines": "consolidated records mein headline nahi hoti; woh candidates se aati hai",
+    "direction": "positive surprise ka matlab currency direction nahi"
+  },
+  "schema": "apex.narrative.state/v1",
+  "schema_version": 1
+}

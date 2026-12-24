@@ -1,0 +1,25 @@
+{
+  "venue_id": "exness",
+  "source_id": "mt5",
+  "display_name": "Exness (via MetaTrader 5)",
+  "venue_type": "retail_broker",
+  "dealer_role": "principal_counterparty",
+  "tradable": true,
+  "access": "mt5_bridge",
+  "instruments": ["XAUUSD", "EURUSD"],
+  "execution_model": "unknown",
+  "internalisation": "unknown",
+  "liquidity_sources": "unknown",
+  "last_verified": "2026-12-18",
+  "evidence": [
+    "real XAUUSDm M1 bars landed 2026-12-18 (200 bars)",
+    "symbol_info digits/point/contract_size verified for XAUUSDm and EURUSDm",
+    "spread observed constant at 200 points on the captured sample"
+  ],
+  "unknowns": [
+    "LP panel and their share of flow",
+    "internalisation ratio",
+    "last look or any holding period",
+    "whether client flow is hedged externally at all"
+  ]
+}

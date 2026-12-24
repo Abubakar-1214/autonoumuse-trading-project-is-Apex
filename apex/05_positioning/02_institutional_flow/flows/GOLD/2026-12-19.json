@@ -1,0 +1,60 @@
+{
+  "contract": "GOLD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "proxy": true,
+  "weeks": 129,
+  "period": [
+    "2024-W27",
+    "2026-W51"
+  ],
+  "contract_spec": {
+    "size": 100.0,
+    "unit": "oz",
+    "quote": "USD",
+    "label": "COMEX gold"
+  },
+  "categories": [
+    {
+      "category": "commercial",
+      "net_contracts": -190375,
+      "change_contracts": 3375,
+      "change_weeks": 4,
+      "notional_usd": 1234226362.0,
+      "price_used": 3656.967,
+      "week": "2026-W51",
+      "label": "adding",
+      "institutional": true
+    },
+    {
+      "category": "non_commercial",
+      "net_contracts": 168557,
+      "change_contracts": 2425,
+      "change_weeks": 4,
+      "notional_usd": 886814498.0,
+      "price_used": 3656.967,
+      "week": "2026-W51",
+      "label": "adding",
+      "institutional": true
+    }
+  ],
+  "institutional_net_notional_usd": 2121040860.0,
+  "spec": {
+    "change_weeks": 4,
+    "flat_floor_contracts": 250,
+    "min_weeks": 30
+  },
+  "alternatives": [
+    "net position price move se bhi badalti hai \u2014 naya trade zaroori nahi",
+    "futures positioning spot FX ka chhota hissa hai",
+    "notional maujooda price par hai, us waqt ke execution price par nahi"
+  ],
+  "limits": {
+    "proxy": "yeh flow ka proxy hai, flow nahi \u2014 `proxy: true` har record mein",
+    "coverage": "ek futures contract, ek exchange; spot aur options shamil nahi",
+    "lag": "COT Tuesday ki position, Friday release",
+    "gross_vs_net": "gross flows nahi, sirf net position ka change"
+  },
+  "schema": "apex.flow.state/v1",
+  "schema_version": 1
+}

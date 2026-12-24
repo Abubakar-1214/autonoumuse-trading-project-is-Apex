@@ -1,0 +1,60 @@
+{
+  "id": "eurusd_1m_rate_differential_down",
+  "version": 1,
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "mechanism",
+  "mechanism": {
+    "key": "rate_differential",
+    "rationale": "USD\u2212EUR rate differential: agar US yields EUR se zyada tez barhein to dollar-denominated carry barhta hai aur EURUSD girta hai. Theory: wider USD differential \u2192 lower EURUSD. Caveat: US Treasuries aur AAA euro-area yields credit/liquidity mein mukhtalif hain.",
+    "source": "06_forecasting/07_mechanism"
+  },
+  "claim": "USD\u2212EUR 10y differential ka widening EURUSD ko agle mahine neeche le jata hai.",
+  "prediction": "When USD\u2212EUR 10y yield differential (bps/month) rises over the month, EURUSD return over the next 21 trading bars is negative.",
+  "falsification": {
+    "condition": "24+ mahinon par differential change aur next-month EURUSD return ka correlation \u2265 +0.20 (ulti taraf) ho.",
+    "status": "pending"
+  },
+  "inputs": [
+    "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json"
+  ],
+  "data_required": [
+    {
+      "name": "channel_proxy:rate_differential",
+      "available": true,
+      "detail": "USD\u2212EUR 10y yield differential (bps/month)"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "field": "channels.rate_differential",
+      "evidence_level": "untested",
+      "falsification_status": "pending"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "proposed",
+  "status_reason": "data ready for validation",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "proposed",
+      "reason": "data ready for validation",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "bcc283b41b680748",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

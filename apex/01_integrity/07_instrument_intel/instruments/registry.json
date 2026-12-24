@@ -1,0 +1,13 @@
+{
+  "account_currency": "USD",
+  "note": "Conventions only. Broker contract sizes and margin rates differ and belong in brokers/<broker-id>.json with source: broker_sheet.",
+  "instruments": [
+    {"symbol": "EURUSD", "base": "EUR", "quote": "USD", "contract_size": "100000", "source": "convention"},
+    {"symbol": "GBPUSD", "base": "GBP", "quote": "USD", "contract_size": "100000", "source": "convention"},
+    {"symbol": "AUDUSD", "base": "AUD", "quote": "USD", "contract_size": "100000", "source": "convention"},
+    {"symbol": "USDJPY", "base": "USD", "quote": "JPY", "contract_size": "100000", "source": "convention"},
+    {"symbol": "EURJPY", "base": "EUR", "quote": "JPY", "contract_size": "100000", "source": "convention"},
+    {"symbol": "USDCHF", "base": "USD", "quote": "CHF", "contract_size": "100000", "source": "convention"},
+    {"symbol": "XAUUSD", "base": "XAU", "quote": "USD", "contract_size": "100", "source": "broker_sheet"}
+  ]
+}

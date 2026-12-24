@@ -1,0 +1,131 @@
+{
+  "as_of": "2026-12-20",
+  "available": true,
+  "source_period": [
+    "2022-01",
+    "2025-12"
+  ],
+  "observations": 48,
+  "years": 4,
+  "staleness_days": 384,
+  "verdict": "stale_input",
+  "profile": [
+    {
+      "month": 1,
+      "observations": 4,
+      "mean_eur_mn": 15030.2,
+      "stdev_eur_mn": 19022.8
+    },
+    {
+      "month": 2,
+      "observations": 4,
+      "mean_eur_mn": 32717.8,
+      "stdev_eur_mn": 12651.0
+    },
+    {
+      "month": 3,
+      "observations": 4,
+      "mean_eur_mn": 41422.5,
+      "stdev_eur_mn": 16937.3
+    },
+    {
+      "month": 4,
+      "observations": 4,
+      "mean_eur_mn": 26457.0,
+      "stdev_eur_mn": 19308.0
+    },
+    {
+      "month": 5,
+      "observations": 4,
+      "mean_eur_mn": 34919.0,
+      "stdev_eur_mn": 18911.1
+    },
+    {
+      "month": 6,
+      "observations": 4,
+      "mean_eur_mn": 41896.6,
+      "stdev_eur_mn": 19817.5
+    },
+    {
+      "month": 7,
+      "observations": 4,
+      "mean_eur_mn": 38617.2,
+      "stdev_eur_mn": 18741.9
+    },
+    {
+      "month": 8,
+      "observations": 4,
+      "mean_eur_mn": 24548.3,
+      "stdev_eur_mn": 20874.3
+    },
+    {
+      "month": 9,
+      "observations": 4,
+      "mean_eur_mn": 36092.0,
+      "stdev_eur_mn": 24365.4
+    },
+    {
+      "month": 10,
+      "observations": 4,
+      "mean_eur_mn": 29206.4,
+      "stdev_eur_mn": 19870.7
+    },
+    {
+      "month": 11,
+      "observations": 4,
+      "mean_eur_mn": 31820.0,
+      "stdev_eur_mn": 11955.7
+    },
+    {
+      "month": 12,
+      "observations": 4,
+      "mean_eur_mn": 35812.2,
+      "stdev_eur_mn": 7461.7
+    }
+  ],
+  "windows": [
+    {
+      "month": 3,
+      "mean_eur_mn": 41422.5,
+      "observations": 4,
+      "magnitude_rank": 2
+    },
+    {
+      "month": 6,
+      "mean_eur_mn": 41896.6,
+      "observations": 4,
+      "magnitude_rank": 1
+    },
+    {
+      "month": 7,
+      "mean_eur_mn": 38617.2,
+      "observations": 4,
+      "magnitude_rank": 3
+    }
+  ],
+  "spread": {
+    "largest_month": 6,
+    "largest_mean_eur_mn": 41896.6,
+    "smallest_month": 1,
+    "smallest_mean_eur_mn": 15030.2,
+    "ratio": 2.79
+  },
+  "direction": {
+    "hypothesis": "bade goods surplus ke mahine euro-area exporters ke EUR conversion flows concentrate kar sakte hain",
+    "confidence": "low",
+    "why_low": "aggregate balance se company-level timing nahi nikalta; flow ka rukh hedge ratios par depend karta hai"
+  },
+  "spec": {
+    "window_fraction": 0.33,
+    "min_years": 2,
+    "stale_after_days": 90
+  },
+  "limits": {
+    "aggregate_only": "koi company-level ya confidential flow nahi; sirf euro-area aggregate",
+    "stale": "BoP capture 2025-12 par khatam; 384 din purani hai",
+    "revisions": "BoP revisions aati hain; yeh ek capture hai, vintage nahi",
+    "not_a_forecast": "hedging window ek hypothesis hai, calendar signal nahi"
+  },
+  "schema": "apex.hedging.state/v1",
+  "schema_version": 1
+}

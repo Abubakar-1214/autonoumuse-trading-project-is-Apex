@@ -1,0 +1,60 @@
+{
+  "id": "eurusd_1m_dollar_funding_down",
+  "version": 1,
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "mechanism",
+  "mechanism": {
+    "key": "dollar_funding",
+    "rationale": "Dollar funding channel: broad dollar strong + funding tight (SOFR\u2013EFFR spread top decile) = dollar squeeze \u2192 EURUSD neeche (dollar ke liye selling pressure). Do leg hain: broad dollar aur funding spread.",
+    "source": "06_forecasting/07_mechanism"
+  },
+  "claim": "Broad dollar ka rise aur funding spread ka tight hona EURUSD ke agle mahine ke return ko neeche karta hai.",
+  "prediction": "When broad dollar (DTWEXBGS) monthly return + SOFR\u2212EFFR funding spread rises over the month, EURUSD return over the next 21 trading bars is negative.",
+  "falsification": {
+    "condition": "kisi bhi leg par 24+ mahinon mein correlation \u2265 +0.20 (theory ka ulta sign) ho.",
+    "status": "holds_in_capture"
+  },
+  "inputs": [
+    "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json"
+  ],
+  "data_required": [
+    {
+      "name": "channel_proxy:dollar_funding",
+      "available": true,
+      "detail": "broad dollar (DTWEXBGS) monthly return + SOFR\u2212EFFR funding spread"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "field": "channels.dollar_funding",
+      "evidence_level": "measured",
+      "falsification_status": "holds_in_capture"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "proposed",
+  "status_reason": "data ready for validation",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "proposed",
+      "reason": "data ready for validation",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "5bc29db6db363a2d",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

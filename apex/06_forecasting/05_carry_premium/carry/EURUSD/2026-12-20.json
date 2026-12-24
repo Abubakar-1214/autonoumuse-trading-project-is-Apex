@@ -1,0 +1,276 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "carry": {
+    "side": "short",
+    "basis": "rate_differential",
+    "kind": "fx_rate_carry",
+    "long_pct_per_year": -1.951,
+    "short_pct_per_year": 0.0,
+    "broker_side_pct_per_year": 0.0,
+    "rate_side_pct_per_year": 1.587,
+    "rate_available": true,
+    "direction_agrees": true,
+    "carry_as_of": "2026-12-19",
+    "swap_verdict": {
+      "label": "carry_asymmetric",
+      "why": "swap do taraf barabar nahi \u2014 ek side par carry poora nahi milta"
+    },
+    "deviation": {
+      "long_deviation_bp": -36.4,
+      "short_deviation_bp": -158.7,
+      "asymmetry": 1.0
+    },
+    "uip_warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai"
+  },
+  "net_carry": {
+    "broker_pct_per_year": 0.0,
+    "rate_differential_pct_per_year": 1.587,
+    "broker_minus_rate_bp": -158.7,
+    "positive_broker": false,
+    "positive_rate": true,
+    "note": "broker swap woh hai jo hamara account kamaata hai; rate differential economic carry hai \u2014 gap broker mark-up/asymmetry hai (04_rates/03_fx_forward)"
+  },
+  "cost": {
+    "round_trip_bps_median": 1.51,
+    "point_size": 1e-05,
+    "breakeven_nights_broker": null,
+    "breakeven_nights_rate": 3.5,
+    "note": "round-trip spread (bar ke apne spread se) / daily carry \u2014 broker side 0 ya negative ho to breakeven kabhi nahi aata"
+  },
+  "performance": {
+    "assumption": "aaj ki carry side, aaj ka swap, daily rebalanced (close-to-close) capture window par \u2014 historical carry strategy ka backtest nahi",
+    "window": [
+      "2022-03-02",
+      "2026-12-18"
+    ],
+    "observations": 1499,
+    "price_total_pct": 1.26,
+    "broker_total_pct": 1.26,
+    "rate_total_pct": 8.07,
+    "broker_mean_daily_pct": 0.0018,
+    "rate_mean_daily_pct": 0.0061,
+    "hit_rate": 0.518,
+    "skew": -0.352,
+    "p05_pct": -0.72,
+    "p01_pct": -1.27,
+    "worst_day": {
+      "date": "2025-04-10",
+      "return_pct": -2.8,
+      "price_pct": -2.8,
+      "carry_pct": 0.0,
+      "rate_carry_return_pct": -2.8,
+      "z_local": 5.3,
+      "is_jump": true
+    },
+    "worst_5day": {
+      "end_date": "2022-11-11",
+      "return_pct": -4.2
+    },
+    "max_drawdown_pct": -21.76
+  },
+  "crash_risk": {
+    "label": "crash_tail_present",
+    "episodes": [
+      {
+        "date": "2025-04-10",
+        "return_pct": -2.8,
+        "price_pct": -2.8,
+        "carry_pct": 0.0,
+        "rate_carry_return_pct": -2.8,
+        "z_local": 5.3,
+        "is_jump": true
+      },
+      {
+        "date": "2022-11-04",
+        "return_pct": -2.15,
+        "price_pct": -2.15,
+        "carry_pct": 0.0,
+        "rate_carry_return_pct": -2.14,
+        "z_local": 3.2,
+        "is_jump": false
+      },
+      {
+        "date": "2022-11-10",
+        "return_pct": -1.72,
+        "price_pct": -1.72,
+        "carry_pct": 0.0,
+        "rate_carry_return_pct": -1.71,
+        "z_local": 2.04,
+        "is_jump": false
+      },
+      {
+        "date": "2023-11-14",
+        "return_pct": -1.65,
+        "price_pct": -1.65,
+        "carry_pct": 0.0,
+        "rate_carry_return_pct": -1.65,
+        "z_local": 4.25,
+        "is_jump": true
+      },
+      {
+        "date": "2022-03-09",
+        "return_pct": -1.61,
+        "price_pct": -1.61,
+        "carry_pct": 0.0,
+        "rate_carry_return_pct": -1.61,
+        "z_local": null,
+        "is_jump": null
+      }
+    ],
+    "worst_5day_episodes": [
+      {
+        "end_date": "2022-11-11",
+        "return_pct": -4.2
+      },
+      {
+        "end_date": "2025-03-07",
+        "return_pct": -3.94
+      },
+      {
+        "end_date": "2025-03-06",
+        "return_pct": -3.87
+      }
+    ],
+    "jumps": {
+      "rule": {
+        "local_window": 21,
+        "threshold_z": 4.0,
+        "basis": "log returns, local sigma"
+      },
+      "total": 9,
+      "against_carry": 5,
+      "with_carry": 4,
+      "adverse": [
+        {
+          "date": "2025-04-10",
+          "price_return_pct": 2.801,
+          "side_return_pct": -2.801,
+          "z": 5.3
+        },
+        {
+          "date": "2024-08-02",
+          "price_return_pct": 1.151,
+          "side_return_pct": -1.151,
+          "z": 5.09
+        },
+        {
+          "date": "2023-02-01",
+          "price_return_pct": 1.386,
+          "side_return_pct": -1.386,
+          "z": 4.65
+        },
+        {
+          "date": "2026-01-20",
+          "price_return_pct": 0.755,
+          "side_return_pct": -0.755,
+          "z": 4.41
+        },
+        {
+          "date": "2023-11-14",
+          "price_return_pct": 1.649,
+          "side_return_pct": -1.649,
+          "z": 4.25
+        }
+      ],
+      "matches_vol_record_count": true
+    },
+    "worst_day_as_years_of_carry": {
+      "broker": null,
+      "rate": 1.76
+    },
+    "checks": {
+      "negative_skew": true,
+      "worst_day_exceeds_annual_broker_carry": true,
+      "worst_day_exceeds_annual_rate_carry": true,
+      "adverse_jumps_present": true
+    }
+  },
+  "vol_context": {
+    "available": true,
+    "as_of": "2026-12-19",
+    "regime": "normal",
+    "expansion": "steady",
+    "realized_short_pct": 6.508,
+    "realized_long_pct": 5.462,
+    "jump_count": 9,
+    "jump_share_of_variance": 0.08,
+    "matches_recomputed_jump_count": true,
+    "biggest_jumps": [
+      {
+        "date": "2024-11-06",
+        "return_pct": -1.849,
+        "z": -6.35
+      },
+      {
+        "date": "2025-07-28",
+        "return_pct": -1.353,
+        "z": -5.35
+      },
+      {
+        "date": "2025-04-10",
+        "return_pct": 2.801,
+        "z": 5.3
+      },
+      {
+        "date": "2024-08-02",
+        "return_pct": 1.151,
+        "z": 5.09
+      },
+      {
+        "date": "2023-02-01",
+        "return_pct": 1.386,
+        "z": 4.65
+      }
+    ],
+    "recent_jumps": [
+      {
+        "date": "2025-07-28",
+        "return_pct": -1.353,
+        "z": -5.35
+      },
+      {
+        "date": "2026-01-20",
+        "return_pct": 0.755,
+        "z": 4.41
+      },
+      {
+        "date": "2026-12-10",
+        "return_pct": -1.18,
+        "z": -4.52
+      }
+    ],
+    "implied_available": false,
+    "note": "04_rates/06_volatility ka record; FX implied vol / variance risk premium available nahi"
+  },
+  "verdict": {
+    "label": "positive_on_rate_differential_only",
+    "why": "rate differential carry side par positive hai magar broker swap usay nahi deta \u2014 humare account par net carry +0.00%/yr hai"
+  },
+  "spec": {
+    "min_bars": 120,
+    "local_window": 21,
+    "jump_z": 4.0,
+    "tail_window": 5,
+    "top_episodes": 5
+  },
+  "limits": {
+    "broker_not_interbank": "yeh ek retail broker ka swap hai; interbank forward points nahi",
+    "current_swap_over_history": "carry side aur swap aaj ka hai; daily historical swap/rates nahi \u2014 performance 'aaj ki side ko window par hold kiya' hai, historical carry strategy backtest nahi",
+    "uip": "positive carry appreciation ka signal nahi \u2014 UIP empirically fail karta hai; carry crashes negative skew se aate hain",
+    "single_pair": "sirf ek pair, koi diversified carry portfolio nahi \u2014 yeh ek pair ka tail hai, cross-sectional carry factor nahi",
+    "triple_swap": "broker swap Wednesday par triple lagta hai; yahan per-night average use hua hai",
+    "jump_rule": "local-sigma jump rule 04_rates/06_volatility jaisa hi hai (window 21, |z| > 4)",
+    "not_a_forecast": "yeh tail ka record hai, forecast nahi \u2014 calibrated probability 09_calibration mein",
+    "no_implied": "FX implied vol / options ka source nahi \u2014 crash risk realized tail se hai, option-implied skew se nahi"
+  },
+  "schema": "apex.carry_premium.state/v1",
+  "schema_version": 1
+}

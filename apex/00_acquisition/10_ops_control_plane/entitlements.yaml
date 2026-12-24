@@ -1,0 +1,24 @@
+# Per-source entitlement. expired -> connector auto-suspend.
+fred:
+  granted: 2026-12-12
+  expires: null            # public domain, no expiry
+  seats: null
+  status: active
+
+mt5:
+  granted: 2026-12-13
+  expires: null            # runs while the trading account is open
+  seats: 1                 # one terminal, one account
+  status: active
+
+ecb:
+  granted: 2026-12-13
+  expires: null            # CC BY 4.0, open licence
+  seats: null
+  status: active
+
+tradingview:
+  granted: 2026-12-12
+  expires: 2027-12-12      # annual subscription
+  seats: 1
+  status: active

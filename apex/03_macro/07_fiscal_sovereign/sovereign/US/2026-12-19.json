@@ -1,0 +1,67 @@
+{
+  "country": "US",
+  "as_of": "2026-12-19",
+  "debt": {
+    "status": "available",
+    "period": "2026-Q3",
+    "value": 121.53,
+    "staleness_days": 80,
+    "trend": {
+      "direction": "flat",
+      "change": 0.82,
+      "from_period": "2025-Q3",
+      "latest_period": "2026-Q3",
+      "lookback_periods": 4
+    }
+  },
+  "deficit": {
+    "status": "available",
+    "period": "2025",
+    "value": -5.75,
+    "staleness_days": 353,
+    "trend": {
+      "direction": "widening",
+      "change": 5.92,
+      "from_period": "2021",
+      "latest_period": "2025",
+      "lookback_periods": 4,
+      "measured_on": "absolute value"
+    }
+  },
+  "interest": {
+    "status": "available",
+    "period": "2026-Q3",
+    "value": 1328.83,
+    "staleness_days": 80,
+    "trend": {
+      "direction": "rising",
+      "change": 90.58,
+      "from_period": "2025-Q3",
+      "latest_period": "2026-Q3",
+      "lookback_periods": 4
+    },
+    "yoy_pct": 7.31
+  },
+  "pressure_flags": [
+    "high_debt",
+    "large_deficit"
+  ],
+  "verdict": "pressured",
+  "spec": {
+    "debt_pressure_pct": 90.0,
+    "deficit_pressure_pct": 3.0,
+    "interest_pressure_yoy_pct": 10.0,
+    "lookback_periods": 4,
+    "max_stale_days": 400
+  },
+  "not_a_currency_forecast": true,
+  "limits": {
+    "why_not_a_forecast": "a debt ratio is a balance-sheet fact; its currency effect depends on denomination, financing and growth versus the rate",
+    "gross_debt": "the US series includes intragovernmental holdings, not just marketable debt",
+    "maturity": "no maturity profile here, so rollover risk is not measured",
+    "currency_denomination": "the euro-area side is absent, so the relative question cannot be asked"
+  },
+  "note": "pressure flags describe mechanisms, not a direction for the currency; two flags bring the profile to `pressured`, one to `watch`",
+  "schema": "apex.sovereign.profile/v1",
+  "schema_version": 1
+}

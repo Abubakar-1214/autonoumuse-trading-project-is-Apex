@@ -1,0 +1,44 @@
+{
+  "spec": {
+    "lags": 3,
+    "min_observations": 100,
+    "significance_sigma": 2.0
+  },
+  "pairs": [
+    {
+      "pair": "broker_vs_ecb_fixing::EURUSD",
+      "instrument": "EURUSD",
+      "resolution": "daily",
+      "tradable_venues": 1,
+      "observations": 49,
+      "a": "exness_daily_close",
+      "b": "ecb_reference_fixing",
+      "verdict": "insufficient_venues",
+      "blockers": [
+        "insufficient_venues",
+        "insufficient_resolution",
+        "insufficient_observations"
+      ],
+      "lead_lag": null,
+      "share": null
+    }
+  ],
+  "answered": 0,
+  "blocked": 1,
+  "headline": "0 of 1 pairs could be scored",
+  "what_this_needs": [
+    "two tradable venues for the same instrument",
+    "intraday observations from both (M1 preferred)",
+    "at least 100 overlapping returns"
+  ],
+  "as_of": "2026-12-18",
+  "evidence": {
+    "broker_dates": 60,
+    "fixing_dates": 60,
+    "overlapping_dates": 50,
+    "first": "2026-10-12",
+    "last": "2026-12-18"
+  },
+  "schema": "apex.discovery.leadlag/v1",
+  "schema_version": 1
+}

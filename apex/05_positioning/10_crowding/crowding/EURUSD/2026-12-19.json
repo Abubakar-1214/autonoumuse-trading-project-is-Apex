@@ -1,0 +1,73 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "score": 0.656,
+  "label": "crowded",
+  "positioning": {
+    "contract": "EUR_FX",
+    "driver_category": "other_reportable",
+    "percentile": 0.01,
+    "net": -9971,
+    "net_side": "short",
+    "change_4w": -24299,
+    "crowded_categories": [
+      "leveraged_money",
+      "other_reportable"
+    ],
+    "report_date": "2026-12-16",
+    "lag_days": 3
+  },
+  "price": {
+    "change_pct": -7.08,
+    "window_weeks": 13,
+    "trapped": false
+  },
+  "volatility": {
+    "history_percentile": 0.552,
+    "regime": "normal",
+    "short": 6.508,
+    "jump_share": 0.08
+  },
+  "vulnerability": {
+    "score": 0.656,
+    "label": "crowded",
+    "parts": {
+      "positioning": 0.98,
+      "volatility": 0.552,
+      "trap": 0.0
+    },
+    "detail": "position + vol + trap; crowding ka matlab yahan vulnerability hai, signal nahi"
+  },
+  "timing": {
+    "value": null,
+    "reason": "crowding se timing nahi nikalti \u2014 woh trigger ki taraf se aati hai"
+  },
+  "scenarios": {
+    "squeeze_side": "long",
+    "squeeze": "position short hai; long taraf squeeze ka rukh hoga",
+    "continuation": "short taraf trend jari \u2014 magar exit ki bheer mein spread phailta hai",
+    "note": "scenario hai, prediction nahi; dono ke darmiyan choice trigger decide karega"
+  },
+  "spec": {
+    "momentum_weeks": 13,
+    "weights": {
+      "positioning": 0.5,
+      "volatility": 0.3,
+      "trap": 0.2
+    },
+    "thresholds": {
+      "building": 0.4,
+      "crowded": 0.65,
+      "extreme": 0.85
+    }
+  },
+  "limits": {
+    "lag": "COT report 3 din purani hai",
+    "coverage": "futures positioning; spot FX crowding isme nahi",
+    "no_options": "options skew capture nahi hua, is liye score skew ke bagair bana hai",
+    "durable": "score 0-1 hai; 0.7 ka matlab reversal nahi, sirf bhara hua"
+  },
+  "schema": "apex.crowding.state/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,96 @@
+{
+  "alert": {
+    "alert_id": "00a6d74a52f2373c",
+    "detector": "impossible_wick",
+    "label": "disorderly",
+    "severity": "warn",
+    "time": "2026-12-18T13:20:00Z",
+    "session": "London",
+    "detail": "range 7.86700 is 3.5x the median bar, body only 36% of it",
+    "numbers": {
+      "high": 3658.52,
+      "low": 3650.653,
+      "open": 3655.219,
+      "close": 3652.349,
+      "range": 7.867,
+      "body_share": 0.365,
+      "median_range": 2.2175,
+      "multiple": 3.55,
+      "fully_retraced": false
+    },
+    "review": {
+      "state": "open",
+      "requires": "human",
+      "sla_minutes": 60
+    }
+  },
+  "thresholds": {
+    "gap_intervals": 2.0,
+    "spread_multiple": 2.0,
+    "nasty_wick_multiple": 3.0,
+    "stale_bars": 5,
+    "min_bars": 10,
+    "context_bars": 2
+  },
+  "context_bars": [
+    {
+      "close": 3655.861,
+      "high": 3656.294,
+      "low": 3654.587,
+      "open": 3655.875,
+      "real_volume": 0,
+      "spread": 200,
+      "tick_volume": 209,
+      "time": "2026-12-18T13:18:00Z"
+    },
+    {
+      "close": 3655.266,
+      "high": 3656.055,
+      "low": 3654.333,
+      "open": 3656.055,
+      "real_volume": 0,
+      "spread": 200,
+      "tick_volume": 203,
+      "time": "2026-12-18T13:19:00Z"
+    },
+    {
+      "close": 3652.349,
+      "high": 3658.52,
+      "low": 3650.653,
+      "open": 3655.219,
+      "real_volume": 0,
+      "spread": 200,
+      "tick_volume": 646,
+      "time": "2026-12-18T13:20:00Z"
+    },
+    {
+      "close": 3651.072,
+      "high": 3652.43,
+      "low": 3650.046,
+      "open": 3652.364,
+      "real_volume": 0,
+      "spread": 200,
+      "tick_volume": 359,
+      "time": "2026-12-18T13:21:00Z"
+    },
+    {
+      "close": 3652.315,
+      "high": 3652.441,
+      "low": 3650.856,
+      "open": 3651.169,
+      "real_volume": 0,
+      "spread": 200,
+      "tick_volume": 290,
+      "time": "2026-12-18T13:22:00Z"
+    }
+  ],
+  "window": {
+    "bars_before": 2,
+    "bars_after": 2,
+    "matched": true
+  },
+  "what_this_is": "A data-pattern report. It states what was observed and against what threshold. It does not state why, and it does not name a cause or a party.",
+  "what_this_is_not": "Not evidence of wrongdoing by any participant.",
+  "schema": "apex.anomaly.evidence/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,99 @@
+{
+  "instrument": "EURUSD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "observations": 1499,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "realized": {
+    "short": 6.508,
+    "long": 5.462,
+    "short_window": 21,
+    "long_window": 63,
+    "history_percentile": 0.552,
+    "history_points": 1479
+  },
+  "regime": "normal",
+  "expansion": {
+    "label": "steady",
+    "ratio": 1.192
+  },
+  "jumps": {
+    "count": 9,
+    "threshold_z": 4.0,
+    "per_year": 1.51,
+    "share_of_variance": 0.08,
+    "biggest": [
+      {
+        "date": "2024-11-06",
+        "return_pct": -1.849,
+        "z": -6.35
+      },
+      {
+        "date": "2025-07-28",
+        "return_pct": -1.353,
+        "z": -5.35
+      },
+      {
+        "date": "2025-04-10",
+        "return_pct": 2.801,
+        "z": 5.3
+      },
+      {
+        "date": "2024-08-02",
+        "return_pct": 1.151,
+        "z": 5.09
+      },
+      {
+        "date": "2023-02-01",
+        "return_pct": 1.386,
+        "z": 4.65
+      }
+    ],
+    "recent": [
+      {
+        "date": "2025-07-28",
+        "return_pct": -1.353,
+        "z": -5.35
+      },
+      {
+        "date": "2026-01-20",
+        "return_pct": 0.755,
+        "z": 4.41
+      },
+      {
+        "date": "2026-12-10",
+        "return_pct": -1.18,
+        "z": -4.52
+      }
+    ]
+  },
+  "implied": {
+    "available": false,
+    "reason": "FX implied vol (ATM / RR / BF) ka koi approved source nahi",
+    "reference": {
+      "name": "VIX",
+      "value": 21.85,
+      "period": "2026-11"
+    },
+    "reference_note": "VIX equity vol hai \u2014 FX implied vol nahi",
+    "variance_risk_premium": "FX ke liye compute nahi ho sakta; reference par bhi nahi"
+  },
+  "spec": {
+    "short_window": 21,
+    "long_window": 63,
+    "local_window": 21,
+    "jump_z": 4.0,
+    "expansion_floor": 1.25,
+    "contraction_ceiling": 0.8
+  },
+  "limits": {
+    "daily": "vol daily bars se hai; intraday path (open/close order) nahi dikhta",
+    "forecast": "yeh realized vol hai, forecast nahi \u2014 regime label bhi hindsight distribution se",
+    "single_venue": "bars ek broker ki feed se hain"
+  },
+  "schema": "apex.vol.state/v1",
+  "schema_version": 1
+}

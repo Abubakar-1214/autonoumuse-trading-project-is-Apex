@@ -1,0 +1,22 @@
+{
+  "venue_id": "ecb",
+  "source_id": "ecb",
+  "display_name": "European Central Bank euro reference rate",
+  "venue_type": "reference_fixing",
+  "dealer_role": "none",
+  "tradable": false,
+  "access": "sdmx",
+  "instruments": ["EURUSD"],
+  "execution_model": "none",
+  "internalisation": "not_applicable",
+  "liquidity_sources": "not_applicable",
+  "last_verified": "2026-12-13",
+  "evidence": [
+    "daily reference series fetched live over SDMX",
+    "reconciled against broker EURUSD D1 over 50 dates"
+  ],
+  "unknowns": [
+    "which venues contribute to the 14:15 CET fixing and in what weight",
+    "any intraday publication"
+  ]
+}

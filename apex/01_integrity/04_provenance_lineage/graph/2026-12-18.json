@@ -1,0 +1,5173 @@
+{
+  "generated_at": "2026-12-18T15:45:14Z",
+  "nodes": [
+    {
+      "node_id": "source:cftc_cot",
+      "kind": "source",
+      "label": "cftc_cot source record",
+      "meta": {
+        "licence": "public_domain",
+        "redistribution": "prohibited",
+        "permitted_use": "internal_research",
+        "publication_lag": "3d",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "node_id": "source:ecb",
+      "kind": "source",
+      "label": "ecb source record",
+      "meta": {
+        "licence": "cc_by",
+        "redistribution": "allowed_with_attribution",
+        "permitted_use": "internal_research",
+        "publication_lag": "105m",
+        "timezone": "Europe/Berlin"
+      }
+    },
+    {
+      "node_id": "source:fred",
+      "kind": "source",
+      "label": "fred source record",
+      "meta": {
+        "licence": "public_domain",
+        "redistribution": "prohibited",
+        "permitted_use": "internal_research",
+        "publication_lag": "1d",
+        "timezone": "America/Chicago"
+      }
+    },
+    {
+      "node_id": "source:mt5",
+      "kind": "source",
+      "label": "mt5 source record",
+      "meta": {
+        "licence": "broker_agreement",
+        "redistribution": "prohibited",
+        "permitted_use": "own_trading",
+        "publication_lag": "0s",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "node_id": "raw:1f28b72d1f99e6f85162e931316f85a2",
+      "kind": "raw_object",
+      "label": "objects/mt5/2026/12/18/1f28b72d1f99e6f85162e931316f85a2.json",
+      "meta": {
+        "sha256": "4089cb4660cd6e92ebda55d5e5c42543e58d0371f3be319e7832c2f5d9545e9a",
+        "bytes": 28531,
+        "provider_event_time": "2026-12-18T15:25:00Z",
+        "received_at": "2026-12-18T15:26:30Z",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "kind": "payload",
+      "label": "mt5.bridge.v1 parse",
+      "meta": {
+        "connector_id": "mt5.bridge.v1",
+        "connector_version": "0.1.0",
+        "payload_hash": "4089cb4660cd6e92ebda55d5e5c42543e58d0371f3be319e7832c2f5d9545e9a",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "kind": "verdict",
+      "label": "pass (market.bars.v1)",
+      "meta": {
+        "verdict": "pass",
+        "score": 1.0,
+        "ruleset": "market.bars.v1",
+        "ruleset_version": 1,
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-05",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-05",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.12,
+        "known_at": "2026-12-06T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-08",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-08",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.15,
+        "known_at": "2026-12-09T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-09",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-09",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": null,
+        "known_at": "2026-12-10T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-10",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-10",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.09,
+        "known_at": "2026-12-11T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-11",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-11",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.07,
+        "known_at": "2026-12-12T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:06:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:06:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.68,
+        "known_at": "2026-12-18T12:06:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:07:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:07:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.468,
+        "known_at": "2026-12-18T12:07:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:08:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:08:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.741,
+        "known_at": "2026-12-18T12:08:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:09:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:09:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.186,
+        "known_at": "2026-12-18T12:09:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:10:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:10:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.164,
+        "known_at": "2026-12-18T12:10:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:11:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:11:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.096,
+        "known_at": "2026-12-18T12:11:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:12:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:12:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.166,
+        "known_at": "2026-12-18T12:12:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:13:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:13:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.414,
+        "known_at": "2026-12-18T12:13:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:14:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:14:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.861,
+        "known_at": "2026-12-18T12:14:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:15:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:15:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.675,
+        "known_at": "2026-12-18T12:15:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:16:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:16:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.014,
+        "known_at": "2026-12-18T12:16:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:17:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:17:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.961,
+        "known_at": "2026-12-18T12:17:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:18:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:18:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3659.861,
+        "known_at": "2026-12-18T12:18:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:19:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:19:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3659.527,
+        "known_at": "2026-12-18T12:19:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:20:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:20:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.591,
+        "known_at": "2026-12-18T12:20:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:21:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:21:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.923,
+        "known_at": "2026-12-18T12:21:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:22:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:22:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.831,
+        "known_at": "2026-12-18T12:22:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:23:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:23:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.425,
+        "known_at": "2026-12-18T12:23:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:24:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:24:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.264,
+        "known_at": "2026-12-18T12:24:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:25:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:25:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.028,
+        "known_at": "2026-12-18T12:25:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:26:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:26:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.202,
+        "known_at": "2026-12-18T12:26:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:27:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:27:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.492,
+        "known_at": "2026-12-18T12:27:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:28:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:28:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.329,
+        "known_at": "2026-12-18T12:28:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:29:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:29:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.868,
+        "known_at": "2026-12-18T12:29:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:30:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:30:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.116,
+        "known_at": "2026-12-18T12:30:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:31:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:31:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.17,
+        "known_at": "2026-12-18T12:31:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:32:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:32:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.953,
+        "known_at": "2026-12-18T12:32:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:33:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:33:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.467,
+        "known_at": "2026-12-18T12:33:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:34:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:34:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.838,
+        "known_at": "2026-12-18T12:34:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:35:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:35:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.244,
+        "known_at": "2026-12-18T12:35:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:36:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:36:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.762,
+        "known_at": "2026-12-18T12:36:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:37:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:37:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3659.12,
+        "known_at": "2026-12-18T12:37:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:38:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:38:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.61,
+        "known_at": "2026-12-18T12:38:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:39:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:39:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.62,
+        "known_at": "2026-12-18T12:39:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:40:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:40:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.458,
+        "known_at": "2026-12-18T12:40:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:41:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:41:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.802,
+        "known_at": "2026-12-18T12:41:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:42:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:42:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.182,
+        "known_at": "2026-12-18T12:42:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:43:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:43:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.642,
+        "known_at": "2026-12-18T12:43:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:44:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:44:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.36,
+        "known_at": "2026-12-18T12:44:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:45:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:45:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.717,
+        "known_at": "2026-12-18T12:45:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:46:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:46:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.08,
+        "known_at": "2026-12-18T12:46:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:47:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:47:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.084,
+        "known_at": "2026-12-18T12:47:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:48:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:48:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.741,
+        "known_at": "2026-12-18T12:48:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:49:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:49:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.6,
+        "known_at": "2026-12-18T12:49:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:50:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:50:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.261,
+        "known_at": "2026-12-18T12:50:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:51:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:51:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.209,
+        "known_at": "2026-12-18T12:51:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:52:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:52:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.032,
+        "known_at": "2026-12-18T12:52:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:53:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:53:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.057,
+        "known_at": "2026-12-18T12:53:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:54:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:54:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.251,
+        "known_at": "2026-12-18T12:54:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:55:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:55:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.845,
+        "known_at": "2026-12-18T12:55:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:56:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:56:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.382,
+        "known_at": "2026-12-18T12:56:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:57:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:57:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.267,
+        "known_at": "2026-12-18T12:57:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:58:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:58:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.675,
+        "known_at": "2026-12-18T12:58:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T12:59:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T12:59:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.015,
+        "known_at": "2026-12-18T12:59:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:00:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:00:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.572,
+        "known_at": "2026-12-18T13:00:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:01:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:01:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.87,
+        "known_at": "2026-12-18T13:01:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:02:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:02:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.945,
+        "known_at": "2026-12-18T13:02:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:03:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:03:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3658.282,
+        "known_at": "2026-12-18T13:03:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:04:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:04:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.134,
+        "known_at": "2026-12-18T13:04:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:05:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:05:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.62,
+        "known_at": "2026-12-18T13:05:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:06:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:06:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.466,
+        "known_at": "2026-12-18T13:06:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:07:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:07:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.74,
+        "known_at": "2026-12-18T13:07:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:08:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:08:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.857,
+        "known_at": "2026-12-18T13:08:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:09:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:09:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.156,
+        "known_at": "2026-12-18T13:09:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:10:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:10:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.998,
+        "known_at": "2026-12-18T13:10:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:11:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:11:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.881,
+        "known_at": "2026-12-18T13:11:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:12:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:12:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.175,
+        "known_at": "2026-12-18T13:12:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:13:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:13:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3657.792,
+        "known_at": "2026-12-18T13:13:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:14:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:14:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3656.884,
+        "known_at": "2026-12-18T13:14:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:15:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:15:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3653.435,
+        "known_at": "2026-12-18T13:15:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:16:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:16:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3654.477,
+        "known_at": "2026-12-18T13:16:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:17:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:17:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.97,
+        "known_at": "2026-12-18T13:17:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:18:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:18:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.861,
+        "known_at": "2026-12-18T13:18:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:19:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:19:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3655.266,
+        "known_at": "2026-12-18T13:19:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:20:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:20:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.349,
+        "known_at": "2026-12-18T13:20:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:21:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:21:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3651.072,
+        "known_at": "2026-12-18T13:21:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:22:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:22:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.315,
+        "known_at": "2026-12-18T13:22:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:23:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:23:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.723,
+        "known_at": "2026-12-18T13:23:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:24:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:24:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.746,
+        "known_at": "2026-12-18T13:24:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:25:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:25:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3651.667,
+        "known_at": "2026-12-18T13:25:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:26:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:26:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.458,
+        "known_at": "2026-12-18T13:26:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:27:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:27:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3651.811,
+        "known_at": "2026-12-18T13:27:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:28:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:28:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3652.343,
+        "known_at": "2026-12-18T13:28:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:29:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:29:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3650.959,
+        "known_at": "2026-12-18T13:29:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:30:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:30:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3645.659,
+        "known_at": "2026-12-18T13:30:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:31:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:31:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3646.258,
+        "known_at": "2026-12-18T13:31:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:32:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:32:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3644.749,
+        "known_at": "2026-12-18T13:32:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:33:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:33:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3643.454,
+        "known_at": "2026-12-18T13:33:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:34:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:34:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.429,
+        "known_at": "2026-12-18T13:34:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:35:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:35:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.748,
+        "known_at": "2026-12-18T13:35:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:36:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:36:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.03,
+        "known_at": "2026-12-18T13:36:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:37:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:37:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.156,
+        "known_at": "2026-12-18T13:37:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:38:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:38:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.798,
+        "known_at": "2026-12-18T13:38:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:39:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:39:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.519,
+        "known_at": "2026-12-18T13:39:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:40:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:40:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3643.516,
+        "known_at": "2026-12-18T13:40:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:41:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:41:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.698,
+        "known_at": "2026-12-18T13:41:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:42:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:42:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.814,
+        "known_at": "2026-12-18T13:42:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:43:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:43:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3644.074,
+        "known_at": "2026-12-18T13:43:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:44:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:44:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3644.23,
+        "known_at": "2026-12-18T13:44:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:45:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:45:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3646.799,
+        "known_at": "2026-12-18T13:45:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:46:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:46:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3648.386,
+        "known_at": "2026-12-18T13:46:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:47:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:47:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3646.161,
+        "known_at": "2026-12-18T13:47:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:48:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:48:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.513,
+        "known_at": "2026-12-18T13:48:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:49:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:49:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.453,
+        "known_at": "2026-12-18T13:49:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:50:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:50:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.981,
+        "known_at": "2026-12-18T13:50:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:51:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:51:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.01,
+        "known_at": "2026-12-18T13:51:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:52:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:52:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.73,
+        "known_at": "2026-12-18T13:52:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:53:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:53:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.154,
+        "known_at": "2026-12-18T13:53:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:54:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:54:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.006,
+        "known_at": "2026-12-18T13:54:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:55:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:55:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.167,
+        "known_at": "2026-12-18T13:55:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:56:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:56:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.018,
+        "known_at": "2026-12-18T13:56:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:57:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:57:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.034,
+        "known_at": "2026-12-18T13:57:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:58:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:58:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.825,
+        "known_at": "2026-12-18T13:58:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T13:59:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T13:59:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.485,
+        "known_at": "2026-12-18T13:59:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:00:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:00:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.63,
+        "known_at": "2026-12-18T14:00:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:01:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:01:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.546,
+        "known_at": "2026-12-18T14:01:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:02:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:02:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.253,
+        "known_at": "2026-12-18T14:02:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:03:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:03:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.52,
+        "known_at": "2026-12-18T14:03:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:04:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:04:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.089,
+        "known_at": "2026-12-18T14:04:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:05:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:05:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.447,
+        "known_at": "2026-12-18T14:05:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:06:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:06:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.371,
+        "known_at": "2026-12-18T14:06:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:07:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:07:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.539,
+        "known_at": "2026-12-18T14:07:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:08:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:08:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.446,
+        "known_at": "2026-12-18T14:08:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:09:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:09:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.698,
+        "known_at": "2026-12-18T14:09:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:10:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:10:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.36,
+        "known_at": "2026-12-18T14:10:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:11:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:11:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.577,
+        "known_at": "2026-12-18T14:11:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:12:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:12:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.867,
+        "known_at": "2026-12-18T14:12:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:13:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:13:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.086,
+        "known_at": "2026-12-18T14:13:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:14:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:14:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.595,
+        "known_at": "2026-12-18T14:14:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:15:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:15:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.632,
+        "known_at": "2026-12-18T14:15:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:16:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:16:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.209,
+        "known_at": "2026-12-18T14:16:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:17:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:17:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.582,
+        "known_at": "2026-12-18T14:17:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:18:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:18:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.07,
+        "known_at": "2026-12-18T14:18:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:19:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:19:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.003,
+        "known_at": "2026-12-18T14:19:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:20:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:20:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3641.054,
+        "known_at": "2026-12-18T14:20:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:21:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:21:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3640.588,
+        "known_at": "2026-12-18T14:21:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:22:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:22:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.802,
+        "known_at": "2026-12-18T14:22:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:23:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:23:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.59,
+        "known_at": "2026-12-18T14:23:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:24:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:24:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3642.357,
+        "known_at": "2026-12-18T14:24:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:25:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:25:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3643.043,
+        "known_at": "2026-12-18T14:25:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:26:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:26:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.37,
+        "known_at": "2026-12-18T14:26:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:27:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:27:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.533,
+        "known_at": "2026-12-18T14:27:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:28:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:28:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.093,
+        "known_at": "2026-12-18T14:28:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:29:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:29:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.245,
+        "known_at": "2026-12-18T14:29:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:30:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:30:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3643.615,
+        "known_at": "2026-12-18T14:30:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:31:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:31:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.336,
+        "known_at": "2026-12-18T14:31:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:32:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:32:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.412,
+        "known_at": "2026-12-18T14:32:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:33:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:33:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.136,
+        "known_at": "2026-12-18T14:33:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:34:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:34:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3638.608,
+        "known_at": "2026-12-18T14:34:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:35:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:35:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.177,
+        "known_at": "2026-12-18T14:35:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:36:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:36:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.693,
+        "known_at": "2026-12-18T14:36:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:37:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:37:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.803,
+        "known_at": "2026-12-18T14:37:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:38:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:38:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.316,
+        "known_at": "2026-12-18T14:38:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:39:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:39:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.091,
+        "known_at": "2026-12-18T14:39:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:40:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:40:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.422,
+        "known_at": "2026-12-18T14:40:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:41:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:41:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3630.988,
+        "known_at": "2026-12-18T14:41:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:42:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:42:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.532,
+        "known_at": "2026-12-18T14:42:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:43:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:43:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.27,
+        "known_at": "2026-12-18T14:43:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:44:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:44:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3630.105,
+        "known_at": "2026-12-18T14:44:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:45:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:45:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.966,
+        "known_at": "2026-12-18T14:45:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:46:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:46:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.885,
+        "known_at": "2026-12-18T14:46:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:47:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:47:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.792,
+        "known_at": "2026-12-18T14:47:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:48:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:48:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.295,
+        "known_at": "2026-12-18T14:48:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:49:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:49:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.857,
+        "known_at": "2026-12-18T14:49:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:50:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:50:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.843,
+        "known_at": "2026-12-18T14:50:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:51:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:51:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.033,
+        "known_at": "2026-12-18T14:51:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:52:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:52:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.822,
+        "known_at": "2026-12-18T14:52:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:53:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:53:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3630.951,
+        "known_at": "2026-12-18T14:53:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:54:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:54:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.708,
+        "known_at": "2026-12-18T14:54:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:55:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:55:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.046,
+        "known_at": "2026-12-18T14:55:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:56:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:56:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.29,
+        "known_at": "2026-12-18T14:56:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:57:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:57:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3634.388,
+        "known_at": "2026-12-18T14:57:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:58:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:58:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.423,
+        "known_at": "2026-12-18T14:58:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T14:59:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T14:59:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.287,
+        "known_at": "2026-12-18T14:59:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:00:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:00:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.554,
+        "known_at": "2026-12-18T15:00:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:01:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:01:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3630.07,
+        "known_at": "2026-12-18T15:01:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:02:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:02:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.1,
+        "known_at": "2026-12-18T15:02:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:03:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:03:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3630.401,
+        "known_at": "2026-12-18T15:03:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:04:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:04:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3628.693,
+        "known_at": "2026-12-18T15:04:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:05:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:05:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3629.541,
+        "known_at": "2026-12-18T15:05:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:06:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:06:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.082,
+        "known_at": "2026-12-18T15:06:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:07:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:07:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.082,
+        "known_at": "2026-12-18T15:07:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:08:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:08:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.027,
+        "known_at": "2026-12-18T15:08:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:09:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:09:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.802,
+        "known_at": "2026-12-18T15:09:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:10:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:10:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.912,
+        "known_at": "2026-12-18T15:10:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:11:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:11:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.766,
+        "known_at": "2026-12-18T15:11:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:12:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:12:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.468,
+        "known_at": "2026-12-18T15:12:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:13:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:13:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.187,
+        "known_at": "2026-12-18T15:13:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:14:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:14:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.519,
+        "known_at": "2026-12-18T15:14:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:15:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:15:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3631.768,
+        "known_at": "2026-12-18T15:15:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:16:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:16:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3632.694,
+        "known_at": "2026-12-18T15:16:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:17:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:17:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3633.434,
+        "known_at": "2026-12-18T15:17:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:18:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:18:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3635.355,
+        "known_at": "2026-12-18T15:18:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:19:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:19:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.499,
+        "known_at": "2026-12-18T15:19:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:20:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:20:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.684,
+        "known_at": "2026-12-18T15:20:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:21:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:21:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.247,
+        "known_at": "2026-12-18T15:21:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:22:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:22:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3639.091,
+        "known_at": "2026-12-18T15:22:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:23:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:23:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3637.183,
+        "known_at": "2026-12-18T15:23:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:24:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:24:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.21,
+        "known_at": "2026-12-18T15:24:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    },
+    {
+      "node_id": "point:mt5.XAUUSD@2026-12-18T15:25:00Z",
+      "kind": "point",
+      "label": "mt5.XAUUSD 2026-12-18T15:25:00Z",
+      "meta": {
+        "dataset": "mt5.XAUUSD",
+        "value": 3636.816,
+        "known_at": "2026-12-18T15:25:00Z",
+        "vintage": "2026-12-18",
+        "event_id": "1f28b72d1f99e6f85162e931316f85a2",
+        "licence": "broker_agreement"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "source:mt5",
+      "dst": "raw:1f28b72d1f99e6f85162e931316f85a2",
+      "transform": "acquire",
+      "transform_version": "0.1.0"
+    },
+    {
+      "src": "raw:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "transform": "parse",
+      "transform_version": "0.1.0"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "transform": "validate",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:06:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:06:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:07:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:07:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:08:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:08:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:09:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:09:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:10:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:10:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:11:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:11:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:12:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:12:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:13:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:13:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:14:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:14:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:15:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:15:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:16:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:16:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:17:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:17:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:18:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:18:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:19:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:19:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:20:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:20:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:21:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:21:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:22:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:22:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:23:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:23:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:24:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:24:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:25:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:25:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:26:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:26:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:27:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:27:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:28:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:28:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:29:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:29:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:30:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:30:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:31:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:31:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:32:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:32:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:33:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:33:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:34:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:34:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:35:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:35:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:36:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:36:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:37:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:37:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:38:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:38:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:39:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:39:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:40:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:40:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:41:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:41:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:42:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:42:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:43:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:43:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:44:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:44:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:45:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:45:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:46:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:46:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:47:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:47:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:48:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:48:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:49:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:49:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:50:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:50:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:51:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:51:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:52:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:52:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:53:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:53:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:54:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:54:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:55:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:55:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:56:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:56:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:57:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:57:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:58:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:58:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:59:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T12:59:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:00:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:00:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:01:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:01:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:02:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:02:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:03:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:03:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:04:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:04:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:05:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:05:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:06:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:06:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:07:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:07:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:08:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:08:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:09:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:09:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:10:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:10:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:11:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:11:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:12:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:12:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:13:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:13:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:14:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:14:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:15:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:15:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:16:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:16:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:17:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:17:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:18:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:18:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:19:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:19:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:20:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:20:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:21:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:21:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:22:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:22:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:23:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:23:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:24:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:24:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:25:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:25:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:26:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:26:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:27:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:27:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:28:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:28:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:29:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:29:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:30:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:30:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:31:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:31:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:32:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:32:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:33:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:33:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:34:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:34:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:35:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:35:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:36:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:36:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:37:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:37:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:38:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:38:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:39:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:39:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:40:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:40:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:41:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:41:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:42:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:42:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:43:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:43:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:44:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:44:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:45:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:45:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:46:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:46:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:47:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:47:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:48:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:48:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:49:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:49:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:50:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:50:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:51:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:51:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:52:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:52:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:53:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:53:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:54:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:54:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:55:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:55:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:56:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:56:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:57:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:57:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:58:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:58:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:59:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T13:59:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:00:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:00:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:01:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:01:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:02:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:02:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:03:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:03:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:04:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:04:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:05:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:05:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:06:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:06:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:07:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:07:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:08:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:08:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:09:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:09:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:10:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:10:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:11:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:11:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:12:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:12:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:13:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:13:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:14:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:14:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:15:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:15:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:16:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:16:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:17:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:17:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:18:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:18:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:19:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:19:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:20:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:20:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:21:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:21:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:22:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:22:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:23:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:23:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:24:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:24:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:25:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:25:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:26:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:26:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:27:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:27:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:28:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:28:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:29:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:29:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:30:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:30:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:31:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:31:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:32:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:32:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:33:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:33:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:34:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:34:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:35:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:35:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:36:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:36:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:37:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:37:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:38:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:38:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:39:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:39:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:40:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:40:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:41:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:41:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:42:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:42:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:43:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:43:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:44:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:44:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:45:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:45:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:46:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:46:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:47:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:47:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:48:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:48:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:49:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:49:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:50:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:50:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:51:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:51:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:52:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:52:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:53:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:53:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:54:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:54:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:55:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:55:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:56:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:56:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:57:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:57:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:58:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:58:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:59:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T14:59:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:00:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:00:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:01:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:01:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:02:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:02:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:03:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:03:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:04:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:04:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:05:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:05:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:06:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:06:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:07:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:07:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:08:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:08:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:09:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:09:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:10:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:10:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:11:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:11:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:12:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:12:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:13:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:13:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:14:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:14:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:15:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:15:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:16:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:16:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:17:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:17:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:18:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:18:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:19:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:19:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:20:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:20:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:21:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:21:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:22:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:22:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:23:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:23:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:24:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:24:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:25:00Z",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:1f28b72d1f99e6f85162e931316f85a2",
+      "dst": "point:mt5.XAUUSD@2026-12-18T15:25:00Z",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    }
+  ]
+}

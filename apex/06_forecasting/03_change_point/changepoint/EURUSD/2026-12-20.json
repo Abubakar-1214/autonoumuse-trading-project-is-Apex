@@ -1,0 +1,314 @@
+{
+  "instrument": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "observations": 1499,
+  "period": [
+    "2022-03-03",
+    "2026-12-18"
+  ],
+  "break_state": "historical_break",
+  "active_breaks": [],
+  "tests": {
+    "mean": {
+      "kind": "mean",
+      "available": true,
+      "window_bars": 252,
+      "statistic": 0.9823,
+      "critical": 1.358,
+      "threshold_pct": 5.0,
+      "exceeded": false,
+      "split_index": 166,
+      "break_date": "2026-09-10",
+      "bars_since_break": 86,
+      "effect": {
+        "pre_mean_daily_pct": -0.0093,
+        "post_mean_daily_pct": -0.101,
+        "pre_drift_ann_pct": -2.33,
+        "post_drift_ann_pct": -25.45,
+        "shift_ann_pct": -23.12,
+        "shift_sd": -0.275,
+        "direction": "down"
+      }
+    },
+    "variance": {
+      "kind": "variance",
+      "available": true,
+      "window_bars": 252,
+      "statistic": 1.7473,
+      "critical": 1.358,
+      "threshold_pct": 5.0,
+      "exceeded": true,
+      "split_index": 38,
+      "break_date": "2026-04-14",
+      "bars_since_break": 214,
+      "effect": {
+        "pre_vol_ann_pct": 8.27,
+        "post_vol_ann_pct": 4.59,
+        "ratio": 0.307,
+        "direction": "contraction"
+      }
+    }
+  },
+  "persistence": {
+    "mean": {
+      "verdict": "not_applicable",
+      "reason": "statistic below threshold"
+    },
+    "variance": {
+      "verdict": "persistent",
+      "post_bars": 214,
+      "blocks": [
+        {
+          "bars": 71,
+          "ratio": 0.263,
+          "same_side": true
+        },
+        {
+          "bars": 71,
+          "ratio": 0.237,
+          "same_side": true
+        },
+        {
+          "bars": 72,
+          "ratio": 0.415,
+          "same_side": true
+        }
+      ],
+      "all_blocks_same_side": true,
+      "robust_drop_fraction_retained": 1.031,
+      "robust_ok": true,
+      "why": "variance shift blocks aur drop-one mein barqarar"
+    }
+  },
+  "breaks": [
+    {
+      "kind": "variance",
+      "break_date": "2026-04-14",
+      "statistic": 1.7473,
+      "bars_since_break": 214,
+      "persistence": "persistent",
+      "recent": false,
+      "active": false,
+      "effect": {
+        "pre_vol_ann_pct": 8.27,
+        "post_vol_ann_pct": 4.59,
+        "ratio": 0.307,
+        "direction": "contraction"
+      }
+    }
+  ],
+  "affected_models": [],
+  "detections": {
+    "count": 22,
+    "by_kind": {
+      "mean": {
+        "count": 4,
+        "median_delay_bars": 101.5,
+        "recent": [
+          {
+            "kind": "mean",
+            "detected_at": "2023-01-12",
+            "break_date": "2022-09-28",
+            "delay_bars": 91,
+            "statistic": 1.3641
+          },
+          {
+            "kind": "mean",
+            "detected_at": "2023-01-17",
+            "break_date": "2022-09-28",
+            "delay_bars": 95,
+            "statistic": 1.3597
+          },
+          {
+            "kind": "mean",
+            "detected_at": "2023-02-01",
+            "break_date": "2022-09-28",
+            "delay_bars": 108,
+            "statistic": 1.4175
+          },
+          {
+            "kind": "mean",
+            "detected_at": "2025-06-30",
+            "break_date": "2025-02-03",
+            "delay_bars": 125,
+            "statistic": 1.3729
+          }
+        ]
+      },
+      "variance": {
+        "count": 18,
+        "median_delay_bars": 125.0,
+        "recent": [
+          {
+            "kind": "variance",
+            "detected_at": "2024-07-25",
+            "break_date": "2024-01-03",
+            "delay_bars": 175,
+            "statistic": 1.3721
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-01-20",
+            "break_date": "2024-11-05",
+            "delay_bars": 65,
+            "statistic": 1.4114
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-11-20",
+            "break_date": "2025-06-04",
+            "delay_bars": 144,
+            "statistic": 1.3748
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-11-27",
+            "break_date": "2025-06-04",
+            "delay_bars": 150,
+            "statistic": 1.3746
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-05-22",
+            "break_date": "2026-01-20",
+            "delay_bars": 105,
+            "statistic": 1.4964
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-06-05",
+            "break_date": "2026-01-20",
+            "delay_bars": 117,
+            "statistic": 1.4096
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-06-12",
+            "break_date": "2026-01-20",
+            "delay_bars": 123,
+            "statistic": 1.4156
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-09-06",
+            "break_date": "2026-04-14",
+            "delay_bars": 124,
+            "statistic": 1.3739
+          }
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "trials": 200,
+    "seed": 20261224,
+    "null_false_alarm_rate": {
+      "mean": 0.015,
+      "variance": 0.05,
+      "any": 0.065,
+      "note": "Gaussian iid null, ek 252-bar window; nominal 5% per test"
+    },
+    "detection_delay": {
+      "mean": {
+        "shift_sd": 0.25,
+        "detected_share": 0.49,
+        "median_bars": 58.0,
+        "horizon_bars": 126
+      },
+      "variance": {
+        "ratio": 1.5,
+        "detected_share": 0.58,
+        "median_bars": 46.5,
+        "horizon_bars": 126
+      }
+    },
+    "note": "yeh simulation calibration hai (Gaussian null), is instrument ka market evidence nahi"
+  },
+  "context": {
+    "volatility": {
+      "available": true,
+      "source": "04_rates/06_volatility/vol/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "vol_regime": "normal",
+      "expansion": {
+        "label": "steady",
+        "ratio": 1.192
+      },
+      "realized_short_pct": 6.508,
+      "realized_long_pct": 5.462,
+      "jumps_recent": 3,
+      "note": "snapshot; detector ka input nahi, sirf context"
+    },
+    "relationship": {
+      "available": true,
+      "source": "04_rates/07_cross_asset/dependency/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "observations": 57,
+      "drivers": [
+        {
+          "driver": "equity",
+          "label": "regime_dependent",
+          "correlation": 0.376,
+          "flips": 2
+        },
+        {
+          "driver": "credit",
+          "label": "unstable",
+          "correlation": 0.088,
+          "flips": 1
+        },
+        {
+          "driver": "dollar",
+          "label": "stable",
+          "correlation": -0.919,
+          "flips": 0
+        },
+        {
+          "driver": "gold",
+          "label": "stable",
+          "correlation": 0.541,
+          "flips": 0
+        },
+        {
+          "driver": "us_10y",
+          "label": "stable",
+          "correlation": -0.534,
+          "flips": 2
+        }
+      ],
+      "unstable_drivers": [
+        "equity",
+        "credit"
+      ],
+      "note": "monthly correlation snapshot; correlation break ho sakta hai sirf vol change (Forbes-Rigobon)"
+    }
+  },
+  "spec": {
+    "window": 252,
+    "min_segment": 21,
+    "threshold": 1.358,
+    "threshold_note": "Brownian bridge / Kolmogorov 5% critical value (1.358)",
+    "persistence_blocks": 3,
+    "min_block": 7,
+    "robust_drop_fraction": 0.5,
+    "recent_bars": 42,
+    "min_bars": 300,
+    "calibration_trials": 200,
+    "calibration_seed": 20261224,
+    "delay_mean_shift_sd": 0.25,
+    "delay_variance_ratio": 1.5,
+    "delay_horizon": 126
+  },
+  "limits": {
+    "not_a_trade_signal": "break process change batata hai, direction nahi; direction effect.direction hai",
+    "single_window": "candidate split isi window ka argmax hai (in-sample) \u2014 isi liye persistence test hai",
+    "monitoring": "rolling window scanner hai; formal monitoring boundary (Chu-Stinchcombe-White) nahi",
+    "calibration": "false-alarm aur delay numbers Gaussian null simulation se hain, market evidence nahi",
+    "daily_only": "sirf daily bars; intraday break detect nahi hota",
+    "narrow_universe": "sirf EURUSD aur XAUUSD; cross-section nahi",
+    "relationship_context_only": "cross-asset dependency snapshot detector ka input nahi, sirf context hai"
+  },
+  "schema": "apex.changepoint.report/v1",
+  "schema_version": 1
+}

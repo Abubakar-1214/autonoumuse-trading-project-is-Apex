@@ -1,0 +1,66 @@
+{
+  "id": "xauusd_1m_trend_continuation_two_sided",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "two_sided",
+  "family": "trend_momentum",
+  "mechanism": {
+    "key": "trend_continuation",
+    "rationale": "Time-series trend continuation: a close beyond the prior 55-day channel signals persistent positioning flow in the breakout direction (Moskowitz, Ooi & Pedersen 2012; Hurst, Ooi & Pedersen 2017).",
+    "source": "06_forecasting/04_trend_momentum"
+  },
+  "claim": "XAUUSD: a close beyond the prior 55-day high (long) or low (short) continues in the breakout direction over the next 21 trading bars; net-of-spread hit rate exceeds the baseline up-rate.",
+  "prediction": "After a high breakout the signed return over the next 21 trading bars is positive more often than baseline; after a low breakout it is negative more often than baseline.",
+  "falsification": {
+    "condition": "Walk-forward net-of-cost edge <= 0 over at least 30 breakout events (hit_rate_net <= baseline_up_rate).",
+    "status": "pending"
+  },
+  "inputs": [
+    "06_forecasting/04_trend_momentum/trend/XAUUSD/2026-12-20.json",
+    "tests/fixtures/mt5_xauusd_d1.json"
+  ],
+  "data_required": [
+    {
+      "name": "daily_bars",
+      "available": true,
+      "detail": "tests/fixtures/mt5_xauusd_d1.json"
+    },
+    {
+      "name": "round_trip_spread",
+      "available": true,
+      "detail": "spread points per bar"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/04_trend_momentum/trend/XAUUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "field": "hypotheses.trend_continuation.horizons.1m",
+      "state": "inactive",
+      "direction": "none"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "proposed",
+  "status_reason": "data ready for validation",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "proposed",
+      "reason": "data ready for validation",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "f832107215622af9",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

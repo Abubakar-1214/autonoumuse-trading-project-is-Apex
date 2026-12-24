@@ -1,0 +1,55 @@
+{
+  "pair": "EURUSD",
+  "commodity": "brent",
+  "as_of": "2026-12-19",
+  "available": true,
+  "months": 119,
+  "first_month": "2017-01",
+  "last_month": "2026-11",
+  "full_sample_beta": {
+    "beta": -0.0046,
+    "intercept": 0.0571,
+    "r_squared": 0.0007,
+    "observations": 119
+  },
+  "latest_window_beta": {
+    "month": "2026-11",
+    "beta": -0.0354,
+    "intercept": 0.2373,
+    "r_squared": 0.059,
+    "observations": 24
+  },
+  "strength": "weak",
+  "regime": {
+    "windows": 96,
+    "min_beta": -0.178,
+    "max_beta": 0.058,
+    "mean_beta": -0.02,
+    "stdev_beta": 0.055,
+    "share_negative": 0.625,
+    "sign_flips": 5,
+    "regime_label": "mixed"
+  },
+  "spec": {
+    "window_months": 24,
+    "min_observations": 60,
+    "strong_beta": 0.5
+  },
+  "exposure": {
+    "status": "association_only",
+    "reason": "trade weights and net import shares are not captured, so this is how the pair has moved with the commodity, not how exposed the economy is",
+    "what_would_change_it": [
+      "energy and commodity net import shares by value",
+      "export concentration by destination",
+      "futures curves for the commodity complex"
+    ]
+  },
+  "limits": {
+    "association_not_causation": "a fitted beta says nothing about why",
+    "regime_dependence": "the rolling beta range shows how often this relationship changes",
+    "single_commodity": "one commodity is not a terms-of-trade index"
+  },
+  "note": "the beta is measured, its instability is measured, and the economic exposure behind it is marked as not captured",
+  "schema": "apex.tot.exposure/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,4 @@
+{"at": "2026-12-13T20:01:33+05:00", "source_id": "mt5", "consumer": "live_execution", "use": "own_trading", "allowed": true, "reasons": []}
+{"at": "2026-12-13T20:01:37+05:00", "source_id": "mt5", "consumer": "public_dashboard", "use": "redistribution", "allowed": false, "reasons": ["source licence permits 'own_trading' only, not 'redistribution'", "source redistribution is 'prohibited', not permitted"]}
+{"at": "2026-12-13T20:01:37+05:00", "source_id": "mt5", "consumer": "research_engine", "use": "model_training", "allowed": false, "reasons": ["source licence permits 'own_trading' only, not 'model_training'"]}
+{"at": "2026-12-13T20:35:08+05:00", "source_id": "ecb", "consumer": "research_engine", "use": "internal_research", "allowed": true, "reasons": []}

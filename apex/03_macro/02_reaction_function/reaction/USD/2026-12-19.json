@@ -1,0 +1,91 @@
+{
+  "currency": "USD",
+  "as_of": "2026-12-19",
+  "policy_rate": 3.88,
+  "inflation": 3.732507237058674,
+  "unemployment": 4.0,
+  "stance": {
+    "variants": {
+      "lean": {
+        "implied_rate": 5.349,
+        "actual_rate": 3.88,
+        "gap": 1.469,
+        "inputs": {
+          "inflation": 3.732507237058674,
+          "unemployment": 4.0,
+          "r_star": 0.5,
+          "a_pi": 0.5,
+          "a_u": 0.5,
+          "target_inflation": 2.0,
+          "neutral_unemployment": 4.5
+        }
+      },
+      "core": {
+        "implied_rate": 6.965,
+        "actual_rate": 3.88,
+        "gap": 3.085,
+        "inputs": {
+          "inflation": 3.732507237058674,
+          "unemployment": 4.0,
+          "r_star": 1.0,
+          "a_pi": 1.0,
+          "a_u": 1.0,
+          "target_inflation": 2.0,
+          "neutral_unemployment": 4.5
+        }
+      },
+      "patient": {
+        "implied_rate": 6.749,
+        "actual_rate": 3.88,
+        "gap": 2.869,
+        "inputs": {
+          "inflation": 3.732507237058674,
+          "unemployment": 4.0,
+          "r_star": 2.0,
+          "a_pi": 0.5,
+          "a_u": 0.3,
+          "target_inflation": 2.0,
+          "neutral_unemployment": 4.5
+        }
+      }
+    },
+    "implied_band": [
+      5.349,
+      6.965
+    ],
+    "disagreement": 1.616,
+    "average_gap": 2.474,
+    "verdict": "accommodative",
+    "reason": "every variant puts the rule above the actual rate by 1.47 points or more",
+    "stale_inputs": [],
+    "provisional": false,
+    "spec": {
+      "target_inflation": 2.0,
+      "neutral_unemployment": 4.5,
+      "gap_threshold": 0.5,
+      "disagreement_threshold": 0.5
+    }
+  },
+  "limits": {
+    "not_the_formula": "no central bank publishes a Taylor rule; this is one lens among several",
+    "r_star": "the neutral rate is unobservable, which is why three variants are shown",
+    "mandates_differ": "the ECB targets inflation; the Fed has a dual mandate, so weights are not comparable",
+    "forward_guidance": "the rule has no memory and no guidance; actual policy does"
+  },
+  "note": "three variants, their band and their disagreement; a wide band means the rule cannot pin the stance down",
+  "relative": {
+    "available": true,
+    "left": "USD",
+    "right": "EUR",
+    "left_verdict": "accommodative",
+    "right_verdict": "undetermined",
+    "left_actual_rate": 3.88,
+    "right_actual_rate": 2.5,
+    "actual_differential": 1.38,
+    "left_implied_mid": 6.157,
+    "right_implied_mid": 1.96,
+    "implied_differential": 4.197
+  },
+  "schema": "apex.reaction.estimate/v1",
+  "schema_version": 1
+}

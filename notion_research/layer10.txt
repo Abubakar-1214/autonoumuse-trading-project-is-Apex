@@ -1,0 +1,269 @@
+
+# Maqsad aur scope
+
+Yeh group poore system ki reliability aur permission boundaries define karta hai. Autonomy ko control karna bhi architecture ka core hissa hai, koi baad mein add ki jane wali feature nahi.
+
+# Is group ki layers
+
+## 1. Model Registry and Model-Lineage Intelligence
+
+<b>Is layer ka kaam:</b> Har model ka purpose, owner, version, training data, evaluation, deployment status aur dependencies record karna.
+
+<b>Inputs aur outputs:</b> Inputs: model artifacts, metadata, test results and deployment records. Outputs: approved model catalogue and lineage.
+
+<b>Doosri layers se connection:</b> Connection: Learning, Validation, Monitoring and Governance layers.
+
+<b>Failure risks aur controls:</b> Failure: unknown model version production mein chalna. Control: signed artifacts and deployment allowlist.
+
+<b>Performance kaise naapenge:</b> Measure: model inventory coverage and version traceability.
+
+## 2. Model Risk and Independent Validation Intelligence
+
+<b>Is layer ka kaam:</b> Model assumptions, limitations, bias, instability aur failure modes ko model developer se independent challenge karna.
+
+<b>Inputs aur outputs:</b> Inputs: model docs, datasets, code, test results and live performance. Outputs: validation opinion, limitations and remediation actions.
+
+<b>Doosri layers se connection:</b> Connection: Model Registry, Validation, Monitoring and Governance.
+
+<b>Failure risks aur controls:</b> Failure: same team apne model ko khud approve kar de. Control: separation of duties and independent challenge.
+
+<b>Performance kaise naapenge:</b> Measure: issue closure and independent test coverage.
+
+## 3. Explainability and Decision-Audit Intelligence
+
+<b>Is layer ka kaam:</b> Har decision ke waqt available evidence, model versions, probabilities, alternatives, approvals aur action logs preserve karna.
+
+<b>Inputs aur outputs:</b> Inputs: forecasts, source lineage, risk decisions, user approvals and order events. Outputs: reconstructable decision record.
+
+<b>Doosri layers se connection:</b> Connection: all decision layers; especially Governance, Memory and Incident Review.
+
+<b>Failure risks aur controls:</b> Failure: explanation baad mein generate ho aur asli decision trace na ho. Control: immutable decision-time snapshot.
+
+<b>Performance kaise naapenge:</b> Measure: audit reconstruction completeness and time-to-explain.
+
+## 4. Operational Monitoring and Incident Intelligence
+
+<b>Is layer ka kaam:</b> Latency, uptime, errors, data outage, API failures, queue backlogs aur execution anomalies monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: service metrics, logs, traces, broker status and feed health. Outputs: alerts, incident state and recovery workflow.
+
+<b>Doosri layers se connection:</b> Connection: Data Ingestion, Execution, Security, Business Continuity and Kill Switch.
+
+<b>Failure risks aur controls:</b> Failure: alert fatigue ya critical fault miss hona. Control: severity thresholds, runbooks and escalation paths.
+
+<b>Performance kaise naapenge:</b> Measure: MTTD, MTTR and incident recurrence.
+
+## 5. Cybersecurity and Secret-Protection Intelligence
+
+<b>Is layer ka kaam:</b> API keys, credentials, servers, data stores, model endpoints aur network access ko protect karna.
+
+<b>Inputs aur outputs:</b> Inputs: identity logs, secrets inventory, vulnerability scans and infrastructure config. Outputs: access policy, threat alerts and remediation tasks.
+
+<b>Doosri layers se connection:</b> Connection: Permission, Data Entitlement, Monitoring and Governance.
+
+<b>Failure risks aur controls:</b> Failure: leaked broker API key ya compromised model tool. Control: secret vault, rotation, network isolation and least privilege.
+
+<b>Performance kaise naapenge:</b> Measure: critical vulnerability age and unauthorized access incidents.
+
+## 6. Permission and Identity Intelligence
+
+<b>Is layer ka kaam:</b> Har human, agent, service aur model ko sirf required permissions dena; read, research, paper trade aur live trade roles alag rakhna.
+
+<b>Inputs aur outputs:</b> Inputs: identities, roles, account scopes and approval policies. Outputs: signed scoped permissions and access logs.
+
+<b>Doosri layers se connection:</b> Connection: Security, Autonomy Control, Execution and Governance.
+
+<b>Failure risks aur controls:</b> Failure: research agent ko live order permission mil jana. Control: least privilege and separate credentials/accounts.
+
+<b>Performance kaise naapenge:</b> Measure: permission audit findings and unauthorized-action blocks.
+
+## 7. Governance and Compliance Intelligence
+
+<b>Is layer ka kaam:</b> Relevant jurisdiction, broker contract, recordkeeping, reporting, market conduct aur operational obligations track karna.
+
+<b>Inputs aur outputs:</b> Inputs: applicable regulations, broker terms, legal advice and system activity. Outputs: obligations register, controls and review alerts.
+
+<b>Doosri layers se connection:</b> Connection: Data Entitlement, Security, Audit, Autonomy and Business Continuity.
+
+<b>Failure risks aur controls:</b> Failure: generic legal interpretation ko jurisdiction-specific advice samajhna. Control: qualified legal/compliance review before live deployment.
+
+<b>Performance kaise naapenge:</b> Measure: control coverage and unresolved compliance issues.
+
+## 8. Autonomy-Level and Human-Oversight Intelligence
+
+<b>Is layer ka kaam:</b> Define karna ke system kis level par observe, analyse, recommend, paper trade ya live trade kar sakta hai; escalation aur approval rules set karna.
+
+<b>Inputs aur outputs:</b> Inputs: permissions, model health, account state, risk tier and governance policies. Outputs: current autonomy mode and approval requirements.
+
+<b>Doosri layers se connection:</b> Connection: Permission, Governance, Risk and Safety Plane.
+
+<b>Failure risks aur controls:</b> Failure: autonomy level silently escalate ho jana. Control: explicit state machine and human authorization for privilege increases.
+
+<b>Performance kaise naapenge:</b> Measure: unauthorized autonomy transitions and approval audit.
+
+## 9. Independent Safety and Kill-Switch Control Plane
+
+<b>Is layer ka kaam:</b> Strategy/model stack se alag hard limits enforce karna: max exposure, leverage, loss, order size, permissions, emergency stop aur safe-state actions.
+
+<b>Inputs aur outputs:</b> Inputs: independent account/position feed, hard risk config, execution state and operator commands. Outputs: allow/block, cancel-all, disable-new-orders and emergency state.
+
+<b>Doosri layers se connection:</b> Connection: Pre-Trade Risk aur Execution par independent veto; Monitoring/Incident se trigger; Governance se policy. Strategy models isko override nahi kar sakte.
+
+<b>Failure risks aur controls:</b> Failure: same software process ya credential se safety bypass. Control: isolated service, independent credentials, fail-closed design and tested manual stop.
+
+<b>Performance kaise naapenge:</b> Measure: kill-switch activation time, blocked prohibited orders and fault-injection test results.
+
+## 10. Business Continuity and Disaster-Recovery Intelligence
+
+<b>Is layer ka kaam:</b> Vendor outage, infrastructure failure, corrupted state, cyber incident ya disaster ke baad safe recovery karna.
+
+<b>Inputs aur outputs:</b> Inputs: backups, recovery procedures, service health, broker state and incident records. Outputs: recovery plan, verified restore and safe restart authorization.
+
+<b>Doosri layers se connection:</b> Connection: Monitoring, Security, Trade Lifecycle, Audit and Safety Plane.
+
+<b>Failure risks aur controls:</b> Failure: restore ke baad duplicate orders ya stale positions. Control: broker reconciliation before restart and staged recovery.
+
+<b>Performance kaise naapenge:</b> Measure: recovery time/objective, restore test pass rate and post-recovery mismatches.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🔐"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-23T13:39:38.149Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control","url":"https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c as of 2026-11-23T13:39:38.216Z:
+<page url="https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c" icon="🔐">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🔐"}</iconMetadata>
+<content>
+# Maqsad aur scope
+
+Yeh group poore system ki reliability aur permission boundaries define karta hai. Autonomy ko control karna bhi architecture ka core hissa hai, koi baad mein add ki jane wali feature nahi.
+
+# Is group ki layers
+
+## 1. Model Registry and Model-Lineage Intelligence
+
+<b>Is layer ka kaam:</b> Har model ka purpose, owner, version, training data, evaluation, deployment status aur dependencies record karna.
+
+<b>Inputs aur outputs:</b> Inputs: model artifacts, metadata, test results and deployment records. Outputs: approved model catalogue and lineage.
+
+<b>Doosri layers se connection:</b> Connection: Learning, Validation, Monitoring and Governance layers.
+
+<b>Failure risks aur controls:</b> Failure: unknown model version production mein chalna. Control: signed artifacts and deployment allowlist.
+
+<b>Performance kaise naapenge:</b> Measure: model inventory coverage and version traceability.
+
+## 2. Model Risk and Independent Validation Intelligence
+
+<b>Is layer ka kaam:</b> Model assumptions, limitations, bias, instability aur failure modes ko model developer se independent challenge karna.
+
+<b>Inputs aur outputs:</b> Inputs: model docs, datasets, code, test results and live performance. Outputs: validation opinion, limitations and remediation actions.
+
+<b>Doosri layers se connection:</b> Connection: Model Registry, Validation, Monitoring and Governance.
+
+<b>Failure risks aur controls:</b> Failure: same team apne model ko khud approve kar de. Control: separation of duties and independent challenge.
+
+<b>Performance kaise naapenge:</b> Measure: issue closure and independent test coverage.
+
+## 3. Explainability and Decision-Audit Intelligence
+
+<b>Is layer ka kaam:</b> Har decision ke waqt available evidence, model versions, probabilities, alternatives, approvals aur action logs preserve karna.
+
+<b>Inputs aur outputs:</b> Inputs: forecasts, source lineage, risk decisions, user approvals and order events. Outputs: reconstructable decision record.
+
+<b>Doosri layers se connection:</b> Connection: all decision layers; especially Governance, Memory and Incident Review.
+
+<b>Failure risks aur controls:</b> Failure: explanation baad mein generate ho aur asli decision trace na ho. Control: immutable decision-time snapshot.
+
+<b>Performance kaise naapenge:</b> Measure: audit reconstruction completeness and time-to-explain.
+
+## 4. Operational Monitoring and Incident Intelligence
+
+<b>Is layer ka kaam:</b> Latency, uptime, errors, data outage, API failures, queue backlogs aur execution anomalies monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: service metrics, logs, traces, broker status and feed health. Outputs: alerts, incident state and recovery workflow.
+
+<b>Doosri layers se connection:</b> Connection: Data Ingestion, Execution, Security, Business Continuity and Kill Switch.
+
+<b>Failure risks aur controls:</b> Failure: alert fatigue ya critical fault miss hona. Control: severity thresholds, runbooks and escalation paths.
+
+<b>Performance kaise naapenge:</b> Measure: MTTD, MTTR and incident recurrence.
+
+## 5. Cybersecurity and Secret-Protection Intelligence
+
+<b>Is layer ka kaam:</b> API keys, credentials, servers, data stores, model endpoints aur network access ko protect karna.
+
+<b>Inputs aur outputs:</b> Inputs: identity logs, secrets inventory, vulnerability scans and infrastructure config. Outputs: access policy, threat alerts and remediation tasks.
+
+<b>Doosri layers se connection:</b> Connection: Permission, Data Entitlement, Monitoring and Governance.
+
+<b>Failure risks aur controls:</b> Failure: leaked broker API key ya compromised model tool. Control: secret vault, rotation, network isolation and least privilege.
+
+<b>Performance kaise naapenge:</b> Measure: critical vulnerability age and unauthorized access incidents.
+
+## 6. Permission and Identity Intelligence
+
+<b>Is layer ka kaam:</b> Har human, agent, service aur model ko sirf required permissions dena; read, research, paper trade aur live trade roles alag rakhna.
+
+<b>Inputs aur outputs:</b> Inputs: identities, roles, account scopes and approval policies. Outputs: signed scoped permissions and access logs.
+
+<b>Doosri layers se connection:</b> Connection: Security, Autonomy Control, Execution and Governance.
+
+<b>Failure risks aur controls:</b> Failure: research agent ko live order permission mil jana. Control: least privilege and separate credentials/accounts.
+
+<b>Performance kaise naapenge:</b> Measure: permission audit findings and unauthorized-action blocks.
+
+## 7. Governance and Compliance Intelligence
+
+<b>Is layer ka kaam:</b> Relevant jurisdiction, broker contract, recordkeeping, reporting, market conduct aur operational obligations track karna.
+
+<b>Inputs aur outputs:</b> Inputs: applicable regulations, broker terms, legal advice and system activity. Outputs: obligations register, controls and review alerts.
+
+<b>Doosri layers se connection:</b> Connection: Data Entitlement, Security, Audit, Autonomy and Business Continuity.
+
+<b>Failure risks aur controls:</b> Failure: generic legal interpretation ko jurisdiction-specific advice samajhna. Control: qualified legal/compliance review before live deployment.
+
+<b>Performance kaise naapenge:</b> Measure: control coverage and unresolved compliance issues.
+
+## 8. Autonomy-Level and Human-Oversight Intelligence
+
+<b>Is layer ka kaam:</b> Define karna ke system kis level par observe, analyse, recommend, paper trade ya live trade kar sakta hai; escalation aur approval rules set karna.
+
+<b>Inputs aur outputs:</b> Inputs: permissions, model health, account state, risk tier and governance policies. Outputs: current autonomy mode and approval requirements.
+
+<b>Doosri layers se connection:</b> Connection: Permission, Governance, Risk and Safety Plane.
+
+<b>Failure risks aur controls:</b> Failure: autonomy level silently escalate ho jana. Control: explicit state machine and human authorization for privilege increases.
+
+<b>Performance kaise naapenge:</b> Measure: unauthorized autonomy transitions and approval audit.
+
+## 9. Independent Safety and Kill-Switch Control Plane
+
+<b>Is layer ka kaam:</b> Strategy/model stack se alag hard limits enforce karna: max exposure, leverage, loss, order size, permissions, emergency stop aur safe-state actions.
+
+<b>Inputs aur outputs:</b> Inputs: independent account/position feed, hard risk config, execution state and operator commands. Outputs: allow/block, cancel-all, disable-new-orders and emergency state.
+
+<b>Doosri layers se connection:</b> Connection: Pre-Trade Risk aur Execution par independent veto; Monitoring/Incident se trigger; Governance se policy. Strategy models isko override nahi kar sakte.
+
+<b>Failure risks aur controls:</b> Failure: same software process ya credential se safety bypass. Control: isolated service, independent credentials, fail-closed design and tested manual stop.
+
+<b>Performance kaise naapenge:</b> Measure: kill-switch activation time, blocked prohibited orders and fault-injection test results.
+
+## 10. Business Continuity and Disaster-Recovery Intelligence
+
+<b>Is layer ka kaam:</b> Vendor outage, infrastructure failure, corrupted state, cyber incident ya disaster ke baad safe recovery karna.
+
+<b>Inputs aur outputs:</b> Inputs: backups, recovery procedures, service health, broker state and incident records. Outputs: recovery plan, verified restore and safe restart authorization.
+
+<b>Doosri layers se connection:</b> Connection: Monitoring, Security, Trade Lifecycle, Audit and Safety Plane.
+
+<b>Failure risks aur controls:</b> Failure: restore ke baad duplicate orders ya stale positions. Control: broker reconciliation before restart and staged recovery.
+
+<b>Performance kaise naapenge:</b> Measure: recovery time/objective, restore test pass rate and post-recovery mismatches.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.

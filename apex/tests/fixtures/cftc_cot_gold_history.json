@@ -1,0 +1,1316 @@
+{
+ "contract": "GOLD - COMMODITY EXCHANGE INC.",
+ "report": "legacy futures-only",
+ "source": "cftc publicreporting socrata (6dca-aqww)",
+ "captured_at": "2026-12-19T14:26:32Z",
+ "windows": [
+  "2024-07-01..2024-12-31: 27",
+  "2025-01-01..2025-06-30: 25",
+  "2025-07-01..2025-12-31: 27",
+  "2026-01-01..2026-06-30: 26",
+  "2026-07-01..2026-12-18: 25"
+ ],
+ "count": 130,
+ "observations": [
+  {
+   "report_date_as_yyyy_mm_dd": "2024-07-02T00:00:00.000",
+   "open_interest_all": "454730",
+   "noncomm_positions_long_all": "280117",
+   "noncomm_positions_short_all": "38574",
+   "comm_positions_long_all": "86905",
+   "comm_positions_short_all": "351704",
+   "nonrept_positions_long_all": "47694",
+   "nonrept_positions_short_all": "24438"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-07-09T00:00:00.000",
+   "open_interest_all": "516324",
+   "noncomm_positions_long_all": "303043",
+   "noncomm_positions_short_all": "48268",
+   "comm_positions_long_all": "92907",
+   "comm_positions_short_all": "373536",
+   "nonrept_positions_long_all": "50623",
+   "nonrept_positions_short_all": "24769"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-07-16T00:00:00.000",
+   "open_interest_all": "579862",
+   "noncomm_positions_long_all": "349827",
+   "noncomm_positions_short_all": "64803",
+   "comm_positions_long_all": "110041",
+   "comm_positions_short_all": "419345",
+   "nonrept_positions_long_all": "53814",
+   "nonrept_positions_short_all": "29534"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-07-23T00:00:00.000",
+   "open_interest_all": "572306",
+   "noncomm_positions_long_all": "341600",
+   "noncomm_positions_short_all": "68526",
+   "comm_positions_long_all": "102237",
+   "comm_positions_short_all": "403162",
+   "nonrept_positions_long_all": "53705",
+   "nonrept_positions_short_all": "25854"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-07-30T00:00:00.000",
+   "open_interest_all": "510914",
+   "noncomm_positions_long_all": "313364",
+   "noncomm_positions_short_all": "66763",
+   "comm_positions_long_all": "99015",
+   "comm_positions_short_all": "371872",
+   "nonrept_positions_long_all": "49931",
+   "nonrept_positions_short_all": "23675"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-08-06T00:00:00.000",
+   "open_interest_all": "480645",
+   "noncomm_positions_long_all": "298119",
+   "noncomm_positions_short_all": "59370",
+   "comm_positions_long_all": "88442",
+   "comm_positions_short_all": "357476",
+   "nonrept_positions_long_all": "51205",
+   "nonrept_positions_short_all": "20920"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-08-13T00:00:00.000",
+   "open_interest_all": "505872",
+   "noncomm_positions_long_all": "328769",
+   "noncomm_positions_short_all": "61505",
+   "comm_positions_long_all": "88313",
+   "comm_positions_short_all": "380815",
+   "nonrept_positions_long_all": "50388",
+   "nonrept_positions_short_all": "25150"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-08-20T00:00:00.000",
+   "open_interest_all": "532867",
+   "noncomm_positions_long_all": "355551",
+   "noncomm_positions_short_all": "64298",
+   "comm_positions_long_all": "86232",
+   "comm_positions_short_all": "402738",
+   "nonrept_positions_long_all": "52918",
+   "nonrept_positions_short_all": "27665"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-08-27T00:00:00.000",
+   "open_interest_all": "521759",
+   "noncomm_positions_long_all": "343330",
+   "noncomm_positions_short_all": "48885",
+   "comm_positions_long_all": "85102",
+   "comm_positions_short_all": "407421",
+   "nonrept_positions_long_all": "54689",
+   "nonrept_positions_short_all": "26815"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-09-03T00:00:00.000",
+   "open_interest_all": "511136",
+   "noncomm_positions_long_all": "339157",
+   "noncomm_positions_short_all": "51599",
+   "comm_positions_long_all": "80416",
+   "comm_positions_short_all": "392303",
+   "nonrept_positions_long_all": "51198",
+   "nonrept_positions_short_all": "26869"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-09-10T00:00:00.000",
+   "open_interest_all": "511501",
+   "noncomm_positions_long_all": "340006",
+   "noncomm_positions_short_all": "57505",
+   "comm_positions_long_all": "78232",
+   "comm_positions_short_all": "385131",
+   "nonrept_positions_long_all": "50937",
+   "nonrept_positions_short_all": "26539"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-09-17T00:00:00.000",
+   "open_interest_all": "537627",
+   "noncomm_positions_long_all": "369734",
+   "noncomm_positions_short_all": "59668",
+   "comm_positions_long_all": "74647",
+   "comm_positions_short_all": "409774",
+   "nonrept_positions_long_all": "52976",
+   "nonrept_positions_short_all": "27915"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-09-24T00:00:00.000",
+   "open_interest_all": "564640",
+   "noncomm_positions_long_all": "387572",
+   "noncomm_positions_short_all": "72182",
+   "comm_positions_long_all": "76713",
+   "comm_positions_short_all": "416419",
+   "nonrept_positions_long_all": "53444",
+   "nonrept_positions_short_all": "29128"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-10-01T00:00:00.000",
+   "open_interest_all": "533107",
+   "noncomm_positions_long_all": "370051",
+   "noncomm_positions_short_all": "70120",
+   "comm_positions_long_all": "67099",
+   "comm_positions_short_all": "394623",
+   "nonrept_positions_long_all": "53191",
+   "nonrept_positions_short_all": "25598"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-10-08T00:00:00.000",
+   "open_interest_all": "520316",
+   "noncomm_positions_long_all": "348891",
+   "noncomm_positions_short_all": "70711",
+   "comm_positions_long_all": "68957",
+   "comm_positions_short_all": "372933",
+   "nonrept_positions_long_all": "51440",
+   "nonrept_positions_short_all": "25644"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-10-15T00:00:00.000",
+   "open_interest_all": "541232",
+   "noncomm_positions_long_all": "357494",
+   "noncomm_positions_short_all": "71060",
+   "comm_positions_long_all": "70028",
+   "comm_positions_short_all": "382686",
+   "nonrept_positions_long_all": "50490",
+   "nonrept_positions_short_all": "24266"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-10-22T00:00:00.000",
+   "open_interest_all": "573760",
+   "noncomm_positions_long_all": "371813",
+   "noncomm_positions_short_all": "75609",
+   "comm_positions_long_all": "66245",
+   "comm_positions_short_all": "390946",
+   "nonrept_positions_long_all": "54214",
+   "nonrept_positions_short_all": "25717"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-10-29T00:00:00.000",
+   "open_interest_all": "579468",
+   "noncomm_positions_long_all": "366636",
+   "noncomm_positions_short_all": "87983",
+   "comm_positions_long_all": "68935",
+   "comm_positions_short_all": "372606",
+   "nonrept_positions_long_all": "53432",
+   "nonrept_positions_short_all": "28414"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-11-05T00:00:00.000",
+   "open_interest_all": "558034",
+   "noncomm_positions_long_all": "336816",
+   "noncomm_positions_short_all": "81487",
+   "comm_positions_long_all": "73287",
+   "comm_positions_short_all": "356346",
+   "nonrept_positions_long_all": "52637",
+   "nonrept_positions_short_all": "24907"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-11-12T00:00:00.000",
+   "open_interest_all": "535981",
+   "noncomm_positions_long_all": "316225",
+   "noncomm_positions_short_all": "79774",
+   "comm_positions_long_all": "75347",
+   "comm_positions_short_all": "340929",
+   "nonrept_positions_long_all": "56838",
+   "nonrept_positions_short_all": "27707"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-11-19T00:00:00.000",
+   "open_interest_all": "502952",
+   "noncomm_positions_long_all": "309354",
+   "noncomm_positions_short_all": "74987",
+   "comm_positions_long_all": "73459",
+   "comm_positions_short_all": "335781",
+   "nonrept_positions_long_all": "52421",
+   "nonrept_positions_short_all": "24466"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-11-26T00:00:00.000",
+   "open_interest_all": "472660",
+   "noncomm_positions_long_all": "303401",
+   "noncomm_positions_short_all": "53063",
+   "comm_positions_long_all": "72377",
+   "comm_positions_short_all": "344897",
+   "nonrept_positions_long_all": "46574",
+   "nonrept_positions_short_all": "24392"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-12-03T00:00:00.000",
+   "open_interest_all": "462040",
+   "noncomm_positions_long_all": "307611",
+   "noncomm_positions_short_all": "47875",
+   "comm_positions_long_all": "63251",
+   "comm_positions_short_all": "349526",
+   "nonrept_positions_long_all": "48337",
+   "nonrept_positions_short_all": "21798"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-12-10T00:00:00.000",
+   "open_interest_all": "483346",
+   "noncomm_positions_long_all": "324332",
+   "noncomm_positions_short_all": "48746",
+   "comm_positions_long_all": "66025",
+   "comm_positions_short_all": "362896",
+   "nonrept_positions_long_all": "46448",
+   "nonrept_positions_short_all": "25163"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-12-17T00:00:00.000",
+   "open_interest_all": "466571",
+   "noncomm_positions_long_all": "302978",
+   "noncomm_positions_short_all": "40937",
+   "comm_positions_long_all": "61012",
+   "comm_positions_short_all": "346245",
+   "nonrept_positions_long_all": "48388",
+   "nonrept_positions_short_all": "25196"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-12-24T00:00:00.000",
+   "open_interest_all": "454646",
+   "noncomm_positions_long_all": "289416",
+   "noncomm_positions_short_all": "41787",
+   "comm_positions_long_all": "58136",
+   "comm_positions_short_all": "331472",
+   "nonrept_positions_long_all": "47813",
+   "nonrept_positions_short_all": "22106"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2024-12-31T00:00:00.000",
+   "open_interest_all": "458584",
+   "noncomm_positions_long_all": "282907",
+   "noncomm_positions_short_all": "35628",
+   "comm_positions_long_all": "60399",
+   "comm_positions_short_all": "331695",
+   "nonrept_positions_long_all": "47357",
+   "nonrept_positions_short_all": "23340"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-01-07T00:00:00.000",
+   "open_interest_all": "477043",
+   "noncomm_positions_long_all": "291721",
+   "noncomm_positions_short_all": "36810",
+   "comm_positions_long_all": "62674",
+   "comm_positions_short_all": "341320",
+   "nonrept_positions_long_all": "47574",
+   "nonrept_positions_short_all": "23839"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-01-14T00:00:00.000",
+   "open_interest_all": "526467",
+   "noncomm_positions_long_all": "312568",
+   "noncomm_positions_short_all": "33205",
+   "comm_positions_long_all": "92075",
+   "comm_positions_short_all": "394527",
+   "nonrept_positions_long_all": "48250",
+   "nonrept_positions_short_all": "25161"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-01-21T00:00:00.000",
+   "open_interest_all": "571387",
+   "noncomm_positions_long_all": "337289",
+   "noncomm_positions_short_all": "36505",
+   "comm_positions_long_all": "95116",
+   "comm_positions_short_all": "421724",
+   "nonrept_positions_long_all": "50638",
+   "nonrept_positions_short_all": "24814"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-01-28T00:00:00.000",
+   "open_interest_all": "577505",
+   "noncomm_positions_long_all": "338371",
+   "noncomm_positions_short_all": "38962",
+   "comm_positions_long_all": "110034",
+   "comm_positions_short_all": "433756",
+   "nonrept_positions_long_all": "49224",
+   "nonrept_positions_short_all": "24911"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-02-04T00:00:00.000",
+   "open_interest_all": "542004",
+   "noncomm_positions_long_all": "356500",
+   "noncomm_positions_short_all": "53992",
+   "comm_positions_long_all": "74378",
+   "comm_positions_short_all": "402553",
+   "nonrept_positions_long_all": "49522",
+   "nonrept_positions_short_all": "23855"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-02-11T00:00:00.000",
+   "open_interest_all": "528719",
+   "noncomm_positions_long_all": "343766",
+   "noncomm_positions_short_all": "59262",
+   "comm_positions_long_all": "72622",
+   "comm_positions_short_all": "382510",
+   "nonrept_positions_long_all": "49509",
+   "nonrept_positions_short_all": "24125"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-02-18T00:00:00.000",
+   "open_interest_all": "522330",
+   "noncomm_positions_long_all": "334043",
+   "noncomm_positions_short_all": "65369",
+   "comm_positions_long_all": "72393",
+   "comm_positions_short_all": "368464",
+   "nonrept_positions_long_all": "50882",
+   "nonrept_positions_short_all": "23485"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-02-25T00:00:00.000",
+   "open_interest_all": "512179",
+   "noncomm_positions_long_all": "316948",
+   "noncomm_positions_short_all": "55323",
+   "comm_positions_long_all": "71796",
+   "comm_positions_short_all": "359896",
+   "nonrept_positions_long_all": "48803",
+   "nonrept_positions_short_all": "22328"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-03-04T00:00:00.000",
+   "open_interest_all": "489270",
+   "noncomm_positions_long_all": "303132",
+   "noncomm_positions_short_all": "59871",
+   "comm_positions_long_all": "65713",
+   "comm_positions_short_all": "336828",
+   "nonrept_positions_long_all": "49602",
+   "nonrept_positions_short_all": "21748"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-03-11T00:00:00.000",
+   "open_interest_all": "511276",
+   "noncomm_positions_long_all": "296172",
+   "noncomm_positions_short_all": "60072",
+   "comm_positions_long_all": "84545",
+   "comm_positions_short_all": "349733",
+   "nonrept_positions_long_all": "53747",
+   "nonrept_positions_short_all": "24659"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-03-18T00:00:00.000",
+   "open_interest_all": "533566",
+   "noncomm_positions_long_all": "321654",
+   "noncomm_positions_short_all": "63722",
+   "comm_positions_long_all": "91549",
+   "comm_positions_short_all": "376717",
+   "nonrept_positions_long_all": "52841",
+   "nonrept_positions_short_all": "25605"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-03-25T00:00:00.000",
+   "open_interest_all": "511482",
+   "noncomm_positions_long_all": "316572",
+   "noncomm_positions_short_all": "66776",
+   "comm_positions_long_all": "86838",
+   "comm_positions_short_all": "365436",
+   "nonrept_positions_long_all": "52852",
+   "nonrept_positions_short_all": "24050"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-04-01T00:00:00.000",
+   "open_interest_all": "498746",
+   "noncomm_positions_long_all": "327936",
+   "noncomm_positions_short_all": "89502",
+   "comm_positions_long_all": "68875",
+   "comm_positions_short_all": "333936",
+   "nonrept_positions_long_all": "50688",
+   "nonrept_positions_short_all": "24061"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-04-08T00:00:00.000",
+   "open_interest_all": "445468",
+   "noncomm_positions_long_all": "269833",
+   "noncomm_positions_short_all": "69118",
+   "comm_positions_long_all": "69214",
+   "comm_positions_short_all": "301397",
+   "nonrept_positions_long_all": "50486",
+   "nonrept_positions_short_all": "19018"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-04-15T00:00:00.000",
+   "open_interest_all": "456628",
+   "noncomm_positions_long_all": "271707",
+   "noncomm_positions_short_all": "69497",
+   "comm_positions_long_all": "70568",
+   "comm_positions_short_all": "302480",
+   "nonrept_positions_long_all": "51349",
+   "nonrept_positions_short_all": "21647"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-04-22T00:00:00.000",
+   "open_interest_all": "465351",
+   "noncomm_positions_long_all": "258896",
+   "noncomm_positions_short_all": "83518",
+   "comm_positions_long_all": "91128",
+   "comm_positions_short_all": "293396",
+   "nonrept_positions_long_all": "50904",
+   "nonrept_positions_short_all": "24014"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-04-29T00:00:00.000",
+   "open_interest_all": "451868",
+   "noncomm_positions_long_all": "240377",
+   "noncomm_positions_short_all": "77059",
+   "comm_positions_long_all": "92787",
+   "comm_positions_short_all": "283548",
+   "nonrept_positions_long_all": "50675",
+   "nonrept_positions_short_all": "23232"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-05-06T00:00:00.000",
+   "open_interest_all": "452414",
+   "noncomm_positions_long_all": "237445",
+   "noncomm_positions_short_all": "74948",
+   "comm_positions_long_all": "87244",
+   "comm_positions_short_all": "279347",
+   "nonrept_positions_long_all": "52632",
+   "nonrept_positions_short_all": "23026"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-05-13T00:00:00.000",
+   "open_interest_all": "440842",
+   "noncomm_positions_long_all": "238191",
+   "noncomm_positions_short_all": "76982",
+   "comm_positions_long_all": "88412",
+   "comm_positions_short_all": "279619",
+   "nonrept_positions_long_all": "51570",
+   "nonrept_positions_short_all": "21572"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-05-20T00:00:00.000",
+   "open_interest_all": "448000",
+   "noncomm_positions_long_all": "238062",
+   "noncomm_positions_short_all": "74081",
+   "comm_positions_long_all": "90256",
+   "comm_positions_short_all": "287904",
+   "nonrept_positions_long_all": "54053",
+   "nonrept_positions_short_all": "20386"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-05-27T00:00:00.000",
+   "open_interest_all": "437538",
+   "noncomm_positions_long_all": "234087",
+   "noncomm_positions_short_all": "59903",
+   "comm_positions_long_all": "87509",
+   "comm_positions_short_all": "295096",
+   "nonrept_positions_long_all": "56541",
+   "nonrept_positions_short_all": "23138"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-06-03T00:00:00.000",
+   "open_interest_all": "415941",
+   "noncomm_positions_long_all": "246982",
+   "noncomm_positions_short_all": "59077",
+   "comm_positions_long_all": "70905",
+   "comm_positions_short_all": "291731",
+   "nonrept_positions_long_all": "51996",
+   "nonrept_positions_short_all": "19075"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-06-10T00:00:00.000",
+   "open_interest_all": "417143",
+   "noncomm_positions_long_all": "245995",
+   "noncomm_positions_short_all": "58514",
+   "comm_positions_long_all": "68432",
+   "comm_positions_short_all": "291150",
+   "nonrept_positions_long_all": "54008",
+   "nonrept_positions_short_all": "18771"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-06-17T00:00:00.000",
+   "open_interest_all": "441214",
+   "noncomm_positions_long_all": "260586",
+   "noncomm_positions_short_all": "59938",
+   "comm_positions_long_all": "71684",
+   "comm_positions_short_all": "309411",
+   "nonrept_positions_long_all": "55840",
+   "nonrept_positions_short_all": "18761"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-06-24T00:00:00.000",
+   "open_interest_all": "434958",
+   "noncomm_positions_long_all": "256077",
+   "noncomm_positions_short_all": "61073",
+   "comm_positions_long_all": "73323",
+   "comm_positions_short_all": "303883",
+   "nonrept_positions_long_all": "55009",
+   "nonrept_positions_short_all": "19453"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-07-01T00:00:00.000",
+   "open_interest_all": "437662",
+   "noncomm_positions_long_all": "258631",
+   "noncomm_positions_short_all": "56651",
+   "comm_positions_long_all": "68820",
+   "comm_positions_short_all": "304889",
+   "nonrept_positions_long_all": "53324",
+   "nonrept_positions_short_all": "19235"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-07-08T00:00:00.000",
+   "open_interest_all": "443144",
+   "noncomm_positions_long_all": "261685",
+   "noncomm_positions_short_all": "58717",
+   "comm_positions_long_all": "71875",
+   "comm_positions_short_all": "310229",
+   "nonrept_positions_long_all": "56291",
+   "nonrept_positions_short_all": "20905"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-07-15T00:00:00.000",
+   "open_interest_all": "448531",
+   "noncomm_positions_long_all": "270227",
+   "noncomm_positions_short_all": "57112",
+   "comm_positions_long_all": "75989",
+   "comm_positions_short_all": "326677",
+   "nonrept_positions_long_all": "56976",
+   "nonrept_positions_short_all": "19403"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-07-22T00:00:00.000",
+   "open_interest_all": "489423",
+   "noncomm_positions_long_all": "311949",
+   "noncomm_positions_short_all": "58911",
+   "comm_positions_long_all": "76726",
+   "comm_positions_short_all": "359063",
+   "nonrept_positions_long_all": "54052",
+   "nonrept_positions_short_all": "24753"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-07-29T00:00:00.000",
+   "open_interest_all": "445259",
+   "noncomm_positions_long_all": "281241",
+   "noncomm_positions_short_all": "57645",
+   "comm_positions_long_all": "79093",
+   "comm_positions_short_all": "338172",
+   "nonrept_positions_long_all": "53216",
+   "nonrept_positions_short_all": "17733"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-08-05T00:00:00.000",
+   "open_interest_all": "449647",
+   "noncomm_positions_long_all": "292194",
+   "noncomm_positions_short_all": "55144",
+   "comm_positions_long_all": "74075",
+   "comm_positions_short_all": "344221",
+   "nonrept_positions_long_all": "52597",
+   "nonrept_positions_short_all": "19501"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-08-12T00:00:00.000",
+   "open_interest_all": "446152",
+   "noncomm_positions_long_all": "288115",
+   "noncomm_positions_short_all": "58630",
+   "comm_positions_long_all": "63427",
+   "comm_positions_short_all": "326492",
+   "nonrept_positions_long_all": "53656",
+   "nonrept_positions_short_all": "20076"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-08-19T00:00:00.000",
+   "open_interest_all": "438541",
+   "noncomm_positions_long_all": "275277",
+   "noncomm_positions_short_all": "62687",
+   "comm_positions_long_all": "66670",
+   "comm_positions_short_all": "316635",
+   "nonrept_positions_long_all": "56098",
+   "nonrept_positions_short_all": "18723"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-08-26T00:00:00.000",
+   "open_interest_all": "443760",
+   "noncomm_positions_long_all": "275767",
+   "noncomm_positions_short_all": "61456",
+   "comm_positions_long_all": "72908",
+   "comm_positions_short_all": "323873",
+   "nonrept_positions_long_all": "56712",
+   "nonrept_positions_short_all": "20058"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-09-02T00:00:00.000",
+   "open_interest_all": "492908",
+   "noncomm_positions_long_all": "315796",
+   "noncomm_positions_short_all": "66266",
+   "comm_positions_long_all": "73919",
+   "comm_positions_short_all": "347817",
+   "nonrept_positions_long_all": "56635",
+   "nonrept_positions_short_all": "32267"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-09-09T00:00:00.000",
+   "open_interest_all": "509625",
+   "noncomm_positions_long_all": "324875",
+   "noncomm_positions_short_all": "63135",
+   "comm_positions_long_all": "73850",
+   "comm_positions_short_all": "347225",
+   "nonrept_positions_long_all": "58990",
+   "nonrept_positions_short_all": "47355"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-09-16T00:00:00.000",
+   "open_interest_all": "516221",
+   "noncomm_positions_long_all": "326778",
+   "noncomm_positions_short_all": "60368",
+   "comm_positions_long_all": "77867",
+   "comm_positions_short_all": "380238",
+   "nonrept_positions_long_all": "60872",
+   "nonrept_positions_short_all": "24911"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-09-23T00:00:00.000",
+   "open_interest_all": "528789",
+   "noncomm_positions_long_all": "332808",
+   "noncomm_positions_short_all": "66059",
+   "comm_positions_long_all": "82971",
+   "comm_positions_short_all": "381374",
+   "nonrept_positions_long_all": "57683",
+   "nonrept_positions_short_all": "26029"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-09-30T00:00:00.000",
+   "open_interest_all": "493748",
+   "noncomm_positions_long_all": "318804",
+   "noncomm_positions_short_all": "65896",
+   "comm_positions_long_all": "68872",
+   "comm_positions_short_all": "357108",
+   "nonrept_positions_long_all": "57524",
+   "nonrept_positions_short_all": "22196"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-10-07T00:00:00.000",
+   "open_interest_all": "485559",
+   "noncomm_positions_long_all": "300798",
+   "noncomm_positions_short_all": "68842",
+   "comm_positions_long_all": "77599",
+   "comm_positions_short_all": "341371",
+   "nonrept_positions_long_all": "56574",
+   "nonrept_positions_short_all": "24758"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-10-14T00:00:00.000",
+   "open_interest_all": "485788",
+   "noncomm_positions_long_all": "278405",
+   "noncomm_positions_short_all": "74489",
+   "comm_positions_long_all": "92027",
+   "comm_positions_short_all": "328894",
+   "nonrept_positions_long_all": "59259",
+   "nonrept_positions_short_all": "26308"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-10-21T00:00:00.000",
+   "open_interest_all": "472421",
+   "noncomm_positions_long_all": "253851",
+   "noncomm_positions_short_all": "77242",
+   "comm_positions_long_all": "107847",
+   "comm_positions_short_all": "317964",
+   "nonrept_positions_long_all": "55921",
+   "nonrept_positions_short_all": "22413"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-10-28T00:00:00.000",
+   "open_interest_all": "457122",
+   "noncomm_positions_long_all": "266308",
+   "noncomm_positions_short_all": "61644",
+   "comm_positions_long_all": "89653",
+   "comm_positions_short_all": "326680",
+   "nonrept_positions_long_all": "52742",
+   "nonrept_positions_short_all": "20379"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-11-04T00:00:00.000",
+   "open_interest_all": "450399",
+   "noncomm_positions_long_all": "256572",
+   "noncomm_positions_short_all": "54265",
+   "comm_positions_long_all": "88355",
+   "comm_positions_short_all": "324897",
+   "nonrept_positions_long_all": "53661",
+   "nonrept_positions_short_all": "19426"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-11-10T00:00:00.000",
+   "open_interest_all": "459997",
+   "noncomm_positions_long_all": "265916",
+   "noncomm_positions_short_all": "58847",
+   "comm_positions_long_all": "87076",
+   "comm_positions_short_all": "331899",
+   "nonrept_positions_long_all": "56742",
+   "nonrept_positions_short_all": "18988"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-11-18T00:00:00.000",
+   "open_interest_all": "471953",
+   "noncomm_positions_long_all": "269556",
+   "noncomm_positions_short_all": "59217",
+   "comm_positions_long_all": "97001",
+   "comm_positions_short_all": "342586",
+   "nonrept_positions_long_all": "54239",
+   "nonrept_positions_short_all": "18993"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-11-25T00:00:00.000",
+   "open_interest_all": "432946",
+   "noncomm_positions_long_all": "253266",
+   "noncomm_positions_short_all": "48678",
+   "comm_positions_long_all": "82657",
+   "comm_positions_short_all": "324060",
+   "nonrept_positions_long_all": "53773",
+   "nonrept_positions_short_all": "16958"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-12-02T00:00:00.000",
+   "open_interest_all": "418490",
+   "noncomm_positions_long_all": "261331",
+   "noncomm_positions_short_all": "43771",
+   "comm_positions_long_all": "60147",
+   "comm_positions_short_all": "315495",
+   "nonrept_positions_long_all": "55812",
+   "nonrept_positions_short_all": "18024"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-12-09T00:00:00.000",
+   "open_interest_all": "432569",
+   "noncomm_positions_long_all": "268485",
+   "noncomm_positions_short_all": "44599",
+   "comm_positions_long_all": "63707",
+   "comm_positions_short_all": "326286",
+   "nonrept_positions_long_all": "55485",
+   "nonrept_positions_short_all": "16792"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-12-16T00:00:00.000",
+   "open_interest_all": "471093",
+   "noncomm_positions_long_all": "280920",
+   "noncomm_positions_short_all": "46942",
+   "comm_positions_long_all": "74655",
+   "comm_positions_short_all": "349013",
+   "nonrept_positions_long_all": "58795",
+   "nonrept_positions_short_all": "18415"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-12-23T00:00:00.000",
+   "open_interest_all": "492103",
+   "noncomm_positions_long_all": "290161",
+   "noncomm_positions_short_all": "49461",
+   "comm_positions_long_all": "75835",
+   "comm_positions_short_all": "359361",
+   "nonrept_positions_long_all": "62268",
+   "nonrept_positions_short_all": "19442"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2025-12-30T00:00:00.000",
+   "open_interest_all": "481866",
+   "noncomm_positions_long_all": "275592",
+   "noncomm_positions_short_all": "44419",
+   "comm_positions_long_all": "82254",
+   "comm_positions_short_all": "357500",
+   "nonrept_positions_long_all": "60217",
+   "nonrept_positions_short_all": "16144"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-01-06T00:00:00.000",
+   "open_interest_all": "488116",
+   "noncomm_positions_long_all": "274435",
+   "noncomm_positions_short_all": "46803",
+   "comm_positions_long_all": "80218",
+   "comm_positions_short_all": "352253",
+   "nonrept_positions_long_all": "60118",
+   "nonrept_positions_short_all": "15715"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-01-13T00:00:00.000",
+   "open_interest_all": "527455",
+   "noncomm_positions_long_all": "296183",
+   "noncomm_positions_short_all": "44945",
+   "comm_positions_long_all": "83382",
+   "comm_positions_short_all": "380488",
+   "nonrept_positions_long_all": "66220",
+   "nonrept_positions_short_all": "20352"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-01-20T00:00:00.000",
+   "open_interest_all": "528004",
+   "noncomm_positions_long_all": "295772",
+   "noncomm_positions_short_all": "51002",
+   "comm_positions_long_all": "85869",
+   "comm_positions_short_all": "375558",
+   "nonrept_positions_long_all": "62136",
+   "nonrept_positions_short_all": "17217"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-01-27T00:00:00.000",
+   "open_interest_all": "488463",
+   "noncomm_positions_long_all": "252100",
+   "noncomm_positions_short_all": "46704",
+   "comm_positions_long_all": "96200",
+   "comm_positions_short_all": "344485",
+   "nonrept_positions_long_all": "62677",
+   "nonrept_positions_short_all": "19788"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-02-03T00:00:00.000",
+   "open_interest_all": "409694",
+   "noncomm_positions_long_all": "214508",
+   "noncomm_positions_short_all": "48904",
+   "comm_positions_long_all": "87964",
+   "comm_positions_short_all": "295742",
+   "nonrept_positions_long_all": "56610",
+   "nonrept_positions_short_all": "14436"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-02-10T00:00:00.000",
+   "open_interest_all": "404391",
+   "noncomm_positions_long_all": "212808",
+   "noncomm_positions_short_all": "52796",
+   "comm_positions_long_all": "88738",
+   "comm_positions_short_all": "286476",
+   "nonrept_positions_long_all": "52916",
+   "nonrept_positions_short_all": "15190"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-02-17T00:00:00.000",
+   "open_interest_all": "407078",
+   "noncomm_positions_long_all": "213432",
+   "noncomm_positions_short_all": "53517",
+   "comm_positions_long_all": "88237",
+   "comm_positions_short_all": "285019",
+   "nonrept_positions_long_all": "51821",
+   "nonrept_positions_short_all": "14954"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-02-24T00:00:00.000",
+   "open_interest_all": "420182",
+   "noncomm_positions_long_all": "211649",
+   "noncomm_positions_short_all": "52472",
+   "comm_positions_long_all": "86198",
+   "comm_positions_short_all": "287004",
+   "nonrept_positions_long_all": "67772",
+   "nonrept_positions_short_all": "26143"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-03-03T00:00:00.000",
+   "open_interest_all": "409789",
+   "noncomm_positions_long_all": "213752",
+   "noncomm_positions_short_all": "53607",
+   "comm_positions_long_all": "84834",
+   "comm_positions_short_all": "285417",
+   "nonrept_positions_long_all": "55126",
+   "nonrept_positions_short_all": "14688"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-03-10T00:00:00.000",
+   "open_interest_all": "413956",
+   "noncomm_positions_long_all": "215445",
+   "noncomm_positions_short_all": "52313",
+   "comm_positions_long_all": "85280",
+   "comm_positions_short_all": "288256",
+   "nonrept_positions_long_all": "53424",
+   "nonrept_positions_short_all": "13580"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-03-17T00:00:00.000",
+   "open_interest_all": "411388",
+   "noncomm_positions_long_all": "215961",
+   "noncomm_positions_short_all": "56092",
+   "comm_positions_long_all": "86184",
+   "comm_positions_short_all": "284832",
+   "nonrept_positions_long_all": "52913",
+   "nonrept_positions_short_all": "14134"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-03-24T00:00:00.000",
+   "open_interest_all": "403925",
+   "noncomm_positions_long_all": "220861",
+   "noncomm_positions_short_all": "52534",
+   "comm_positions_long_all": "76997",
+   "comm_positions_short_all": "280825",
+   "nonrept_positions_long_all": "49273",
+   "nonrept_positions_short_all": "13772"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-03-31T00:00:00.000",
+   "open_interest_all": "361409",
+   "noncomm_positions_long_all": "207602",
+   "noncomm_positions_short_all": "44400",
+   "comm_positions_long_all": "58697",
+   "comm_positions_short_all": "260337",
+   "nonrept_positions_long_all": "50617",
+   "nonrept_positions_short_all": "12179"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-04-07T00:00:00.000",
+   "open_interest_all": "354877",
+   "noncomm_positions_long_all": "205368",
+   "noncomm_positions_short_all": "49063",
+   "comm_positions_long_all": "57729",
+   "comm_positions_short_all": "251480",
+   "nonrept_positions_long_all": "49117",
+   "nonrept_positions_short_all": "11671"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-04-14T00:00:00.000",
+   "open_interest_all": "362274",
+   "noncomm_positions_long_all": "210009",
+   "noncomm_positions_short_all": "47483",
+   "comm_positions_long_all": "55757",
+   "comm_positions_short_all": "256839",
+   "nonrept_positions_long_all": "51568",
+   "nonrept_positions_short_all": "13012"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-04-21T00:00:00.000",
+   "open_interest_all": "365842",
+   "noncomm_positions_long_all": "212893",
+   "noncomm_positions_short_all": "48887",
+   "comm_positions_long_all": "56261",
+   "comm_positions_short_all": "259201",
+   "nonrept_positions_long_all": "52223",
+   "nonrept_positions_short_all": "13289"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-04-28T00:00:00.000",
+   "open_interest_all": "369530",
+   "noncomm_positions_long_all": "211818",
+   "noncomm_positions_short_all": "52247",
+   "comm_positions_long_all": "60553",
+   "comm_positions_short_all": "255366",
+   "nonrept_positions_long_all": "49280",
+   "nonrept_positions_short_all": "14038"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-05-05T00:00:00.000",
+   "open_interest_all": "367932",
+   "noncomm_positions_long_all": "211814",
+   "noncomm_positions_short_all": "48511",
+   "comm_positions_long_all": "58230",
+   "comm_positions_short_all": "257165",
+   "nonrept_positions_long_all": "49252",
+   "nonrept_positions_short_all": "13620"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-05-12T00:00:00.000",
+   "open_interest_all": "376496",
+   "noncomm_positions_long_all": "219793",
+   "noncomm_positions_short_all": "48171",
+   "comm_positions_long_all": "57725",
+   "comm_positions_short_all": "267983",
+   "nonrept_positions_long_all": "49951",
+   "nonrept_positions_short_all": "11315"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-05-19T00:00:00.000",
+   "open_interest_all": "379325",
+   "noncomm_positions_long_all": "211018",
+   "noncomm_positions_short_all": "51185",
+   "comm_positions_long_all": "69520",
+   "comm_positions_short_all": "261149",
+   "nonrept_positions_long_all": "47082",
+   "nonrept_positions_short_all": "15286"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-05-26T00:00:00.000",
+   "open_interest_all": "353489",
+   "noncomm_positions_long_all": "200704",
+   "noncomm_positions_short_all": "46444",
+   "comm_positions_long_all": "74641",
+   "comm_positions_short_all": "260407",
+   "nonrept_positions_long_all": "47149",
+   "nonrept_positions_short_all": "15643"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-06-02T00:00:00.000",
+   "open_interest_all": "326052",
+   "noncomm_positions_long_all": "206096",
+   "noncomm_positions_short_all": "30076",
+   "comm_positions_long_all": "53851",
+   "comm_positions_short_all": "260196",
+   "nonrept_positions_long_all": "43656",
+   "nonrept_positions_short_all": "13331"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-06-09T00:00:00.000",
+   "open_interest_all": "332709",
+   "noncomm_positions_long_all": "207984",
+   "noncomm_positions_short_all": "34147",
+   "comm_positions_long_all": "58986",
+   "comm_positions_short_all": "260022",
+   "nonrept_positions_long_all": "42891",
+   "nonrept_positions_short_all": "15692"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-06-16T00:00:00.000",
+   "open_interest_all": "339330",
+   "noncomm_positions_long_all": "211127",
+   "noncomm_positions_short_all": "30907",
+   "comm_positions_long_all": "58220",
+   "comm_positions_short_all": "265783",
+   "nonrept_positions_long_all": "43966",
+   "nonrept_positions_short_all": "16623"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-06-23T00:00:00.000",
+   "open_interest_all": "352167",
+   "noncomm_positions_long_all": "217028",
+   "noncomm_positions_short_all": "35689",
+   "comm_positions_long_all": "64579",
+   "comm_positions_short_all": "269983",
+   "nonrept_positions_long_all": "39265",
+   "nonrept_positions_short_all": "15200"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-06-30T00:00:00.000",
+   "open_interest_all": "369541",
+   "noncomm_positions_long_all": "229619",
+   "noncomm_positions_short_all": "35600",
+   "comm_positions_long_all": "59118",
+   "comm_positions_short_all": "280188",
+   "nonrept_positions_long_all": "49035",
+   "nonrept_positions_short_all": "21984"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-07-07T00:00:00.000",
+   "open_interest_all": "371776",
+   "noncomm_positions_long_all": "233713",
+   "noncomm_positions_short_all": "39467",
+   "comm_positions_long_all": "59564",
+   "comm_positions_short_all": "281846",
+   "nonrept_positions_long_all": "45636",
+   "nonrept_positions_short_all": "17600"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-07-14T00:00:00.000",
+   "open_interest_all": "383689",
+   "noncomm_positions_long_all": "227310",
+   "noncomm_positions_short_all": "40628",
+   "comm_positions_long_all": "79639",
+   "comm_positions_short_all": "294427",
+   "nonrept_positions_long_all": "44419",
+   "nonrept_positions_short_all": "16313"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-07-21T00:00:00.000",
+   "open_interest_all": "383368",
+   "noncomm_positions_long_all": "224785",
+   "noncomm_positions_short_all": "40875",
+   "comm_positions_long_all": "80457",
+   "comm_positions_short_all": "293656",
+   "nonrept_positions_long_all": "46143",
+   "nonrept_positions_short_all": "16854"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-07-28T00:00:00.000",
+   "open_interest_all": "384603",
+   "noncomm_positions_long_all": "219622",
+   "noncomm_positions_short_all": "37552",
+   "comm_positions_long_all": "75460",
+   "comm_positions_short_all": "287769",
+   "nonrept_positions_long_all": "61384",
+   "nonrept_positions_short_all": "31145"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-08-04T00:00:00.000",
+   "open_interest_all": "371551",
+   "noncomm_positions_long_all": "227013",
+   "noncomm_positions_short_all": "29379",
+   "comm_positions_long_all": "71832",
+   "comm_positions_short_all": "298323",
+   "nonrept_positions_long_all": "44531",
+   "nonrept_positions_short_all": "15674"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-08-11T00:00:00.000",
+   "open_interest_all": "400309",
+   "noncomm_positions_long_all": "250936",
+   "noncomm_positions_short_all": "32996",
+   "comm_positions_long_all": "69385",
+   "comm_positions_short_all": "322025",
+   "nonrept_positions_long_all": "51051",
+   "nonrept_positions_short_all": "16351"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-08-18T00:00:00.000",
+   "open_interest_all": "406260",
+   "noncomm_positions_long_all": "256902",
+   "noncomm_positions_short_all": "34713",
+   "comm_positions_long_all": "69050",
+   "comm_positions_short_all": "327468",
+   "nonrept_positions_long_all": "51347",
+   "nonrept_positions_short_all": "15118"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-08-25T00:00:00.000",
+   "open_interest_all": "427957",
+   "noncomm_positions_long_all": "277159",
+   "noncomm_positions_short_all": "33825",
+   "comm_positions_long_all": "62453",
+   "comm_positions_short_all": "342038",
+   "nonrept_positions_long_all": "54725",
+   "nonrept_positions_short_all": "18474"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-09-01T00:00:00.000",
+   "open_interest_all": "415196",
+   "noncomm_positions_long_all": "260485",
+   "noncomm_positions_short_all": "32361",
+   "comm_positions_long_all": "61450",
+   "comm_positions_short_all": "326168",
+   "nonrept_positions_long_all": "52030",
+   "nonrept_positions_short_all": "15436"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-09-08T00:00:00.000",
+   "open_interest_all": "411227",
+   "noncomm_positions_long_all": "261007",
+   "noncomm_positions_short_all": "29047",
+   "comm_positions_long_all": "54403",
+   "comm_positions_short_all": "324677",
+   "nonrept_positions_long_all": "52554",
+   "nonrept_positions_short_all": "14240"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-09-15T00:00:00.000",
+   "open_interest_all": "409899",
+   "noncomm_positions_long_all": "258059",
+   "noncomm_positions_short_all": "27721",
+   "comm_positions_long_all": "56417",
+   "comm_positions_short_all": "318138",
+   "nonrept_positions_long_all": "47460",
+   "nonrept_positions_short_all": "16077"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-09-22T00:00:00.000",
+   "open_interest_all": "412800",
+   "noncomm_positions_long_all": "253982",
+   "noncomm_positions_short_all": "28129",
+   "comm_positions_long_all": "57458",
+   "comm_positions_short_all": "320361",
+   "nonrept_positions_long_all": "52437",
+   "nonrept_positions_short_all": "15387"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-09-29T00:00:00.000",
+   "open_interest_all": "406456",
+   "noncomm_positions_long_all": "249736",
+   "noncomm_positions_short_all": "31104",
+   "comm_positions_long_all": "58831",
+   "comm_positions_short_all": "309798",
+   "nonrept_positions_long_all": "48784",
+   "nonrept_positions_short_all": "16449"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-10-06T00:00:00.000",
+   "open_interest_all": "396109",
+   "noncomm_positions_long_all": "245403",
+   "noncomm_positions_short_all": "35068",
+   "comm_positions_long_all": "55802",
+   "comm_positions_short_all": "300329",
+   "nonrept_positions_long_all": "50464",
+   "nonrept_positions_short_all": "16272"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-10-13T00:00:00.000",
+   "open_interest_all": "396345",
+   "noncomm_positions_long_all": "245300",
+   "noncomm_positions_short_all": "37421",
+   "comm_positions_long_all": "54419",
+   "comm_positions_short_all": "296950",
+   "nonrept_positions_long_all": "50731",
+   "nonrept_positions_short_all": "16079"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-10-20T00:00:00.000",
+   "open_interest_all": "402279",
+   "noncomm_positions_long_all": "237142",
+   "noncomm_positions_short_all": "37277",
+   "comm_positions_long_all": "59531",
+   "comm_positions_short_all": "295113",
+   "nonrept_positions_long_all": "51407",
+   "nonrept_positions_short_all": "15690"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-10-27T00:00:00.000",
+   "open_interest_all": "396810",
+   "noncomm_positions_long_all": "223724",
+   "noncomm_positions_short_all": "37273",
+   "comm_positions_long_all": "64109",
+   "comm_positions_short_all": "279733",
+   "nonrept_positions_long_all": "48622",
+   "nonrept_positions_short_all": "19449"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-11-03T00:00:00.000",
+   "open_interest_all": "399169",
+   "noncomm_positions_long_all": "220530",
+   "noncomm_positions_short_all": "40982",
+   "comm_positions_long_all": "64326",
+   "comm_positions_short_all": "269228",
+   "nonrept_positions_long_all": "46024",
+   "nonrept_positions_short_all": "20670"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-11-10T00:00:00.000",
+   "open_interest_all": "404725",
+   "noncomm_positions_long_all": "226234",
+   "noncomm_positions_short_all": "36127",
+   "comm_positions_long_all": "70463",
+   "comm_positions_short_all": "287985",
+   "nonrept_positions_long_all": "46298",
+   "nonrept_positions_short_all": "18883"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-11-17T00:00:00.000",
+   "open_interest_all": "407834",
+   "noncomm_positions_long_all": "210051",
+   "noncomm_positions_short_all": "43919",
+   "comm_positions_long_all": "77005",
+   "comm_positions_short_all": "270755",
+   "nonrept_positions_long_all": "47263",
+   "nonrept_positions_short_all": "19645"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-11-24T00:00:00.000",
+   "open_interest_all": "373563",
+   "noncomm_positions_long_all": "202707",
+   "noncomm_positions_short_all": "45358",
+   "comm_positions_long_all": "64935",
+   "comm_positions_short_all": "245735",
+   "nonrept_positions_long_all": "43019",
+   "nonrept_positions_short_all": "19568"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-12-01T00:00:00.000",
+   "open_interest_all": "349733",
+   "noncomm_positions_long_all": "205002",
+   "noncomm_positions_short_all": "53764",
+   "comm_positions_long_all": "50639",
+   "comm_positions_short_all": "222229",
+   "nonrept_positions_long_all": "40457",
+   "nonrept_positions_short_all": "20105"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-12-08T00:00:00.000",
+   "open_interest_all": "352525",
+   "noncomm_positions_long_all": "210058",
+   "noncomm_positions_short_all": "49798",
+   "comm_positions_long_all": "50115",
+   "comm_positions_short_all": "231378",
+   "nonrept_positions_long_all": "41050",
+   "nonrept_positions_short_all": "20047"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-12-14T00:00:00.000",
+   "open_interest_all": "364820",
+   "noncomm_positions_long_all": "216801",
+   "noncomm_positions_short_all": "49088",
+   "comm_positions_long_all": "49912",
+   "comm_positions_short_all": "239305",
+   "nonrept_positions_long_all": "41751",
+   "nonrept_positions_short_all": "20071"
+  },
+  {
+   "report_date_as_yyyy_mm_dd": "2026-12-16T00:00:00.000",
+   "open_interest_all": "365321",
+   "noncomm_positions_long_all": "217323",
+   "noncomm_positions_short_all": "48766",
+   "comm_positions_long_all": "50879",
+   "comm_positions_short_all": "241254",
+   "nonrept_positions_long_all": "41371",
+   "nonrept_positions_short_all": "19553"
+  }
+ ]
+}

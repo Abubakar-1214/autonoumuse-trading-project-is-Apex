@@ -1,0 +1,233 @@
+{
+  "generated_at": "2026-12-13T14:54:08Z",
+  "nodes": [
+    {
+      "node_id": "source:cftc_cot",
+      "kind": "source",
+      "label": "cftc_cot source record",
+      "meta": {
+        "licence": "public_domain",
+        "redistribution": "prohibited",
+        "permitted_use": "internal_research",
+        "publication_lag": "3d",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "node_id": "source:ecb",
+      "kind": "source",
+      "label": "ecb source record",
+      "meta": {
+        "licence": "cc_by",
+        "redistribution": "allowed_with_attribution",
+        "permitted_use": "internal_research",
+        "publication_lag": "1d",
+        "timezone": "Europe/Berlin"
+      }
+    },
+    {
+      "node_id": "source:fred",
+      "kind": "source",
+      "label": "fred source record",
+      "meta": {
+        "licence": "public_domain",
+        "redistribution": "prohibited",
+        "permitted_use": "internal_research",
+        "publication_lag": "1d",
+        "timezone": "America/Chicago"
+      }
+    },
+    {
+      "node_id": "source:mt5",
+      "kind": "source",
+      "label": "mt5 source record",
+      "meta": {
+        "licence": "broker_agreement",
+        "redistribution": "prohibited",
+        "permitted_use": "internal_trading",
+        "publication_lag": "0s",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "node_id": "raw:edb34a7ca91bb58c48dd1fe61c064924",
+      "kind": "raw_object",
+      "label": "objects/fred/2026/12/11/edb34a7ca91bb58c48dd1fe61c064924.json",
+      "meta": {
+        "sha256": "49c4c531420a93d11eb28fccca082d338d66ec42ff29528e223797ca36fc7aab",
+        "bytes": 714,
+        "provider_event_time": "2026-12-11",
+        "received_at": "2026-12-12T18:19:26Z",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "kind": "payload",
+      "label": "fred.rest.v1 parse",
+      "meta": {
+        "connector_id": "fred.rest.v1",
+        "connector_version": "0.1.0",
+        "payload_hash": "49c4c531420a93d11eb28fccca082d338d66ec42ff29528e223797ca36fc7aab",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "kind": "verdict",
+      "label": "warn (macro.daily.v1)",
+      "meta": {
+        "verdict": "warn",
+        "score": 0.9,
+        "ruleset": "macro.daily.v1",
+        "ruleset_version": 1,
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-05",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-05",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.12,
+        "known_at": "2026-12-06T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-08",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-08",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.15,
+        "known_at": "2026-12-09T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-09",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-09",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": null,
+        "known_at": "2026-12-10T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-10",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-10",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.09,
+        "known_at": "2026-12-11T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    },
+    {
+      "node_id": "point:fred.DGS10@2026-12-11",
+      "kind": "point",
+      "label": "fred.DGS10 2026-12-11",
+      "meta": {
+        "dataset": "fred.DGS10",
+        "value": 4.07,
+        "known_at": "2026-12-12T00:00:00Z",
+        "vintage": "2026-12-12",
+        "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+        "licence": "public_domain"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "source:fred",
+      "dst": "raw:edb34a7ca91bb58c48dd1fe61c064924",
+      "transform": "acquire",
+      "transform_version": "0.1.0"
+    },
+    {
+      "src": "raw:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "transform": "parse",
+      "transform_version": "0.1.0"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "transform": "validate",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-05",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-05",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-08",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-08",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-09",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-09",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-10",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-10",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    },
+    {
+      "src": "payload:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-11",
+      "transform": "expand_observations",
+      "transform_version": "1"
+    },
+    {
+      "src": "verdict:edb34a7ca91bb58c48dd1fe61c064924",
+      "dst": "point:fred.DGS10@2026-12-11",
+      "transform": "gate_on_verdict",
+      "transform_version": "1"
+    }
+  ]
+}

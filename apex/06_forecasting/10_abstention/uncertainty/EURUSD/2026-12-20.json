@@ -1,0 +1,639 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "decision": "no_trade",
+  "decision_reasons": [
+    {
+      "scope": "model",
+      "rule": "min_skill_vs_random_walk",
+      "value": -0.1527,
+      "threshold": -0.1
+    },
+    {
+      "scope": "model",
+      "rule": "min_effective_n",
+      "value": 16.9,
+      "threshold": 30.0
+    },
+    {
+      "scope": "model",
+      "rule": "max_regime_coverage_error",
+      "value": 0.221,
+      "threshold": 0.2
+    }
+  ],
+  "uncertainty": {
+    "data": {
+      "score": 0.4,
+      "stale_days": 2,
+      "missing_sessions_last_60": 0,
+      "invalid_bars_last_60": 0,
+      "as_of_bar": "2026-12-18",
+      "observations": 1500
+    },
+    "model": {
+      "score": 1.0,
+      "per_horizon": {
+        "1w": {
+          "score": 0.37,
+          "available": true,
+          "components": {
+            "calibration_error": {
+              "value": 0.037,
+              "threshold": 0.1,
+              "score": 0.37
+            },
+            "skill_vs_random_walk": {
+              "value": -0.0144,
+              "threshold": -0.1,
+              "score": 0.144
+            },
+            "effective_n": {
+              "value": 244.0,
+              "threshold": 30.0,
+              "score": 0.0
+            },
+            "regime_cell": {
+              "available": true,
+              "n": 67,
+              "coverage_80": 0.866,
+              "error": 0.066,
+              "threshold": 0.2,
+              "score": 0.33
+            }
+          }
+        },
+        "1m": {
+          "score": 0.631,
+          "available": true,
+          "components": {
+            "calibration_error": {
+              "value": 0.046,
+              "threshold": 0.1,
+              "score": 0.46
+            },
+            "skill_vs_random_walk": {
+              "value": -0.0631,
+              "threshold": -0.1,
+              "score": 0.631
+            },
+            "effective_n": {
+              "value": 56.6,
+              "threshold": 30.0,
+              "score": 0.0
+            },
+            "regime_cell": {
+              "available": true,
+              "n": 59,
+              "coverage_80": 0.881,
+              "error": 0.081,
+              "threshold": 0.2,
+              "score": 0.405
+            }
+          }
+        },
+        "3m": {
+          "score": 1.0,
+          "available": true,
+          "components": {
+            "calibration_error": {
+              "value": 0.057,
+              "threshold": 0.1,
+              "score": 0.57
+            },
+            "skill_vs_random_walk": {
+              "value": -0.1527,
+              "threshold": -0.1,
+              "score": 1.0
+            },
+            "effective_n": {
+              "value": 16.9,
+              "threshold": 30.0,
+              "score": 0.437
+            },
+            "regime_cell": {
+              "available": true,
+              "n": 57,
+              "coverage_80": 0.579,
+              "error": 0.221,
+              "threshold": 0.2,
+              "score": 1.0
+            }
+          }
+        }
+      }
+    },
+    "disagreement": {
+      "score": 0.527,
+      "p_ups": {
+        "1w": 0.459,
+        "1m": 0.467,
+        "3m": 0.538
+      },
+      "p_up_spread": 0.079,
+      "p_up_spread_threshold": 0.15,
+      "horizon_conflicts": [],
+      "hypothesis_directions": {
+        "trend_continuation": "none",
+        "momentum_persistence": "short",
+        "reversal": "none"
+      },
+      "opposing_hypotheses": false
+    },
+    "missing": {
+      "score": 0.24,
+      "total_weight": 12.5,
+      "unmet_weight": 3.0,
+      "missing_core": []
+    }
+  },
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "available": true,
+      "model_uncertainty": {
+        "score": 0.37,
+        "components": {
+          "calibration_error": {
+            "value": 0.037,
+            "threshold": 0.1,
+            "score": 0.37
+          },
+          "skill_vs_random_walk": {
+            "value": -0.0144,
+            "threshold": -0.1,
+            "score": 0.144
+          },
+          "effective_n": {
+            "value": 244.0,
+            "threshold": 30.0,
+            "score": 0.0
+          },
+          "regime_cell": {
+            "available": true,
+            "n": 67,
+            "coverage_80": 0.866,
+            "error": 0.066,
+            "threshold": 0.2,
+            "score": 0.33
+          }
+        },
+        "available": true,
+        "n": 1220
+      },
+      "decision": "trade_allowed",
+      "reasons": []
+    },
+    "1m": {
+      "days": 21,
+      "available": true,
+      "model_uncertainty": {
+        "score": 0.631,
+        "components": {
+          "calibration_error": {
+            "value": 0.046,
+            "threshold": 0.1,
+            "score": 0.46
+          },
+          "skill_vs_random_walk": {
+            "value": -0.0631,
+            "threshold": -0.1,
+            "score": 0.631
+          },
+          "effective_n": {
+            "value": 56.6,
+            "threshold": 30.0,
+            "score": 0.0
+          },
+          "regime_cell": {
+            "available": true,
+            "n": 59,
+            "coverage_80": 0.881,
+            "error": 0.081,
+            "threshold": 0.2,
+            "score": 0.405
+          }
+        },
+        "available": true,
+        "n": 1188
+      },
+      "decision": "trade_allowed",
+      "reasons": []
+    },
+    "3m": {
+      "days": 63,
+      "available": true,
+      "model_uncertainty": {
+        "score": 1.0,
+        "components": {
+          "calibration_error": {
+            "value": 0.057,
+            "threshold": 0.1,
+            "score": 0.57
+          },
+          "skill_vs_random_walk": {
+            "value": -0.1527,
+            "threshold": -0.1,
+            "score": 1.0
+          },
+          "effective_n": {
+            "value": 16.9,
+            "threshold": 30.0,
+            "score": 0.437
+          },
+          "regime_cell": {
+            "available": true,
+            "n": 57,
+            "coverage_80": 0.579,
+            "error": 0.221,
+            "threshold": 0.2,
+            "score": 1.0
+          }
+        },
+        "available": true,
+        "n": 1062
+      },
+      "decision": "no_trade",
+      "reasons": [
+        {
+          "scope": "model",
+          "rule": "min_skill_vs_random_walk",
+          "value": -0.1527,
+          "threshold": -0.1
+        },
+        {
+          "scope": "model",
+          "rule": "min_effective_n",
+          "value": 16.9,
+          "threshold": 30.0
+        },
+        {
+          "scope": "model",
+          "rule": "max_regime_coverage_error",
+          "value": 0.221,
+          "threshold": 0.2
+        }
+      ]
+    }
+  },
+  "policy": {
+    "policy_id": "abstention.v1",
+    "semantics": "any_breach_implies_no_trade",
+    "thresholds": {
+      "policy_id": "abstention.v1",
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "min_bars": 320,
+      "data": {
+        "max_stale_days": 5,
+        "max_missing_sessions_60": 2,
+        "max_invalid_bars_60": 0
+      },
+      "model": {
+        "max_calibration_error": 0.1,
+        "min_skill_vs_random_walk": -0.1,
+        "min_effective_n": 30.0,
+        "min_calibration_n": 30,
+        "min_regime_cell_n": 30,
+        "max_regime_coverage_error": 0.2
+      },
+      "disagreement": {
+        "max_p_up_spread": 0.15,
+        "max_horizon_conflicts": 0
+      },
+      "missing": {
+        "max_missing_score": 0.6,
+        "max_record_age_days": 7
+      }
+    },
+    "breaches": [
+      {
+        "scope": "model",
+        "rule": "min_skill_vs_random_walk",
+        "value": -0.1527,
+        "threshold": -0.1
+      },
+      {
+        "scope": "model",
+        "rule": "min_effective_n",
+        "value": 16.9,
+        "threshold": 30.0
+      },
+      {
+        "scope": "model",
+        "rule": "max_regime_coverage_error",
+        "value": 0.221,
+        "threshold": 0.2
+      }
+    ],
+    "n_rules_checked": 47,
+    "decision": "no_trade"
+  },
+  "selective_risk": {
+    "available": true,
+    "evaluated_gates": [
+      "data",
+      "model",
+      "disagreement"
+    ],
+    "excluded_gates": [
+      "missing (context records ki history maujood nahi)",
+      "live staleness (backtest bar i par stale_days = 0)"
+    ],
+    "error_definition": "80% band miss (realized log return [q10, q90] se bahar)",
+    "horizons": {
+      "1w": {
+        "n_evaluated": 1220,
+        "effective_n": 244.0,
+        "allowed_n": 871,
+        "abstained_n": 349,
+        "coverage": 0.714,
+        "error_rate_when_allowed": 0.246,
+        "error_rate_when_abstained": 0.215,
+        "base_error_rate": 0.237,
+        "risk_gain": -0.009,
+        "period": [
+          "2023-01-17",
+          "2026-12-13"
+        ],
+        "abstention_reason_counts": {
+          "calibration_available": 34,
+          "max_p_up_spread": 95,
+          "min_effective_n": 120,
+          "min_skill_vs_random_walk": 35,
+          "regime_cell_complete": 255
+        }
+      },
+      "1m": {
+        "n_evaluated": 1188,
+        "effective_n": 56.6,
+        "allowed_n": 502,
+        "abstained_n": 686,
+        "coverage": 0.423,
+        "error_rate_when_allowed": 0.275,
+        "error_rate_when_abstained": 0.224,
+        "base_error_rate": 0.246,
+        "risk_gain": -0.029,
+        "period": [
+          "2023-02-05",
+          "2026-11-24"
+        ],
+        "abstention_reason_counts": {
+          "calibration_available": 50,
+          "max_calibration_error": 50,
+          "max_p_up_spread": 95,
+          "max_regime_coverage_error": 5,
+          "min_effective_n": 599,
+          "min_skill_vs_random_walk": 88,
+          "regime_cell_complete": 290
+        }
+      },
+      "3m": {
+        "n_evaluated": 1062,
+        "effective_n": 16.9,
+        "allowed_n": 0,
+        "abstained_n": 1062,
+        "coverage": 0.0,
+        "error_rate_when_allowed": null,
+        "error_rate_when_abstained": 0.257,
+        "base_error_rate": 0.257,
+        "risk_gain": null,
+        "period": [
+          "2023-05-14",
+          "2026-10-06"
+        ],
+        "abstention_reason_counts": {
+          "calibration_available": 92,
+          "max_calibration_error": 266,
+          "max_p_up_spread": 82,
+          "max_regime_coverage_error": 57,
+          "min_effective_n": 970,
+          "min_skill_vs_random_walk": 932,
+          "regime_cell_complete": 339
+        }
+      }
+    }
+  },
+  "evidence": {
+    "score": 0.24,
+    "total_weight": 12.5,
+    "unmet_weight": 3.0,
+    "missing_core": [],
+    "items": [
+      {
+        "name": "daily_bars",
+        "kind": "core",
+        "weight": 1.0,
+        "status": "available",
+        "age_days": 0,
+        "detail": "in-process state"
+      },
+      {
+        "name": "forecast_calibration",
+        "kind": "core",
+        "weight": 1.0,
+        "status": "available",
+        "age_days": 0,
+        "detail": "in-process state"
+      },
+      {
+        "name": "regime",
+        "kind": "core",
+        "weight": 1.0,
+        "status": "available",
+        "age_days": 0,
+        "detail": "in-process state"
+      },
+      {
+        "name": "trend_momentum",
+        "kind": "core",
+        "weight": 1.0,
+        "status": "available",
+        "age_days": 0,
+        "detail": "in-process state"
+      },
+      {
+        "name": "multi_timeframe",
+        "kind": "core",
+        "weight": 1.0,
+        "status": "available",
+        "age_days": 0,
+        "detail": "in-process state"
+      },
+      {
+        "name": "volatility",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 1,
+        "detail": "record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "change_point",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 0,
+        "detail": "record 2026-12-20 (2026-12-20.json)"
+      },
+      {
+        "name": "carry_premium",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 0,
+        "detail": "record 2026-12-20 (2026-12-20.json)"
+      },
+      {
+        "name": "currency_strength",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "thin",
+        "age_days": 0,
+        "detail": "cross_section false \u2014 1/45 pairs available"
+      },
+      {
+        "name": "mechanism",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "unavailable",
+        "age_days": null,
+        "detail": "as_of 2026-12-20 se pehle koi record nahi"
+      },
+      {
+        "name": "positioning_crowding",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 1,
+        "detail": "record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "narrative_topics",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 1,
+        "detail": "record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "risk_appetite",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 1,
+        "detail": "record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "dollar_funding",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 1,
+        "detail": "record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "macro_state",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "available",
+        "age_days": 2,
+        "detail": "EUR: record 2026-12-18 (2026-12-18.json), USD: record 2026-12-19 (2026-12-19.json)"
+      },
+      {
+        "name": "intraday",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "thin",
+        "age_days": null,
+        "detail": "M1 capture ~13 din ka hai; daily horizon ka evidence nahi"
+      },
+      {
+        "name": "options_surface",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "unavailable",
+        "age_days": null,
+        "detail": "options source maujood nahi"
+      },
+      {
+        "name": "implied_distribution",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "unavailable",
+        "age_days": null,
+        "detail": "implied distribution ka source maujood nahi"
+      },
+      {
+        "name": "cross_currency_basis",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "unavailable",
+        "age_days": null,
+        "detail": "basis source maujood nahi"
+      },
+      {
+        "name": "geopolitical_risk",
+        "kind": "context",
+        "weight": 0.5,
+        "status": "unavailable",
+        "age_days": null,
+        "detail": "geopolitical data source maujood nahi"
+      }
+    ]
+  },
+  "spec": {
+    "policy_id": "abstention.v1",
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "min_bars": 320,
+    "data": {
+      "max_stale_days": 5,
+      "max_missing_sessions_60": 2,
+      "max_invalid_bars_60": 0
+    },
+    "model": {
+      "max_calibration_error": 0.1,
+      "min_skill_vs_random_walk": -0.1,
+      "min_effective_n": 30.0,
+      "min_calibration_n": 30,
+      "min_regime_cell_n": 30,
+      "max_regime_coverage_error": 0.2
+    },
+    "disagreement": {
+      "max_p_up_spread": 0.15,
+      "max_horizon_conflicts": 0
+    },
+    "missing": {
+      "max_missing_score": 0.6,
+      "max_record_age_days": 7
+    }
+  },
+  "limits": {
+    "policy_not_optional": "koi bhi threshold toota to decision no_trade hai \u2014 discretionary override nahi",
+    "sources_separate": "data / model / disagreement / missing alag hain; koi merged uncertainty ya confidence score nahi",
+    "thresholds_a_priori": "thresholds document kiye hue hain aur data par tune nahi kiye; raw values record mein hain",
+    "error_definition": "selective risk mein error = 80% band miss (realized log return [q10, q90] se bahar)",
+    "overlapping": "h-bar outcomes overlap karte hain \u2014 selective risk ka effective_n = n / h",
+    "missing_gate_live_only": "missing evidence gate live snapshot par hai; historical backtest mein evaluable gates data/model/disagreement hain",
+    "pair_decision_strict": "top-level decision pair-level strict hai (kisi bhi horizon ka breach no_trade); per-horizon decisions alag",
+    "gaps_heuristic": "missing sessions = gap > 3 calendar din ka sum; bina trading calendar ke holiday gap bhi count ho sakta hai",
+    "point_in_time": "live state sirf rows[:as_of] aur <= as_of records se; backtest model snapshot sirf j+h <= i resolved forecasts se",
+    "not_sizing": "yeh sirf allow/abstain batata hai \u2014 position size Layer 07 ka kaam hai"
+  },
+  "schema": "apex.abstention.state/v1",
+  "schema_version": 1
+}

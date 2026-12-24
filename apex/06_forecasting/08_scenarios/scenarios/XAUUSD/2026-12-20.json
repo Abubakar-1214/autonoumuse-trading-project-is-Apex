@@ -1,0 +1,1090 @@
+{
+  "pair": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-02-22",
+    "2026-12-18"
+  ],
+  "reference": {
+    "date": "2026-12-18",
+    "close": 3656.967
+  },
+  "context": {
+    "regime": {
+      "available": true,
+      "regime": "range_normal",
+      "trend": "range",
+      "vol_regime": "normal",
+      "features": {
+        "efficiency_ratio": 0.1028,
+        "vol_ann_pct": 26.18
+      },
+      "transition_alert": false,
+      "flip_rate": 0.235,
+      "reason": null
+    },
+    "volatility": {
+      "available": true,
+      "short_vol": 26.177,
+      "long_vol": 24.535,
+      "short_window": 21,
+      "long_window": 63,
+      "history_percentile": 0.889,
+      "regime": "elevated",
+      "expansion": {
+        "label": "steady",
+        "ratio": 1.067
+      },
+      "jumps": {
+        "count": 13,
+        "per_year": 2.19,
+        "share_of_variance": 0.163,
+        "threshold_z": 4.0
+      }
+    },
+    "timeframe": {
+      "available": true,
+      "labels": {
+        "1w": "flat",
+        "1m": "flat",
+        "3m": "down",
+        "12m": "down"
+      },
+      "conflicts": [],
+      "reason": null
+    },
+    "positioning": {
+      "available": true,
+      "label": "crowded",
+      "score": 0.736,
+      "driver_category": "commercial",
+      "net_side": "short",
+      "percentile": 0.969,
+      "squeeze_side": "long",
+      "trapped": false,
+      "report_date": "2026-12-16",
+      "lag_days": 4,
+      "timing": "crowding se timing nahi nikalti \u2014 woh trigger ki taraf se aati hai"
+    }
+  },
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "available": true,
+      "scale": {
+        "vol_basis": "short",
+        "vol_window": 21,
+        "annualised_vol_pct": 26.177,
+        "scale_pct": 3.6873,
+        "band_sigma": 1.0,
+        "tail_sigma": 2.0
+      },
+      "pool": {
+        "n": 1474,
+        "effective_n": 294.8,
+        "outcomes_through": "2026-12-18"
+      },
+      "scenarios": {
+        "base": {
+          "direction": "range",
+          "return_band_pct": [
+            -3.6873,
+            3.6873
+          ],
+          "price_band": [
+            3524.57942,
+            3794.32722
+          ],
+          "trigger": {
+            "type": "band_hold",
+            "condition": "daily close 3524.57942..3794.32722 ke andar rahe agle 5 bars tak",
+            "levels_price": [
+              3524.57942,
+              3794.32722
+            ],
+            "levels_pct": [
+              -3.6873,
+              3.6873
+            ]
+          },
+          "assumption": "regime 'range_normal' barqarar rahe aur vol 26.18% annualised (short window) ke qareeb rahe; koi jump \u00b12\u03c3 se bahar nahi",
+          "invalidation": {
+            "type": "band_break",
+            "condition": "daily close 3524.57942..3794.32722 band se bahar",
+            "levels_price": [
+              3524.57942,
+              3794.32722
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1474,
+            "effective_n": 294.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.659,
+            "range": [
+              0.639,
+              0.679
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.6827,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 223,
+              "realized_share": 0.767,
+              "range": [
+                0.717,
+                0.81
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": true
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "neutral",
+            "note": "crowded book ka unwind range tod sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "upside": {
+          "direction": "up",
+          "return_band_pct": [
+            3.6873,
+            7.3745
+          ],
+          "price_band": [
+            3794.32722,
+            3936.84293
+          ],
+          "trigger": {
+            "type": "breakout_up",
+            "condition": "daily close 3794.32722 ke ooper (+1\u03c3, +3.69%)",
+            "level_price": 3794.32722,
+            "level_pct": 3.6873
+          },
+          "assumption": "upside ko continue karne ke liye horizon state 'flat' aur regime 'range_normal' ka saath chahiye; trigger level ke ooper vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakout",
+            "condition": "daily close wapas 3794.32722 ke neeche",
+            "level_price": 3794.32722
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1474,
+            "effective_n": 294.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.153,
+            "range": [
+              0.138,
+              0.169
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 223,
+              "realized_share": 0.103,
+              "range": [
+                0.074,
+                0.142
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "tailwind",
+            "note": "crowding crowded, net short \u2014 squeeze long taraf push karega",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "downside": {
+          "direction": "down",
+          "return_band_pct": [
+            -7.3745,
+            -3.6873
+          ],
+          "price_band": [
+            3396.98786,
+            3524.57942
+          ],
+          "trigger": {
+            "type": "breakdown",
+            "condition": "daily close 3524.57942 ke neeche (-1\u03c3, -3.69%)",
+            "level_price": 3524.57942,
+            "level_pct": -3.6873
+          },
+          "assumption": "downside ko continue karne ke liye horizon state 'flat' aur regime 'range_normal' ka saath chahiye; trigger level ke neeche vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakdown",
+            "condition": "daily close wapas 3524.57942 ke ooper",
+            "level_price": 3524.57942
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1474,
+            "effective_n": 294.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.105,
+            "range": [
+              0.093,
+              0.119
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 223,
+              "realized_share": 0.094,
+              "range": [
+                0.067,
+                0.131
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "headwind",
+            "note": "crowding crowded, net short \u2014 squeeze risk long taraf hai, short taraf nahi",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "tail": {
+          "direction": "both",
+          "return_band_pct": {
+            "lower": [
+              null,
+              -7.3745
+            ],
+            "upper": [
+              7.3745,
+              null
+            ]
+          },
+          "price_band": {
+            "lower": [
+              null,
+              3396.98786
+            ],
+            "upper": [
+              3936.84293,
+              null
+            ]
+          },
+          "trigger": {
+            "type": "jump_or_extreme",
+            "condition": "daily close 3396.98786 se neeche ya 3936.84293 se ooper (\u00b12\u03c3) ya 04.06 jump test |r| > 4 * local sigma",
+            "levels_price": {
+              "low": 3396.98786,
+              "high": 3936.84293
+            },
+            "levels_pct": {
+              "low": -7.3745,
+              "high": 7.3745
+            },
+            "jump_test": "|return| > 4 * local volatility",
+            "jump_evidence": {
+              "count": 13,
+              "per_year": 2.19,
+              "share_of_variance": 0.163,
+              "biggest": [
+                {
+                  "date": "2025-12-29",
+                  "return_pct": -4.01,
+                  "z": -6.62
+                },
+                {
+                  "date": "2026-01-30",
+                  "return_pct": -10.059,
+                  "z": -6.25
+                },
+                {
+                  "date": "2026-01-28",
+                  "return_pct": 6.584,
+                  "z": 5.96
+                }
+              ]
+            }
+          },
+          "assumption": "jump risk live hai: 13 historical jumps (2.19/yr) ne 16.3% variance uthaya; vol regime 'elevated', expansion 'steady'",
+          "invalidation": {
+            "type": "no_tail",
+            "condition": "5 bars baad move \u00b11\u03c3 band ke andar rahe aur koi jump z>4 na aaye",
+            "levels_price": [
+              3524.57942,
+              3794.32722
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1474,
+            "effective_n": 294.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.083,
+            "range": [
+              0.072,
+              0.095
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.0455,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 223,
+              "realized_share": 0.036,
+              "range": [
+                0.02,
+                0.063
+              ]
+            },
+            "tail_split": {
+              "down_share": 0.029,
+              "up_share": 0.054
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": null
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "amplifier",
+            "note": "crowding crowded, net short \u2014 trigger aane par move amplify ho sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        }
+      }
+    },
+    "1m": {
+      "days": 21,
+      "available": true,
+      "scale": {
+        "vol_basis": "short",
+        "vol_window": 21,
+        "annualised_vol_pct": 26.177,
+        "scale_pct": 7.5566,
+        "band_sigma": 1.0,
+        "tail_sigma": 2.0
+      },
+      "pool": {
+        "n": 1458,
+        "effective_n": 69.4,
+        "outcomes_through": "2026-12-18"
+      },
+      "scenarios": {
+        "base": {
+          "direction": "range",
+          "return_band_pct": [
+            -7.5566,
+            7.5566
+          ],
+          "price_band": [
+            3390.80757,
+            3944.01845
+          ],
+          "trigger": {
+            "type": "band_hold",
+            "condition": "daily close 3390.80757..3944.01845 ke andar rahe agle 21 bars tak",
+            "levels_price": [
+              3390.80757,
+              3944.01845
+            ],
+            "levels_pct": [
+              -7.5566,
+              7.5566
+            ]
+          },
+          "assumption": "regime 'range_normal' barqarar rahe aur vol 26.18% annualised (short window) ke qareeb rahe; koi jump \u00b12\u03c3 se bahar nahi",
+          "invalidation": {
+            "type": "band_break",
+            "condition": "daily close 3390.80757..3944.01845 band se bahar",
+            "levels_price": [
+              3390.80757,
+              3944.01845
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1458,
+            "effective_n": 69.4,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.637,
+            "range": [
+              0.616,
+              0.658
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.6827,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 221,
+              "realized_share": 0.633,
+              "range": [
+                0.579,
+                0.685
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": true
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "neutral",
+            "note": "crowded book ka unwind range tod sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "upside": {
+          "direction": "up",
+          "return_band_pct": [
+            7.5566,
+            15.1133
+          ],
+          "price_band": [
+            3944.01845,
+            4253.60609
+          ],
+          "trigger": {
+            "type": "breakout_up",
+            "condition": "daily close 3944.01845 ke ooper (+1\u03c3, +7.56%)",
+            "level_price": 3944.01845,
+            "level_pct": 7.5566
+          },
+          "assumption": "upside ko continue karne ke liye horizon state 'flat' aur regime 'range_normal' ka saath chahiye; trigger level ke ooper vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakout",
+            "condition": "daily close wapas 3944.01845 ke neeche",
+            "level_price": 3944.01845
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1458,
+            "effective_n": 69.4,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.143,
+            "range": [
+              0.128,
+              0.158
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 221,
+              "realized_share": 0.181,
+              "range": [
+                0.142,
+                0.227
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "tailwind",
+            "note": "crowding crowded, net short \u2014 squeeze long taraf push karega",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "downside": {
+          "direction": "down",
+          "return_band_pct": [
+            -15.1133,
+            -7.5566
+          ],
+          "price_band": [
+            3144.01648,
+            3390.80757
+          ],
+          "trigger": {
+            "type": "breakdown",
+            "condition": "daily close 3390.80757 ke neeche (-1\u03c3, -7.56%)",
+            "level_price": 3390.80757,
+            "level_pct": -7.5566
+          },
+          "assumption": "downside ko continue karne ke liye horizon state 'flat' aur regime 'range_normal' ka saath chahiye; trigger level ke neeche vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakdown",
+            "condition": "daily close wapas 3390.80757 ke ooper",
+            "level_price": 3390.80757
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1458,
+            "effective_n": 69.4,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.097,
+            "range": [
+              0.085,
+              0.11
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 221,
+              "realized_share": 0.118,
+              "range": [
+                0.087,
+                0.158
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "headwind",
+            "note": "crowding crowded, net short \u2014 squeeze risk long taraf hai, short taraf nahi",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "tail": {
+          "direction": "both",
+          "return_band_pct": {
+            "lower": [
+              null,
+              -15.1133
+            ],
+            "upper": [
+              15.1133,
+              null
+            ]
+          },
+          "price_band": {
+            "lower": [
+              null,
+              3144.01648
+            ],
+            "upper": [
+              4253.60609,
+              null
+            ]
+          },
+          "trigger": {
+            "type": "jump_or_extreme",
+            "condition": "daily close 3144.01648 se neeche ya 4253.60609 se ooper (\u00b12\u03c3) ya 04.06 jump test |r| > 4 * local sigma",
+            "levels_price": {
+              "low": 3144.01648,
+              "high": 4253.60609
+            },
+            "levels_pct": {
+              "low": -15.1133,
+              "high": 15.1133
+            },
+            "jump_test": "|return| > 4 * local volatility",
+            "jump_evidence": {
+              "count": 13,
+              "per_year": 2.19,
+              "share_of_variance": 0.163,
+              "biggest": [
+                {
+                  "date": "2025-12-29",
+                  "return_pct": -4.01,
+                  "z": -6.62
+                },
+                {
+                  "date": "2026-01-30",
+                  "return_pct": -10.059,
+                  "z": -6.25
+                },
+                {
+                  "date": "2026-01-28",
+                  "return_pct": 6.584,
+                  "z": 5.96
+                }
+              ]
+            }
+          },
+          "assumption": "jump risk live hai: 13 historical jumps (2.19/yr) ne 16.3% variance uthaya; vol regime 'elevated', expansion 'steady'",
+          "invalidation": {
+            "type": "no_tail",
+            "condition": "21 bars baad move \u00b11\u03c3 band ke andar rahe aur koi jump z>4 na aaye",
+            "levels_price": [
+              3390.80757,
+              3944.01845
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1458,
+            "effective_n": 69.4,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.123,
+            "range": [
+              0.11,
+              0.138
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.0455,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 221,
+              "realized_share": 0.068,
+              "range": [
+                0.045,
+                0.101
+              ]
+            },
+            "tail_split": {
+              "down_share": 0.023,
+              "up_share": 0.101
+            }
+          },
+          "state_link": {
+            "state_label": "flat",
+            "agrees": null
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "amplifier",
+            "note": "crowding crowded, net short \u2014 trigger aane par move amplify ho sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        }
+      }
+    },
+    "3m": {
+      "days": 63,
+      "available": true,
+      "scale": {
+        "vol_basis": "long",
+        "vol_window": 63,
+        "annualised_vol_pct": 24.535,
+        "scale_pct": 12.2675,
+        "band_sigma": 1.0,
+        "tail_sigma": 2.0
+      },
+      "pool": {
+        "n": 1374,
+        "effective_n": 21.8,
+        "outcomes_through": "2026-12-18"
+      },
+      "scenarios": {
+        "base": {
+          "direction": "range",
+          "return_band_pct": [
+            -12.2675,
+            12.2675
+          ],
+          "price_band": [
+            3234.77416,
+            4134.26315
+          ],
+          "trigger": {
+            "type": "band_hold",
+            "condition": "daily close 3234.77416..4134.26315 ke andar rahe agle 63 bars tak",
+            "levels_price": [
+              3234.77416,
+              4134.26315
+            ],
+            "levels_pct": [
+              -12.2675,
+              12.2675
+            ]
+          },
+          "assumption": "regime 'range_normal' barqarar rahe aur vol 24.54% annualised (long window) ke qareeb rahe; koi jump \u00b12\u03c3 se bahar nahi",
+          "invalidation": {
+            "type": "band_break",
+            "condition": "daily close 3234.77416..4134.26315 band se bahar",
+            "levels_price": [
+              3234.77416,
+              4134.26315
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1374,
+            "effective_n": 21.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.574,
+            "range": [
+              0.552,
+              0.596
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.6827,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 213,
+              "realized_share": 0.545,
+              "range": [
+                0.488,
+                0.6
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "down",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "neutral",
+            "note": "crowded book ka unwind range tod sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "upside": {
+          "direction": "up",
+          "return_band_pct": [
+            12.2675,
+            24.535
+          ],
+          "price_band": [
+            4134.26315,
+            4673.85454
+          ],
+          "trigger": {
+            "type": "breakout_up",
+            "condition": "daily close 4134.26315 ke ooper (+1\u03c3, +12.27%)",
+            "level_price": 4134.26315,
+            "level_pct": 12.2675
+          },
+          "assumption": "upside ko continue karne ke liye horizon state 'down' aur regime 'range_normal' ka saath chahiye; trigger level ke ooper vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakout",
+            "condition": "daily close wapas 4134.26315 ke neeche",
+            "level_price": 4134.26315
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1374,
+            "effective_n": 21.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.269,
+            "range": [
+              0.25,
+              0.289
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 213,
+              "realized_share": 0.202,
+              "range": [
+                0.161,
+                0.251
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "down",
+            "agrees": false
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "tailwind",
+            "note": "crowding crowded, net short \u2014 squeeze long taraf push karega",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "downside": {
+          "direction": "down",
+          "return_band_pct": [
+            -24.535,
+            -12.2675
+          ],
+          "price_band": [
+            2861.32303,
+            3234.77416
+          ],
+          "trigger": {
+            "type": "breakdown",
+            "condition": "daily close 3234.77416 ke neeche (-1\u03c3, -12.27%)",
+            "level_price": 3234.77416,
+            "level_pct": -12.2675
+          },
+          "assumption": "downside ko continue karne ke liye horizon state 'down' aur regime 'range_normal' ka saath chahiye; trigger level ke neeche vol expansion confirm kare",
+          "invalidation": {
+            "type": "failed_breakdown",
+            "condition": "daily close wapas 3234.77416 ke ooper",
+            "level_price": 3234.77416
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1374,
+            "effective_n": 21.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.057,
+            "range": [
+              0.048,
+              0.069
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.1359,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 213,
+              "realized_share": 0.099,
+              "range": [
+                0.07,
+                0.137
+              ]
+            }
+          },
+          "state_link": {
+            "state_label": "down",
+            "agrees": true
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "headwind",
+            "note": "crowding crowded, net short \u2014 squeeze risk long taraf hai, short taraf nahi",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        },
+        "tail": {
+          "direction": "both",
+          "return_band_pct": {
+            "lower": [
+              null,
+              -24.535
+            ],
+            "upper": [
+              24.535,
+              null
+            ]
+          },
+          "price_band": {
+            "lower": [
+              null,
+              2861.32303
+            ],
+            "upper": [
+              4673.85454,
+              null
+            ]
+          },
+          "trigger": {
+            "type": "jump_or_extreme",
+            "condition": "daily close 2861.32303 se neeche ya 4673.85454 se ooper (\u00b12\u03c3) ya 04.06 jump test |r| > 4 * local sigma",
+            "levels_price": {
+              "low": 2861.32303,
+              "high": 4673.85454
+            },
+            "levels_pct": {
+              "low": -24.535,
+              "high": 24.535
+            },
+            "jump_test": "|return| > 4 * local volatility",
+            "jump_evidence": {
+              "count": 13,
+              "per_year": 2.19,
+              "share_of_variance": 0.163,
+              "biggest": [
+                {
+                  "date": "2025-12-29",
+                  "return_pct": -4.01,
+                  "z": -6.62
+                },
+                {
+                  "date": "2026-01-30",
+                  "return_pct": -10.059,
+                  "z": -6.25
+                },
+                {
+                  "date": "2026-01-28",
+                  "return_pct": 6.584,
+                  "z": 5.96
+                }
+              ]
+            }
+          },
+          "assumption": "jump risk live hai: 13 historical jumps (2.19/yr) ne 16.3% variance uthaya; vol regime 'elevated', expansion 'steady'",
+          "invalidation": {
+            "type": "no_tail",
+            "condition": "63 bars baad move \u00b11\u03c3 band ke andar rahe aur koi jump z>4 na aaye",
+            "levels_price": [
+              3234.77416,
+              4134.26315
+            ]
+          },
+          "likelihood": {
+            "available": true,
+            "basis": "realized_standardized_outcomes",
+            "pool_n": 1374,
+            "effective_n": 21.8,
+            "outcomes_through": "2026-12-18",
+            "realized_share": 0.099,
+            "range": [
+              0.087,
+              0.113
+            ],
+            "confidence": 0.9,
+            "gaussian_reference": 0.0455,
+            "conditional_on_regime": {
+              "available": true,
+              "regime": "range_normal",
+              "n": 213,
+              "realized_share": 0.155,
+              "range": [
+                0.119,
+                0.2
+              ]
+            },
+            "tail_split": {
+              "down_share": 0.0,
+              "up_share": 0.099
+            }
+          },
+          "state_link": {
+            "state_label": "down",
+            "agrees": null
+          },
+          "positioning_link": {
+            "available": true,
+            "label": "crowded",
+            "score": 0.736,
+            "net_side": "short",
+            "squeeze_side": "long",
+            "report_date": "2026-12-16",
+            "lag_days": 4,
+            "relation": "amplifier",
+            "note": "crowding crowded, net short \u2014 trigger aane par move amplify ho sakta hai",
+            "timing": "positioning trigger nahi deti; sirf condition"
+          }
+        }
+      }
+    }
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "band_sigma": 1.0,
+    "tail_sigma": 2.0,
+    "confidence": 0.9,
+    "min_samples": 250,
+    "regime_min_samples": 60,
+    "min_bars": 320,
+    "vol_short_window": 21,
+    "vol_long_window": 63,
+    "vol_window_rule": "max(vol_short_window, horizon)",
+    "vol_basis_rule": "short for horizon <= 21 bars, long for horizon > 21 bars"
+  },
+  "limits": {
+    "likelihood_not_story": "shares realized standardized outcomes se hain; trigger/assumption text se nahi",
+    "overlapping": "h-bar forward outcomes overlap karte hain \u2014 effective_n = pool_n / h",
+    "gaussian_reference": "68.3 / 13.6 / 13.6 / 4.6 sirf baseline hai; realized share isse hat sakta hai",
+    "fixed_bands": "\u00b11\u03c3 aur \u00b12\u03c3 thresholds pehle se tay hain, data par fit nahi",
+    "vol_basis": "1w/1m par 21-din vol, 3m par 63-din vol (09 ka max(21, h) rule)",
+    "triggers_not_signals": "levels observable hain; scenario ka hona trade signal nahi",
+    "conditional_thin": "regime cell chhota ho to conditional share unavailable \u2014 guess nahi",
+    "positioning_lag": "COT report lag ke saath aati hai; crowding vulnerability hai, timing nahi",
+    "gross_of_costs": "bands gross log-returns ke hain; spread/slippage alag lagega",
+    "point_in_time": "pool sirf resolved outcomes (j + h <= i); as_of ke baad ke bars state nahi badalte"
+  },
+  "schema": "apex.scenarios.state/v1",
+  "schema_version": 1
+}

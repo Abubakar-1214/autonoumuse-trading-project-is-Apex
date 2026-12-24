@@ -1,0 +1,48 @@
+{
+  "country": "EUR_AREA",
+  "as_of": "2026-12-19",
+  "unit": "EUR millions as published; EUR billions in this report",
+  "balance": {
+    "status": "unavailable",
+    "reason": "latest rolling window ends 2025-12, 353 days old",
+    "latest_period": "2025-12",
+    "staleness_days": 353
+  },
+  "structure": {
+    "available": true,
+    "period": "2025-12",
+    "staleness_days": 353,
+    "current_account_eur_bn": 34.577,
+    "goods_services_eur_bn": 35.878,
+    "income_and_transfers_eur_bn": -1.3,
+    "goods_services_share_of_ca_pct": 103.8,
+    "note": "income and transfers are derived as current account minus goods and services; the goods and services share can exceed 100% when income is negative"
+  },
+  "spec": {
+    "rolling_months": 12,
+    "balanced_band_pct": 0.5,
+    "stable_band_pct": 5.0,
+    "max_stale_days": 180
+  },
+  "financing": {
+    "status": "unavailable",
+    "reason": "reserves, external debt and the capital/financial account are not in this capture, so how the balance is financed cannot be judged",
+    "what_would_change_it": [
+      "reserve assets (ECB RES dataflow)",
+      "external debt and its maturity profile",
+      "portfolio vs direct investment flows (BPS financial account)"
+    ]
+  },
+  "vulnerability": {
+    "status": "unavailable",
+    "reason": "a vulnerability verdict needs financing composition, not just the balance"
+  },
+  "limits": {
+    "seasonal_adjustment": "series is not seasonally adjusted; the rolling window absorbs it",
+    "ratio_to_gdp": "nominal GDP is not captured here, so no % of GDP is reported",
+    "surplus_meaning": "a surplus is not an appreciation signal by itself; financing composition decides whether it is durable"
+  },
+  "note": "the balance is reported as a rolling window against its own history; the financing half is marked unavailable rather than filled in",
+  "schema": "apex.external.balance/v1",
+  "schema_version": 1
+}

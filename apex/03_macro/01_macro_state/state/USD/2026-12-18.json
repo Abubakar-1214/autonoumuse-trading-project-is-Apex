@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "as_of": "2026-12-18",
+  "dimensions": {
+    "inflation": {
+      "dimension": "inflation",
+      "status": "available",
+      "level": "above_band",
+      "momentum": "heating",
+      "momentum_change": 0.02,
+      "latest_value": 3.733,
+      "latest_period": "2026-11",
+      "staleness_days": 18,
+      "evidence_count": 130,
+      "confidence": 0.91
+    },
+    "labour": {
+      "dimension": "labour",
+      "status": "available",
+      "level": "tight",
+      "momentum": "tightening",
+      "momentum_change": -0.1,
+      "latest_value": 4.0,
+      "latest_period": "2026-11",
+      "staleness_days": 18,
+      "evidence_count": 46,
+      "confidence": 0.91
+    },
+    "growth": {
+      "dimension": "growth",
+      "status": "available",
+      "level": "expanding",
+      "momentum": "accelerating",
+      "momentum_change": 0.244,
+      "latest_value": 2.29,
+      "latest_period": "2026-Q3",
+      "staleness_days": 79,
+      "evidence_count": 27,
+      "confidence": 0.605
+    }
+  },
+  "usable_dimensions": 3,
+  "stale_dimensions": [],
+  "thin_dimensions": [],
+  "confidence": 0.808,
+  "spec": {
+    "target_inflation": 2.0,
+    "inflation_band": 1.0,
+    "max_stale_days": 120,
+    "momentum_lookback": 3
+  },
+  "note": "each dimension carries its own as_of; a stale dimension reports no level rather than an old one dressed as current",
+  "relative_view": {
+    "available": false,
+    "reason": "no second currency state; a currency is only strong or weak against another, so no absolute verdict is issued"
+  },
+  "schema": "apex.macro.state/v1",
+  "schema_version": 1
+}

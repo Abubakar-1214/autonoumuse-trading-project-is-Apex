@@ -1,0 +1,64 @@
+{
+  "id": "eurusd_1m_carry_premium_down",
+  "version": 1,
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "carry",
+  "mechanism": {
+    "key": "carry_premium",
+    "rationale": "Carry premium: the positive rate-differential side earns accrued interest; UIP empirically fails so carry is paid on average, with crash risk in risk-off states.",
+    "source": "06_forecasting/05_carry_premium"
+  },
+  "claim": "EURUSD: the short side earns positive net carry over the next 21 trading bars without requiring spot appreciation.",
+  "prediction": "Holding the short side over the next 21 bars returns positive net carry after round-trip spread and broker swap.",
+  "falsification": {
+    "condition": "Realised net return of the carry side over 21 bars <= 0 after round-trip spread and broker swap.",
+    "status": "pending"
+  },
+  "inputs": [
+    "06_forecasting/05_carry_premium/carry/EURUSD/2026-12-20.json"
+  ],
+  "data_required": [
+    {
+      "name": "carry_side",
+      "available": true,
+      "detail": "side=short"
+    },
+    {
+      "name": "rate_benchmark",
+      "available": true,
+      "detail": "rate differential carry side par positive hai magar broker swap usay nahi deta \u2014 humare account par net carry +0.00%/yr hai"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/05_carry_premium/carry/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "field": "carry",
+      "verdict": "positive_on_rate_differential_only"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "proposed",
+  "status_reason": "data ready for validation",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "proposed",
+      "reason": "data ready for validation",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "5039405b418d011d",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

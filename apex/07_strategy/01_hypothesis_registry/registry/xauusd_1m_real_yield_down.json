@@ -1,0 +1,60 @@
+{
+  "id": "xauusd_1m_real_yield_down",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "mechanism",
+  "mechanism": {
+    "key": "real_yield",
+    "rationale": "Real yield channel: US 10y real yield ooper jaye to zero-yield gold rakhne ka opportunity cost barhta hai, aur gold neeche aata hai. Theory: higher real yield \u2192 lower gold.",
+    "source": "06_forecasting/07_mechanism"
+  },
+  "claim": "US 10y real yield ka monthly rise gold ke agle mahine ke return ko neeche karta hai.",
+  "prediction": "When US 10y TIPS real yield (DFII10), monthly change in bp rises over the month, XAUUSD return over the next 21 trading bars is negative.",
+  "falsification": {
+    "condition": "24+ mahinon par real-yield change aur return ka correlation \u2265 +0.20 (theory ka ulta sign) ho.",
+    "status": "holds_in_capture"
+  },
+  "inputs": [
+    "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json"
+  ],
+  "data_required": [
+    {
+      "name": "channel_proxy:real_yield",
+      "available": true,
+      "detail": "US 10y TIPS real yield (DFII10), monthly change in bp"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "field": "channels.real_yield",
+      "evidence_level": "measured",
+      "falsification_status": "holds_in_capture"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "proposed",
+  "status_reason": "data ready for validation",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "proposed",
+      "reason": "data ready for validation",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "f668301dd78bc154",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

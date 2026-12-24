@@ -1,0 +1,60 @@
+{
+  "id": "eurusd_1m_cross_sectional_momentum_two_sided",
+  "version": 1,
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "two_sided",
+  "family": "cross_section",
+  "mechanism": {
+    "key": "cross_sectional_momentum",
+    "rationale": "Cross-sectional momentum: currencies with stronger recent relative strength outperform weaker ones over the next month (relative-strength / currency carry channels).",
+    "source": "06_forecasting/06_currency_strength"
+  },
+  "claim": "EURUSD: currencies with stronger recent relative strength outperform weaker currencies over the next 21 trading bars.",
+  "prediction": "A long-strong / short-weak currency basket earns positive net spread-adjusted return over the next horizon.",
+  "falsification": {
+    "condition": "Long-strong / short-weak basket net return <= 0 on walk-forward evaluation with >= 8 pairs.",
+    "status": "pending"
+  },
+  "inputs": [
+    "06_forecasting/06_currency_strength/strength/2026-12-20.json"
+  ],
+  "data_required": [
+    {
+      "name": "multi_pair_panel",
+      "available": false,
+      "detail": "1/45 pairs available"
+    }
+  ],
+  "data_ready": false,
+  "created_from": [
+    {
+      "record": "06_forecasting/06_currency_strength/strength/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "field": "coverage",
+      "pairs_available": 1,
+      "pairs_missing": 44
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "blocked",
+  "status_reason": "missing: multi_pair_panel",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "blocked",
+      "reason": "missing: multi_pair_panel",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "e496ce696d40341f",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

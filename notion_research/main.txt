@@ -1,0 +1,647 @@
+
+# Ham kya bana rahe hain?
+
+Hum ek <b>advanced, autonomous Forex Trading AI System</b> design aur develop karna chahte hain. Yeh system sirf candles dekh kar next candle ka andaza lagane wala bot nahi hoga. Iska maqsad Forex market ko multiple angles se samajhna, evidence ko evaluate karna, probabilistic scenarios banana, strategies research/test karna, portfolio aur risk manage karna, aur approved boundaries ke andar trading execute karna hoga.
+
+Yeh project research-first hai. Pehle market aur system ki requirements samjhenge, phir architecture design karenge, phir data/model/runtime select karenge, phir simulation, paper trading aur controlled live deployment ki taraf jayenge. Hum jaldi mein code likh kar baad mein sochne wala tareeqa nahi apnayenge.
+
+# Hum kya banana chahte hain?
+
+1. <b>Market-aware intelligence:</b> AI ko samajh ho ke currencies kyun move karti hain, kaun se participants trade karte hain, liquidity kahan hai aur market structure kaise kaam karta hai.
+2. <b>Multi-source understanding:</b> price data ke saath macroeconomics, central-bank policy, rates, forwards, options, funding, positioning, news, cross-asset aur execution data ka context.
+3. <b>Reasoned forecasts:</b> ek single price prediction ke bajaye multiple scenarios, probabilities, horizon, uncertainty, supporting/counter evidence aur invalidation conditions.
+4. <b>Strategy research:</b> economic mechanisms aur evidence se hypotheses banana, unhein test karna aur weak strategies reject karna.
+5. <b>Portfolio-level decisions:</b> individual pair ko akela nahi dekhna; currency exposures, correlations, factor risk, concentration aur capital constraints samajhna.
+6. <b>Realistic execution:</b> spread, slippage, commissions, swaps, market impact, latency, rejected orders aur broker constraints ko account karna.
+7. <b>Learning with control:</b> decisions aur outcomes se learn karna, magar live models ko bina validation/approval ke khud se mutate na karna.
+8. <b>Autonomous operation:</b> approved permissions ke andar observe, analyse, decide, execute, monitor aur recover karna.
+9. <b>Independent safety:</b> hard risk limits, permissions aur emergency stop strategy models se independent hon aur unhein override na kiya ja sake.
+10. <b>Auditable behaviour:</b> har decision ko baad mein reconstruct kar saken ke us waqt data kya tha, model version kya tha, uncertainty kya thi aur action kyun liya gaya.
+
+# Project ka central principle
+
+<b>AI ko trade karne ki permission uski prediction se automatically nahi milegi.</b> Forecast ek input hai. Trade tabhi possible hoga jab data quality, portfolio fit, risk limits, execution conditions, permissions aur governance checks pass hon. No-trade bhi ek valid aur important decision hoga.
+
+# Hamara research base
+
+Humne Forex market mechanics, currency valuation aur exchange-rate determination, aur interest-rate expectations/central-bank intelligence par initial research notes banaye hain. Iske baad 100 candidate capabilities ki broad inventory banayi gayi. Yeh inventory abhi final architecture nahi hai; ise verify, refine, deduplicate aur data-feasibility ke against test karna hoga.
+
+## Core research notes
+
+- <mention url="https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e">Forex Market Mechanics — Research Notes 01</mention>
+- <mention url="https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae">Currency Valuation & Exchange-Rate Determination — Research Notes 02</mention>
+- <mention url="https://app.notion.com/p/4212c4569eb5815abe02ea39f242bcd0">Interest-Rate Expectations & Central Bank Intelligence — Research Notes 03</mention>
+
+## 100 candidate capabilities ki expanded inventory
+
+- <mention url="https://app.notion.com/p/4212c4569eb581c48436f643cc3372db">Autonomous Forex AI — Expanded 100-Layer Research Inventory</mention>
+
+# 100 capabilities ke detailed notes
+
+Neeche 10 category documents hain. Har layer ka note Roman Urdu mein hai: uska kaam, inputs/outputs, doosri layers se connection, failure risks/controls aur performance measurement.
+
+1. <mention url="https://app.notion.com/p/4212c4569eb58117b7dcc96d351bbe3a">Autonomous Forex AI — 01 — Data, Sensing aur Evidence Integrity</mention>
+2. <mention url="https://app.notion.com/p/4212c4569eb581098784c82267d44cc6">Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour</mention>
+3. <mention url="https://app.notion.com/p/4212c4569eb5813b97add57e113024b9">Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics</mention>
+4. <mention url="https://app.notion.com/p/4212c4569eb58102b22ac75682c53eae">Autonomous Forex AI — 04 — Rates, Derivatives, Funding aur Cross-Asset Context</mention>
+5. <mention url="https://app.notion.com/p/4212c4569eb581cda273d9c72ffcf98b">Autonomous Forex AI — 05 — Positioning, Flows, Calendar aur Narrative</mention>
+6. <mention url="https://app.notion.com/p/4212c4569eb5817b9852fd35962b41d3">Autonomous Forex AI — 06 — Market State, Prediction aur Decision Intelligence</mention>
+7. <mention url="https://app.notion.com/p/4212c4569eb581a29581e86a1cff1ace">Autonomous Forex AI — 07 — Strategy Research aur Portfolio Construction</mention>
+8. <mention url="https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf">Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle</mention>
+9. <mention url="https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac">Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation</mention>
+10. <mention url="https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c">Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control</mention>
+
+# Har layer ke liye final specification mein kya define hoga?
+
+Har capability ke liye eventually yeh cheezein formalize hongi:
+
+- <b>Purpose:</b> layer kyun exist karti hai aur kis problem ko solve karti hai?
+- <b>Scope:</b> layer kya karegi aur kya nahi karegi?
+- <b>Inputs:</b> exact data, metadata, source, update frequency, timestamp aur quality requirements.
+- <b>Outputs:</b> machine-readable output schema, confidence, horizon, evidence, uncertainty aur error states.
+- <b>Connections:</b> upstream dependencies, downstream consumers aur event/data flow.
+- <b>Model/technology:</b> foundation model, domain model, statistical model, deterministic service, rules engine ya combination. Har layer ko LLM/agent banana zaroori nahi.
+- <b>Runtime:</b> batch, event-driven, streaming ya low-latency execution; compute aur latency requirements.
+- <b>Memory:</b> kya yaad rakhna hai, kitni der, kis format mein aur kis retrieval policy ke saath.
+- <b>Failure modes:</b> wrong data, missing data, model uncertainty, outage, stale state, API error aur adversarial/cyber risk.
+- <b>Safety boundary:</b> layer ke permissions aur prohibited actions.
+- <b>Evaluation:</b> metrics, baselines, test datasets, stress cases aur acceptance criteria.
+- <b>Versioning and ownership:</b> code/model/data versions, change approval aur audit trail.
+
+# Proposed end-to-end system flow
+
+1. <b>Observe:</b> data ingestion, validation, timestamp alignment, provenance aur event acquisition.
+2. <b>Understand:</b> market structure, macro, rates, derivatives, positioning, liquidity aur current regime ka assessment.
+3. <b>Reason:</b> mechanisms, competing explanations, scenarios, probabilities aur uncertainty.
+4. <b>Decide:</b> strategy eligibility, signal fusion, portfolio construction aur opportunity prioritisation.
+5. <b>Authorize:</b> independent risk checks, account constraints, permissions aur governance.
+6. <b>Execute:</b> order planning, routing, fills, costs aur lifecycle tracking.
+7. <b>Manage:</b> open positions, thesis invalidation, exposure and financing.
+8. <b>Learn:</b> attribution, memory, drift monitoring, research and controlled model updates.
+9. <b>Protect:</b> continuous monitoring, cybersecurity, kill switch, incident response and disaster recovery.
+
+Yeh logical flow hai. Actual implementation mein kuch services parallel chalengi aur kuch event-driven hongi. Final topology data latency aur reliability requirements dekh kar decide hogi.
+
+# Architecture ke non-negotiable principles
+
+- <b>Forex is fragmented:</b> kisi ek broker feed ko complete global FX market na samjha jaye.
+- <b>Relative analysis:</b> har currency pair mein dono currencies ke relative fundamentals, rates, flows aur risk dekhe jayen.
+- <b>Point-in-time correctness:</b> historical tests mein wohi information use ho jo us waqt available thi; future revisions ya look-ahead leakage allowed nahi.
+- <b>Evidence traceability:</b> important outputs source, timestamp aur transformation lineage ke saath hon.
+- <b>Probability, not certainty:</b> forecast distribution aur calibration ke saath aaye; model disagreement preserve ho.
+- <b>Costs matter:</b> backtest aur live evaluation mein all-in costs include hon.
+- <b>Abstention matters:</b> uncertain, illiquid ya broken-data conditions mein system trade na kar sake.
+- <b>No silent self-modification:</b> retraining/deployment versioned, tested, reviewed aur rollback-able ho.
+- <b>Independent control plane:</b> strategy agents risk limits, credentials ya kill switch ko change nahi kar sakte.
+- <b>Least privilege:</b> research, paper trading aur live trading ke permissions separate hon.
+
+# Hamein kya kya banana hoga?
+
+## 1. Market and domain knowledge base
+
+Forex mechanics, macroeconomics, central banks, rates, derivatives, market microstructure, execution, risk aur regulations ki sourced knowledge.
+
+## 2. Data infrastructure
+
+Licensed and reliable market/macro/news data, ingestion pipelines, validation, point-in-time storage, calendars, instrument master aur lineage.
+
+## 3. Model ecosystem
+
+Har layer ke task ke mutabiq model selection. Candidate architectures mein domain-specific language models, multimodal models, time-series foundation models, Transformers, state-space/Mamba-style models, mixture-of-experts aur specialized quantitative/statistical models evaluate honge. Model ka naam trend ki wajah se select nahi hoga; task performance, reliability, cost, latency, deployment control aur evidence ki bunyaad par hoga.
+
+## 4. Orchestration and runtime
+
+Models aur deterministic services ko coordinate karne wala runtime, event bus, workflow orchestration, tool permissions, retries, timeouts, state management aur observability. Agno ya doosre frameworks ko benchmark ke baad choose karenge, pehle se winner declare nahi karenge.
+
+## 5. Memory and knowledge infrastructure
+
+Structured databases, time-series storage, object storage, vector retrieval, knowledge graph, experiment registry, episodic decision memory aur immutable audit logs. Har memory type ka purpose aur retention policy alag hogi.
+
+## 6. Decision and portfolio engine
+
+Forecasts, scenario fusion, strategy selection, position sizing, currency exposure, portfolio optimization aur no-trade decisions.
+
+## 7. Execution and broker integration
+
+Broker API adapter, order state machine, reconciliation, order controls, transaction-cost measurement aur safe recovery.
+
+## 8. Risk and safety plane
+
+Hard limits, leverage/margin controls, max loss/exposure, order restrictions, kill switch, independent monitoring aur operator controls.
+
+## 9. Research and learning infrastructure
+
+Backtesting, historical replay, simulation, walk-forward validation, anti-overfitting, paper trading, attribution, drift detection aur controlled retraining.
+
+## 10. Security, governance and operations
+
+Secrets management, access control, audit, compliance review, incident response, backups, disaster recovery aur deployment approvals.
+
+# Development roadmap
+
+### Phase 0 — Research and requirements
+
+- Market mechanics aur economic drivers samajhna.
+- 100 candidate capabilities ko evidence se validate karna.
+- Duplicates, missing capabilities aur data availability identify karna.
+- Har layer ke input/output contracts aur dependency graph banana.
+
+### Phase 1 — System architecture
+
+- Layer taxonomy aur service boundaries finalize karna.
+- Model vs deterministic service decisions karna.
+- Data architecture, orchestration, memory, security aur deployment design karna.
+- Independent risk/control plane ka detailed design.
+
+### Phase 2 — Data foundation
+
+- Data vendors/broker sources evaluate karna.
+- Historical and live data pipelines banana.
+- Quality, point-in-time, lineage aur licensing checks implement karna.
+
+### Phase 3 — Intelligence components
+
+- Market state, macro, policy, rates, liquidity, positioning aur scenario components develop/test karna.
+- Probabilistic forecasts aur calibration establish karna.
+- Strategy library aur signal fusion build karna.
+
+### Phase 4 — Portfolio, risk and execution
+
+- Portfolio construction and exposure accounting.
+- Independent pre-trade risk checks.
+- Broker integration, order lifecycle and execution-cost analytics.
+
+### Phase 5 — Simulation and validation
+
+- Historical replay, walk-forward and stress testing.
+- Realistic costs, latency, spread and financing.
+- Independent model validation and anti-overfitting checks.
+
+### Phase 6 — Paper trading and controlled autonomy
+
+- Live data with simulated orders.
+- Operational monitoring, incident handling and kill-switch drills.
+- Autonomy permissions ko staged manner mein test karna.
+
+### Phase 7 — Limited live deployment, only if justified
+
+- Small, explicitly capped capital and strict limits.
+- Human oversight, continuous monitoring and rollback.
+- Scale sirf repeatable evidence aur operational reliability ke baad.
+
+# Abhi kya final nahi hua?
+
+- Final number of layers aur final layer boundaries.
+- Har layer ke exact data sources, licences aur costs.
+- Specific model/provider selection.
+- Agno ya alternative orchestration framework ka final choice.
+- Cloud/on-prem/hybrid deployment choice.
+- Broker, account type, jurisdiction aur regulatory requirements.
+- Live-trading autonomy level aur capital/risk limits.
+- Acceptance criteria aur minimum evidence thresholds.
+
+In decisions ko assumptions bana kar lock nahi karna. Research aur feasibility review ke baad approve karna hai.
+
+# Project ka success kis cheez se measure hoga?
+
+Sirf profit se nahi. System ko data integrity, forecast calibration, net-of-cost performance, drawdown, tail risk, execution quality, uptime, incident recovery, reproducibility, auditability aur policy compliance par bhi pass hona hoga. Profitability ka koi guarantee nahi; live capital se pehle evidence aur risk controls zaroori hain.
+
+# Current project status
+
+- [x] Forex market mechanics ka initial research note.
+- [x] Currency valuation aur exchange-rate determination ka initial research note.
+- [x] Interest-rate expectations aur central-bank intelligence ka initial research note.
+- [x] 100 candidate capabilities ki initial inventory.
+- [x] 10 categories mein 100 capabilities ke Roman Urdu detailed notes.
+- [ ] Har candidate layer ko deeper source verification aur feasibility se validate karna.
+- [ ] Missing layers aur duplicates ka next audit.
+- [ ] Final layer taxonomy aur dependency graph.
+- [ ] Formal input/output contracts.
+- [ ] Complete AI architecture decision record.
+
+# Working agreement
+
+Har research task mein:
+
+1. Pehle sawal aur scope clear karenge.
+2. Primary/institutional/academic sources ko priority denge.
+3. Facts, inference, hypotheses aur limitations alag rakhenge.
+4. Relevant notes Notion mein save karenge.
+5. Phir Roman Urdu mein simple explanation denge.
+6. Findings ko AI requirements aur architecture decisions se connect karenge.
+
+<b>Final vision:</b> ek aisa autonomous Forex intelligence and trading system jo market ko multiple dimensions se observe kare, evidence-based reasoning kare, apni uncertainty samjhe, strategies ko rigorously test kare, portfolio aur execution ko manage kare, experience se controlled learning kare, aur independent safety controls ke andar operate kare.
+
+<page url="https://app.notion.com/p/4212c4569eb581c48436f643cc3372db">
+Autonomous Forex AI — Expanded 100-Layer Research Inventory
+</page>
+
+<page url="https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae">
+Currency Valuation & Exchange-Rate Determination — Research Notes 02
+</page>
+
+<page url="https://app.notion.com/p/4222c4569eb5817c95f8d715aaacc7c2">
+Autonomous Forex AI — Short-Horizon Price Movement & $100 Account Reality
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5815abe02ea39f242bcd0">
+Interest-Rate Expectations & Central Bank Intelligence — Research Notes 03
+</page>
+
+<page url="https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e">
+Forex Market Mechanics — Research Notes 01
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58120a53ef3074439985f">
+Autonomous Forex AI — 00 — Data Acquisition & Connectivity Layer
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58117b7dcc96d351bbe3a">
+Autonomous Forex AI — 01 — Data, Sensing aur Evidence Integrity
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581098784c82267d44cc6">
+Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5813b97add57e113024b9">
+Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58102b22ac75682c53eae">
+Autonomous Forex AI — 04 — Rates, Derivatives, Funding aur Cross-Asset Context
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581cda273d9c72ffcf98b">
+Autonomous Forex AI — 05 — Positioning, Flows, Calendar aur Narrative
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5817b9852fd35962b41d3">
+Autonomous Forex AI — 06 — Market State, Prediction aur Decision Intelligence
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581a29581e86a1cff1ace">
+Autonomous Forex AI — 07 — Strategy Research aur Portfolio Construction
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf">
+Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac">
+Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c">
+Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control
+</page>
+
+<page url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">
+Autonomous Forex AI —11— Indicator & Market Feature Research
+</page>
+
+# Indicator & Market Feature Research
+
+Agex ke indicators/features ki dedicated research yahan rakhi gayi hai. Is mein pehle indicator ka concept aur use, phir master catalogue aur existing 10 layers ki indicator mapping hai.
+
+<mention url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">Autonomous Forex AI —11— Indicator & Market Feature Research</mention>
+
+# Indicator & Market Feature Research — Data/Feature Reference
+
+Yeh research existing 10 project layers ke liye market-feature data dictionary aur feature engineering reference hai. Isay ek extra trading layer nahi samajhna: yeh shared feature catalogue hai jo relevant data/features ko har layer tak pohanchane ka standard define karta hai.
+
+- <mention url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">Autonomous Forex AI —11— Indicator & Market Feature Research</mention>
+- <mention url="https://app.notion.com/p/4222c4569eb581f1a975f7e75d6f9ad5">Indicator & Market Feature Master Catalogue</mention>
+- 10 layer-specific feature mapping pages is research ke neeche maujood hain.
+
+<b>Important architecture distinction:</b> Raw data -> validated canonical data -> calculated market features -> layer-specific interpretation -> forecast/decision. Indicator/feature khud raw data source nahi hota; woh raw data se calculate hone wala measurement hota hai. Har feature ke saath formula/version, source, timestamp, timeframe, quality, availability, missingness aur licensing metadata store honi chahiye.
+
+<b>Paper/source review note:</b> Main research page mein selected references ke taur par Lo, Mamaysky & Wang (2000) technical analysis paper, FX order-flow/microstructure research, KAMA/Efficiency Ratio resources, CFTC COT documentation aur realized-volatility estimator literature cite kiye gaye hain. Kuch references generic landing pages ya literature-family mentions hain, full paper-level citations nahi. Is liye unhein individually verified evidence samajhne se pehle exact paper, methodology, sample, horizon aur findings verify karna baqi hai.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🤖"},"full_width":false,"small_text":false,"verification":{"state":"unverified"},"page_last_edited_at":"2026-12-11T08:33:01.358Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — Main Project Blueprint & Layer Index","url":"https://app.notion.com/p/4212c4569eb581aea134c5d90d9650e5?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb581aea134c5d90d9650e5 as of 2026-12-11T08:33:01.358Z:
+<page url="https://app.notion.com/p/4212c4569eb581aea134c5d90d9650e5" icon="🤖">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — Main Project Blueprint & Layer Index"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🤖"}</iconMetadata>
+<content>
+# Ham kya bana rahe hain?
+
+Hum ek <b>advanced, autonomous Forex Trading AI System</b> design aur develop karna chahte hain. Yeh system sirf candles dekh kar next candle ka andaza lagane wala bot nahi hoga. Iska maqsad Forex market ko multiple angles se samajhna, evidence ko evaluate karna, probabilistic scenarios banana, strategies research/test karna, portfolio aur risk manage karna, aur approved boundaries ke andar trading execute karna hoga.
+
+Yeh project research-first hai. Pehle market aur system ki requirements samjhenge, phir architecture design karenge, phir data/model/runtime select karenge, phir simulation, paper trading aur controlled live deployment ki taraf jayenge. Hum jaldi mein code likh kar baad mein sochne wala tareeqa nahi apnayenge.
+
+# Hum kya banana chahte hain?
+
+1. <b>Market-aware intelligence:</b> AI ko samajh ho ke currencies kyun move karti hain, kaun se participants trade karte hain, liquidity kahan hai aur market structure kaise kaam karta hai.
+2. <b>Multi-source understanding:</b> price data ke saath macroeconomics, central-bank policy, rates, forwards, options, funding, positioning, news, cross-asset aur execution data ka context.
+3. <b>Reasoned forecasts:</b> ek single price prediction ke bajaye multiple scenarios, probabilities, horizon, uncertainty, supporting/counter evidence aur invalidation conditions.
+4. <b>Strategy research:</b> economic mechanisms aur evidence se hypotheses banana, unhein test karna aur weak strategies reject karna.
+5. <b>Portfolio-level decisions:</b> individual pair ko akela nahi dekhna; currency exposures, correlations, factor risk, concentration aur capital constraints samajhna.
+6. <b>Realistic execution:</b> spread, slippage, commissions, swaps, market impact, latency, rejected orders aur broker constraints ko account karna.
+7. <b>Learning with control:</b> decisions aur outcomes se learn karna, magar live models ko bina validation/approval ke khud se mutate na karna.
+8. <b>Autonomous operation:</b> approved permissions ke andar observe, analyse, decide, execute, monitor aur recover karna.
+9. <b>Independent safety:</b> hard risk limits, permissions aur emergency stop strategy models se independent hon aur unhein override na kiya ja sake.
+10. <b>Auditable behaviour:</b> har decision ko baad mein reconstruct kar saken ke us waqt data kya tha, model version kya tha, uncertainty kya thi aur action kyun liya gaya.
+
+# Project ka central principle
+
+<b>AI ko trade karne ki permission uski prediction se automatically nahi milegi.</b> Forecast ek input hai. Trade tabhi possible hoga jab data quality, portfolio fit, risk limits, execution conditions, permissions aur governance checks pass hon. No-trade bhi ek valid aur important decision hoga.
+
+# Hamara research base
+
+Humne Forex market mechanics, currency valuation aur exchange-rate determination, aur interest-rate expectations/central-bank intelligence par initial research notes banaye hain. Iske baad 100 candidate capabilities ki broad inventory banayi gayi. Yeh inventory abhi final architecture nahi hai; ise verify, refine, deduplicate aur data-feasibility ke against test karna hoga.
+
+## Core research notes
+
+- <mention url="https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e">Forex Market Mechanics — Research Notes 01</mention>
+- <mention url="https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae">Currency Valuation & Exchange-Rate Determination — Research Notes 02</mention>
+- <mention url="https://app.notion.com/p/4212c4569eb5815abe02ea39f242bcd0">Interest-Rate Expectations & Central Bank Intelligence — Research Notes 03</mention>
+
+## 100 candidate capabilities ki expanded inventory
+
+- <mention url="https://app.notion.com/p/4212c4569eb581c48436f643cc3372db">Autonomous Forex AI — Expanded 100-Layer Research Inventory</mention>
+
+# 100 capabilities ke detailed notes
+
+Neeche 10 category documents hain. Har layer ka note Roman Urdu mein hai: uska kaam, inputs/outputs, doosri layers se connection, failure risks/controls aur performance measurement.
+
+1. <mention url="https://app.notion.com/p/4212c4569eb58117b7dcc96d351bbe3a">Autonomous Forex AI — 01 — Data, Sensing aur Evidence Integrity</mention>
+2. <mention url="https://app.notion.com/p/4212c4569eb581098784c82267d44cc6">Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour</mention>
+3. <mention url="https://app.notion.com/p/4212c4569eb5813b97add57e113024b9">Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics</mention>
+4. <mention url="https://app.notion.com/p/4212c4569eb58102b22ac75682c53eae">Autonomous Forex AI — 04 — Rates, Derivatives, Funding aur Cross-Asset Context</mention>
+5. <mention url="https://app.notion.com/p/4212c4569eb581cda273d9c72ffcf98b">Autonomous Forex AI — 05 — Positioning, Flows, Calendar aur Narrative</mention>
+6. <mention url="https://app.notion.com/p/4212c4569eb5817b9852fd35962b41d3">Autonomous Forex AI — 06 — Market State, Prediction aur Decision Intelligence</mention>
+7. <mention url="https://app.notion.com/p/4212c4569eb581a29581e86a1cff1ace">Autonomous Forex AI — 07 — Strategy Research aur Portfolio Construction</mention>
+8. <mention url="https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf">Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle</mention>
+9. <mention url="https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac">Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation</mention>
+10. <mention url="https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c">Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control</mention>
+
+# Har layer ke liye final specification mein kya define hoga?
+
+Har capability ke liye eventually yeh cheezein formalize hongi:
+
+- <b>Purpose:</b> layer kyun exist karti hai aur kis problem ko solve karti hai?
+- <b>Scope:</b> layer kya karegi aur kya nahi karegi?
+- <b>Inputs:</b> exact data, metadata, source, update frequency, timestamp aur quality requirements.
+- <b>Outputs:</b> machine-readable output schema, confidence, horizon, evidence, uncertainty aur error states.
+- <b>Connections:</b> upstream dependencies, downstream consumers aur event/data flow.
+- <b>Model/technology:</b> foundation model, domain model, statistical model, deterministic service, rules engine ya combination. Har layer ko LLM/agent banana zaroori nahi.
+- <b>Runtime:</b> batch, event-driven, streaming ya low-latency execution; compute aur latency requirements.
+- <b>Memory:</b> kya yaad rakhna hai, kitni der, kis format mein aur kis retrieval policy ke saath.
+- <b>Failure modes:</b> wrong data, missing data, model uncertainty, outage, stale state, API error aur adversarial/cyber risk.
+- <b>Safety boundary:</b> layer ke permissions aur prohibited actions.
+- <b>Evaluation:</b> metrics, baselines, test datasets, stress cases aur acceptance criteria.
+- <b>Versioning and ownership:</b> code/model/data versions, change approval aur audit trail.
+
+# Proposed end-to-end system flow
+
+1. <b>Observe:</b> data ingestion, validation, timestamp alignment, provenance aur event acquisition.
+2. <b>Understand:</b> market structure, macro, rates, derivatives, positioning, liquidity aur current regime ka assessment.
+3. <b>Reason:</b> mechanisms, competing explanations, scenarios, probabilities aur uncertainty.
+4. <b>Decide:</b> strategy eligibility, signal fusion, portfolio construction aur opportunity prioritisation.
+5. <b>Authorize:</b> independent risk checks, account constraints, permissions aur governance.
+6. <b>Execute:</b> order planning, routing, fills, costs aur lifecycle tracking.
+7. <b>Manage:</b> open positions, thesis invalidation, exposure and financing.
+8. <b>Learn:</b> attribution, memory, drift monitoring, research and controlled model updates.
+9. <b>Protect:</b> continuous monitoring, cybersecurity, kill switch, incident response and disaster recovery.
+
+Yeh logical flow hai. Actual implementation mein kuch services parallel chalengi aur kuch event-driven hongi. Final topology data latency aur reliability requirements dekh kar decide hogi.
+
+# Architecture ke non-negotiable principles
+
+- <b>Forex is fragmented:</b> kisi ek broker feed ko complete global FX market na samjha jaye.
+- <b>Relative analysis:</b> har currency pair mein dono currencies ke relative fundamentals, rates, flows aur risk dekhe jayen.
+- <b>Point-in-time correctness:</b> historical tests mein wohi information use ho jo us waqt available thi; future revisions ya look-ahead leakage allowed nahi.
+- <b>Evidence traceability:</b> important outputs source, timestamp aur transformation lineage ke saath hon.
+- <b>Probability, not certainty:</b> forecast distribution aur calibration ke saath aaye; model disagreement preserve ho.
+- <b>Costs matter:</b> backtest aur live evaluation mein all-in costs include hon.
+- <b>Abstention matters:</b> uncertain, illiquid ya broken-data conditions mein system trade na kar sake.
+- <b>No silent self-modification:</b> retraining/deployment versioned, tested, reviewed aur rollback-able ho.
+- <b>Independent control plane:</b> strategy agents risk limits, credentials ya kill switch ko change nahi kar sakte.
+- <b>Least privilege:</b> research, paper trading aur live trading ke permissions separate hon.
+
+# Hamein kya kya banana hoga?
+
+## 1. Market and domain knowledge base
+
+Forex mechanics, macroeconomics, central banks, rates, derivatives, market microstructure, execution, risk aur regulations ki sourced knowledge.
+
+## 2. Data infrastructure
+
+Licensed and reliable market/macro/news data, ingestion pipelines, validation, point-in-time storage, calendars, instrument master aur lineage.
+
+## 3. Model ecosystem
+
+Har layer ke task ke mutabiq model selection. Candidate architectures mein domain-specific language models, multimodal models, time-series foundation models, Transformers, state-space/Mamba-style models, mixture-of-experts aur specialized quantitative/statistical models evaluate honge. Model ka naam trend ki wajah se select nahi hoga; task performance, reliability, cost, latency, deployment control aur evidence ki bunyaad par hoga.
+
+## 4. Orchestration and runtime
+
+Models aur deterministic services ko coordinate karne wala runtime, event bus, workflow orchestration, tool permissions, retries, timeouts, state management aur observability. Agno ya doosre frameworks ko benchmark ke baad choose karenge, pehle se winner declare nahi karenge.
+
+## 5. Memory and knowledge infrastructure
+
+Structured databases, time-series storage, object storage, vector retrieval, knowledge graph, experiment registry, episodic decision memory aur immutable audit logs. Har memory type ka purpose aur retention policy alag hogi.
+
+## 6. Decision and portfolio engine
+
+Forecasts, scenario fusion, strategy selection, position sizing, currency exposure, portfolio optimization aur no-trade decisions.
+
+## 7. Execution and broker integration
+
+Broker API adapter, order state machine, reconciliation, order controls, transaction-cost measurement aur safe recovery.
+
+## 8. Risk and safety plane
+
+Hard limits, leverage/margin controls, max loss/exposure, order restrictions, kill switch, independent monitoring aur operator controls.
+
+## 9. Research and learning infrastructure
+
+Backtesting, historical replay, simulation, walk-forward validation, anti-overfitting, paper trading, attribution, drift detection aur controlled retraining.
+
+## 10. Security, governance and operations
+
+Secrets management, access control, audit, compliance review, incident response, backups, disaster recovery aur deployment approvals.
+
+# Development roadmap
+
+### Phase 0 — Research and requirements
+
+- Market mechanics aur economic drivers samajhna.
+- 100 candidate capabilities ko evidence se validate karna.
+- Duplicates, missing capabilities aur data availability identify karna.
+- Har layer ke input/output contracts aur dependency graph banana.
+
+### Phase 1 — System architecture
+
+- Layer taxonomy aur service boundaries finalize karna.
+- Model vs deterministic service decisions karna.
+- Data architecture, orchestration, memory, security aur deployment design karna.
+- Independent risk/control plane ka detailed design.
+
+### Phase 2 — Data foundation
+
+- Data vendors/broker sources evaluate karna.
+- Historical and live data pipelines banana.
+- Quality, point-in-time, lineage aur licensing checks implement karna.
+
+### Phase 3 — Intelligence components
+
+- Market state, macro, policy, rates, liquidity, positioning aur scenario components develop/test karna.
+- Probabilistic forecasts aur calibration establish karna.
+- Strategy library aur signal fusion build karna.
+
+### Phase 4 — Portfolio, risk and execution
+
+- Portfolio construction and exposure accounting.
+- Independent pre-trade risk checks.
+- Broker integration, order lifecycle and execution-cost analytics.
+
+### Phase 5 — Simulation and validation
+
+- Historical replay, walk-forward and stress testing.
+- Realistic costs, latency, spread and financing.
+- Independent model validation and anti-overfitting checks.
+
+### Phase 6 — Paper trading and controlled autonomy
+
+- Live data with simulated orders.
+- Operational monitoring, incident handling and kill-switch drills.
+- Autonomy permissions ko staged manner mein test karna.
+
+### Phase 7 — Limited live deployment, only if justified
+
+- Small, explicitly capped capital and strict limits.
+- Human oversight, continuous monitoring and rollback.
+- Scale sirf repeatable evidence aur operational reliability ke baad.
+
+# Abhi kya final nahi hua?
+
+- Final number of layers aur final layer boundaries.
+- Har layer ke exact data sources, licences aur costs.
+- Specific model/provider selection.
+- Agno ya alternative orchestration framework ka final choice.
+- Cloud/on-prem/hybrid deployment choice.
+- Broker, account type, jurisdiction aur regulatory requirements.
+- Live-trading autonomy level aur capital/risk limits.
+- Acceptance criteria aur minimum evidence thresholds.
+
+In decisions ko assumptions bana kar lock nahi karna. Research aur feasibility review ke baad approve karna hai.
+
+# Project ka success kis cheez se measure hoga?
+
+Sirf profit se nahi. System ko data integrity, forecast calibration, net-of-cost performance, drawdown, tail risk, execution quality, uptime, incident recovery, reproducibility, auditability aur policy compliance par bhi pass hona hoga. Profitability ka koi guarantee nahi; live capital se pehle evidence aur risk controls zaroori hain.
+
+# Current project status
+
+- [x] Forex market mechanics ka initial research note.
+- [x] Currency valuation aur exchange-rate determination ka initial research note.
+- [x] Interest-rate expectations aur central-bank intelligence ka initial research note.
+- [x] 100 candidate capabilities ki initial inventory.
+- [x] 10 categories mein 100 capabilities ke Roman Urdu detailed notes.
+- [ ] Har candidate layer ko deeper source verification aur feasibility se validate karna.
+- [ ] Missing layers aur duplicates ka next audit.
+- [ ] Final layer taxonomy aur dependency graph.
+- [ ] Formal input/output contracts.
+- [ ] Complete AI architecture decision record.
+
+# Working agreement
+
+Har research task mein:
+
+1. Pehle sawal aur scope clear karenge.
+2. Primary/institutional/academic sources ko priority denge.
+3. Facts, inference, hypotheses aur limitations alag rakhenge.
+4. Relevant notes Notion mein save karenge.
+5. Phir Roman Urdu mein simple explanation denge.
+6. Findings ko AI requirements aur architecture decisions se connect karenge.
+
+<b>Final vision:</b> ek aisa autonomous Forex intelligence and trading system jo market ko multiple dimensions se observe kare, evidence-based reasoning kare, apni uncertainty samjhe, strategies ko rigorously test kare, portfolio aur execution ko manage kare, experience se controlled learning kare, aur independent safety controls ke andar operate kare.
+
+<page url="https://app.notion.com/p/4212c4569eb581c48436f643cc3372db">
+Autonomous Forex AI — Expanded 100-Layer Research Inventory
+</page>
+
+<page url="https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae">
+Currency Valuation & Exchange-Rate Determination — Research Notes 02
+</page>
+
+<page url="https://app.notion.com/p/4222c4569eb5817c95f8d715aaacc7c2">
+Autonomous Forex AI — Short-Horizon Price Movement & $100 Account Reality
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5815abe02ea39f242bcd0">
+Interest-Rate Expectations & Central Bank Intelligence — Research Notes 03
+</page>
+
+<page url="https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e">
+Forex Market Mechanics — Research Notes 01
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58120a53ef3074439985f">
+Autonomous Forex AI — 00 — Data Acquisition & Connectivity Layer
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58117b7dcc96d351bbe3a">
+Autonomous Forex AI — 01 — Data, Sensing aur Evidence Integrity
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581098784c82267d44cc6">
+Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5813b97add57e113024b9">
+Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58102b22ac75682c53eae">
+Autonomous Forex AI — 04 — Rates, Derivatives, Funding aur Cross-Asset Context
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581cda273d9c72ffcf98b">
+Autonomous Forex AI — 05 — Positioning, Flows, Calendar aur Narrative
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5817b9852fd35962b41d3">
+Autonomous Forex AI — 06 — Market State, Prediction aur Decision Intelligence
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb581a29581e86a1cff1ace">
+Autonomous Forex AI — 07 — Strategy Research aur Portfolio Construction
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf">
+Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac">
+Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation
+</page>
+
+<page url="https://app.notion.com/p/4212c4569eb5818f8301cdf56085ba3c">
+Autonomous Forex AI — 10 — Reliability, Security, Governance aur Autonomous Control
+</page>
+
+<page url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">
+Autonomous Forex AI —11— Indicator & Market Feature Research
+</page>
+
+# Indicator & Market Feature Research
+
+Agex ke indicators/features ki dedicated research yahan rakhi gayi hai. Is mein pehle indicator ka concept aur use, phir master catalogue aur existing 10 layers ki indicator mapping hai.
+
+<mention url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">Autonomous Forex AI —11— Indicator & Market Feature Research</mention>
+
+# Indicator & Market Feature Research — Data/Feature Reference
+
+Yeh research existing 10 project layers ke liye market-feature data dictionary aur feature engineering reference hai. Isay ek extra trading layer nahi samajhna: yeh shared feature catalogue hai jo relevant data/features ko har layer tak pohanchane ka standard define karta hai.
+
+- <mention url="https://app.notion.com/p/4222c4569eb58191b5eedce72d7a1bc3">Autonomous Forex AI —11— Indicator & Market Feature Research</mention>
+- <mention url="https://app.notion.com/p/4222c4569eb581f1a975f7e75d6f9ad5">Indicator & Market Feature Master Catalogue</mention>
+- 10 layer-specific feature mapping pages is research ke neeche maujood hain.
+
+<b>Important architecture distinction:</b> Raw data -> validated canonical data -> calculated market features -> layer-specific interpretation -> forecast/decision. Indicator/feature khud raw data source nahi hota; woh raw data se calculate hone wala measurement hota hai. Har feature ke saath formula/version, source, timestamp, timeframe, quality, availability, missingness aur licensing metadata store honi chahiye.
+
+<b>Paper/source review note:</b> Main research page mein selected references ke taur par Lo, Mamaysky & Wang (2000) technical analysis paper, FX order-flow/microstructure research, KAMA/Efficiency Ratio resources, CFTC COT documentation aur realized-volatility estimator literature cite kiye gaye hain. Kuch references generic landing pages ya literature-family mentions hain, full paper-level citations nahi. Is liye unhein individually verified evidence samajhne se pehle exact paper, methodology, sample, horizon aur findings verify karna baqi hai.

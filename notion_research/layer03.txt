@@ -1,0 +1,269 @@
+
+# Maqsad aur scope
+
+Yeh group currencies ki economic foundations aur policy transmission samajhta hai. Ek currency ka outlook hamesha doosri currency ke muqable mein dekha jayega.
+
+# Is group ki layers
+
+## 1. Macroeconomic State Intelligence
+
+<b>Is layer ka kaam:</b> Inflation, growth, employment, productivity, trade aur fiscal indicators se economy ki current condition estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: official releases, vintages, consensus, surveys and revisions. Outputs: country-level macro state with confidence and timestamp.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Surprise, Valuation, Relative Currency aur Scenario layers ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: revised data ko real-time data samajhna ya one-indicator conclusion. Control: point-in-time vintages, multi-indicator assessment.
+
+<b>Performance kaise naapenge:</b> Measure: state classification quality and forecast calibration.
+
+## 2. Central-Bank Reaction-Function Intelligence
+
+<b>Is layer ka kaam:</b> Central bank apne mandate aur economic conditions ke mutabiq policy kaise adjust karta hai, is pattern ko model karna.
+
+<b>Inputs aur outputs:</b> Inputs: mandates, policy decisions, inflation/employment data, speeches, minutes and historical decisions. Outputs: conditional policy-response estimate.
+
+<b>Doosri layers se connection:</b> Connection: Policy Expectations, Communication, Macro Surprise aur Rates layers ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: Taylor rule ko exact central-bank formula samajhna. Control: multiple models, uncertainty and institution-specific context.
+
+<b>Performance kaise naapenge:</b> Measure: policy-path forecast error and scenario calibration.
+
+## 3. Policy-Path Expectations Intelligence
+
+<b>Is layer ka kaam:</b> OIS, futures, surveys aur yields se future policy rates ke market-implied expectations track karna.
+
+<b>Inputs aur outputs:</b> Inputs: OIS curves, rate futures, surveys, government yields and instrument metadata. Outputs: expected path, repricing and measure-specific uncertainty.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Yield Curve, Macro Surprise aur Currency Relative-Rate analysis.
+
+<b>Failure risks aur controls:</b> Failure: market pricing ko pure unbiased forecast samajhna. Control: risk premium, liquidity and contract effects annotate karna.
+
+<b>Performance kaise naapenge:</b> Measure: expectation-change tracking and realized-path comparison.
+
+## 4. Macro Surprise Intelligence
+
+<b>Is layer ka kaam:</b> Actual economic release ko us waqt ke consensus aur prior/revised values ke muqable mein evaluate karna.
+
+<b>Inputs aur outputs:</b> Inputs: point-in-time consensus, actual release, prior value, revision, release timestamp. Outputs: surprise vector and likely policy relevance.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, Policy Path, News Narrative aur Scenario Generator ko input deta hai.
+
+<b>Failure risks aur controls:</b> Failure: positive surprise ko hamesha currency-positive samajhna. Control: surprise composition, policy context and priced-in expectations.
+
+<b>Performance kaise naapenge:</b> Measure: surprise data accuracy and conditional response calibration.
+
+## 5. Central-Bank Communication Intelligence
+
+<b>Is layer ka kaam:</b> Statements, minutes, speeches, press conferences, votes aur forecasts mein policy stance aur changes analyse karna.
+
+<b>Inputs aur outputs:</b> Inputs: official documents, transcripts, previous versions and speaker metadata. Outputs: structured policy themes, textual changes and confidence.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Information-Shock, Policy Expectations aur News Narrative layers.
+
+<b>Failure risks aur controls:</b> Failure: wording change ko context ke baghair hawkish/dovish label karna. Control: full-context comparison and source citations.
+
+<b>Performance kaise naapenge:</b> Measure: analyst agreement, policy-path relevance and false signal rate.
+
+## 6. Monetary-Policy versus Information-Shock Intelligence
+
+<b>Is layer ka kaam:</b> Yeh distinguish karna ke central bank ka action policy tightening hai ya economy ke baare mein nayi information reveal kar raha hai.
+
+<b>Inputs aur outputs:</b> Inputs: policy surprise, yields, equities, FX, forecast revisions and communication. Outputs: competing shock explanations with probabilities.
+
+<b>Doosri layers se connection:</b> Connection: Communication, Cross-Asset, Scenario and Signal Fusion layers.
+
+<b>Failure risks aur controls:</b> Failure: ek market reaction se shock type confidently infer karna. Control: multi-asset evidence and uncertainty.
+
+<b>Performance kaise naapenge:</b> Measure: event classification calibration.
+
+## 7. Fiscal and Sovereign-Risk Intelligence
+
+<b>Is layer ka kaam:</b> Government debt, deficits, issuance, fiscal credibility, political constraints aur sovereign stress ka currency par possible effect assess karna.
+
+<b>Inputs aur outputs:</b> Inputs: fiscal releases, debt maturity, auctions, ratings, policy documents and spreads. Outputs: sovereign-risk profile and scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, External Vulnerability, Safe Haven aur Valuation layers.
+
+<b>Failure risks aur controls:</b> Failure: headline debt ratio se direct currency forecast. Control: sustainability, currency denomination, growth and institutional context.
+
+<b>Performance kaise naapenge:</b> Measure: risk-state calibration and scenario usefulness.
+
+## 8. Balance-of-Payments and External-Vulnerability Intelligence
+
+<b>Is layer ka kaam:</b> Current account, capital/financial flows, reserves, external debt aur financing needs ko analyse karna.
+
+<b>Inputs aur outputs:</b> Inputs: official balance-of-payments, reserves, external debt and flow data. Outputs: external funding profile and vulnerability scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Valuation, Sovereign Risk, Capital Flow and Currency Strength layers.
+
+<b>Failure risks aur controls:</b> Failure: current-account surplus ko automatic appreciation signal samajhna. Control: financing composition and capital-flow context.
+
+<b>Performance kaise naapenge:</b> Measure: vulnerability assessment stability.
+
+## 9. Trade, Commodity and Terms-of-Trade Intelligence
+
+<b>Is layer ka kaam:</b> Commodity/export/import dependence aur terms-of-trade shocks ka currency-specific impact model karna.
+
+<b>Inputs aur outputs:</b> Inputs: commodity prices, trade weights, export/import data, futures curves and global demand. Outputs: country exposure and conditional shock scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, Cross-Asset, External Balance and Currency Strength layers.
+
+<b>Failure risks aur controls:</b> Failure: commodity-price correlation ko universal relationship samajhna. Control: country-specific exposure and regime analysis.
+
+<b>Performance kaise naapenge:</b> Measure: exposure estimate accuracy and out-of-sample response.
+
+## 10. Long-Run Valuation Intelligence
+
+<b>Is layer ka kaam:</b> PPP, real effective exchange rates, productivity aur model-based valuation ranges se long-run currency valuation estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: price levels, trade weights, productivity, rates, macro fundamentals. Outputs: valuation range, uncertainty and horizon.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, External Balance, Carry/Value Factor aur Scenario layers.
+
+<b>Failure risks aur controls:</b> Failure: valuation gap ko short-term entry signal banana. Control: horizon separation and valuation uncertainty.
+
+<b>Performance kaise naapenge:</b> Measure: long-horizon explanatory and predictive performance.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🌍"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-23T13:39:38.149Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics","url":"https://app.notion.com/p/4212c4569eb5813b97add57e113024b9?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb5813b97add57e113024b9 as of 2026-11-23T13:39:38.177Z:
+<page url="https://app.notion.com/p/4212c4569eb5813b97add57e113024b9" icon="🌍">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 03 — Macro, Policy aur Fundamental Economics"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🌍"}</iconMetadata>
+<content>
+# Maqsad aur scope
+
+Yeh group currencies ki economic foundations aur policy transmission samajhta hai. Ek currency ka outlook hamesha doosri currency ke muqable mein dekha jayega.
+
+# Is group ki layers
+
+## 1. Macroeconomic State Intelligence
+
+<b>Is layer ka kaam:</b> Inflation, growth, employment, productivity, trade aur fiscal indicators se economy ki current condition estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: official releases, vintages, consensus, surveys and revisions. Outputs: country-level macro state with confidence and timestamp.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Surprise, Valuation, Relative Currency aur Scenario layers ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: revised data ko real-time data samajhna ya one-indicator conclusion. Control: point-in-time vintages, multi-indicator assessment.
+
+<b>Performance kaise naapenge:</b> Measure: state classification quality and forecast calibration.
+
+## 2. Central-Bank Reaction-Function Intelligence
+
+<b>Is layer ka kaam:</b> Central bank apne mandate aur economic conditions ke mutabiq policy kaise adjust karta hai, is pattern ko model karna.
+
+<b>Inputs aur outputs:</b> Inputs: mandates, policy decisions, inflation/employment data, speeches, minutes and historical decisions. Outputs: conditional policy-response estimate.
+
+<b>Doosri layers se connection:</b> Connection: Policy Expectations, Communication, Macro Surprise aur Rates layers ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: Taylor rule ko exact central-bank formula samajhna. Control: multiple models, uncertainty and institution-specific context.
+
+<b>Performance kaise naapenge:</b> Measure: policy-path forecast error and scenario calibration.
+
+## 3. Policy-Path Expectations Intelligence
+
+<b>Is layer ka kaam:</b> OIS, futures, surveys aur yields se future policy rates ke market-implied expectations track karna.
+
+<b>Inputs aur outputs:</b> Inputs: OIS curves, rate futures, surveys, government yields and instrument metadata. Outputs: expected path, repricing and measure-specific uncertainty.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Yield Curve, Macro Surprise aur Currency Relative-Rate analysis.
+
+<b>Failure risks aur controls:</b> Failure: market pricing ko pure unbiased forecast samajhna. Control: risk premium, liquidity and contract effects annotate karna.
+
+<b>Performance kaise naapenge:</b> Measure: expectation-change tracking and realized-path comparison.
+
+## 4. Macro Surprise Intelligence
+
+<b>Is layer ka kaam:</b> Actual economic release ko us waqt ke consensus aur prior/revised values ke muqable mein evaluate karna.
+
+<b>Inputs aur outputs:</b> Inputs: point-in-time consensus, actual release, prior value, revision, release timestamp. Outputs: surprise vector and likely policy relevance.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, Policy Path, News Narrative aur Scenario Generator ko input deta hai.
+
+<b>Failure risks aur controls:</b> Failure: positive surprise ko hamesha currency-positive samajhna. Control: surprise composition, policy context and priced-in expectations.
+
+<b>Performance kaise naapenge:</b> Measure: surprise data accuracy and conditional response calibration.
+
+## 5. Central-Bank Communication Intelligence
+
+<b>Is layer ka kaam:</b> Statements, minutes, speeches, press conferences, votes aur forecasts mein policy stance aur changes analyse karna.
+
+<b>Inputs aur outputs:</b> Inputs: official documents, transcripts, previous versions and speaker metadata. Outputs: structured policy themes, textual changes and confidence.
+
+<b>Doosri layers se connection:</b> Connection: Reaction Function, Information-Shock, Policy Expectations aur News Narrative layers.
+
+<b>Failure risks aur controls:</b> Failure: wording change ko context ke baghair hawkish/dovish label karna. Control: full-context comparison and source citations.
+
+<b>Performance kaise naapenge:</b> Measure: analyst agreement, policy-path relevance and false signal rate.
+
+## 6. Monetary-Policy versus Information-Shock Intelligence
+
+<b>Is layer ka kaam:</b> Yeh distinguish karna ke central bank ka action policy tightening hai ya economy ke baare mein nayi information reveal kar raha hai.
+
+<b>Inputs aur outputs:</b> Inputs: policy surprise, yields, equities, FX, forecast revisions and communication. Outputs: competing shock explanations with probabilities.
+
+<b>Doosri layers se connection:</b> Connection: Communication, Cross-Asset, Scenario and Signal Fusion layers.
+
+<b>Failure risks aur controls:</b> Failure: ek market reaction se shock type confidently infer karna. Control: multi-asset evidence and uncertainty.
+
+<b>Performance kaise naapenge:</b> Measure: event classification calibration.
+
+## 7. Fiscal and Sovereign-Risk Intelligence
+
+<b>Is layer ka kaam:</b> Government debt, deficits, issuance, fiscal credibility, political constraints aur sovereign stress ka currency par possible effect assess karna.
+
+<b>Inputs aur outputs:</b> Inputs: fiscal releases, debt maturity, auctions, ratings, policy documents and spreads. Outputs: sovereign-risk profile and scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, External Vulnerability, Safe Haven aur Valuation layers.
+
+<b>Failure risks aur controls:</b> Failure: headline debt ratio se direct currency forecast. Control: sustainability, currency denomination, growth and institutional context.
+
+<b>Performance kaise naapenge:</b> Measure: risk-state calibration and scenario usefulness.
+
+## 8. Balance-of-Payments and External-Vulnerability Intelligence
+
+<b>Is layer ka kaam:</b> Current account, capital/financial flows, reserves, external debt aur financing needs ko analyse karna.
+
+<b>Inputs aur outputs:</b> Inputs: official balance-of-payments, reserves, external debt and flow data. Outputs: external funding profile and vulnerability scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Valuation, Sovereign Risk, Capital Flow and Currency Strength layers.
+
+<b>Failure risks aur controls:</b> Failure: current-account surplus ko automatic appreciation signal samajhna. Control: financing composition and capital-flow context.
+
+<b>Performance kaise naapenge:</b> Measure: vulnerability assessment stability.
+
+## 9. Trade, Commodity and Terms-of-Trade Intelligence
+
+<b>Is layer ka kaam:</b> Commodity/export/import dependence aur terms-of-trade shocks ka currency-specific impact model karna.
+
+<b>Inputs aur outputs:</b> Inputs: commodity prices, trade weights, export/import data, futures curves and global demand. Outputs: country exposure and conditional shock scenarios.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, Cross-Asset, External Balance and Currency Strength layers.
+
+<b>Failure risks aur controls:</b> Failure: commodity-price correlation ko universal relationship samajhna. Control: country-specific exposure and regime analysis.
+
+<b>Performance kaise naapenge:</b> Measure: exposure estimate accuracy and out-of-sample response.
+
+## 10. Long-Run Valuation Intelligence
+
+<b>Is layer ka kaam:</b> PPP, real effective exchange rates, productivity aur model-based valuation ranges se long-run currency valuation estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: price levels, trade weights, productivity, rates, macro fundamentals. Outputs: valuation range, uncertainty and horizon.
+
+<b>Doosri layers se connection:</b> Connection: Macro State, External Balance, Carry/Value Factor aur Scenario layers.
+
+<b>Failure risks aur controls:</b> Failure: valuation gap ko short-term entry signal banana. Control: horizon separation and valuation uncertainty.
+
+<b>Performance kaise naapenge:</b> Measure: long-horizon explanatory and predictive performance.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.

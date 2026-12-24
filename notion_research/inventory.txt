@@ -1,0 +1,391 @@
+
+This document expands the original 20-layer blueprint into a broad candidate inventory for an autonomous foreign-exchange trading system. It is a research catalogue, <b>not yet an approved final architecture</b>. The number 100 is a coverage device, not a claim that every item must become a separate agent, model, service, or deployable layer.
+
+A capability should become a distinct architectural layer only when it has a distinct responsibility, defined inputs and outputs, meaningful failure modes, and a reason to be independently tested or controlled. Closely related capabilities may later be grouped into one service or decomposed into submodules.
+
+## What the external research establishes
+
+- FX is an OTC, decentralised and fragmented market. Spot and most derivatives trade across dealers, electronic venues, single-dealer platforms, RFQ systems and internal liquidity pools. A single retail broker feed is not a complete view of global FX. BIS research describes the changing structure, dealer intermediation, non-bank liquidity providers, algorithmic trading and price discovery. [\\[1\\]](https://www.bis.org/publications/working-paper-1094-foreign-exchange-market)
+- The 2025 BIS Triennial Survey analysis reports daily FX turnover of about $9.5 trillion in April 2025 and highlights growing hedging activity, derivatives use and internalisation. This reinforces the need to understand participant purpose and instrument type, not only candles. [\\[2\\]](https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage)
+- FX execution quality is venue- and counterparty-dependent. Smart order routing, liquidity aggregation, RFQs, internalisation and market impact matter. [\\[3\\]](https://www.bis.org/publications/qr-202512/fx-trade-execution-landscape-through-prism-2025-bis-triennial-survey)
+- Currency returns exhibit multiple candidate drivers and premia, including carry, dollar exposure, momentum, value and economic momentum. These effects are conditional and may be limited by transaction costs, risk and limits to arbitrage; they are not guaranteed standalone signals. [\\[4\\]](https://www.sciencedirect.com/science/article/pii/S0304405X21002282) [\\[5\\]](https://www.sciencedirect.com/science/article/pii/S0304405X19302211)
+- FX options contain information about expected volatility and asymmetry through implied volatility, risk reversals and smile/strangle structure, but these are not direct directional forecasts. [\\[6\\]](https://www.sciencedirect.com/science/article/pii/S1544612319302831) [\\[7\\]](https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/deriving-option-implied-probability-densities-for-foreign-exchange-markets.pdf)
+- Transaction costs and market impact can materially change portfolio profitability, especially as trade size rises. [\\[8\\]](https://www.sciencedirect.com/science/article/pii/S0304405X24001090)
+- Financial time series are non-stationary. Regime shifts, structural breaks, drift detection, adaptation and evaluation need explicit treatment. [\\[9\\]](https://www.sciencedirect.com/science/article/pii/S092523122602045X)
+- Robust algorithmic trading requires resilient systems, limits, monitoring, testing, business continuity and kill switches. [\\[10\\]](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading) [\\[11\\]](https://www.newyorkfed.org/fxc/fx-global-code)
+- FX settlement risk is a separate operational and counterparty exposure, distinct from price risk. Payment-versus-payment can eliminate principal settlement risk where available. [\\[12\\]](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey)
+- Backtest overfitting and non-stationarity make validation design a first-class capability, not a final checkbox. [\\[13\\]](https://www.sciencedirect.com/science/article/pii/S0950705124011110)
+
+## Candidate inventory: 100 capabilities
+
+### A. Data, sensing and evidence integrity
+
+1. <b>Market Data Ingestion</b> — acquire broker, venue, exchange, futures, options and reference feeds.
+2. <b>Data Quality Validation</b> — detect missing, duplicated, corrupt, stale or implausible observations.
+3. <b>Timestamp and Clock Alignment</b> — align event time, receive time, timezone, latency and clock drift.
+4. <b>Data Provenance and Lineage</b> — record source, licence, transformation, version and audit trail.
+5. <b>Point-in-Time Data Reconstruction</b> — reproduce exactly what was knowable at each historical decision time, including revisions.
+6. <b>Cross-Feed Reconciliation</b> — compare price, spread and event differences across providers without assuming one is globally authoritative.
+7. <b>Instrument and Contract Intelligence</b> — understand pair conventions, pip values, contract sizes, quote currencies, swaps, forwards, NDFs and options.
+8. <b>Trading Calendar Intelligence</b> — holidays, settlement calendars, daylight-saving changes, fixing windows and market sessions.
+9. <b>Event and News Data Acquisition</b> — collect scheduled releases, unscheduled headlines, policy communications and verified source metadata.
+10. <b>Data Entitlement and Cost Governance</b> — enforce licences, retention rules, permitted use, vendor costs and data access permissions.
+
+### B. Market structure and participant behaviour
+
+11. <b>Participant and Motive Intelligence</b> — distinguish dealers, banks, asset managers, hedge funds, corporates, central banks, real-money investors and retail flow where evidence permits.
+12. <b>Order-Flow Intelligence</b> — infer buying/selling pressure from available flow proxies while recording source coverage limitations.
+13. <b>Liquidity Topology Intelligence</b> — model venues, dealers, internalisation, RFQs, CLOBs, single-dealer platforms and liquidity providers.
+14. <b>Dealer Inventory and Balance-Sheet Intelligence</b> — reason about inventory warehousing, risk transfer and balance-sheet constraints.
+15. <b>Bid-Ask and Spread State Intelligence</b> — track quoted/effective spreads and spread widening across sessions and conditions.
+16. <b>Depth and Resilience Intelligence</b> — estimate available depth, replenishment, resiliency and liquidity fragility where data exists.
+17. <b>Price Discovery Intelligence</b> — identify which venues/instruments appear to lead price changes in a given context.
+18. <b>Market Impact Intelligence</b> — estimate how order size and urgency may move execution prices.
+19. <b>Adverse Selection Intelligence</b> — estimate the risk that a quote or fill is followed by an unfavourable price move.
+20. <b>Market Integrity and Anomaly Intelligence</b> — flag suspicious, disorderly, manipulated-looking or abnormal market conditions without making unsupported accusations.
+
+### C. Macro, policy and fundamental economics
+
+21. <b>Macroeconomic State Intelligence</b> — inflation, growth, employment, productivity, trade and fiscal conditions.
+22. <b>Central-Bank Reaction-Function Intelligence</b> — infer policy priorities and reaction patterns from official mandates and behaviour.
+23. <b>Policy-Path Expectations Intelligence</b> — track OIS, futures, surveys and yield curves as distinct expectation measures.
+24. <b>Macro Surprise Intelligence</b> — compare releases with point-in-time consensus, prior values and revisions.
+25. <b>Central-Bank Communication Intelligence</b> — analyse statements, minutes, speeches, press conferences, votes and forecast changes.
+26. <b>Monetary-Policy versus Information-Shock Intelligence</b> — distinguish policy tightening from a central bank revealing stronger/weaker private information.
+27. <b>Fiscal and Sovereign-Risk Intelligence</b> — debt sustainability, deficits, issuance, political constraints and sovereign stress.
+28. <b>Balance-of-Payments and External-Vulnerability Intelligence</b> — current account, capital flows, reserves, external debt and financing needs.
+29. <b>Trade, Commodity and Terms-of-Trade Intelligence</b> — map commodity/export/import exposure into currency-specific channels.
+30. <b>Long-Run Valuation Intelligence</b> — PPP, real effective exchange rates, productivity and model-based valuation ranges with uncertainty.
+
+### D. Rates, derivatives, funding and cross-asset context
+
+31. <b>Yield-Curve and Term-Premium Intelligence</b> — compare curve levels, slopes, real yields and term-premium estimates.
+32. <b>Cross-Currency Basis Intelligence</b> — monitor deviations from covered interest parity and dollar funding pressure.
+33. <b>FX Forward and Swap Intelligence</b> — understand forward points, swap points, roll costs and funding/hedging demand.
+34. <b>Currency Options Surface Intelligence</b> — analyse ATM implied volatility, skew, risk reversals, butterflies and term structure.
+35. <b>Option-Implied Distribution Intelligence</b> — estimate risk-neutral tails and asymmetry, while distinguishing pricing from real-world probabilities.
+36. <b>Volatility and Jump-Risk Intelligence</b> — forecast realised volatility, jumps, gap risk and event-conditioned distributions.
+37. <b>Cross-Asset Dependency Intelligence</b> — monitor rates, equities, credit, commodities, volatility and relevant futures.
+38. <b>Global Dollar and Funding-Cycle Intelligence</b> — track broad dollar liquidity, dollar funding stress and global financial conditions.
+39. <b>Safe-Haven and Risk-Appetite Intelligence</b> — model conditional demand for safe-haven currencies during stress.
+40. <b>Central-Bank Intervention and Reserve-Flow Intelligence</b> — monitor verified intervention, reserve changes, official liquidity lines and policy restrictions.
+
+### E. Positioning, flows, calendar and narrative
+
+41. <b>Public Positioning Intelligence</b> — analyse CFTC COT and other disclosed positioning with reporting lags.
+42. <b>Institutional Flow Proxy Intelligence</b> — interpret fund flows, ETF flows, futures positioning and other imperfect proxies.
+43. <b>Corporate Hedging Intelligence</b> — estimate commercial hedging needs, hedge ratios, seasonality and timing where data supports it.
+44. <b>Fixing and Benchmark-Flow Intelligence</b> — understand benchmark fix windows and potential execution/hedging concentration.
+45. <b>Month-End and Rebalancing Intelligence</b> — estimate portfolio rebalancing and calendar-related flow effects.
+46. <b>Seasonality Intelligence</b> — test recurring session, weekday, month, quarter and holiday patterns out of sample.
+47. <b>News Narrative and Topic Intelligence</b> — identify evolving themes, source credibility, novelty and narrative changes.
+48. <b>Geopolitical and Policy-Risk Intelligence</b> — monitor elections, sanctions, conflict, tariffs, capital controls and policy uncertainty.
+49. <b>Event Contagion and Spillover Intelligence</b> — model how shocks propagate across currencies, regions and asset classes.
+50. <b>Expectation and Crowding Intelligence</b> — compare consensus, positioning, options skew and price response to identify crowded narratives.
+
+### F. State estimation, prediction and decision intelligence
+
+51. <b>Multi-Timeframe Market-State Intelligence</b> — represent short-, medium- and long-horizon conditions without mixing horizons.
+52. <b>Market-Regime and Transition Intelligence</b> — identify trending, ranging, volatile, illiquid, crisis and transitional states.
+53. <b>Structural-Break and Change-Point Intelligence</b> — detect abrupt changes in relationships, not just price volatility.
+54. <b>Trend, Momentum and Reversal Intelligence</b> — estimate distinct trend and reversal behaviours across horizons.
+55. <b>Carry and Risk-Premium Intelligence</b> — measure carry, dollar, value, momentum and other candidate currency premia.
+56. <b>Relative-Currency Strength Intelligence</b> — analyse currencies as a network/cross-section rather than treating each pair in isolation.
+57. <b>Causal and Mechanism Reasoning Intelligence</b> — separate plausible transmission mechanisms from correlations and narrative guesses.
+58. <b>Scenario Generation Intelligence</b> — construct competing conditional paths with explicit assumptions and catalysts.
+59. <b>Probabilistic Forecasting and Calibration Intelligence</b> — forecast distributions, calibrate probabilities and compare against baselines.
+60. <b>Forecast Uncertainty and Abstention Intelligence</b> — quantify epistemic/aleatoric uncertainty, missing evidence and when not to forecast.
+
+### G. Strategy research and portfolio construction
+
+61. <b>Strategy Discovery Intelligence</b> — generate hypotheses from economic mechanisms, market structure and data evidence.
+62. <b>Strategy Taxonomy and Library Intelligence</b> — catalogue strategies, assumptions, horizons, dependencies and failure modes.
+63. <b>Signal Independence and Redundancy Intelligence</b> — detect duplicated information and correlated model errors.
+64. <b>Signal Fusion and Evidence Arbitration</b> — combine evidence while preserving disagreement and source reliability.
+65. <b>Strategy Selection and Regime Routing</b> — choose which strategy family is eligible under current conditions.
+66. <b>Portfolio Construction Intelligence</b> — translate expected returns, risk and constraints into positions.
+67. <b>Currency and Factor Exposure Intelligence</b> — measure net currency, country, factor and common-risk exposures.
+68. <b>Correlation and Tail-Dependence Intelligence</b> — model changing correlations and joint extreme losses.
+69. <b>Capital and Leverage Allocation Intelligence</b> — allocate capital subject to margin, liquidity, concentration and risk budgets.
+70. <b>Opportunity Cost and Trade Prioritisation Intelligence</b> — compare candidate trades after costs and portfolio interactions.
+
+### H. Risk, execution and lifecycle management
+
+71. <b>Pre-Trade Risk Intelligence</b> — validate proposed orders against hard limits before routing.
+72. <b>Dynamic Risk Budgeting Intelligence</b> — adjust allowed risk based on volatility, drawdown, liquidity and uncertainty within approved limits.
+73. <b>Tail, Gap and Stress-Risk Intelligence</b> — model jumps, weekends, news gaps, fat tails and stress scenarios.
+74. <b>Margin, Leverage and Liquidation Intelligence</b> — forecast margin use, stop-out proximity and broker-specific liquidation rules.
+75. <b>Counterparty and Broker Risk Intelligence</b> — assess execution, credit, custody, operational and concentration risk.
+76. <b>Execution Strategy Intelligence</b> — choose order type, timing, urgency, slicing and routing based on market conditions.
+77. <b>Execution Quality and Transaction-Cost Intelligence</b> — measure slippage, spread paid, market impact, rejects, requotes and implementation shortfall.
+78. <b>Trade Lifecycle Intelligence</b> — track order states, fills, partial fills, cancellations, amendments and reconciliation.
+79. <b>Position and Trade Management Intelligence</b> — manage stops, targets, trailing logic, scaling and thesis invalidation.
+80. <b>Financing, Rollover and Settlement Intelligence</b> — account for swap/rollover charges, value dates, settlement calendars and settlement risk.
+
+### I. Learning, research, simulation and evaluation
+
+81. <b>Experience and Episodic Memory Intelligence</b> — retain decisions, context, evidence, outcomes and lessons.
+82. <b>Knowledge Graph and Research Memory Intelligence</b> — connect currencies, events, mechanisms, models, strategies and sources.
+83. <b>Online Monitoring and Concept-Drift Intelligence</b> — detect changing data distributions, model errors and changing market relationships.
+84. <b>Continual Learning and Controlled Adaptation Intelligence</b> — update models only through tested, versioned and approved processes.
+85. <b>Active Learning and Data-Value Intelligence</b> — prioritise labels, expert review and new data that may improve decisions.
+86. <b>Simulation and Synthetic Scenario Intelligence</b> — simulate market paths, shocks, liquidity changes and execution conditions.
+87. <b>Backtesting and Historical Replay Intelligence</b> — replay point-in-time data with realistic order, financing and execution assumptions.
+88. <b>Validation and Anti-Overfitting Intelligence</b> — use temporal holdouts, walk-forward, purged validation, multiple-testing controls and robust baselines.
+89. <b>Performance Attribution Intelligence</b> — explain returns, losses, costs and risk by strategy, currency, regime and decision.
+90. <b>Research Reproducibility and Experiment Registry Intelligence</b> — version datasets, code, prompts, model weights, parameters and results.
+
+### J. Reliability, security, governance and autonomous control
+
+91. <b>Model Registry and Model-Lineage Intelligence</b> — record model purpose, version, training data, evaluation and deployment status.
+92. <b>Model Risk and Independent Validation Intelligence</b> — challenge assumptions, validate outputs and test failure modes independently.
+93. <b>Explainability and Decision-Audit Intelligence</b> — preserve evidence, reasoning summaries, confidence, approvals and decision logs.
+94. <b>Operational Monitoring and Incident Intelligence</b> — monitor latency, availability, errors, data outages and execution failures.
+95. <b>Cybersecurity and Secret-Protection Intelligence</b> — protect credentials, APIs, infrastructure, data and model access.
+96. <b>Permission and Identity Intelligence</b> — enforce least privilege, scoped credentials and separation of duties.
+97. <b>Governance and Compliance Intelligence</b> — manage jurisdictional rules, broker terms, market conduct, recordkeeping and reporting obligations.
+98. <b>Autonomy-Level and Human-Oversight Intelligence</b> — control which actions can be automated, escalated, paused or require approval.
+99. <b>Independent Safety and Kill-Switch Control Plane</b> — enforce non-bypassable limits, emergency stop, order cancellation and safe-state transitions outside the strategy models.
+100. <b>Business Continuity and Disaster-Recovery Intelligence</b> — recover safely from outages, corrupted state, vendor failures, cyber incidents and infrastructure loss.
+
+## Cross-cutting architectural principles
+
+1. <b>No single global FX tape:</b> all market views must state which venues, brokers, instruments and participant segments the data represents.
+2. <b>Evidence before action:</b> every forecast should expose source timestamps, assumptions, counter-evidence, uncertainty and missing data.
+3. <b>Relative currency analysis:</b> a pair is two currencies; policy, growth, rates, risk and flows must be compared on both sides.
+4. <b>Costs before profitability claims:</b> spreads, commissions, swaps, slippage, market impact, latency, rejected orders and financing belong in evaluation.
+5. <b>Point-in-time integrity:</b> no future revisions, leaked event data or hindsight features in historical decisions.
+6. <b>Forecast is not permission:</b> a bullish probability does not authorise a trade if risk, liquidity, execution or governance controls reject it.
+7. <b>Independent safety plane:</b> strategy/model components must not be able to override hard exposure, leverage, loss, permission or emergency-stop controls.
+8. <b>Adaptation is governed:</b> drift detection can request review or adaptation; it must not silently rewrite live models or risk limits.
+9. <b>Abstention is a valid output:</b> no-trade is a first-class decision when evidence is weak, data is broken, costs are excessive or risk is abnormal.
+10. <b>Layer does not mean agent:</b> some capabilities should be deterministic services, databases, validators, monitors or rules, not autonomous LLM agents.
+
+## Important missing-evidence questions for the next research pass
+
+- Which capabilities can be supported by retail broker data, and which require institutional venue, dealer, options or flow data?
+- Which of the 100 should be independent layers, and which should be grouped under shared services?
+- Which outputs must be numerical, which can be structured text, and which must be hard deterministic checks?
+- Which components need low-latency execution and which can run on slower research cycles?
+- What regulatory, tax, broker-contract and jurisdictional constraints apply to the eventual deployment country and account type?
+- What evidence thresholds must be met before any capability is allowed to influence live capital?
+
+## Source register
+
+- BIS, <i>The foreign exchange market</i> (2023): market structure, intermediation, algorithmic trading, OTC fragmentation. [\\[1\\]](https://www.bis.org/publications/working-paper-1094-foreign-exchange-market)
+- BIS, <i>Global FX markets when hedging takes centre stage</i> (2025): turnover, hedging, instruments and internalisation. [\\[2\\]](https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage)
+- BIS, <i>The FX trade execution landscape through the prism of the 2025 BIS Triennial Survey</i> (2025): venues and execution landscape. [\\[3\\]](https://www.bis.org/publications/qr-202512/fx-trade-execution-landscape-through-prism-2025-bis-triennial-survey)
+- Filippou et al., <i>Importance of transaction costs for asset allocation in foreign exchange markets</i> (2024). [\\[8\\]](https://www.sciencedirect.com/science/article/pii/S0304405X24001090)
+- <i>Dissecting currency momentum</i> (Journal of Financial Economics, 2022). [\\[4\\]](https://www.sciencedirect.com/science/article/pii/S0304405X21002282)
+- <i>Economic momentum and currency returns</i> (Journal of Financial Economics, 2020). [\\[5\\]](https://www.sciencedirect.com/science/article/pii/S0304405X19302211)
+- Reus et al., <i>Do it with a smile: Forecasting volatility with currency options</i> (2020). [\\[6\\]](https://www.sciencedirect.com/science/article/pii/S1544612319302831)
+- Bank of England, <i>Deriving option-implied probability densities for foreign exchange markets</i>. [\\[7\\]](https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/deriving-option-implied-probability-densities-for-foreign-exchange-markets.pdf)
+- Cabral et al., <i>Non-stationarity in financial time series: A taxonomy-based survey of drift detection, adaptation, and evaluation</i> (2026 survey preprint). [\\[9\\]](https://www.sciencedirect.com/science/article/pii/S092523122602045X)
+- ESMA, MiFID II Article 17, algorithmic trading controls. [\\[10\\]](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading)
+- New York Fed / Global Foreign Exchange Committee, FX Global Code. [\\[11\\]](https://www.newyorkfed.org/fxc/fx-global-code)
+- BIS, <i>Uncovering FX settlement risk: new measures from the 2025 BIS Triennial Survey</i> (2026). [\\[12\\]](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey)
+- Arian et al., <i>Backtest overfitting in the machine learning era</i> (2024). [\\[13\\]](https://www.sciencedirect.com/science/article/pii/S0950705124011110)
+
+## Status
+
+<b>Status: candidate research inventory, not final approved architecture.</b> The next phase is to challenge this list against additional primary sources, identify duplicates and dependencies, assess data feasibility, and then produce a versioned architecture with explicit layer contracts and safety boundaries.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🧠"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-12-11T08:32:42.407Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — Expanded 100-Layer Research Inventory","url":"https://app.notion.com/p/4212c4569eb581c48436f643cc3372db?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb581c48436f643cc3372db as of 2026-12-11T08:32:42.407Z:
+<page url="https://app.notion.com/p/4212c4569eb581c48436f643cc3372db" icon="🧠">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — Expanded 100-Layer Research Inventory"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🧠"}</iconMetadata>
+<content>
+This document expands the original 20-layer blueprint into a broad candidate inventory for an autonomous foreign-exchange trading system. It is a research catalogue, <b>not yet an approved final architecture</b>. The number 100 is a coverage device, not a claim that every item must become a separate agent, model, service, or deployable layer.
+
+A capability should become a distinct architectural layer only when it has a distinct responsibility, defined inputs and outputs, meaningful failure modes, and a reason to be independently tested or controlled. Closely related capabilities may later be grouped into one service or decomposed into submodules.
+
+## What the external research establishes
+
+- FX is an OTC, decentralised and fragmented market. Spot and most derivatives trade across dealers, electronic venues, single-dealer platforms, RFQ systems and internal liquidity pools. A single retail broker feed is not a complete view of global FX. BIS research describes the changing structure, dealer intermediation, non-bank liquidity providers, algorithmic trading and price discovery. [\\[1\\]](https://www.bis.org/publications/working-paper-1094-foreign-exchange-market)
+- The 2025 BIS Triennial Survey analysis reports daily FX turnover of about $9.5 trillion in April 2025 and highlights growing hedging activity, derivatives use and internalisation. This reinforces the need to understand participant purpose and instrument type, not only candles. [\\[2\\]](https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage)
+- FX execution quality is venue- and counterparty-dependent. Smart order routing, liquidity aggregation, RFQs, internalisation and market impact matter. [\\[3\\]](https://www.bis.org/publications/qr-202512/fx-trade-execution-landscape-through-prism-2025-bis-triennial-survey)
+- Currency returns exhibit multiple candidate drivers and premia, including carry, dollar exposure, momentum, value and economic momentum. These effects are conditional and may be limited by transaction costs, risk and limits to arbitrage; they are not guaranteed standalone signals. [\\[4\\]](https://www.sciencedirect.com/science/article/pii/S0304405X21002282) [\\[5\\]](https://www.sciencedirect.com/science/article/pii/S0304405X19302211)
+- FX options contain information about expected volatility and asymmetry through implied volatility, risk reversals and smile/strangle structure, but these are not direct directional forecasts. [\\[6\\]](https://www.sciencedirect.com/science/article/pii/S1544612319302831) [\\[7\\]](https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/deriving-option-implied-probability-densities-for-foreign-exchange-markets.pdf)
+- Transaction costs and market impact can materially change portfolio profitability, especially as trade size rises. [\\[8\\]](https://www.sciencedirect.com/science/article/pii/S0304405X24001090)
+- Financial time series are non-stationary. Regime shifts, structural breaks, drift detection, adaptation and evaluation need explicit treatment. [\\[9\\]](https://www.sciencedirect.com/science/article/pii/S092523122602045X)
+- Robust algorithmic trading requires resilient systems, limits, monitoring, testing, business continuity and kill switches. [\\[10\\]](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading) [\\[11\\]](https://www.newyorkfed.org/fxc/fx-global-code)
+- FX settlement risk is a separate operational and counterparty exposure, distinct from price risk. Payment-versus-payment can eliminate principal settlement risk where available. [\\[12\\]](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey)
+- Backtest overfitting and non-stationarity make validation design a first-class capability, not a final checkbox. [\\[13\\]](https://www.sciencedirect.com/science/article/pii/S0950705124011110)
+
+## Candidate inventory: 100 capabilities
+
+### A. Data, sensing and evidence integrity
+
+1. <b>Market Data Ingestion</b> — acquire broker, venue, exchange, futures, options and reference feeds.
+2. <b>Data Quality Validation</b> — detect missing, duplicated, corrupt, stale or implausible observations.
+3. <b>Timestamp and Clock Alignment</b> — align event time, receive time, timezone, latency and clock drift.
+4. <b>Data Provenance and Lineage</b> — record source, licence, transformation, version and audit trail.
+5. <b>Point-in-Time Data Reconstruction</b> — reproduce exactly what was knowable at each historical decision time, including revisions.
+6. <b>Cross-Feed Reconciliation</b> — compare price, spread and event differences across providers without assuming one is globally authoritative.
+7. <b>Instrument and Contract Intelligence</b> — understand pair conventions, pip values, contract sizes, quote currencies, swaps, forwards, NDFs and options.
+8. <b>Trading Calendar Intelligence</b> — holidays, settlement calendars, daylight-saving changes, fixing windows and market sessions.
+9. <b>Event and News Data Acquisition</b> — collect scheduled releases, unscheduled headlines, policy communications and verified source metadata.
+10. <b>Data Entitlement and Cost Governance</b> — enforce licences, retention rules, permitted use, vendor costs and data access permissions.
+
+### B. Market structure and participant behaviour
+
+11. <b>Participant and Motive Intelligence</b> — distinguish dealers, banks, asset managers, hedge funds, corporates, central banks, real-money investors and retail flow where evidence permits.
+12. <b>Order-Flow Intelligence</b> — infer buying/selling pressure from available flow proxies while recording source coverage limitations.
+13. <b>Liquidity Topology Intelligence</b> — model venues, dealers, internalisation, RFQs, CLOBs, single-dealer platforms and liquidity providers.
+14. <b>Dealer Inventory and Balance-Sheet Intelligence</b> — reason about inventory warehousing, risk transfer and balance-sheet constraints.
+15. <b>Bid-Ask and Spread State Intelligence</b> — track quoted/effective spreads and spread widening across sessions and conditions.
+16. <b>Depth and Resilience Intelligence</b> — estimate available depth, replenishment, resiliency and liquidity fragility where data exists.
+17. <b>Price Discovery Intelligence</b> — identify which venues/instruments appear to lead price changes in a given context.
+18. <b>Market Impact Intelligence</b> — estimate how order size and urgency may move execution prices.
+19. <b>Adverse Selection Intelligence</b> — estimate the risk that a quote or fill is followed by an unfavourable price move.
+20. <b>Market Integrity and Anomaly Intelligence</b> — flag suspicious, disorderly, manipulated-looking or abnormal market conditions without making unsupported accusations.
+
+### C. Macro, policy and fundamental economics
+
+21. <b>Macroeconomic State Intelligence</b> — inflation, growth, employment, productivity, trade and fiscal conditions.
+22. <b>Central-Bank Reaction-Function Intelligence</b> — infer policy priorities and reaction patterns from official mandates and behaviour.
+23. <b>Policy-Path Expectations Intelligence</b> — track OIS, futures, surveys and yield curves as distinct expectation measures.
+24. <b>Macro Surprise Intelligence</b> — compare releases with point-in-time consensus, prior values and revisions.
+25. <b>Central-Bank Communication Intelligence</b> — analyse statements, minutes, speeches, press conferences, votes and forecast changes.
+26. <b>Monetary-Policy versus Information-Shock Intelligence</b> — distinguish policy tightening from a central bank revealing stronger/weaker private information.
+27. <b>Fiscal and Sovereign-Risk Intelligence</b> — debt sustainability, deficits, issuance, political constraints and sovereign stress.
+28. <b>Balance-of-Payments and External-Vulnerability Intelligence</b> — current account, capital flows, reserves, external debt and financing needs.
+29. <b>Trade, Commodity and Terms-of-Trade Intelligence</b> — map commodity/export/import exposure into currency-specific channels.
+30. <b>Long-Run Valuation Intelligence</b> — PPP, real effective exchange rates, productivity and model-based valuation ranges with uncertainty.
+
+### D. Rates, derivatives, funding and cross-asset context
+
+31. <b>Yield-Curve and Term-Premium Intelligence</b> — compare curve levels, slopes, real yields and term-premium estimates.
+32. <b>Cross-Currency Basis Intelligence</b> — monitor deviations from covered interest parity and dollar funding pressure.
+33. <b>FX Forward and Swap Intelligence</b> — understand forward points, swap points, roll costs and funding/hedging demand.
+34. <b>Currency Options Surface Intelligence</b> — analyse ATM implied volatility, skew, risk reversals, butterflies and term structure.
+35. <b>Option-Implied Distribution Intelligence</b> — estimate risk-neutral tails and asymmetry, while distinguishing pricing from real-world probabilities.
+36. <b>Volatility and Jump-Risk Intelligence</b> — forecast realised volatility, jumps, gap risk and event-conditioned distributions.
+37. <b>Cross-Asset Dependency Intelligence</b> — monitor rates, equities, credit, commodities, volatility and relevant futures.
+38. <b>Global Dollar and Funding-Cycle Intelligence</b> — track broad dollar liquidity, dollar funding stress and global financial conditions.
+39. <b>Safe-Haven and Risk-Appetite Intelligence</b> — model conditional demand for safe-haven currencies during stress.
+40. <b>Central-Bank Intervention and Reserve-Flow Intelligence</b> — monitor verified intervention, reserve changes, official liquidity lines and policy restrictions.
+
+### E. Positioning, flows, calendar and narrative
+
+41. <b>Public Positioning Intelligence</b> — analyse CFTC COT and other disclosed positioning with reporting lags.
+42. <b>Institutional Flow Proxy Intelligence</b> — interpret fund flows, ETF flows, futures positioning and other imperfect proxies.
+43. <b>Corporate Hedging Intelligence</b> — estimate commercial hedging needs, hedge ratios, seasonality and timing where data supports it.
+44. <b>Fixing and Benchmark-Flow Intelligence</b> — understand benchmark fix windows and potential execution/hedging concentration.
+45. <b>Month-End and Rebalancing Intelligence</b> — estimate portfolio rebalancing and calendar-related flow effects.
+46. <b>Seasonality Intelligence</b> — test recurring session, weekday, month, quarter and holiday patterns out of sample.
+47. <b>News Narrative and Topic Intelligence</b> — identify evolving themes, source credibility, novelty and narrative changes.
+48. <b>Geopolitical and Policy-Risk Intelligence</b> — monitor elections, sanctions, conflict, tariffs, capital controls and policy uncertainty.
+49. <b>Event Contagion and Spillover Intelligence</b> — model how shocks propagate across currencies, regions and asset classes.
+50. <b>Expectation and Crowding Intelligence</b> — compare consensus, positioning, options skew and price response to identify crowded narratives.
+
+### F. State estimation, prediction and decision intelligence
+
+51. <b>Multi-Timeframe Market-State Intelligence</b> — represent short-, medium- and long-horizon conditions without mixing horizons.
+52. <b>Market-Regime and Transition Intelligence</b> — identify trending, ranging, volatile, illiquid, crisis and transitional states.
+53. <b>Structural-Break and Change-Point Intelligence</b> — detect abrupt changes in relationships, not just price volatility.
+54. <b>Trend, Momentum and Reversal Intelligence</b> — estimate distinct trend and reversal behaviours across horizons.
+55. <b>Carry and Risk-Premium Intelligence</b> — measure carry, dollar, value, momentum and other candidate currency premia.
+56. <b>Relative-Currency Strength Intelligence</b> — analyse currencies as a network/cross-section rather than treating each pair in isolation.
+57. <b>Causal and Mechanism Reasoning Intelligence</b> — separate plausible transmission mechanisms from correlations and narrative guesses.
+58. <b>Scenario Generation Intelligence</b> — construct competing conditional paths with explicit assumptions and catalysts.
+59. <b>Probabilistic Forecasting and Calibration Intelligence</b> — forecast distributions, calibrate probabilities and compare against baselines.
+60. <b>Forecast Uncertainty and Abstention Intelligence</b> — quantify epistemic/aleatoric uncertainty, missing evidence and when not to forecast.
+
+### G. Strategy research and portfolio construction
+
+61. <b>Strategy Discovery Intelligence</b> — generate hypotheses from economic mechanisms, market structure and data evidence.
+62. <b>Strategy Taxonomy and Library Intelligence</b> — catalogue strategies, assumptions, horizons, dependencies and failure modes.
+63. <b>Signal Independence and Redundancy Intelligence</b> — detect duplicated information and correlated model errors.
+64. <b>Signal Fusion and Evidence Arbitration</b> — combine evidence while preserving disagreement and source reliability.
+65. <b>Strategy Selection and Regime Routing</b> — choose which strategy family is eligible under current conditions.
+66. <b>Portfolio Construction Intelligence</b> — translate expected returns, risk and constraints into positions.
+67. <b>Currency and Factor Exposure Intelligence</b> — measure net currency, country, factor and common-risk exposures.
+68. <b>Correlation and Tail-Dependence Intelligence</b> — model changing correlations and joint extreme losses.
+69. <b>Capital and Leverage Allocation Intelligence</b> — allocate capital subject to margin, liquidity, concentration and risk budgets.
+70. <b>Opportunity Cost and Trade Prioritisation Intelligence</b> — compare candidate trades after costs and portfolio interactions.
+
+### H. Risk, execution and lifecycle management
+
+71. <b>Pre-Trade Risk Intelligence</b> — validate proposed orders against hard limits before routing.
+72. <b>Dynamic Risk Budgeting Intelligence</b> — adjust allowed risk based on volatility, drawdown, liquidity and uncertainty within approved limits.
+73. <b>Tail, Gap and Stress-Risk Intelligence</b> — model jumps, weekends, news gaps, fat tails and stress scenarios.
+74. <b>Margin, Leverage and Liquidation Intelligence</b> — forecast margin use, stop-out proximity and broker-specific liquidation rules.
+75. <b>Counterparty and Broker Risk Intelligence</b> — assess execution, credit, custody, operational and concentration risk.
+76. <b>Execution Strategy Intelligence</b> — choose order type, timing, urgency, slicing and routing based on market conditions.
+77. <b>Execution Quality and Transaction-Cost Intelligence</b> — measure slippage, spread paid, market impact, rejects, requotes and implementation shortfall.
+78. <b>Trade Lifecycle Intelligence</b> — track order states, fills, partial fills, cancellations, amendments and reconciliation.
+79. <b>Position and Trade Management Intelligence</b> — manage stops, targets, trailing logic, scaling and thesis invalidation.
+80. <b>Financing, Rollover and Settlement Intelligence</b> — account for swap/rollover charges, value dates, settlement calendars and settlement risk.
+
+### I. Learning, research, simulation and evaluation
+
+81. <b>Experience and Episodic Memory Intelligence</b> — retain decisions, context, evidence, outcomes and lessons.
+82. <b>Knowledge Graph and Research Memory Intelligence</b> — connect currencies, events, mechanisms, models, strategies and sources.
+83. <b>Online Monitoring and Concept-Drift Intelligence</b> — detect changing data distributions, model errors and changing market relationships.
+84. <b>Continual Learning and Controlled Adaptation Intelligence</b> — update models only through tested, versioned and approved processes.
+85. <b>Active Learning and Data-Value Intelligence</b> — prioritise labels, expert review and new data that may improve decisions.
+86. <b>Simulation and Synthetic Scenario Intelligence</b> — simulate market paths, shocks, liquidity changes and execution conditions.
+87. <b>Backtesting and Historical Replay Intelligence</b> — replay point-in-time data with realistic order, financing and execution assumptions.
+88. <b>Validation and Anti-Overfitting Intelligence</b> — use temporal holdouts, walk-forward, purged validation, multiple-testing controls and robust baselines.
+89. <b>Performance Attribution Intelligence</b> — explain returns, losses, costs and risk by strategy, currency, regime and decision.
+90. <b>Research Reproducibility and Experiment Registry Intelligence</b> — version datasets, code, prompts, model weights, parameters and results.
+
+### J. Reliability, security, governance and autonomous control
+
+91. <b>Model Registry and Model-Lineage Intelligence</b> — record model purpose, version, training data, evaluation and deployment status.
+92. <b>Model Risk and Independent Validation Intelligence</b> — challenge assumptions, validate outputs and test failure modes independently.
+93. <b>Explainability and Decision-Audit Intelligence</b> — preserve evidence, reasoning summaries, confidence, approvals and decision logs.
+94. <b>Operational Monitoring and Incident Intelligence</b> — monitor latency, availability, errors, data outages and execution failures.
+95. <b>Cybersecurity and Secret-Protection Intelligence</b> — protect credentials, APIs, infrastructure, data and model access.
+96. <b>Permission and Identity Intelligence</b> — enforce least privilege, scoped credentials and separation of duties.
+97. <b>Governance and Compliance Intelligence</b> — manage jurisdictional rules, broker terms, market conduct, recordkeeping and reporting obligations.
+98. <b>Autonomy-Level and Human-Oversight Intelligence</b> — control which actions can be automated, escalated, paused or require approval.
+99. <b>Independent Safety and Kill-Switch Control Plane</b> — enforce non-bypassable limits, emergency stop, order cancellation and safe-state transitions outside the strategy models.
+100. <b>Business Continuity and Disaster-Recovery Intelligence</b> — recover safely from outages, corrupted state, vendor failures, cyber incidents and infrastructure loss.
+
+## Cross-cutting architectural principles
+
+1. <b>No single global FX tape:</b> all market views must state which venues, brokers, instruments and participant segments the data represents.
+2. <b>Evidence before action:</b> every forecast should expose source timestamps, assumptions, counter-evidence, uncertainty and missing data.
+3. <b>Relative currency analysis:</b> a pair is two currencies; policy, growth, rates, risk and flows must be compared on both sides.
+4. <b>Costs before profitability claims:</b> spreads, commissions, swaps, slippage, market impact, latency, rejected orders and financing belong in evaluation.
+5. <b>Point-in-time integrity:</b> no future revisions, leaked event data or hindsight features in historical decisions.
+6. <b>Forecast is not permission:</b> a bullish probability does not authorise a trade if risk, liquidity, execution or governance controls reject it.
+7. <b>Independent safety plane:</b> strategy/model components must not be able to override hard exposure, leverage, loss, permission or emergency-stop controls.
+8. <b>Adaptation is governed:</b> drift detection can request review or adaptation; it must not silently rewrite live models or risk limits.
+9. <b>Abstention is a valid output:</b> no-trade is a first-class decision when evidence is weak, data is broken, costs are excessive or risk is abnormal.
+10. <b>Layer does not mean agent:</b> some capabilities should be deterministic services, databases, validators, monitors or rules, not autonomous LLM agents.
+
+## Important missing-evidence questions for the next research pass
+
+- Which capabilities can be supported by retail broker data, and which require institutional venue, dealer, options or flow data?
+- Which of the 100 should be independent layers, and which should be grouped under shared services?
+- Which outputs must be numerical, which can be structured text, and which must be hard deterministic checks?
+- Which components need low-latency execution and which can run on slower research cycles?
+- What regulatory, tax, broker-contract and jurisdictional constraints apply to the eventual deployment country and account type?
+- What evidence thresholds must be met before any capability is allowed to influence live capital?
+
+## Source register
+
+- BIS, <i>The foreign exchange market</i> (2023): market structure, intermediation, algorithmic trading, OTC fragmentation. [\\[1\\]](https://www.bis.org/publications/working-paper-1094-foreign-exchange-market)
+- BIS, <i>Global FX markets when hedging takes centre stage</i> (2025): turnover, hedging, instruments and internalisation. [\\[2\\]](https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage)
+- BIS, <i>The FX trade execution landscape through the prism of the 2025 BIS Triennial Survey</i> (2025): venues and execution landscape. [\\[3\\]](https://www.bis.org/publications/qr-202512/fx-trade-execution-landscape-through-prism-2025-bis-triennial-survey)
+- Filippou et al., <i>Importance of transaction costs for asset allocation in foreign exchange markets</i> (2024). [\\[8\\]](https://www.sciencedirect.com/science/article/pii/S0304405X24001090)
+- <i>Dissecting currency momentum</i> (Journal of Financial Economics, 2022). [\\[4\\]](https://www.sciencedirect.com/science/article/pii/S0304405X21002282)
+- <i>Economic momentum and currency returns</i> (Journal of Financial Economics, 2020). [\\[5\\]](https://www.sciencedirect.com/science/article/pii/S0304405X19302211)
+- Reus et al., <i>Do it with a smile: Forecasting volatility with currency options</i> (2020). [\\[6\\]](https://www.sciencedirect.com/science/article/pii/S1544612319302831)
+- Bank of England, <i>Deriving option-implied probability densities for foreign exchange markets</i>. [\\[7\\]](https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/deriving-option-implied-probability-densities-for-foreign-exchange-markets.pdf)
+- Cabral et al., <i>Non-stationarity in financial time series: A taxonomy-based survey of drift detection, adaptation, and evaluation</i> (2026 survey preprint). [\\[9\\]](https://www.sciencedirect.com/science/article/pii/S092523122602045X)
+- ESMA, MiFID II Article 17, algorithmic trading controls. [\\[10\\]](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading)
+- New York Fed / Global Foreign Exchange Committee, FX Global Code. [\\[11\\]](https://www.newyorkfed.org/fxc/fx-global-code)
+- BIS, <i>Uncovering FX settlement risk: new measures from the 2025 BIS Triennial Survey</i> (2026). [\\[12\\]](https://www.bis.org/publications/qr-202606/uncovering-fx-settlement-risk-new-measures-2025-bis-triennial-survey)
+- Arian et al., <i>Backtest overfitting in the machine learning era</i> (2024). [\\[13\\]](https://www.sciencedirect.com/science/article/pii/S0950705124011110)
+
+## Status
+
+<b>Status: candidate research inventory, not final approved architecture.</b> The next phase is to challenge this list against additional primary sources, identify duplicates and dependencies, assess data feasibility, and then produce a versioned architecture with explicit layer contracts and safety boundaries.

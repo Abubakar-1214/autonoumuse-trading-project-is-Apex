@@ -1,0 +1,219 @@
+{
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-19",
+  "estimated": true,
+  "thin_evidence": true,
+  "components": {
+    "spread": {
+      "bps": 0.549,
+      "bps_p95": 0.551,
+      "estimated": false,
+      "thin_evidence": true,
+      "source": "02_microstructure/05_spread_state",
+      "record_date": "2026-12-18",
+      "age_days": 2,
+      "bars": 200,
+      "sessions": [
+        "London"
+      ],
+      "reason": "observed spread: 200 bars, 1 session(s) \u2014 thin_evidence"
+    },
+    "slippage": {
+      "model": "sqrt_law",
+      "slippage_bps": 0.5822,
+      "per_side_bps": 0.2911,
+      "band_low_bps": 0.3393,
+      "band_high_bps": 0.9728,
+      "base_participation": 0.01,
+      "legs": 2,
+      "Y": 0.6166,
+      "sigma_bps": 4.7207,
+      "Y_band": [
+        0.3594,
+        1.0304
+      ],
+      "calibration_source": "bar_volume_proxy",
+      "calibration_bars": 199,
+      "estimated": false,
+      "thin_evidence": true,
+      "source": "02_microstructure/08_market_impact",
+      "reason": "sqrt-law curve on bar tick volume (a prior, not fills)"
+    },
+    "commission": {
+      "bps": 0.0,
+      "estimated": true,
+      "thin_evidence": true,
+      "available": false,
+      "source": "no_commission_record",
+      "reason": "exness.json has no commission field; zero assumed (spread account) \u2014 verify on an account statement"
+    },
+    "carry": {
+      "available": true,
+      "estimated": false,
+      "thin_evidence": true,
+      "source": "04_rates/03_fx_forward",
+      "carry_as_of": "2026-12-19",
+      "age_days": 1,
+      "kind": "metal_storage_carry",
+      "verdict": "no_rate_benchmark",
+      "per_night_bps": {
+        "long": 1.2806,
+        "short": 0.0
+      },
+      "pct_per_year": {
+        "long": -4.674,
+        "short": 0.0
+      },
+      "rate_benchmark": {
+        "available": false,
+        "expected_long_carry_pct": null
+      },
+      "note": "no rate-differential benchmark (metal); broker swap used \u2014 long pays per night, short is zero",
+      "reason": "broker swap snapshot; history nahi (single current swap)"
+    }
+  },
+  "base": {
+    "participation": 0.01,
+    "legs": 2,
+    "order_size_basis": "share of a median bar's tick volume",
+    "spread_bps": 0.549,
+    "slippage_bps": 0.5822,
+    "commission_bps": 0.0,
+    "round_trip_ex_carry_bps": 1.1312,
+    "min_edge_ex_carry_bps": 1.414
+  },
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "nights": 7.0,
+      "sides": {
+        "long": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 8.9642,
+          "round_trip_bps": 10.0954,
+          "safety_margin_bps": 2.5238,
+          "min_edge_bps": 12.6192
+        },
+        "short": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 1.1312,
+          "safety_margin_bps": 0.2828,
+          "min_edge_bps": 1.414
+        }
+      }
+    },
+    "1m": {
+      "days": 21,
+      "nights": 29.4,
+      "sides": {
+        "long": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 37.6496,
+          "round_trip_bps": 38.7808,
+          "safety_margin_bps": 9.6952,
+          "min_edge_bps": 48.476
+        },
+        "short": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 1.1312,
+          "safety_margin_bps": 0.2828,
+          "min_edge_bps": 1.414
+        }
+      }
+    },
+    "3m": {
+      "days": 63,
+      "nights": 88.2,
+      "sides": {
+        "long": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 112.9489,
+          "round_trip_bps": 114.0801,
+          "safety_margin_bps": 28.52,
+          "min_edge_bps": 142.6001
+        },
+        "short": {
+          "spread_bps": 0.549,
+          "slippage_bps": 0.5822,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 1.1312,
+          "safety_margin_bps": 0.2828,
+          "min_edge_bps": 1.414
+        }
+      }
+    }
+  },
+  "capacity": {
+    "available": true,
+    "thin_evidence": true,
+    "basis": "participation_of_median_bar_tick_volume",
+    "round_trip_impact_per_sqrt_participation_bps": 5.8216,
+    "spread_dominance_participation": 0.0089,
+    "max_participation_by_edge_bps": {
+      "5": 0.7377,
+      "10": 2.9507,
+      "20": 11.8027
+    },
+    "notional": {
+      "available": false,
+      "reason": "lots to participation not identifiable; median bar volume is broker tick count, not trade size"
+    },
+    "reason": "max participation where round-trip own impact equals the stated edge; below participation 0.0089 the spread exceeds own impact"
+  },
+  "spec": {
+    "base_participation": 0.01,
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "safety_margin_fraction": 0.25,
+    "default_spread_bps": {
+      "EURUSD": 1.0,
+      "XAUUSD": 1.5
+    },
+    "slippage_spread_multiple": 1.0,
+    "nights_per_bar": 1.4,
+    "nights_per_bar_rule": "5 trading bars = 7 charged swap nights (weekend + Wednesday triple swap)",
+    "max_source_age_days": 7,
+    "min_spread_bars": 500,
+    "min_spread_sessions": 2,
+    "capacity_edges_bps": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "legs": 2,
+    "sign_convention": "all components are cost in bps; positive = paid, negative = earned"
+  },
+  "limits": {
+    "no_commission_record": "broker spec (exness.json) mein commission field nahi \u2014 0 assume kiya, estimated",
+    "eurusd_spread_default": "EURUSD ka spread record nahi \u2014 1.0 bp conservative default, estimated",
+    "gold_spread_thin": "gold spread 0.549 bps 200 M1 bars se, ek London session \u2014 thin_evidence",
+    "impact_prior": "impact curve bar tick volume par calibrated hai, fills par nahi; curve record mein capture date nahi",
+    "lots_to_participation": "lots ko participation mein badalna identifiable nahi \u2014 capacity participation space mein hai",
+    "carry_current_swap": "broker swap aaj ka snapshot hai, historical swap nahi; triple swap nights_per_bar se average",
+    "carry_gold_no_rate_benchmark": "gold par rate differential benchmark nahi \u2014 broker swap use hua (long pays, short 0)",
+    "uip": "positive carry appreciation ka signal nahi \u2014 UIP empirically fail karta hai",
+    "slippage_legs": "round-trip slippage = 2 x one-side impact (entry + exit)",
+    "not_a_forecast": "yeh cost structure hai, price forecast nahi",
+    "stale_sources": "as_of se aage ya max_source_age_days se purana source use nahi hota"
+  },
+  "schema": "apex.cost.model/v1",
+  "schema_version": 1
+}

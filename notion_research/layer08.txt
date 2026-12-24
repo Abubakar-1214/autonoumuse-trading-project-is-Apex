@@ -1,0 +1,269 @@
+
+# Maqsad aur scope
+
+Yeh group AI ki trading activity ko safe aur operationally realistic banata hai. Forecast acha ho tab bhi risk engine ya execution layer trade ko reject kar sakti hai.
+
+# Is group ki layers
+
+## 1. Pre-Trade Risk Intelligence
+
+<b>Is layer ka kaam:</b> Order bhejne se pehle exposure, size, loss, leverage, margin, instrument aur policy limits check karna.
+
+<b>Inputs aur outputs:</b> Inputs: proposed order, positions, account state, risk limits and market state. Outputs: approve/reject/resize with reason.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio proposal ke baad aur Execution se pehle; Independent Safety Plane se hard constraints leta hai.
+
+<b>Failure risks aur controls:</b> Failure: stale account state ya bypassable validation. Control: atomic checks, independent limit engine and fail-closed behaviour.
+
+<b>Performance kaise naapenge:</b> Measure: unauthorized order count, check latency and limit-breach prevention.
+
+## 2. Dynamic Risk Budgeting Intelligence
+
+<b>Is layer ka kaam:</b> Volatility, drawdown, liquidity aur uncertainty ke mutabiq allowed risk budget adjust karne ki recommendation dena.
+
+<b>Inputs aur outputs:</b> Inputs: portfolio state, volatility, drawdown, regime and forecast uncertainty. Outputs: risk budget recommendations within hard caps.
+
+<b>Doosri layers se connection:</b> Connection: Tail Risk, Capital Allocation, Pre-Trade Risk and Monitoring.
+
+<b>Failure risks aur controls:</b> Failure: model khud hard risk limit barha de. Control: recommendations cannot override fixed maximums.
+
+<b>Performance kaise naapenge:</b> Measure: drawdown control and risk-adjusted net performance.
+
+## 3. Tail, Gap and Stress-Risk Intelligence
+
+<b>Is layer ka kaam:</b> Weekend gaps, news jumps, fat tails, illiquidity aur extreme correlated losses test karna.
+
+<b>Inputs aur outputs:</b> Inputs: historical stress, option tails, scenarios, position book and liquidity. Outputs: stress losses, expected shortfall and contingency actions.
+
+<b>Doosri layers se connection:</b> Connection: Scenario Generation, Portfolio, Margin and Kill Switch.
+
+<b>Failure risks aur controls:</b> Failure: historical scenarios se future crisis fully represent hone ka assumption. Control: hypothetical and reverse stress tests.
+
+<b>Performance kaise naapenge:</b> Measure: stress coverage and realized-vs-stress comparison.
+
+## 4. Margin, Leverage and Liquidation Intelligence
+
+<b>Is layer ka kaam:</b> Broker-specific margin, maintenance margin, stop-out aur forced liquidation rules track karna.
+
+<b>Inputs aur outputs:</b> Inputs: account equity, open positions, margin schedule, broker rules and live prices. Outputs: margin forecast, liquidation distance and alerts.
+
+<b>Doosri layers se connection:</b> Connection: Contract Intelligence, Capital Allocation, Pre-Trade Risk and Trade Management.
+
+<b>Failure risks aur controls:</b> Failure: broker rule change ya wrong conversion se margin shock. Control: broker config validation and conservative buffer.
+
+<b>Performance kaise naapenge:</b> Measure: margin forecast error and near-liquidation incidents.
+
+## 5. Counterparty and Broker Risk Intelligence
+
+<b>Is layer ka kaam:</b> Broker, venue, custodian aur counterparty ki operational, execution, credit aur concentration risks monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker terms, regulatory status, execution reports, outages and public financial/operational notices. Outputs: counterparty risk profile and exposure limits.
+
+<b>Doosri layers se connection:</b> Connection: Execution, Settlement, Security and Governance.
+
+<b>Failure risks aur controls:</b> Failure: marketing claims ko verified safety samajhna. Control: independent checks and concentration caps.
+
+<b>Performance kaise naapenge:</b> Measure: incident rate, exposure concentration and due-diligence completeness.
+
+## 6. Execution Strategy Intelligence
+
+<b>Is layer ka kaam:</b> Order type, timing, urgency, slicing aur routing choose karna, expected cost aur market impact ko dekh kar.
+
+<b>Inputs aur outputs:</b> Inputs: target order, liquidity, spread, volatility, venue state, urgency and cost model. Outputs: execution plan and limits.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio target -> Pre-Trade Risk -> Execution Strategy -> Order Lifecycle.
+
+<b>Failure risks aur controls:</b> Failure: strategy order ko market conditions ke mutabiq adapt na kare. Control: max slippage, timeout and safe cancel logic.
+
+<b>Performance kaise naapenge:</b> Measure: implementation shortfall and fill quality.
+
+## 7. Execution Quality and Transaction-Cost Intelligence
+
+<b>Is layer ka kaam:</b> Spread, commission, swap, slippage, impact, rejects, requotes aur latency ka real cost measure karna.
+
+<b>Inputs aur outputs:</b> Inputs: order/fill records, quotes, fee schedules and benchmark prices. Outputs: cost decomposition and execution score.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Backtesting, Performance Attribution and Strategy Discovery.
+
+<b>Failure risks aur controls:</b> Failure: costs incomplete ya benchmark biased. Control: independent fill reconciliation and full fee accounting.
+
+<b>Performance kaise naapenge:</b> Measure: all-in cost and cost forecast error.
+
+## 8. Trade Lifecycle Intelligence
+
+<b>Is layer ka kaam:</b> Order create, submit, partial fill, amend, cancel, reject, reconcile aur close states track karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker API events, order IDs, fills, account updates and internal state. Outputs: canonical order/position state and reconciliation alerts.
+
+<b>Doosri layers se connection:</b> Connection: Execution, Position Management, Monitoring and Audit.
+
+<b>Failure risks aur controls:</b> Failure: duplicate orders, lost acknowledgement, stale position state. Control: idempotency, state machine and broker reconciliation.
+
+<b>Performance kaise naapenge:</b> Measure: orphan orders, state mismatch and recovery time.
+
+## 9. Position and Trade Management Intelligence
+
+<b>Is layer ka kaam:</b> Open trade ki thesis, stop, target, trailing rules, scaling aur invalidation conditions manage karna.
+
+<b>Inputs aur outputs:</b> Inputs: live positions, original rationale, updated scenarios, volatility and risk limits. Outputs: hold/reduce/exit/adjust recommendations.
+
+<b>Doosri layers se connection:</b> Connection: Trade Lifecycle, Forecast Update, Risk and Execution.
+
+<b>Failure risks aur controls:</b> Failure: thesis badalne ke bawajood position hold karna, ya noise par over-manage karna. Control: predeclared invalidation and hard stop rules.
+
+<b>Performance kaise naapenge:</b> Measure: exit slippage, rule adherence and post-entry decision value.
+
+## 10. Financing, Rollover and Settlement Intelligence
+
+<b>Is layer ka kaam:</b> Swap/rollover, financing charges, value dates, settlement cycles aur settlement/counterparty exposure account karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker swap tables, forward points, calendars, settlement instructions and account records. Outputs: expected financing cost and settlement status/risk.
+
+<b>Doosri layers se connection:</b> Connection: Instrument, Forward/Swap, Execution, Counterparty and Portfolio layers.
+
+<b>Failure risks aur controls:</b> Failure: rollover cost ignore karna ya settlement status mismatch. Control: daily reconciliation and broker-specific schedules.
+
+<b>Performance kaise naapenge:</b> Measure: financing estimate error and settlement exceptions.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🛡️"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-23T13:39:38.149Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle","url":"https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf as of 2026-11-23T13:39:38.205Z:
+<page url="https://app.notion.com/p/4212c4569eb5815283f7e1386bb58fbf" icon="🛡️">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 08 — Risk, Execution aur Trade Lifecycle"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🛡️"}</iconMetadata>
+<content>
+# Maqsad aur scope
+
+Yeh group AI ki trading activity ko safe aur operationally realistic banata hai. Forecast acha ho tab bhi risk engine ya execution layer trade ko reject kar sakti hai.
+
+# Is group ki layers
+
+## 1. Pre-Trade Risk Intelligence
+
+<b>Is layer ka kaam:</b> Order bhejne se pehle exposure, size, loss, leverage, margin, instrument aur policy limits check karna.
+
+<b>Inputs aur outputs:</b> Inputs: proposed order, positions, account state, risk limits and market state. Outputs: approve/reject/resize with reason.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio proposal ke baad aur Execution se pehle; Independent Safety Plane se hard constraints leta hai.
+
+<b>Failure risks aur controls:</b> Failure: stale account state ya bypassable validation. Control: atomic checks, independent limit engine and fail-closed behaviour.
+
+<b>Performance kaise naapenge:</b> Measure: unauthorized order count, check latency and limit-breach prevention.
+
+## 2. Dynamic Risk Budgeting Intelligence
+
+<b>Is layer ka kaam:</b> Volatility, drawdown, liquidity aur uncertainty ke mutabiq allowed risk budget adjust karne ki recommendation dena.
+
+<b>Inputs aur outputs:</b> Inputs: portfolio state, volatility, drawdown, regime and forecast uncertainty. Outputs: risk budget recommendations within hard caps.
+
+<b>Doosri layers se connection:</b> Connection: Tail Risk, Capital Allocation, Pre-Trade Risk and Monitoring.
+
+<b>Failure risks aur controls:</b> Failure: model khud hard risk limit barha de. Control: recommendations cannot override fixed maximums.
+
+<b>Performance kaise naapenge:</b> Measure: drawdown control and risk-adjusted net performance.
+
+## 3. Tail, Gap and Stress-Risk Intelligence
+
+<b>Is layer ka kaam:</b> Weekend gaps, news jumps, fat tails, illiquidity aur extreme correlated losses test karna.
+
+<b>Inputs aur outputs:</b> Inputs: historical stress, option tails, scenarios, position book and liquidity. Outputs: stress losses, expected shortfall and contingency actions.
+
+<b>Doosri layers se connection:</b> Connection: Scenario Generation, Portfolio, Margin and Kill Switch.
+
+<b>Failure risks aur controls:</b> Failure: historical scenarios se future crisis fully represent hone ka assumption. Control: hypothetical and reverse stress tests.
+
+<b>Performance kaise naapenge:</b> Measure: stress coverage and realized-vs-stress comparison.
+
+## 4. Margin, Leverage and Liquidation Intelligence
+
+<b>Is layer ka kaam:</b> Broker-specific margin, maintenance margin, stop-out aur forced liquidation rules track karna.
+
+<b>Inputs aur outputs:</b> Inputs: account equity, open positions, margin schedule, broker rules and live prices. Outputs: margin forecast, liquidation distance and alerts.
+
+<b>Doosri layers se connection:</b> Connection: Contract Intelligence, Capital Allocation, Pre-Trade Risk and Trade Management.
+
+<b>Failure risks aur controls:</b> Failure: broker rule change ya wrong conversion se margin shock. Control: broker config validation and conservative buffer.
+
+<b>Performance kaise naapenge:</b> Measure: margin forecast error and near-liquidation incidents.
+
+## 5. Counterparty and Broker Risk Intelligence
+
+<b>Is layer ka kaam:</b> Broker, venue, custodian aur counterparty ki operational, execution, credit aur concentration risks monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker terms, regulatory status, execution reports, outages and public financial/operational notices. Outputs: counterparty risk profile and exposure limits.
+
+<b>Doosri layers se connection:</b> Connection: Execution, Settlement, Security and Governance.
+
+<b>Failure risks aur controls:</b> Failure: marketing claims ko verified safety samajhna. Control: independent checks and concentration caps.
+
+<b>Performance kaise naapenge:</b> Measure: incident rate, exposure concentration and due-diligence completeness.
+
+## 6. Execution Strategy Intelligence
+
+<b>Is layer ka kaam:</b> Order type, timing, urgency, slicing aur routing choose karna, expected cost aur market impact ko dekh kar.
+
+<b>Inputs aur outputs:</b> Inputs: target order, liquidity, spread, volatility, venue state, urgency and cost model. Outputs: execution plan and limits.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio target -> Pre-Trade Risk -> Execution Strategy -> Order Lifecycle.
+
+<b>Failure risks aur controls:</b> Failure: strategy order ko market conditions ke mutabiq adapt na kare. Control: max slippage, timeout and safe cancel logic.
+
+<b>Performance kaise naapenge:</b> Measure: implementation shortfall and fill quality.
+
+## 7. Execution Quality and Transaction-Cost Intelligence
+
+<b>Is layer ka kaam:</b> Spread, commission, swap, slippage, impact, rejects, requotes aur latency ka real cost measure karna.
+
+<b>Inputs aur outputs:</b> Inputs: order/fill records, quotes, fee schedules and benchmark prices. Outputs: cost decomposition and execution score.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Backtesting, Performance Attribution and Strategy Discovery.
+
+<b>Failure risks aur controls:</b> Failure: costs incomplete ya benchmark biased. Control: independent fill reconciliation and full fee accounting.
+
+<b>Performance kaise naapenge:</b> Measure: all-in cost and cost forecast error.
+
+## 8. Trade Lifecycle Intelligence
+
+<b>Is layer ka kaam:</b> Order create, submit, partial fill, amend, cancel, reject, reconcile aur close states track karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker API events, order IDs, fills, account updates and internal state. Outputs: canonical order/position state and reconciliation alerts.
+
+<b>Doosri layers se connection:</b> Connection: Execution, Position Management, Monitoring and Audit.
+
+<b>Failure risks aur controls:</b> Failure: duplicate orders, lost acknowledgement, stale position state. Control: idempotency, state machine and broker reconciliation.
+
+<b>Performance kaise naapenge:</b> Measure: orphan orders, state mismatch and recovery time.
+
+## 9. Position and Trade Management Intelligence
+
+<b>Is layer ka kaam:</b> Open trade ki thesis, stop, target, trailing rules, scaling aur invalidation conditions manage karna.
+
+<b>Inputs aur outputs:</b> Inputs: live positions, original rationale, updated scenarios, volatility and risk limits. Outputs: hold/reduce/exit/adjust recommendations.
+
+<b>Doosri layers se connection:</b> Connection: Trade Lifecycle, Forecast Update, Risk and Execution.
+
+<b>Failure risks aur controls:</b> Failure: thesis badalne ke bawajood position hold karna, ya noise par over-manage karna. Control: predeclared invalidation and hard stop rules.
+
+<b>Performance kaise naapenge:</b> Measure: exit slippage, rule adherence and post-entry decision value.
+
+## 10. Financing, Rollover and Settlement Intelligence
+
+<b>Is layer ka kaam:</b> Swap/rollover, financing charges, value dates, settlement cycles aur settlement/counterparty exposure account karna.
+
+<b>Inputs aur outputs:</b> Inputs: broker swap tables, forward points, calendars, settlement instructions and account records. Outputs: expected financing cost and settlement status/risk.
+
+<b>Doosri layers se connection:</b> Connection: Instrument, Forward/Swap, Execution, Counterparty and Portfolio layers.
+
+<b>Failure risks aur controls:</b> Failure: rollover cost ignore karna ya settlement status mismatch. Control: daily reconciliation and broker-specific schedules.
+
+<b>Performance kaise naapenge:</b> Measure: financing estimate error and settlement exceptions.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.

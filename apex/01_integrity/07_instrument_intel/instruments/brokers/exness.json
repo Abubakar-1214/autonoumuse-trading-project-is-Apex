@@ -1,0 +1,39 @@
+{
+  "broker": "exness",
+  "server": "Exness-MT5Trial15",
+  "account_currency": "USD",
+  "leverage": 500,
+  "verified_at": "2026-12-13",
+  "source": "mt5.symbol_info() on the local terminal, build 6230",
+  "note": "Broker symbols carry an 'm' suffix and do not match the canonical names. Digits also differ from convention: EURUSDm has 5 digits, so one pip is 10 points, not 1.",
+  "symbols": {
+    "XAUUSD": {
+      "broker_symbol": "XAUUSDm",
+      "base": "XAU",
+      "quote": "USD",
+      "digits": 3,
+      "point": "0.001",
+      "contract_size": "100",
+      "volume_min": "0.01",
+      "volume_step": "0.01",
+      "volume_max": "200",
+      "spread_points_observed": 200,
+      "swap_long_points": -476,
+      "swap_short_points": 0
+    },
+    "EURUSD": {
+      "broker_symbol": "EURUSDm",
+      "base": "EUR",
+      "quote": "USD",
+      "digits": 5,
+      "point": "0.00001",
+      "contract_size": "100000",
+      "volume_min": "0.01",
+      "volume_step": "0.01",
+      "volume_max": "200",
+      "spread_points_observed": 6,
+      "swap_long_points": -6,
+      "swap_short_points": 0
+    }
+  }
+}

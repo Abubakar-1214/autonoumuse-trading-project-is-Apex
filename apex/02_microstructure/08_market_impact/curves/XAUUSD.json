@@ -1,0 +1,116 @@
+{
+  "instrument": "XAUUSD",
+  "scope": "broker_only",
+  "calibration_source": "bar_volume_proxy",
+  "volume_basis": "broker tick count, not market volume",
+  "spec": {
+    "buckets": [
+      0.001,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "min_bars": 30
+  },
+  "curve": {
+    "calibrated": true,
+    "model": "sqrt_law",
+    "Y": 0.6166,
+    "Y_band": [
+      0.3594,
+      1.0304
+    ],
+    "sigma_bps": 4.7207,
+    "typical_volume": 264.0,
+    "calibration_bars": 199,
+    "buckets": [
+      {
+        "participation": 0.001,
+        "expected_impact_bps": 0.092,
+        "band_low_bps": 0.0537,
+        "band_high_bps": 0.1538
+      },
+      {
+        "participation": 0.005,
+        "expected_impact_bps": 0.2058,
+        "band_low_bps": 0.12,
+        "band_high_bps": 0.344
+      },
+      {
+        "participation": 0.01,
+        "expected_impact_bps": 0.2911,
+        "band_low_bps": 0.1697,
+        "band_high_bps": 0.4864
+      },
+      {
+        "participation": 0.02,
+        "expected_impact_bps": 0.4116,
+        "band_low_bps": 0.2399,
+        "band_high_bps": 0.6879
+      },
+      {
+        "participation": 0.05,
+        "expected_impact_bps": 0.6509,
+        "band_low_bps": 0.3794,
+        "band_high_bps": 1.0877
+      },
+      {
+        "participation": 0.1,
+        "expected_impact_bps": 0.9205,
+        "band_low_bps": 0.5365,
+        "band_high_bps": 1.5382
+      },
+      {
+        "participation": 0.25,
+        "expected_impact_bps": 1.4554,
+        "band_low_bps": 0.8483,
+        "band_high_bps": 2.4321
+      },
+      {
+        "participation": 0.5,
+        "expected_impact_bps": 2.0582,
+        "band_low_bps": 1.1997,
+        "band_high_bps": 3.4395
+      },
+      {
+        "participation": 1.0,
+        "expected_impact_bps": 2.9108,
+        "band_low_bps": 1.6966,
+        "band_high_bps": 4.8642
+      },
+      {
+        "participation": 2.0,
+        "expected_impact_bps": 4.1165,
+        "band_low_bps": 2.3994,
+        "band_high_bps": 6.879
+      }
+    ]
+  },
+  "kyle_lambda": {
+    "lambda_bps_per_tick": 11.52280433,
+    "lambda_bps_per_tick_1k": 11522.8043,
+    "r_squared": 0.6798,
+    "samples": 198,
+    "units": "bps per 1000 ticks of signed volume"
+  },
+  "spread_crossover": {
+    "cost_bps": 0.549,
+    "participation": 0.0356,
+    "impact_at_crossover_bps": 0.549,
+    "meaning": "below this share of a median bar's volume the spread dominates; above it, own impact does"
+  },
+  "limits": {
+    "lots_to_participation": "not identifiable without an average trade size",
+    "permanent_vs_temporary": "not identifiable from bars",
+    "own_fills": "none yet; forecast error unmeasured until the first trade"
+  },
+  "note": "impact is a square-root law calibrated on bar volume, reported in participation space; it is a prior until real fills exist",
+  "schema": "apex.impact.curve/v1",
+  "schema_version": 1
+}

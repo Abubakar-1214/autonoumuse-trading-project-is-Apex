@@ -1,0 +1,24 @@
+{
+  "ruleset": "macro.daily.v1",
+  "version": 1,
+  "applies_to": {
+    "data_domain": "macro",
+    "payload_shape": "observations"
+  },
+  "completeness": {
+    "min_observations": 1,
+    "max_null_ratio": 0.5
+  },
+  "value_range": {
+    "min": -100000.0,
+    "max": 100000.0,
+    "max_jump_pct": 25.0
+  },
+  "consistency": {
+    "unique_dates": true,
+    "require_monotonic_dates": true
+  },
+  "staleness": {
+    "max_lag_days": 10
+  }
+}

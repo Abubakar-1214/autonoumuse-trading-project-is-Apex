@@ -1,0 +1,14 @@
+# Who may read what, and for which purpose.
+# Default deny: a consumer that is not listed here gets nothing, and an
+# unlisted use is refused even for a listed consumer.
+research_engine:
+  permitted_uses: [internal_research, model_training, own_trading]
+  can_redistribute: false
+
+live_execution:
+  permitted_uses: [internal_research, execution, own_trading]
+  can_redistribute: false
+
+public_dashboard:
+  permitted_uses: [redistribution]
+  can_redistribute: true

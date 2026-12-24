@@ -1,0 +1,55 @@
+{
+  "dataset": "fred.DGS10",
+  "points": [
+    {
+      "dataset": "fred.DGS10",
+      "series": "DGS10",
+      "provider_event_time": "2026-12-05",
+      "known_at": "2026-12-06T00:00:00Z",
+      "vintage": "2026-12-12",
+      "value": 4.12,
+      "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+      "quality_verdict": "warn"
+    },
+    {
+      "dataset": "fred.DGS10",
+      "series": "DGS10",
+      "provider_event_time": "2026-12-08",
+      "known_at": "2026-12-09T00:00:00Z",
+      "vintage": "2026-12-12",
+      "value": 4.15,
+      "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+      "quality_verdict": "warn"
+    },
+    {
+      "dataset": "fred.DGS10",
+      "series": "DGS10",
+      "provider_event_time": "2026-12-09",
+      "known_at": "2026-12-10T00:00:00Z",
+      "vintage": "2026-12-12",
+      "value": null,
+      "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+      "quality_verdict": "warn"
+    },
+    {
+      "dataset": "fred.DGS10",
+      "series": "DGS10",
+      "provider_event_time": "2026-12-10",
+      "known_at": "2026-12-11T00:00:00Z",
+      "vintage": "2026-12-12",
+      "value": 4.09,
+      "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+      "quality_verdict": "warn"
+    },
+    {
+      "dataset": "fred.DGS10",
+      "series": "DGS10",
+      "provider_event_time": "2026-12-11",
+      "known_at": "2026-12-12T00:00:00Z",
+      "vintage": "2026-12-12",
+      "value": 4.07,
+      "event_id": "edb34a7ca91bb58c48dd1fe61c064924",
+      "quality_verdict": "warn"
+    }
+  ]
+}

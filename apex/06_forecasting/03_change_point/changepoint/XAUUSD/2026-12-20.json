@@ -1,0 +1,231 @@
+{
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "observations": 1499,
+  "period": [
+    "2022-02-23",
+    "2026-12-18"
+  ],
+  "break_state": "no_break",
+  "active_breaks": [],
+  "tests": {
+    "mean": {
+      "kind": "mean",
+      "available": true,
+      "window_bars": 252,
+      "statistic": 0.5309,
+      "critical": 1.358,
+      "threshold_pct": 5.0,
+      "exceeded": false,
+      "split_index": 24,
+      "break_date": "2026-03-27",
+      "bars_since_break": 228,
+      "effect": {
+        "pre_mean_daily_pct": -0.6789,
+        "post_mean_daily_pct": -0.0816,
+        "pre_drift_ann_pct": -171.09,
+        "post_drift_ann_pct": -20.57,
+        "shift_ann_pct": 150.53,
+        "shift_sd": 0.388,
+        "direction": "up"
+      }
+    },
+    "variance": {
+      "kind": "variance",
+      "available": true,
+      "window_bars": 252,
+      "statistic": 1.0988,
+      "critical": 1.358,
+      "threshold_pct": 5.0,
+      "exceeded": false,
+      "split_index": 34,
+      "break_date": "2026-04-09",
+      "bars_since_break": 218,
+      "effect": {
+        "pre_vol_ann_pct": 33.24,
+        "post_vol_ann_pct": 22.84,
+        "ratio": 0.472,
+        "direction": "contraction"
+      }
+    }
+  },
+  "persistence": {
+    "mean": {
+      "verdict": "not_applicable",
+      "reason": "statistic below threshold"
+    },
+    "variance": {
+      "verdict": "not_applicable",
+      "reason": "statistic below threshold"
+    }
+  },
+  "breaks": [],
+  "affected_models": [],
+  "detections": {
+    "count": 16,
+    "by_kind": {
+      "mean": {
+        "count": 3,
+        "median_delay_bars": 120,
+        "recent": [
+          {
+            "kind": "mean",
+            "detected_at": "2026-06-09",
+            "break_date": "2026-01-29",
+            "delay_bars": 111,
+            "statistic": 1.3798
+          },
+          {
+            "kind": "mean",
+            "detected_at": "2026-06-19",
+            "break_date": "2026-01-29",
+            "delay_bars": 120,
+            "statistic": 1.3586
+          },
+          {
+            "kind": "mean",
+            "detected_at": "2026-06-24",
+            "break_date": "2026-01-29",
+            "delay_bars": 124,
+            "statistic": 1.3674
+          }
+        ]
+      },
+      "variance": {
+        "count": 13,
+        "median_delay_bars": 103,
+        "recent": [
+          {
+            "kind": "variance",
+            "detected_at": "2025-04-22",
+            "break_date": "2025-03-27",
+            "delay_bars": 21,
+            "statistic": 1.4678
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-07-30",
+            "break_date": "2025-04-02",
+            "delay_bars": 101,
+            "statistic": 1.3622
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-08-01",
+            "break_date": "2025-04-02",
+            "delay_bars": 103,
+            "statistic": 1.3904
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-09-17",
+            "break_date": "2025-04-02",
+            "delay_bars": 143,
+            "statistic": 1.6279
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-11-14",
+            "break_date": "2025-10-13",
+            "delay_bars": 28,
+            "statistic": 1.3737
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2025-11-17",
+            "break_date": "2025-10-13",
+            "delay_bars": 30,
+            "statistic": 1.3707
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-02-05",
+            "break_date": "2026-01-13",
+            "delay_bars": 20,
+            "statistic": 1.4957
+          },
+          {
+            "kind": "variance",
+            "detected_at": "2026-10-05",
+            "break_date": "2026-04-09",
+            "delay_bars": 153,
+            "statistic": 1.3746
+          }
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "trials": 200,
+    "seed": 20261224,
+    "null_false_alarm_rate": {
+      "mean": 0.015,
+      "variance": 0.05,
+      "any": 0.065,
+      "note": "Gaussian iid null, ek 252-bar window; nominal 5% per test"
+    },
+    "detection_delay": {
+      "mean": {
+        "shift_sd": 0.25,
+        "detected_share": 0.49,
+        "median_bars": 58.0,
+        "horizon_bars": 126
+      },
+      "variance": {
+        "ratio": 1.5,
+        "detected_share": 0.58,
+        "median_bars": 46.5,
+        "horizon_bars": 126
+      }
+    },
+    "note": "yeh simulation calibration hai (Gaussian null), is instrument ka market evidence nahi"
+  },
+  "context": {
+    "volatility": {
+      "available": true,
+      "source": "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "vol_regime": "elevated",
+      "expansion": {
+        "label": "steady",
+        "ratio": 1.067
+      },
+      "realized_short_pct": 26.177,
+      "realized_long_pct": 24.535,
+      "jumps_recent": 3,
+      "note": "snapshot; detector ka input nahi, sirf context"
+    },
+    "relationship": {
+      "available": false,
+      "reason": "koi cross-asset dependency state nahi XAUUSD ke liye 2026-12-20 tak"
+    }
+  },
+  "spec": {
+    "window": 252,
+    "min_segment": 21,
+    "threshold": 1.358,
+    "threshold_note": "Brownian bridge / Kolmogorov 5% critical value (1.358)",
+    "persistence_blocks": 3,
+    "min_block": 7,
+    "robust_drop_fraction": 0.5,
+    "recent_bars": 42,
+    "min_bars": 300,
+    "calibration_trials": 200,
+    "calibration_seed": 20261224,
+    "delay_mean_shift_sd": 0.25,
+    "delay_variance_ratio": 1.5,
+    "delay_horizon": 126
+  },
+  "limits": {
+    "not_a_trade_signal": "break process change batata hai, direction nahi; direction effect.direction hai",
+    "single_window": "candidate split isi window ka argmax hai (in-sample) \u2014 isi liye persistence test hai",
+    "monitoring": "rolling window scanner hai; formal monitoring boundary (Chu-Stinchcombe-White) nahi",
+    "calibration": "false-alarm aur delay numbers Gaussian null simulation se hain, market evidence nahi",
+    "daily_only": "sirf daily bars; intraday break detect nahi hota",
+    "narrow_universe": "sirf EURUSD aur XAUUSD; cross-section nahi",
+    "relationship_context_only": "cross-asset dependency snapshot detector ka input nahi, sirf context hai"
+  },
+  "schema": "apex.changepoint.report/v1",
+  "schema_version": 1
+}

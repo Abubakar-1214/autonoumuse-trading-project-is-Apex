@@ -1,0 +1,83 @@
+{
+  "pair": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "observations": 1500,
+  "period": [
+    "2022-02-22",
+    "2026-12-18"
+  ],
+  "horizons": {
+    "1w": {
+      "available": true,
+      "days": 5,
+      "return_pct": -2.16,
+      "vol_ann_pct": 19.49,
+      "z": -0.79,
+      "label": "flat",
+      "period": [
+        "2026-12-13",
+        "2026-12-18"
+      ]
+    },
+    "1m": {
+      "available": true,
+      "days": 21,
+      "return_pct": 2.98,
+      "vol_ann_pct": 26.18,
+      "z": 0.39,
+      "label": "flat",
+      "period": [
+        "2026-11-24",
+        "2026-12-18"
+      ]
+    },
+    "3m": {
+      "available": true,
+      "days": 63,
+      "return_pct": -12.22,
+      "vol_ann_pct": 24.54,
+      "z": -1.0,
+      "label": "down",
+      "period": [
+        "2026-10-06",
+        "2026-12-18"
+      ]
+    },
+    "12m": {
+      "available": true,
+      "days": 252,
+      "return_pct": -29.46,
+      "vol_ann_pct": 24.43,
+      "z": -1.21,
+      "label": "down",
+      "period": [
+        "2026-02-26",
+        "2026-12-18"
+      ]
+    }
+  },
+  "conflicts": [],
+  "intraday": {
+    "available": false,
+    "reason": "koi intraday capture nahi diya gaya"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63,
+      "12m": 252
+    },
+    "flat_z": 1.0,
+    "min_bars": 260,
+    "intraday_min_bars": 120
+  },
+  "limits": {
+    "no_merge": "horizons ko jaan bujh kar merge nahi kiya \u2014 koi overall trend field nahi",
+    "daily_only": "states daily bars se hain; intraday state alag aur thin hai",
+    "z_meaning": "z = window return / (annualised vol * sqrt(window/252))"
+  },
+  "schema": "apex.timeframe.state/v1",
+  "schema_version": 1
+}

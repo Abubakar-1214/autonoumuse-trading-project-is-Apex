@@ -1,0 +1,60 @@
+{
+  "id": "xauusd_1m_positioning_down",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "mechanism",
+  "mechanism": {
+    "key": "positioning",
+    "rationale": "Positioning channel (contrarian): speculative COT net long crowded ho to agle 4 hafton mein reversion neeche, crowded short ho to ooper. Crowding vulnerability hai, timing nahi; gold futures positioning hai, spot FX nahi.",
+    "source": "06_forecasting/07_mechanism"
+  },
+  "claim": "COT speculative net percentile \u2265 0.90 ho to agle 4 hafte ka return negative, \u2264 0.10 ho to positive.",
+  "prediction": "When COT speculative net percentile (expanding) vs forward 4-week return rises over the month, XAUUSD return over the next 21 trading bars is negative.",
+  "falsification": {
+    "condition": "COT percentile aur forward 4-week return ka correlation \u2265 +0.20 (24+ hafte) ho \u2014 yani positioning continuation dikhaye, reversion nahi.",
+    "status": "falsified_in_capture"
+  },
+  "inputs": [
+    "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json"
+  ],
+  "data_required": [
+    {
+      "name": "channel_proxy:positioning",
+      "available": true,
+      "detail": "COT speculative net percentile (expanding) vs forward 4-week return"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "field": "channels.positioning",
+      "evidence_level": "contradicted",
+      "falsification_status": "falsified_in_capture"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "rejected",
+  "status_reason": "falsified_in_capture in 06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json: theory ke khilaf sign: cot_net_percentile (r +0.225, n 96)",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "rejected",
+      "reason": "falsified_in_capture in 06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json: theory ke khilaf sign: cot_net_percentile (r +0.225, n 96)",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "dbd55d58d99072a8",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

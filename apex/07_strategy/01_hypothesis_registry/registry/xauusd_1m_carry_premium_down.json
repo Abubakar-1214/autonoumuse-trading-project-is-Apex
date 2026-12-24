@@ -1,0 +1,64 @@
+{
+  "id": "xauusd_1m_carry_premium_down",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "down",
+  "family": "carry",
+  "mechanism": {
+    "key": "carry_premium",
+    "rationale": "Carry premium: the positive rate-differential side earns accrued interest; UIP empirically fails so carry is paid on average, with crash risk in risk-off states.",
+    "source": "06_forecasting/05_carry_premium"
+  },
+  "claim": "XAUUSD: the short side earns positive net carry over the next 21 trading bars without requiring spot appreciation.",
+  "prediction": "Holding the short side over the next 21 bars returns positive net carry after round-trip spread and broker swap.",
+  "falsification": {
+    "condition": "Realised net return of the carry side over 21 bars <= 0 after round-trip spread and broker swap.",
+    "status": "pending"
+  },
+  "inputs": [
+    "06_forecasting/05_carry_premium/carry/XAUUSD/2026-12-20.json"
+  ],
+  "data_required": [
+    {
+      "name": "carry_side",
+      "available": true,
+      "detail": "side=short"
+    },
+    {
+      "name": "rate_benchmark",
+      "available": false,
+      "detail": "metal carry storage aur lease ka function hai \u2014 rate differential benchmark nahi; broker swap best side (+0.00%/yr) ke saath crash tail dekhi jati hai"
+    }
+  ],
+  "data_ready": false,
+  "created_from": [
+    {
+      "record": "06_forecasting/05_carry_premium/carry/XAUUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "field": "carry",
+      "verdict": "no_rate_benchmark"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "blocked",
+  "status_reason": "missing: rate_benchmark",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "blocked",
+      "reason": "missing: rate_benchmark",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "07e9b5b8209821e1",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

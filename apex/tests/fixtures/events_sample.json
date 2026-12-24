@@ -1,0 +1,63 @@
+{
+  "note": "One US CPI release seen by four sources, plus one unrelated ECB decision. The aggregator reports a different actual on purpose: that conflict must surface, not disappear.",
+  "candidates": [
+    {
+      "source_id": "tradingeconomics",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "period": "2026-11",
+      "scheduled_at": "2026-12-10T13:30:00Z",
+      "published_at": "2026-12-10T13:30:02Z",
+      "actual": "3.2",
+      "consensus": "3.3",
+      "previous": "3.1",
+      "headline": "US CPI rises 3.2% in November"
+    },
+    {
+      "source_id": "bls",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "period": "2026-11",
+      "scheduled_at": "2026-12-10T13:30:00Z",
+      "published_at": "2026-12-10T13:30:11Z",
+      "actual": "3.4",
+      "consensus": "3.3",
+      "previous": "3.1",
+      "headline": "Consumer Price Index - November 2026"
+    },
+    {
+      "source_id": "reuters",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "period": "2026-11",
+      "scheduled_at": "2026-12-10T13:30:00Z",
+      "published_at": "2026-12-10T13:30:05Z",
+      "actual": "3.4",
+      "consensus": "3.3",
+      "previous": "3.1",
+      "headline": "US consumer prices rise more than expected"
+    },
+    {
+      "source_id": "twitter",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "period": "2026-11",
+      "scheduled_at": "2026-12-10T13:30:00Z",
+      "published_at": "2026-12-10T13:29:40Z",
+      "actual": "3.4",
+      "headline": "cpi coming in hot"
+    },
+    {
+      "source_id": "ecb",
+      "event_type": "policy_rate",
+      "currency": "EUR",
+      "period": "2026-12",
+      "scheduled_at": "2026-12-11T13:15:00Z",
+      "published_at": "2026-12-11T13:15:00Z",
+      "actual": "4.00",
+      "consensus": "4.00",
+      "previous": "4.00",
+      "headline": "ECB keeps rates unchanged"
+    }
+  ]
+}

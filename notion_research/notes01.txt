@@ -1,0 +1,373 @@
+
+These notes preserve the first market-mechanics research discussion for the Autonomous Forex Trading AI project. They are intended to become a knowledge base for deciding what the AI should search for, understand, infer, and output. This is a research record, not a validated trading strategy.
+
+## Core research question
+
+Why does the Forex market move up or down? Why do market participants buy or sell currencies, and how do their decisions translate into exchange-rate changes?
+
+## Key distinction: candles are observations, not causes
+
+Candlesticks summarize executed price movement over a time interval through open, high, low, and close (OHLC). A bullish candle closes above its open; a bearish candle closes below its open.
+
+A candle does not, by itself, reveal:
+
+- why a participant traded;
+- the identity or objective of the participant;
+- the economic information or expectation behind the order;
+- the full market's liquidity or order book;
+- unexecuted orders or the complete global flow of transactions.
+
+Therefore, candle prediction alone is not equivalent to understanding the market mechanisms that produced the candle.
+
+## Why participants buy or sell currencies
+
+A currency trade always involves exchanging one currency for another. Participants may trade for different reasons, and a buyer is not necessarily a speculator with a bullish view.
+
+### 1. International trade and commercial payments
+
+Importers may need foreign currency to pay suppliers; exporters may convert foreign-currency receipts. These commercial transactions create currency demand and supply.
+
+### 2. Interest rates and monetary policy expectations
+
+Relative interest rates and expectations about future central-bank policy can influence the attractiveness of deposits, bonds, and other assets denominated in different currencies. The market response depends heavily on what was already expected and on the surprise component of new information.
+
+### 3. Inflation and economic conditions
+
+Inflation, growth, employment, productivity, and other macroeconomic conditions can influence purchasing power, expected monetary policy, and currency valuation. The direction is conditional: inflation does not mechanically make a currency weaker.
+
+### 4. Investment and capital flows
+
+Cross-border investment in equities, bonds, businesses, and other assets can require currency conversion. Portfolio rebalancing, foreign direct investment, and hedging can all generate FX transactions.
+
+### 5. Speculation and expectations
+
+Investors may trade based on expectations about future economic conditions, policy, prices, or risk. Because markets are forward-looking, prices can move before a scheduled announcement.
+
+### 6. Risk sentiment and geopolitical events
+
+Wars, sanctions, crises, elections, and uncertainty can change risk appetite and trigger portfolio adjustments or flight-to-safety flows. Safe-haven behavior is conditional and not identical in every episode.
+
+### 7. Central-bank intervention
+
+A central bank may transact in FX markets, communicate policy, or use reserves to influence currency conditions. Intervention is not guaranteed to succeed.
+
+## How orders translate into price changes
+
+Every executed trade has both a buyer and a seller. It is therefore misleading to explain price movement simply as “there are more buyers than sellers.”
+
+A more precise microstructure explanation asks:
+
+- Which side is initiating trades aggressively?
+- Are marketable buy orders consuming available ask liquidity?
+- Are marketable sell orders consuming available bid liquidity?
+- How much liquidity is available at each price?
+- How deep is the order book, and how quickly do quotes replenish or move?
+- How are dealers managing inventory and adjusting quotes?
+
+Illustrative example: if aggressive buyers consume the available sell liquidity at the best ask, subsequent buy orders may execute at higher ask prices. Conversely, aggressive sellers consuming available bid liquidity can push executions toward lower bid prices. This is a simplified explanation; actual FX trading is fragmented across venues and dealers.
+
+## Main forces that can influence FX prices
+
+These categories interact and should not be treated as independent or as a guaranteed directional formula.
+
+1. <b>Economic forces:</b> inflation, GDP, employment, productivity, trade balances.
+2. <b>Monetary forces:</b> policy rates, central-bank expectations, forward guidance.
+3. <b>Capital and portfolio flows:</b> foreign investment, bonds, equities, carry trades, hedging.
+4. <b>Political and global forces:</b> wars, sanctions, elections, geopolitical risk, policy uncertainty.
+5. <b>Participant behavior:</b> banks, hedge funds, asset managers, corporations, retail traders.
+6. <b>Market microstructure:</b> order flow, liquidity, bid-ask spreads, market depth, dealer inventory, execution.
+7. <b>Expectations and risk premia:</b> future expectations, uncertainty, risk appetite, positioning, leverage.
+
+A typical transmission chain may be: new information or changing expectations → portfolio/order adjustments → transactions and quote changes → price discovery → observed market data. Feedback loops and simultaneous causes mean this is not always a simple one-way chain.
+
+## Forex market structure and data limitations
+
+Spot FX is an over-the-counter, fragmented market rather than one centralized exchange with a single complete order book. A broker's tick volume or displayed depth is not necessarily representative of the entire global FX market. Data provenance, venue coverage, timestamp alignment, and known blind spots must be recorded.
+
+## Implications for the proposed AI
+
+The AI should not be asked only “Will the next candle be green or red?” Its market-understanding process should consider a richer evidence set.
+
+### Candidate input categories
+
+| Input family | Examples | Questions it may help investigate |
+| --- | --- | --- |
+| Price and time series | OHLC, ticks, returns, volatility, multiple timeframes | What has happened to price and volatility? |
+| Macro and policy | CPI, GDP, employment, policy rates, central-bank statements | What changed in economic conditions or policy expectations? |
+| Microstructure | Bid/ask, spreads, venue-specific depth, order-flow proxies | What does available execution/liquidity data indicate? |
+| Global and cross-asset | Geopolitical events, financial conditions, bonds, equities, commodities | What external developments may affect relative currency valuation? |
+| Positioning | COT, futures positioning, options indicators, carry measures | What positioning information is observable, and how limited or delayed is it? |
+| Risk and sentiment | Volatility, uncertainty, risk appetite, liquidity stress | What risk environment is the market in? |
+
+Not every input will be available, reliable, timely, or useful for every currency pair. Each source needs metadata, coverage, latency, and quality checks.
+
+### Candidate AI outputs
+
+The model's output should be richer than a binary candle label. A candidate structured analysis could include:
+
+- instrument and timestamp;
+- observed market state and regime;
+- relevant macro context and what changed versus expectations;
+- microstructure and liquidity observations, with data-source limitations;
+- competing upward, downward, and neutral scenarios;
+- forecast horizon and calibrated probabilities, if validated;
+- evidence supporting and contradicting each scenario;
+- uncertainty and missing-data warnings;
+- conditions that would invalidate the analysis;
+- whether a trade is justified or whether the system should abstain.
+
+Probabilities must be empirically calibrated and tested. An illustrative example or model-generated confidence score is not evidence of predictive skill. A “no trade” output is valid.
+
+## Mapping to the 20 Intelligence Layers
+
+The initial discussion most directly informs these layers:
+
+- <b>01 Market Data Intelligence:</b> validate provenance, quality, timestamps, and coverage.
+- <b>02 Market Perception:</b> describe price action without confusing observations with causes.
+- <b>03 Macro Intelligence:</b> interpret economic releases and monetary-policy expectations.
+- <b>04 Microstructure Intelligence:</b> interpret order flow, liquidity, spreads, and execution.
+- <b>05 Regime Intelligence:</b> identify changing market conditions.
+- <b>06 Predictive Intelligence:</b> generate testable, horizon-specific scenarios with uncertainty.
+- <b>07 Strategy Intelligence:</b> evaluate whether an opportunity exists.
+- <b>08 Signal Fusion:</b> combine evidence while accounting for dependence and disagreement.
+- <b>10 Risk Intelligence:</b> constrain exposure and permit abstention.
+- <b>15 Simulation Intelligence / 16 Evaluation Intelligence:</b> test claims under realistic costs, slippage, and out-of-sample conditions.
+
+This is an initial mapping, not a finalized layer specification.
+
+## Research papers and institutions mentioned in the discussion
+
+The earlier discussion identified the following starting references. Bibliographic details and exact versions should be verified before relying on them in implementation decisions.
+
+- Evans & Lyons (2002), <i>Order Flow and Exchange Rate Dynamics</i>.
+- Evans & Lyons (2006), <i>Understanding Order Flow</i>.
+- BIS (2023), <i>The Foreign Exchange Market</i>.
+- Stavrakeva & Tang (2020), <i>A Fundamental Connection</i>.
+- Maggiori (2021), <i>FX Policy When Financial Markets Are Imperfect</i>.
+- Ranaldo & Santucci de Magistris (2022), <i>Liquidity in the Global Currency Market</i>.
+- Federal Reserve research on the sensitivity of the US dollar exchange rate to changes in monetary-policy expectations.
+
+## Open questions and caveats
+
+- Which mechanisms explain exchange-rate changes at different horizons (seconds, minutes, days, months)?
+- How can the system distinguish causal mechanisms from correlations and coincident events?
+- Which FX data sources provide sufficiently broad coverage, and what do they omit?
+- How should the AI represent expectations versus actual data surprises?
+- How can probabilities be calibrated and evaluated out of sample?
+- Which signals remain useful after spreads, commissions, slippage, market impact, and financing costs?
+- How should conflicting evidence and missing data affect confidence and abstention?
+
+## Next research topic
+
+<b>Currency Valuation and Exchange-Rate Determination.</b>
+
+Planned subjects:
+
+1. Purchasing Power Parity (PPP).
+2. Interest Rate Parity (IRP).
+3. Uncovered Interest Rate Parity (UIP).
+4. Monetary models of exchange rates.
+5. Dornbusch Overshooting Model.
+6. Balance of Payments and capital flows.
+7. Equilibrium exchange rates and the limits of “intrinsic value” in currency markets.
+
+## Research workflow agreed for this project
+
+For each new research topic:
+
+1. Research the topic using academic papers, central-bank publications, institutional research, and other credible sources.
+2. Separate sourced findings from interpretation, hypotheses, and unresolved questions.
+3. Save the research in Notion before presenting the explanation in chat.
+4. Then explain the saved research in accessible language.
+5. Preserve the notes as reusable knowledge for specifying what the trading AI should investigate, understand, and output.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"📊"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-22T13:08:54.964Z"}
+{"metadata":{"type":"page"},"title":"Forex Market Mechanics — Research Notes 01","url":"https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e as of 2026-11-22T13:08:54.982Z:
+<page url="https://app.notion.com/p/4202c4569eb58147ba0ac563eb454d8e" icon="📊">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Forex Market Mechanics — Research Notes 01"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"📊"}</iconMetadata>
+<content>
+These notes preserve the first market-mechanics research discussion for the Autonomous Forex Trading AI project. They are intended to become a knowledge base for deciding what the AI should search for, understand, infer, and output. This is a research record, not a validated trading strategy.
+
+## Core research question
+
+Why does the Forex market move up or down? Why do market participants buy or sell currencies, and how do their decisions translate into exchange-rate changes?
+
+## Key distinction: candles are observations, not causes
+
+Candlesticks summarize executed price movement over a time interval through open, high, low, and close (OHLC). A bullish candle closes above its open; a bearish candle closes below its open.
+
+A candle does not, by itself, reveal:
+
+- why a participant traded;
+- the identity or objective of the participant;
+- the economic information or expectation behind the order;
+- the full market's liquidity or order book;
+- unexecuted orders or the complete global flow of transactions.
+
+Therefore, candle prediction alone is not equivalent to understanding the market mechanisms that produced the candle.
+
+## Why participants buy or sell currencies
+
+A currency trade always involves exchanging one currency for another. Participants may trade for different reasons, and a buyer is not necessarily a speculator with a bullish view.
+
+### 1. International trade and commercial payments
+
+Importers may need foreign currency to pay suppliers; exporters may convert foreign-currency receipts. These commercial transactions create currency demand and supply.
+
+### 2. Interest rates and monetary policy expectations
+
+Relative interest rates and expectations about future central-bank policy can influence the attractiveness of deposits, bonds, and other assets denominated in different currencies. The market response depends heavily on what was already expected and on the surprise component of new information.
+
+### 3. Inflation and economic conditions
+
+Inflation, growth, employment, productivity, and other macroeconomic conditions can influence purchasing power, expected monetary policy, and currency valuation. The direction is conditional: inflation does not mechanically make a currency weaker.
+
+### 4. Investment and capital flows
+
+Cross-border investment in equities, bonds, businesses, and other assets can require currency conversion. Portfolio rebalancing, foreign direct investment, and hedging can all generate FX transactions.
+
+### 5. Speculation and expectations
+
+Investors may trade based on expectations about future economic conditions, policy, prices, or risk. Because markets are forward-looking, prices can move before a scheduled announcement.
+
+### 6. Risk sentiment and geopolitical events
+
+Wars, sanctions, crises, elections, and uncertainty can change risk appetite and trigger portfolio adjustments or flight-to-safety flows. Safe-haven behavior is conditional and not identical in every episode.
+
+### 7. Central-bank intervention
+
+A central bank may transact in FX markets, communicate policy, or use reserves to influence currency conditions. Intervention is not guaranteed to succeed.
+
+## How orders translate into price changes
+
+Every executed trade has both a buyer and a seller. It is therefore misleading to explain price movement simply as “there are more buyers than sellers.”
+
+A more precise microstructure explanation asks:
+
+- Which side is initiating trades aggressively?
+- Are marketable buy orders consuming available ask liquidity?
+- Are marketable sell orders consuming available bid liquidity?
+- How much liquidity is available at each price?
+- How deep is the order book, and how quickly do quotes replenish or move?
+- How are dealers managing inventory and adjusting quotes?
+
+Illustrative example: if aggressive buyers consume the available sell liquidity at the best ask, subsequent buy orders may execute at higher ask prices. Conversely, aggressive sellers consuming available bid liquidity can push executions toward lower bid prices. This is a simplified explanation; actual FX trading is fragmented across venues and dealers.
+
+## Main forces that can influence FX prices
+
+These categories interact and should not be treated as independent or as a guaranteed directional formula.
+
+1. <b>Economic forces:</b> inflation, GDP, employment, productivity, trade balances.
+2. <b>Monetary forces:</b> policy rates, central-bank expectations, forward guidance.
+3. <b>Capital and portfolio flows:</b> foreign investment, bonds, equities, carry trades, hedging.
+4. <b>Political and global forces:</b> wars, sanctions, elections, geopolitical risk, policy uncertainty.
+5. <b>Participant behavior:</b> banks, hedge funds, asset managers, corporations, retail traders.
+6. <b>Market microstructure:</b> order flow, liquidity, bid-ask spreads, market depth, dealer inventory, execution.
+7. <b>Expectations and risk premia:</b> future expectations, uncertainty, risk appetite, positioning, leverage.
+
+A typical transmission chain may be: new information or changing expectations → portfolio/order adjustments → transactions and quote changes → price discovery → observed market data. Feedback loops and simultaneous causes mean this is not always a simple one-way chain.
+
+## Forex market structure and data limitations
+
+Spot FX is an over-the-counter, fragmented market rather than one centralized exchange with a single complete order book. A broker's tick volume or displayed depth is not necessarily representative of the entire global FX market. Data provenance, venue coverage, timestamp alignment, and known blind spots must be recorded.
+
+## Implications for the proposed AI
+
+The AI should not be asked only “Will the next candle be green or red?” Its market-understanding process should consider a richer evidence set.
+
+### Candidate input categories
+
+| Input family | Examples | Questions it may help investigate |
+| --- | --- | --- |
+| Price and time series | OHLC, ticks, returns, volatility, multiple timeframes | What has happened to price and volatility? |
+| Macro and policy | CPI, GDP, employment, policy rates, central-bank statements | What changed in economic conditions or policy expectations? |
+| Microstructure | Bid/ask, spreads, venue-specific depth, order-flow proxies | What does available execution/liquidity data indicate? |
+| Global and cross-asset | Geopolitical events, financial conditions, bonds, equities, commodities | What external developments may affect relative currency valuation? |
+| Positioning | COT, futures positioning, options indicators, carry measures | What positioning information is observable, and how limited or delayed is it? |
+| Risk and sentiment | Volatility, uncertainty, risk appetite, liquidity stress | What risk environment is the market in? |
+
+Not every input will be available, reliable, timely, or useful for every currency pair. Each source needs metadata, coverage, latency, and quality checks.
+
+### Candidate AI outputs
+
+The model's output should be richer than a binary candle label. A candidate structured analysis could include:
+
+- instrument and timestamp;
+- observed market state and regime;
+- relevant macro context and what changed versus expectations;
+- microstructure and liquidity observations, with data-source limitations;
+- competing upward, downward, and neutral scenarios;
+- forecast horizon and calibrated probabilities, if validated;
+- evidence supporting and contradicting each scenario;
+- uncertainty and missing-data warnings;
+- conditions that would invalidate the analysis;
+- whether a trade is justified or whether the system should abstain.
+
+Probabilities must be empirically calibrated and tested. An illustrative example or model-generated confidence score is not evidence of predictive skill. A “no trade” output is valid.
+
+## Mapping to the 20 Intelligence Layers
+
+The initial discussion most directly informs these layers:
+
+- <b>01 Market Data Intelligence:</b> validate provenance, quality, timestamps, and coverage.
+- <b>02 Market Perception:</b> describe price action without confusing observations with causes.
+- <b>03 Macro Intelligence:</b> interpret economic releases and monetary-policy expectations.
+- <b>04 Microstructure Intelligence:</b> interpret order flow, liquidity, spreads, and execution.
+- <b>05 Regime Intelligence:</b> identify changing market conditions.
+- <b>06 Predictive Intelligence:</b> generate testable, horizon-specific scenarios with uncertainty.
+- <b>07 Strategy Intelligence:</b> evaluate whether an opportunity exists.
+- <b>08 Signal Fusion:</b> combine evidence while accounting for dependence and disagreement.
+- <b>10 Risk Intelligence:</b> constrain exposure and permit abstention.
+- <b>15 Simulation Intelligence / 16 Evaluation Intelligence:</b> test claims under realistic costs, slippage, and out-of-sample conditions.
+
+This is an initial mapping, not a finalized layer specification.
+
+## Research papers and institutions mentioned in the discussion
+
+The earlier discussion identified the following starting references. Bibliographic details and exact versions should be verified before relying on them in implementation decisions.
+
+- Evans & Lyons (2002), <i>Order Flow and Exchange Rate Dynamics</i>.
+- Evans & Lyons (2006), <i>Understanding Order Flow</i>.
+- BIS (2023), <i>The Foreign Exchange Market</i>.
+- Stavrakeva & Tang (2020), <i>A Fundamental Connection</i>.
+- Maggiori (2021), <i>FX Policy When Financial Markets Are Imperfect</i>.
+- Ranaldo & Santucci de Magistris (2022), <i>Liquidity in the Global Currency Market</i>.
+- Federal Reserve research on the sensitivity of the US dollar exchange rate to changes in monetary-policy expectations.
+
+## Open questions and caveats
+
+- Which mechanisms explain exchange-rate changes at different horizons (seconds, minutes, days, months)?
+- How can the system distinguish causal mechanisms from correlations and coincident events?
+- Which FX data sources provide sufficiently broad coverage, and what do they omit?
+- How should the AI represent expectations versus actual data surprises?
+- How can probabilities be calibrated and evaluated out of sample?
+- Which signals remain useful after spreads, commissions, slippage, market impact, and financing costs?
+- How should conflicting evidence and missing data affect confidence and abstention?
+
+## Next research topic
+
+<b>Currency Valuation and Exchange-Rate Determination.</b>
+
+Planned subjects:
+
+1. Purchasing Power Parity (PPP).
+2. Interest Rate Parity (IRP).
+3. Uncovered Interest Rate Parity (UIP).
+4. Monetary models of exchange rates.
+5. Dornbusch Overshooting Model.
+6. Balance of Payments and capital flows.
+7. Equilibrium exchange rates and the limits of “intrinsic value” in currency markets.
+
+## Research workflow agreed for this project
+
+For each new research topic:
+
+1. Research the topic using academic papers, central-bank publications, institutional research, and other credible sources.
+2. Separate sourced findings from interpretation, hypotheses, and unresolved questions.
+3. Save the research in Notion before presenting the explanation in chat.
+4. Then explain the saved research in accessible language.
+5. Preserve the notes as reusable knowledge for specifying what the trading AI should investigate, understand, and output.

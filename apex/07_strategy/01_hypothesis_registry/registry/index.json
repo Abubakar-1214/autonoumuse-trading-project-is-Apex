@@ -1,0 +1,606 @@
+{
+  "as_of": "2026-12-24",
+  "total": 33,
+  "counts": {
+    "proposed": 26,
+    "testing": 0,
+    "validated": 0,
+    "rejected": 2,
+    "retired": 0,
+    "blocked": 5
+  },
+  "hypotheses": [
+    {
+      "id": "eurusd_1m_carry_premium_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "carry",
+      "mechanism": "carry_premium",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_cross_sectional_momentum_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "cross_section",
+      "mechanism": "cross_sectional_momentum",
+      "status": "blocked",
+      "version": 1,
+      "data_ready": false
+    },
+    {
+      "id": "eurusd_1m_dollar_funding_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "dollar_funding",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_implied_vol_surface_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "volatility",
+      "mechanism": "implied_vol_surface",
+      "status": "blocked",
+      "version": 1,
+      "data_ready": false
+    },
+    {
+      "id": "eurusd_1m_momentum_persistence_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_positioning_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "positioning",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_rate_differential_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "rate_differential",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_real_yield_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "real_yield",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_reversal_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_risk_appetite_down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "risk_appetite",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1m_trend_continuation_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1w_momentum_persistence_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1w_reversal_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_1w_trend_continuation_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_3m_momentum_persistence_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_3m_reversal_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_3m_trend_continuation_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "eurusd_3m_uncovered_interest_parity_up",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "direction": "up",
+      "family": "carry",
+      "mechanism": "uncovered_interest_parity",
+      "status": "blocked",
+      "version": 1,
+      "data_ready": false
+    },
+    {
+      "id": "xauusd_1m_carry_premium_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "carry",
+      "mechanism": "carry_premium",
+      "status": "blocked",
+      "version": 1,
+      "data_ready": false
+    },
+    {
+      "id": "xauusd_1m_dollar_funding_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "dollar_funding",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_implied_vol_surface_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "volatility",
+      "mechanism": "implied_vol_surface",
+      "status": "blocked",
+      "version": 1,
+      "data_ready": false
+    },
+    {
+      "id": "xauusd_1m_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_positioning_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "positioning",
+      "status": "rejected",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_real_yield_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "family": "mechanism",
+      "mechanism": "real_yield",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_risk_appetite_up",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "up",
+      "family": "mechanism",
+      "mechanism": "risk_appetite",
+      "status": "rejected",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1m_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1w_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1w_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_1w_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_3m_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "momentum_persistence",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_3m_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "reversal",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    },
+    {
+      "id": "xauusd_3m_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "family": "trend_momentum",
+      "mechanism": "trend_continuation",
+      "status": "proposed",
+      "version": 1,
+      "data_ready": true
+    }
+  ],
+  "families": {
+    "carry": {
+      "total": 3,
+      "by_status": {
+        "proposed": 1,
+        "blocked": 2
+      }
+    },
+    "cross_section": {
+      "total": 1,
+      "by_status": {
+        "blocked": 1
+      }
+    },
+    "mechanism": {
+      "total": 9,
+      "by_status": {
+        "proposed": 7,
+        "rejected": 2
+      }
+    },
+    "volatility": {
+      "total": 2,
+      "by_status": {
+        "blocked": 2
+      }
+    },
+    "trend_momentum": {
+      "total": 18,
+      "by_status": {
+        "proposed": 18
+      }
+    }
+  },
+  "duplicates": [],
+  "source_status": [
+    {
+      "source": "06_forecasting/07_mechanism:EURUSD",
+      "record": "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "available": true,
+      "candidates": 5,
+      "note": "applicable channels registered"
+    },
+    {
+      "source": "06_forecasting/07_mechanism:XAUUSD",
+      "record": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "available": true,
+      "candidates": 4,
+      "note": "applicable channels registered"
+    },
+    {
+      "source": "06_forecasting/04_trend_momentum:EURUSD",
+      "record": "06_forecasting/04_trend_momentum/trend/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "candidates": 9,
+      "note": "rule hypotheses registered across horizons"
+    },
+    {
+      "source": "06_forecasting/04_trend_momentum:XAUUSD",
+      "record": "06_forecasting/04_trend_momentum/trend/XAUUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "candidates": 9,
+      "note": "rule hypotheses registered across horizons"
+    },
+    {
+      "source": "06_forecasting/05_carry_premium:EURUSD",
+      "record": "06_forecasting/05_carry_premium/carry/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "candidates": 1,
+      "note": "carry hypothesis registered"
+    },
+    {
+      "source": "06_forecasting/05_carry_premium:XAUUSD",
+      "record": "06_forecasting/05_carry_premium/carry/XAUUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "candidates": 1,
+      "note": "blocked: no rate benchmark"
+    },
+    {
+      "source": "04_rates/03_fx_forward:EURUSD",
+      "record": "04_rates/03_fx_forward/forward/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "candidates": 1,
+      "note": "blocked: forward points / UIP panel missing"
+    },
+    {
+      "source": "04_rates/06_volatility:EURUSD",
+      "record": "04_rates/06_volatility/vol/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "candidates": 1,
+      "note": "blocked: options surface missing"
+    },
+    {
+      "source": "04_rates/06_volatility:XAUUSD",
+      "record": "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "candidates": 1,
+      "note": "blocked: options surface missing"
+    },
+    {
+      "source": "06_forecasting/06_currency_strength",
+      "record": "06_forecasting/06_currency_strength/strength/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "candidates": 1,
+      "note": "blocked: only 1/45 pairs available"
+    },
+    {
+      "source": "05_positioning/06_seasonality:EURUSD",
+      "record": "05_positioning/06_seasonality/seasonal/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "candidates": 0,
+      "note": "no edges_found \u2014 no candidate registered (mining guard)"
+    },
+    {
+      "source": "05_positioning/06_seasonality:XAUUSD",
+      "record": "05_positioning/06_seasonality/seasonal/XAUUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "candidates": 0,
+      "note": "no edges_found \u2014 no candidate registered (mining guard)"
+    }
+  ],
+  "context": {
+    "timeframe": {
+      "EURUSD": {
+        "record": "06_forecasting/01_multi_timeframe/state/EURUSD/2026-12-20.json",
+        "as_of": "2026-12-20",
+        "states": {
+          "1w": "flat",
+          "1m": "down",
+          "3m": "down",
+          "12m": "down"
+        }
+      },
+      "XAUUSD": {
+        "record": "06_forecasting/01_multi_timeframe/state/XAUUSD/2026-12-20.json",
+        "as_of": "2026-12-20",
+        "states": {
+          "1w": "flat",
+          "1m": "flat",
+          "3m": "down",
+          "12m": "down"
+        }
+      }
+    },
+    "bars": {
+      "EURUSD": {
+        "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+        "available": true,
+        "bars": 1500,
+        "latest_bar": "2026-12-18",
+        "bars_before_as_of": true
+      },
+      "XAUUSD": {
+        "path": "tests/fixtures/mt5_xauusd_d1.json",
+        "available": true,
+        "bars": 1500,
+        "latest_bar": "2026-12-18",
+        "bars_before_as_of": true
+      }
+    }
+  },
+  "spec": {
+    "horizons": [
+      "1w",
+      "1m",
+      "3m"
+    ],
+    "horizon_days": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "mechanism_horizon": "1m",
+    "uip_horizon": "3m",
+    "min_claim_chars": 20,
+    "min_rationale_chars": 20,
+    "min_pairs_for_cross_section": 8,
+    "statuses": [
+      "proposed",
+      "testing",
+      "validated",
+      "rejected",
+      "retired",
+      "blocked"
+    ],
+    "transitions": {
+      "proposed": [
+        "testing",
+        "rejected",
+        "blocked",
+        "retired"
+      ],
+      "testing": [
+        "validated",
+        "rejected",
+        "retired"
+      ],
+      "validated": [
+        "retired"
+      ],
+      "rejected": [
+        "retired"
+      ],
+      "blocked": [
+        "proposed",
+        "retired"
+      ],
+      "retired": []
+    }
+  },
+  "limits": {
+    "rejected_kept": "rejected hypotheses stay in the registry and count in families (multiple-testing budget)",
+    "not_evidence": "index counts registrations, not validated edges",
+    "as_of": "discovery only read records dated on or before as_of"
+  },
+  "schema": "apex.hypothesis.index/v1",
+  "schema_version": 1
+}

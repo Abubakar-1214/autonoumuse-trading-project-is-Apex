@@ -1,0 +1,67 @@
+{
+  "contract": "GOLD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "report_date": "2026-12-16",
+  "report_format": "legacy",
+  "open_interest": 365321,
+  "categories": [
+    {
+      "category": "commercial",
+      "net": -190375,
+      "net_side": "short",
+      "net_pct_of_open_interest": -52.11,
+      "percentile": 0.969,
+      "change_weeks": 3375,
+      "change_window": 4,
+      "crowding": "crowded_long",
+      "history_weeks": 129,
+      "reliable": true
+    },
+    {
+      "category": "non_commercial",
+      "net": 168557,
+      "net_side": "long",
+      "net_pct_of_open_interest": 46.14,
+      "percentile": 0.194,
+      "change_weeks": 2425,
+      "change_window": 4,
+      "crowding": "balanced",
+      "history_weeks": 129,
+      "reliable": true
+    },
+    {
+      "category": "retail",
+      "net": 21818,
+      "net_side": "long",
+      "net_pct_of_open_interest": 5.97,
+      "percentile": 0.039,
+      "change_weeks": -5800,
+      "change_window": 4,
+      "crowding": "crowded_short",
+      "history_weeks": 129,
+      "reliable": true
+    }
+  ],
+  "crowded_categories": [
+    "commercial",
+    "retail"
+  ],
+  "history_weeks": 129,
+  "lag_days": 3,
+  "spec": {
+    "change_weeks": 4,
+    "crowding_quantile": 0.9,
+    "min_history": 30
+  },
+  "limits": {
+    "lag": "report Tuesday ki position hai, release 3 din baad \u2014 provider_event_time = report_date",
+    "coverage": "ek futures contract; spot FX positioning isme nahi aati",
+    "history": "129 hafte \u2014 percentile isi window ka hai, poori history ka nahi",
+    "reliability": "label `insufficient_history` jab history 30 hafte se kam ho",
+    "not_flow": "net positioning stock hai, flow nahi \u2014 change flow ka proxy hai",
+    "labels": "crowding label net position ke percentile par hai; net_side batata hai long ya short"
+  },
+  "schema": "apex.positioning.state/v1",
+  "schema_version": 1
+}

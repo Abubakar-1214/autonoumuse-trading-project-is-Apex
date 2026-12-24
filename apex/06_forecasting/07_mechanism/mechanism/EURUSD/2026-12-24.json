@@ -1,0 +1,506 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-24",
+  "available": true,
+  "causal": false,
+  "data_through": "2026-12",
+  "observations": 58,
+  "channels": {
+    "rate_differential": {
+      "channel": "rate_differential",
+      "applicable": true,
+      "theory": "USD\u2212EUR rate differential: agar US yields EUR se zyada tez barhein to dollar-denominated carry barhta hai aur EURUSD girta hai. Theory: wider USD differential \u2192 lower EURUSD. Caveat: US Treasuries aur AAA euro-area yields credit/liquidity mein mukhtalif hain.",
+      "expected_sign": -1,
+      "proxy": "USD\u2212EUR 10y yield differential (bps/month)",
+      "frequency": "monthly",
+      "current": {
+        "available": true,
+        "period": "2026-11 / 2026-12-17",
+        "value": 1.716,
+        "value_unit": "pts (USD 10y \u2212 EUR 10y)",
+        "change": 12.2,
+        "change_unit": "bp over 3 months",
+        "direction": "down",
+        "source": "04_rates/01_yield_curve relative (USD long_change_bps \u2212 EUR long_change_bps)",
+        "usable": false
+      },
+      "tests": [
+        {
+          "name": "differential_change",
+          "scope": "direct",
+          "signal": "monthly change in USD\u2212EUR 10y differential (bp) vs next-month return %",
+          "expected_sign": -1,
+          "n": 2,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": null,
+          "verdict": "thin",
+          "period": [
+            "2026-10",
+            "2026-11"
+          ],
+          "correlation": null,
+          "hit_rate": 0.5,
+          "baseline_up_rate": 0.0,
+          "halves": null
+        },
+        {
+          "name": "us_yield_only",
+          "scope": "partial",
+          "signal": "monthly change in US 10y yield (bp) vs next-month return %",
+          "expected_sign": -1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": "sirf US leg \u2014 differential nahi; EUR yield history maujood nahi",
+          "verdict": "supports",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": -0.518,
+          "hit_rate": 0.63,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": -0.64
+            },
+            "second": {
+              "n": 28,
+              "correlation": -0.339
+            },
+            "same_sign": true
+          }
+        }
+      ],
+      "evidence_level": "untested",
+      "evidence_reason": "koi direct test verdict tak nahi pahuncha: differential_change thin, us_yield_only supports (r -0.518, n 56)",
+      "falsification": {
+        "claim": "USD\u2212EUR 10y differential ka widening EURUSD ko agle mahine neeche le jata hai.",
+        "falsified_if": "24+ mahinon par differential change aur next-month EURUSD return ka correlation \u2265 +0.20 (ulti taraf) ho.",
+        "status": "pending"
+      }
+    },
+    "real_yield": {
+      "channel": "real_yield",
+      "applicable": true,
+      "theory": "Real yield channel (sirf US leg): US 10y real yield ooper jaye to dollar ka real return barhta hai aur EURUSD neeche aata hai. EUR real yield capture nahi hua, is liye yeh differential nahi.",
+      "expected_sign": -1,
+      "proxy": "US 10y TIPS real yield (DFII10), monthly change in bp",
+      "frequency": "monthly",
+      "current": {
+        "available": true,
+        "period": "2026-11",
+        "value": 2.78,
+        "value_unit": "% (US 10y TIPS)",
+        "change": 18.0,
+        "change_unit": "bp over 1 month",
+        "direction": "down",
+        "source": "FRED DFII10 monthly",
+        "usable": true
+      },
+      "tests": [
+        {
+          "name": "real_yield_change",
+          "scope": "direct",
+          "signal": "monthly change in US 10y TIPS real yield (bp) vs next-month return %",
+          "expected_sign": -1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": "US real yield only \u2014 EUR real yield capture nahi hua, is liye differential nahi",
+          "verdict": "supports",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": -0.462,
+          "hit_rate": 0.696,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": -0.536
+            },
+            "second": {
+              "n": 28,
+              "correlation": -0.36
+            },
+            "same_sign": true
+          }
+        }
+      ],
+      "evidence_level": "measured",
+      "evidence_reason": "direct test theory ka sign deta hai: real_yield_change (r -0.462, n 56)",
+      "falsification": {
+        "claim": "US 10y real yield ka monthly rise EURUSD ke agle mahine ke return ko neeche karta hai.",
+        "falsified_if": "24+ mahinon par real-yield change aur return ka correlation \u2265 +0.20 (theory ka ulta sign) ho.",
+        "status": "holds_in_capture"
+      }
+    },
+    "risk_appetite": {
+      "channel": "risk_appetite",
+      "applicable": true,
+      "theory": "Risk appetite channel: risk-off (VIX up / S&P 500 down) mein dollar haven demand barhti hai aur EURUSD girta hai. Theory: VIX up \u2192 lower EURUSD; S&P 500 up \u2192 higher EURUSD.",
+      "expected_sign": -1,
+      "proxy": "VIX monthly change + S&P 500 monthly return",
+      "frequency": "monthly",
+      "current": {
+        "available": true,
+        "period": "2026-11",
+        "value": 21.85,
+        "value_unit": "VIX",
+        "change": 2.43,
+        "change_unit": "points over 1 month",
+        "direction": "down",
+        "source": "FRED VIXCLS monthly",
+        "upstream_label": "risk_off",
+        "upstream_agreement": 0.67,
+        "usable": true
+      },
+      "tests": [
+        {
+          "name": "vix_change",
+          "scope": "direct",
+          "signal": "monthly change in VIX (points) vs next-month return %",
+          "expected_sign": -1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": null,
+          "verdict": "supports",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": -0.423,
+          "hit_rate": 0.696,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": -0.656
+            },
+            "second": {
+              "n": 28,
+              "correlation": -0.128
+            },
+            "same_sign": true
+          }
+        },
+        {
+          "name": "sp500_return",
+          "scope": "direct",
+          "signal": "monthly S&P 500 return % vs same-month return % (equity leg of risk appetite)",
+          "expected_sign": 1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": null,
+          "verdict": "supports",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": 0.376,
+          "hit_rate": 0.714,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": 0.551
+            },
+            "second": {
+              "n": 28,
+              "correlation": 0.102
+            },
+            "same_sign": true
+          }
+        }
+      ],
+      "evidence_level": "measured",
+      "evidence_reason": "direct test theory ka sign deta hai: vix_change (r -0.423, n 56), sp500_return (r +0.376, n 56)",
+      "falsification": {
+        "claim": "VIX ka rise / S&P 500 ka fall EURUSD ke agle mahine ke return ko neeche karta hai.",
+        "falsified_if": "VIX change aur EURUSD return ka correlation \u2265 +0.20, ya S&P 500 return aur EURUSD return ka correlation \u2264 \u22120.20 (24+ mahine).",
+        "status": "holds_in_capture"
+      }
+    },
+    "dollar_funding": {
+      "channel": "dollar_funding",
+      "applicable": true,
+      "theory": "Dollar funding channel: broad dollar strong + funding tight (SOFR\u2013EFFR spread top decile) = dollar squeeze \u2192 EURUSD neeche (dollar ke liye selling pressure). Do leg hain: broad dollar aur funding spread.",
+      "expected_sign": -1,
+      "proxy": "broad dollar (DTWEXBGS) monthly return + SOFR\u2212EFFR funding spread",
+      "frequency": "monthly",
+      "current": {
+        "available": true,
+        "period": "2026-11",
+        "value": 124.33,
+        "value_unit": "broad dollar index",
+        "change": 2.193,
+        "change_unit": "% over 1 month",
+        "direction": "down",
+        "funding_spread_bp": 15.0,
+        "funding_spread_percentile": 0.901,
+        "source": "FRED DTWEXBGS + SOFR/EFFR monthly",
+        "upstream_cycle": "dollar_squeeze",
+        "upstream_dollar_regime": "strong",
+        "upstream_funding_regime": "stressed",
+        "direction_3m": "down",
+        "usable": true
+      },
+      "tests": [
+        {
+          "name": "broad_dollar",
+          "scope": "direct",
+          "signal": "monthly broad dollar index (DTWEXBGS) return % vs next-month return %",
+          "expected_sign": -1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": null,
+          "verdict": "supports",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": -0.919,
+          "hit_rate": 0.911,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": -0.927
+            },
+            "second": {
+              "n": 28,
+              "correlation": -0.911
+            },
+            "same_sign": true
+          }
+        },
+        {
+          "name": "funding_spread_level",
+          "scope": "direct",
+          "signal": "SOFR\u2212EFFR funding spread level (bp) vs next-month return %",
+          "expected_sign": -1,
+          "n": 56,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": "spread level vs return; cross-currency basis capture nahi hua",
+          "verdict": "inconclusive",
+          "period": [
+            "2022-04",
+            "2026-11"
+          ],
+          "correlation": -0.082,
+          "hit_rate": null,
+          "baseline_up_rate": 0.554,
+          "halves": {
+            "first": {
+              "n": 28,
+              "correlation": -0.121
+            },
+            "second": {
+              "n": 28,
+              "correlation": -0.007
+            },
+            "same_sign": true
+          }
+        }
+      ],
+      "evidence_level": "measured",
+      "evidence_reason": "direct test theory ka sign deta hai: broad_dollar (r -0.919, n 56)",
+      "falsification": {
+        "claim": "Broad dollar ka rise aur funding spread ka tight hona EURUSD ke agle mahine ke return ko neeche karta hai.",
+        "falsified_if": "kisi bhi leg par 24+ mahinon mein correlation \u2265 +0.20 (theory ka ulta sign) ho.",
+        "status": "holds_in_capture"
+      }
+    },
+    "positioning": {
+      "channel": "positioning",
+      "applicable": true,
+      "theory": "Positioning channel (contrarian): speculative COT net long crowded ho to agle 4 hafton mein reversion neeche, crowded short ho to ooper. Crowding vulnerability hai, timing nahi; EURUSD futures positioning hai, spot FX nahi.",
+      "expected_sign": -1,
+      "proxy": "COT speculative net percentile (expanding) vs forward 4-week return",
+      "frequency": "weekly",
+      "current": {
+        "available": true,
+        "period": "2026-12-16",
+        "value": 0.157,
+        "value_unit": "percentile of speculative net (expanding history)",
+        "change": null,
+        "change_unit": null,
+        "direction": "neutral",
+        "net": 152624,
+        "net_side": "long",
+        "history_weeks": 102,
+        "lag_days": 3,
+        "source": "CFTC COT speculative net (TFF aggregate / legacy non-commercial)",
+        "usable": false
+      },
+      "tests": [
+        {
+          "name": "cot_net_percentile",
+          "scope": "direct",
+          "signal": "COT speculative net ka expanding percentile vs forward 20-trading-day return % (report date + 3 din lag)",
+          "expected_sign": -1,
+          "n": 69,
+          "min_obs": 24,
+          "strength_floor": 0.2,
+          "note": "weekly reports + overlapping 4-week forward returns; non-overlapping every 4th report bhi diya hai",
+          "verdict": "inconclusive",
+          "period": [
+            "2025-07-29",
+            "2026-11-17"
+          ],
+          "correlation": 0.123,
+          "hit_rate": 0.464,
+          "baseline_up_rate": 0.391,
+          "halves": {
+            "first": {
+              "n": 34,
+              "correlation": -0.384
+            },
+            "second": {
+              "n": 35,
+              "correlation": -0.009
+            },
+            "same_sign": true
+          },
+          "extremes": {
+            "n": 28,
+            "thresholds": [
+              0.1,
+              0.9
+            ],
+            "hit_rate": 0.464,
+            "mean_forward_pct": -0.4928,
+            "rest_n": 41,
+            "rest_mean_forward_pct": -0.1737
+          },
+          "non_overlapping": {
+            "n": 18,
+            "correlation": 0.359,
+            "every_weeks": 4
+          }
+        }
+      ],
+      "evidence_level": "untested",
+      "evidence_reason": "koi direct test verdict tak nahi pahuncha: cot_net_percentile inconclusive (r +0.123, n 69)",
+      "falsification": {
+        "claim": "COT speculative net percentile \u2265 0.90 ho to agle 4 hafte ka return negative, \u2264 0.10 ho to positive.",
+        "falsified_if": "COT percentile aur forward 4-week return ka correlation \u2265 +0.20 (24+ hafte) ho \u2014 yani positioning continuation dikhaye, reversion nahi.",
+        "status": "pending"
+      }
+    }
+  },
+  "summary": {
+    "levels": {
+      "measured": 3,
+      "contradicted": 0,
+      "theoretical": 0,
+      "untested": 2
+    },
+    "tested": [
+      "real_yield",
+      "risk_appetite",
+      "dollar_funding"
+    ],
+    "falsified": [],
+    "falsification": {
+      "tested": 3,
+      "falsified": 0,
+      "rate": 0.0
+    },
+    "strongest_relationship": {
+      "channel": "dollar_funding",
+      "test": "broad_dollar",
+      "correlation": -0.919,
+      "n": 56,
+      "verdict": "supports"
+    },
+    "directional_theory": {
+      "up": [],
+      "down": [
+        "rate_differential",
+        "real_yield",
+        "risk_appetite",
+        "dollar_funding"
+      ],
+      "neutral": [
+        "positioning"
+      ],
+      "unavailable": []
+    },
+    "directional_measured": {
+      "up": [],
+      "down": [
+        "real_yield",
+        "risk_appetite",
+        "dollar_funding"
+      ],
+      "neutral": []
+    },
+    "note": "directional_theory har channel ka theoretical implication hai; directional_measured sirf measured channels ka. Yeh attribution nahi, checklist hai."
+  },
+  "upstream": {
+    "curve_usd": {
+      "available": true,
+      "source": "04_rates/01_yield_curve",
+      "as_of": "2026-12-19"
+    },
+    "curve_eur": {
+      "available": true,
+      "source": "04_rates/01_yield_curve",
+      "as_of": "2026-12-19"
+    },
+    "funding": {
+      "available": true,
+      "source": "04_rates/08_dollar_funding",
+      "as_of": "2026-12-19"
+    },
+    "risk": {
+      "available": true,
+      "source": "04_rates/09_risk_appetite",
+      "as_of": "2026-12-19"
+    },
+    "cross_asset": {
+      "available": true,
+      "source": "04_rates/07_cross_asset",
+      "as_of": "2026-12-19"
+    },
+    "crowding": {
+      "available": true,
+      "source": "05_positioning/10_crowding",
+      "as_of": "2026-12-19"
+    }
+  },
+  "spec": {
+    "min_obs": 24,
+    "strength_floor": 0.2,
+    "positioning_horizon_days": 20,
+    "positioning_crowding_quantile": 0.9,
+    "cot_lag_days": 3,
+    "min_cot_history": 30,
+    "min_months": 24,
+    "change_window": 3
+  },
+  "limits": {
+    "causal": "observational data causality sabit nahi karta \u2014 causal hamesha false; evidence_level sirf yeh batata hai ke theory ka sign captured history mein mila ya nahi",
+    "monthly": "tests monthly changes par hain (~56 observations) \u2014 correlation ke confidence bands chauray hain",
+    "real_yield": "EUR real yield capture nahi hua \u2014 real_yield channel sirf US leg test karta hai",
+    "rate_differential_history": "EUR 10y capture ~3 mahine ka hai \u2014 differential ka statistical test nahi ho saka; US leg alag partial test hai",
+    "funding_spread": "SOFR\u2212EFFR spread ke saath cross-currency basis capture nahi hua \u2014 funding leg kamzor evidence deta hai",
+    "positioning_overlap": "weekly COT + 4-week forward return overlapping observations deta hai; non_overlapping subsample har 4th report par diya hai",
+    "positioning_coverage": "COT futures positioning hai (EUR_FX / GOLD contracts), spot FX nahi; speculative net = TFF asset_mgr+lev_money+other_rept (EUR) ya legacy non-commercial (gold)",
+    "in_sample": "har test usi captured window ka in-sample evidence hai, forward test nahi",
+    "theory_direction": "current direction latest proxy change ka theoretical implication hai; usable sirf tab jab evidence_level == measured",
+    "not_a_forecast": "evidence levels probabilities nahi hain; calibration 09_calibration ka kaam hai",
+    "not_attribution": "kayi channels ek hi direction mein point kar sakte hain \u2014 ek channel ko poori wajah samajhna ghalat hai"
+  },
+  "schema": "apex.mechanism.state/v1",
+  "schema_version": 1
+}

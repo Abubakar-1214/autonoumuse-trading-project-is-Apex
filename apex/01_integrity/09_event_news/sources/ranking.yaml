@@ -1,0 +1,18 @@
+# Source ranking for event acquisition.
+# Lower rank wins. An unknown source is treated as `social` and ranks last.
+tiers:
+  official: 1
+  major_newswire: 2
+  aggregator: 3
+  social: 4
+
+sources:
+  bls: official
+  ecb: official
+  federalreserve: official
+  ons: official
+  reuters: major_newswire
+  bloomberg: major_newswire
+  tradingeconomics: aggregator
+  investing: aggregator
+  twitter: social

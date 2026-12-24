@@ -1,0 +1,17 @@
+{
+  "candidates": 5,
+  "events": 2,
+  "collapsed": 3,
+  "by_key": [
+    {
+      "event_id": "3918a7d602988347403b06fc",
+      "event_type": "cpi_yoy",
+      "currency": "USD",
+      "sources": [
+        "bls",
+        "reuters",
+        "tradingeconomics"
+      ]
+    }
+  ]
+}

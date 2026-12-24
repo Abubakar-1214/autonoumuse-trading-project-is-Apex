@@ -1,0 +1,879 @@
+
+# Is layer ka maqsad
+
+Yeh hamare Autonomous Forex AI project ka centralized <b>Data Acquisition & Connectivity Layer</b> hoga. Iska kaam approved external sources aur internal systems se data hasil karna, live streams receive karna, scheduled/bulk data fetch karna, source-specific formats ko safely handle karna, raw records ko durable store tak pohanchana aur downstream data services ko publish karna hai.
+
+Yeh layer Layer 01 (Data, Sensing aur Evidence Integrity) se logically pehle kaam karegi. Acquisition layer data ko laati aur deliver karti hai; Layer 01 us data ki quality, timestamps, provenance, point-in-time correctness aur reconciliation validate karti hai. Dono layers closely integrated hongi, magar responsibilities alag rahengi.
+
+<b>Important boundary:</b> "Internet se har data" ka matlab unrestricted scraping nahi. System sirf documented APIs, licensed feeds, permitted websites, official downloads, broker/venue connections aur authorized sources use karega. Data rights, provider terms, rate limits, privacy aur redistribution restrictions har connector ke saath enforce hongi.
+
+# Yeh layer kyun zaroori hai?
+
+Hamare project ki 100 candidate capabilities ko bohot mukhtalif data chahiye: live FX quotes, ticks, macro releases, central-bank speeches, yields, futures, options, COT positioning, news, geopolitical events, broker account updates aur execution reports. In sources ke access methods bhi mukhtalif hain.
+
+- Kuch sources REST APIs deti hain.
+- Kuch continuous WebSocket streams deti hain.
+- Institutional market feeds FIX ya proprietary protocols use kar sakti hain.
+- Kuch providers SFTP ya bulk files publish karte hain.
+- Kuch official statistical institutions SDMX APIs deti hain.
+- Kuch sources RSS, webhooks ya scheduled publications provide karti hain.
+- Kuch legacy sources mein permitted file download ya controlled web extraction ki zarurat ho sakti hai.
+
+Har layer ko apna custom fetcher banane dena duplication, inconsistent timestamps, missing records, credentials ka unsafe spread aur maintenance burden create karega. Centralized connector platform se naya source add karna reusable aur manageable hoga.
+
+# Proposed naam aur architecture position
+
+<b>Layer 00 — Data Acquisition & Connectivity (DAC)</b>
+
+Logical flow:
+
+1. DAC external/internal source se connect hoti hai.
+2. Connector data ko receive/fetch karta hai.
+3. Raw event ko source metadata ke saath durable landing/stream mein publish kiya jata hai.
+4. Layer 01 validation, normalization, timestamp alignment, provenance aur reconciliation karti hai.
+5. Validated data shared data platform/storage mein available hota hai.
+6. Authorized downstream layers subscription ya query ke zariye data use karti hain.
+
+DAC ko data ka meaning ya trading implication decide nahi karna. Woh AI intelligence layers ka kaam hai.
+
+# DAC ke core components
+
+## 1. Data Source Registry
+
+Har provider, institution, broker, venue, website ya internal source ka central catalogue.
+
+Har source record mein:
+
+- Source ID aur official name
+- Provider type: broker, exchange/venue, central bank, government, vendor, news provider, internal service
+- Data domains aur instruments/countries covered
+- Official documentation aur endpoint references
+- Access method aur protocol
+- Authentication method
+- Licence, permitted use, redistribution aur retention conditions
+- Rate limits, quotas, subscription tier aur expected cost
+- Update frequency, timezone aur publication schedule
+- Reliability/SLA information, known gaps aur support contact
+- Connector owner, version aur operational status
+
+## 2. Connector Framework / Plugin System
+
+Har source ke liye ek adapter/connector jo common interface follow kare. Naye source ke liye poora ingestion platform dobara nahi banana pade.
+
+Connector lifecycle:
+
+- Configure
+- Authenticate
+- Discover/subscribe
+- Fetch or receive
+- Parse/decode
+- Attach source metadata
+- Publish
+- Checkpoint/acknowledge
+- Reconnect/recover
+- Report health and metrics
+
+Connector types:
+
+- REST API connector
+- WebSocket streaming connector
+- FIX session connector
+- Broker API connector
+- SFTP/FTP file connector
+- Bulk download connector
+- RSS/Atom connector
+- Webhook receiver
+- SDMX connector
+- Database connector
+- Message-queue connector
+- Permitted web extraction connector
+
+Har connector ko same universal transport mein force nahi karna. Protocol adapters source ke native protocol ko support karenge, phir common event envelope mein publish karenge.
+
+## 3. Streaming Ingestion Engine
+
+Continuous feeds ke liye persistent connections maintain karega:
+
+- Live FX bid/ask quotes aur ticks
+- Available depth/order-book updates
+- Futures/venue market data
+- Broker account, order aur execution events
+- News/event streams jahan provider support karta ho
+
+Requirements:
+
+- Subscribe/unsubscribe management
+- Heartbeats aur connection health
+- Sequence numbers/gap detection jab provider support kare
+- Reconnect with bounded exponential backoff and jitter
+- Snapshot plus incremental update recovery, jab available ho
+- Duplicate detection/idempotent processing
+- Backpressure aur overload handling
+- Per-source latency and lag metrics
+- Raw message preservation for replay
+
+Streaming ka matlab yeh nahi ke har source har waqt data bhejta hai. Kuch feeds session-based hoti hain, kuch market hours ke mutabiq, aur kuch sirf events par update hoti hain.
+
+## 4. API and Polling Engine
+
+REST aur doosri request/response APIs se scheduled ya on-demand data fetch karega.
+
+Capabilities:
+
+- Periodic polling schedules
+- Incremental fetch using cursor, watermark, ETag ya updatedAfter jahan supported ho
+- Pagination
+- Rate-limit aware throttling
+- Retry policy
+- HTTP status/error handling
+- Conditional requests
+- Historical backfill
+- On-demand requests from authorized internal services
+
+Polling interval source ki publication frequency aur provider limits ke mutabiq set hoga. Daily macro series ko har second poll karna bekaar load hoga.
+
+## 5. Batch and Historical Backfill Engine
+
+Historical datasets aur large files ke liye:
+
+- Bulk CSV/JSON/XML/Parquet downloads
+- SFTP deliveries
+- Historical tick/bar imports
+- Official statistical releases
+- Reprocessing of selected date ranges
+- Incremental updates and backfill jobs
+
+Har backfill job ka source, requested period, completion state, checksum, row count aur failure details record hon.
+
+## 6. Event and Webhook Gateway
+
+Jab provider push-based notification support kare, webhook receive karega. Incoming webhook ko authenticate, verify, deduplicate aur event bus par publish karega. Webhooks ke liye signed payload verification, replay protection aur request-size limits zaroori hain.
+
+## 7. Raw Data Landing Zone
+
+Original provider payload ko as-received form mein preserve karega, jahan licence aur storage policy allow kare.
+
+Record ke saath:
+
+- Source ID
+- Connector name/version
+- Received timestamp (UTC)
+- Provider event/publication timestamp, if supplied
+- Request/subscription context
+- Payload format/schema version
+- Checksum or message ID
+- Licence/retention classification
+- Ingestion job/stream partition and offset, where applicable
+
+Raw zone audit aur reprocessing ke liye hai. Is data ko automatically clean ya overwrite nahi karna. Corrections/revisions new version ya new event ke taur par record hon.
+
+## 8. Event Bus / Message Streaming Backbone
+
+Connectors aur consumers ko decouple karega. Ek hi ingested event ko multiple authorized consumers independently receive kar sakte hain.
+
+Candidate technology: Apache Kafka / compatible event-streaming platform. Kafka Connect source connectors external systems se Kafka mein data la sakte hain aur sink connectors Kafka se external storage/systems mein data bhej sakte hain. Lekin final selection throughput, operations, durability, latency, deployment cost aur team capability ke benchmark ke baad hoga.
+
+Topics/streams ko domain aur event type ke hisaab se organize kiya ja sakta hai, misaal:
+
+- fx.quotes.raw
+- fx.trades.raw
+- macro.releases.raw
+- centralbank.documents.raw
+- derivatives.options.raw
+- positioning.cot.raw
+- [news.events](http://news.events).raw
+- broker.orders.raw
+- broker.executions.raw
+- [connector.health](http://connector.health)
+
+Yeh illustrative names hain, final schema/topic registry nahi.
+
+## 9. Schema and Contract Registry
+
+Har event/data type ka versioned contract hoga:
+
+- Field names and types
+- Required/optional fields
+- Units and currency conventions
+- Instrument/country identifiers
+- Timestamp semantics
+- Nullability and precision
+- Schema compatibility rules
+- Source-specific extension fields
+
+Schema changes controlled hon. Consumer ko silently incompatible payload na mile. Avro, Protobuf ya JSON Schema jaise formats evaluate kiye ja sakte hain.
+
+## 10. Connector Operations and Control Plane
+
+Central management:
+
+- Connector create/update/pause/resume
+- Credential reference and secret rotation
+- Subscription management
+- Rate limits and quota budgets
+- Retry and timeout configuration
+- Source health and lag dashboards
+- Connector version deployment and rollback
+- Access control and audit trail
+- Dead-letter queue inspection and replay
+- Cost and licence usage monitoring
+
+Credentials secrets manager mein hon; code, logs ya event payloads mein passwords/API keys kabhi expose na hon.
+
+# Common connector contract
+
+Har connector ko ek common lifecycle aur standard output envelope implement karna chahiye. Example conceptual event:
+
+```json
+{
+  "event_id": "unique-id",
+  "source_id": "provider-or-institution",
+  "connector_id": "connector-name",
+  "connector_version": "1.0.0",
+  "data_domain": "fx_quotes",
+  "event_type": "quote_update",
+  "instrument_id": "EURUSD",
+  "provider_event_time": "2026-11-23T12:00:00.123Z",
+  "received_at": "2026-11-23T12:00:00.140Z",
+  "schema_version": "1",
+  "payload_format": "json",
+  "payload": {},
+  "licence_class": "licensed_internal_use"
+}
+```
+
+Yeh sirf illustrative envelope hai. Actual schema domain-specific hoga. Original raw payload ko alag immutable object ke taur par store karna bhi zaroori ho sakta hai.
+
+# Data delivery patterns
+
+| Pattern | Kab use hoga | Example |
+| --- | --- | --- |
+| Streaming push | Continuous, low-latency updates | FX quotes, broker events |
+| WebSocket | Persistent provider connection | Live market data |
+| FIX session | Institutional trading/market-data messaging | Quotes, depth, execution |
+| REST polling | Periodic snapshots or updated records | Economic series, metadata |
+| Webhook | Provider pushes event to us | News alert, release notification |
+| Batch/file | Large or scheduled data | Historical datasets, daily files |
+| SDMX | Official statistical data and metadata | ECB, BIS, IMF |
+| Manual-reviewed import | Source has no suitable automated access | Approved one-off research files |
+
+Har data type ke liye correct pattern choose hoga. Low-latency market data ko slow polling se replace nahi karna aur daily statistics ko unnecessary permanent WebSocket connection mein force nahi karna.
+
+# Example: naya data source add karne ka workflow
+
+Misaal ke taur par future mein kisi layer ko shipping activity data chahiye:
+
+1. Layer owner data requirement register karega.
+2. Source registry mein approved provider/source add hoga.
+3. Licence, permitted use, coverage, history, update frequency aur cost verify honge.
+4. Existing connector type available ho to configure/reuse hoga.
+5. Naya protocol ho to plugin contract ke mutabiq connector develop hoga.
+6. Connector test environment mein sample payloads ke saath validate hoga.
+7. Schema contract register hoga.
+8. Data raw landing zone aur event bus mein publish hoga.
+9. Layer 01 quality/provenance checks karegi.
+10. Authorized consumer subscription ke zariye data use karega.
+11. Monitoring, alerts, quota aur cost controls activate honge.
+
+Nayi layer ya naya model apni marzi se internet access ya credentials nahi le sakta. Data request controlled registry aur permission process se guzregi.
+
+# Error recovery aur reliability requirements
+
+- At-least-once delivery ko default practical assumption samjhen; consumers idempotent hon.
+- Exactly-once claims ko end-to-end verify kiye baghair assume na karein.
+- Checkpoint/offset persist hon taake restart ke baad recovery ho.
+- Duplicate messages ko event ID/sequence/source keys se handle karein.
+- Missing sequence ya stream gap detect ho to provider snapshot/recovery request try karein.
+- Retry bounded ho; permanent errors dead-letter queue mein jayen.
+- Poison messages baqi stream ko block na karein.
+- Provider outage par stale-data status downstream ko expose ho.
+- Backpressure se memory/buffer uncontrolled na barhe.
+- Raw data retention aur replay policy domain/licence ke mutabiq ho.
+- Clock synchronization aur received-time/event-time distinction maintain ho.
+- Disaster recovery aur backup restore tests hon.
+
+# Security, licensing aur legal boundaries
+
+- Provider API keys/credentials secrets manager mein store hon.
+- Least privilege aur separate development/test/production credentials.
+- TLS in transit aur encryption at rest.
+- Connector egress allowlists aur network segmentation.
+- Rate limits, quotas aur budget alarms.
+- Provider terms, exchange redistribution rules aur derived-data rights record hon.
+- Scraping sirf terms, robots/access restrictions aur applicable law ke mutabiq; login/paywall bypass ya access controls evade nahi karne.
+- Personal/confidential data ko unnecessary collect na karein.
+- Licence expiry ya entitlement revoke hone par connector data access rok sake.
+- Data sharing downstream mein licence policy enforce ho.
+
+# DAC aur doosri layers ka connection
+
+| Downstream layer | DAC se kya receive karegi |
+| --- | --- |
+| 01 Data, Sensing & Evidence | Raw records, source metadata, timestamps, payloads |
+| 02 Market Structure | Quotes, trades, available depth, venue data |
+| 03 Macro & Policy | Economic releases, central-bank publications, fiscal/trade data |
+| 04 Rates & Derivatives | Yields, swaps, forwards, options, cross-asset feeds |
+| 05 Positioning & Narrative | COT, reports, news, event/calendar feeds |
+| 06 Market State & Prediction | Validated upstream datasets and derived features via data platform |
+| 07 Strategy & Portfolio | Research datasets, strategy inputs, account/market snapshots |
+| 08 Risk & Execution | Broker streams, quotes, orders, fills, account updates |
+| 09 Learning & Evaluation | Historical archives, replay streams, experiment data |
+| 10 Reliability & Governance | Connector health, audit events, access and entitlement logs |
+
+DAC ka direct consumer sirf AI models nahi. Layer 01, storage services, analytics, monitoring aur authorized research tools bhi consumers honge.
+
+# Data source examples to evaluate
+
+Yeh initial source map hai, final provider approval ya complete coverage ka claim nahi:
+
+## Official macro/statistical sources
+
+- FRED / ALFRED: [https://fred.stlouisfed.org/docs/api/fred/overview.html](https://fred.stlouisfed.org/docs/api/fred/overview.html) — REST API se FRED aur vintage-aware ALFRED data access. Historical revisions aur release timing ke liye useful.
+- ECB Data Portal: [https://data.ecb.europa.eu/help/api/overview](https://data.ecb.europa.eu/help/api/overview) — SDMX REST API, data retrieval aur discovery.
+- BIS Statistics: [https://stats.bis.org/api-doc/v2/](https://stats.bis.org/api-doc/v2/) — SDMX REST API se public statistics aur metadata.
+- IMF Data APIs: [https://data.imf.org/en/Resource-Pages/IMF-API](https://data.imf.org/en/Resource-Pages/IMF-API) — SDMX 2.1 aur 3.0 access.
+- CFTC COT: [https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) — weekly positioning reports aur public reporting API. COT Tuesday positions ko report karta hai aur aam tor par Friday release hota hai; isay real-time positioning nahi samajhna.
+
+## Market connectivity and standards
+
+- FIX Trading Community: [https://fixtrading.org/standards/fix-protocol/](https://fixtrading.org/standards/fix-protocol/) — FIX application-layer standard; market data, orders aur execution workflows.
+- FIX Technical Standards: [https://fixtrading.org/standards/technical-standards/](https://fixtrading.org/standards/technical-standards/) — TagValue, FIXML, SBE, FAST aur related encodings.
+- Interactive Brokers API: [https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data](https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data) — streaming market-data API; live access subscription/entitlement aur instrument rules ke mutabiq.
+- Apache Kafka Connect: [https://kafka.apache.org/44/kafka-connect/](https://kafka.apache.org/44/kafka-connect/) — external systems ke saath scalable connector integration.
+- Kafka Connector Development: [https://kafka.apache.org/44/kafka-connect/connector-development-guide/](https://kafka.apache.org/44/kafka-connect/connector-development-guide/) — source aur sink connector development.
+
+In examples mein official sources, public datasets, broker connectivity aur infrastructure standards mix hain. Har source ke liye coverage, freshness, history, licensing, uptime, quotas aur actual FX relevance separately validate karni hogi.
+
+# Is layer ke design ke liye proposed technology categories
+
+Final vendor/tool selection abhi nahi karni. Candidate categories:
+
+- Connector runtime: custom Python/Go/Java services, Kafka Connect ya compatible connector framework.
+- Streaming backbone: Apache Kafka ya equivalent durable event platform.
+- Stream processing: Kafka Streams, Flink ya equivalent; need aur complexity ke mutabiq.
+- Schema contracts: Protobuf, Avro, JSON Schema.
+- Raw storage: object storage with immutable/versioned objects.
+- Operational metadata: relational database.
+- Secrets: dedicated secrets manager.
+- Observability: metrics, logs, traces, alerts.
+- Scheduling: workflow scheduler for polling/backfills.
+- API gateway/service layer: controlled internal data access.
+
+Agno ya agent framework is layer ka central ingestion engine nahi hona chahiye. Agents data requirements submit ya query kar sakte hain, lekin persistent connectors, retries, offsets, storage aur delivery deterministic infrastructure services ke zariye chalne chahiye.
+
+# Performance and acceptance metrics
+
+- Source availability and connector uptime
+- End-to-end ingestion latency (source event time to durable publish)
+- Freshness lag per source
+- Message loss/gap detection rate
+- Duplicate rate
+- Parse/schema failure rate
+- Backfill completeness
+- Recovery time after provider/network outage
+- Retry and dead-letter rates
+- Throughput and backlog
+- Storage growth and retention compliance
+- API quota utilization and cost per source/domain
+- Licence/entitlement violations (target: zero)
+- Connector deployment/rollback success
+- Replay reproducibility
+
+Har source ke liye separate SLO define hoga. Daily macro dataset aur millisecond market feed ko ek hi latency target nahi diya ja sakta.
+
+# Implementation sequence
+
+1. Source registry aur data requirement catalogue.
+2. Connector interface/specification and test harness.
+3. Initial REST polling connector and scheduled backfill.
+4. Raw immutable landing zone and metadata envelope.
+5. Event bus and schema registry.
+6. WebSocket streaming connector with reconnect/gap handling.
+7. Broker/FIX connector after broker and data entitlement decisions.
+8. Webhook, SFTP, SDMX and batch connector families.
+9. Connector control plane, secrets, monitoring and alerting.
+10. Replay, disaster recovery, licensing and security tests.
+
+# Open decisions
+
+- Primary deployment: cloud, on-premises ya hybrid?
+- First broker/data vendor aur jurisdiction?
+- Required latency classes: low-latency, seconds, minutes, daily?
+- Expected instruments, event volume, retention and historical depth?
+- Kafka vs managed equivalent vs simpler initial message bus?
+- Data residency, licensing and redistribution constraints?
+- Which sources can provide executable prices vs indicative/reference data?
+
+# Key architecture decision
+
+<b>DAC ko Layer 01 ke andar merge nahi karna.</b> Isay independent upstream platform layer banana hai. DAC source connectivity aur reliable delivery own karegi; Layer 01 data trust, validation aur evidence integrity own karegi. Is separation se naya data source add karna modular hoga aur har intelligence layer ko apna scraper/API client likhne ki zarurat nahi padegi.
+
+# Research references
+
+- [Apache Kafka: Event Streaming](https://kafka.apache.org/36/documentation/) — event capture, durable storage, real-time processing aur routing.
+- [Apache Kafka Connect](https://kafka.apache.org/44/kafka-connect/) — connectors ke zariye external systems integration.
+- [FIX Protocol](https://fixtrading.org/standards/fix-protocol/) — standardized financial messaging aur protocol/transport separation.
+- [FIX Technical Standards](https://fixtrading.org/standards/technical-standards/) — encodings and high-performance market-data options.
+- [FRED API](https://fred.stlouisfed.org/docs/api/fred/overview.html) — programmatic macroeconomic data access.
+- [ECB SDMX API](https://data.ecb.europa.eu/help/api/overview) — official statistics retrieval/discovery.
+- [BIS API](https://stats.bis.org/api-doc/v2/) — public statistical data and metadata.
+- [IMF Data API](https://data.imf.org/en/Resource-Pages/IMF-API) — SDMX data access.
+- [CFTC COT](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) — public positioning reports and timing caveats.
+- [IBKR Streaming Data](https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data) — example broker API streaming model.
+
+# Current status
+
+- [x] Dedicated acquisition/connectivity layer gap identified.
+- [x] Layer 00 proposed as upstream of Layer 01.
+- [x] Connector families and delivery patterns documented.
+- [x] Raw landing, event bus, schema, retries, replay and control plane specified at conceptual level.
+- [x] Initial official source and standards examples researched.
+- [ ] Validate exact data sources required by all 100 capabilities.
+- [ ] Define source registry fields and connector contract formally.
+- [ ] Select infrastructure stack after volume/latency/cost benchmarks.
+- [ ] Build and test first connectors.
+- [ ] Integrate with Layer 01 and downstream data services.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🌐"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-24T12:38:01.017Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 00 — Data Acquisition & Connectivity Layer","url":"https://app.notion.com/p/4212c4569eb58120a53ef3074439985f?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb58120a53ef3074439985f as of 2026-11-24T12:38:01.017Z:
+<page url="https://app.notion.com/p/4212c4569eb58120a53ef3074439985f" icon="🌐">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 00 — Data Acquisition & Connectivity Layer"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🌐"}</iconMetadata>
+<content>
+# Is layer ka maqsad
+
+Yeh hamare Autonomous Forex AI project ka centralized <b>Data Acquisition & Connectivity Layer</b> hoga. Iska kaam approved external sources aur internal systems se data hasil karna, live streams receive karna, scheduled/bulk data fetch karna, source-specific formats ko safely handle karna, raw records ko durable store tak pohanchana aur downstream data services ko publish karna hai.
+
+Yeh layer Layer 01 (Data, Sensing aur Evidence Integrity) se logically pehle kaam karegi. Acquisition layer data ko laati aur deliver karti hai; Layer 01 us data ki quality, timestamps, provenance, point-in-time correctness aur reconciliation validate karti hai. Dono layers closely integrated hongi, magar responsibilities alag rahengi.
+
+<b>Important boundary:</b> "Internet se har data" ka matlab unrestricted scraping nahi. System sirf documented APIs, licensed feeds, permitted websites, official downloads, broker/venue connections aur authorized sources use karega. Data rights, provider terms, rate limits, privacy aur redistribution restrictions har connector ke saath enforce hongi.
+
+# Yeh layer kyun zaroori hai?
+
+Hamare project ki 100 candidate capabilities ko bohot mukhtalif data chahiye: live FX quotes, ticks, macro releases, central-bank speeches, yields, futures, options, COT positioning, news, geopolitical events, broker account updates aur execution reports. In sources ke access methods bhi mukhtalif hain.
+
+- Kuch sources REST APIs deti hain.
+- Kuch continuous WebSocket streams deti hain.
+- Institutional market feeds FIX ya proprietary protocols use kar sakti hain.
+- Kuch providers SFTP ya bulk files publish karte hain.
+- Kuch official statistical institutions SDMX APIs deti hain.
+- Kuch sources RSS, webhooks ya scheduled publications provide karti hain.
+- Kuch legacy sources mein permitted file download ya controlled web extraction ki zarurat ho sakti hai.
+
+Har layer ko apna custom fetcher banane dena duplication, inconsistent timestamps, missing records, credentials ka unsafe spread aur maintenance burden create karega. Centralized connector platform se naya source add karna reusable aur manageable hoga.
+
+# Proposed naam aur architecture position
+
+<b>Layer 00 — Data Acquisition & Connectivity (DAC)</b>
+
+Logical flow:
+
+1. DAC external/internal source se connect hoti hai.
+2. Connector data ko receive/fetch karta hai.
+3. Raw event ko source metadata ke saath durable landing/stream mein publish kiya jata hai.
+4. Layer 01 validation, normalization, timestamp alignment, provenance aur reconciliation karti hai.
+5. Validated data shared data platform/storage mein available hota hai.
+6. Authorized downstream layers subscription ya query ke zariye data use karti hain.
+
+DAC ko data ka meaning ya trading implication decide nahi karna. Woh AI intelligence layers ka kaam hai.
+
+# DAC ke core components
+
+## 1. Data Source Registry
+
+Har provider, institution, broker, venue, website ya internal source ka central catalogue.
+
+Har source record mein:
+
+- Source ID aur official name
+- Provider type: broker, exchange/venue, central bank, government, vendor, news provider, internal service
+- Data domains aur instruments/countries covered
+- Official documentation aur endpoint references
+- Access method aur protocol
+- Authentication method
+- Licence, permitted use, redistribution aur retention conditions
+- Rate limits, quotas, subscription tier aur expected cost
+- Update frequency, timezone aur publication schedule
+- Reliability/SLA information, known gaps aur support contact
+- Connector owner, version aur operational status
+
+## 2. Connector Framework / Plugin System
+
+Har source ke liye ek adapter/connector jo common interface follow kare. Naye source ke liye poora ingestion platform dobara nahi banana pade.
+
+Connector lifecycle:
+
+- Configure
+- Authenticate
+- Discover/subscribe
+- Fetch or receive
+- Parse/decode
+- Attach source metadata
+- Publish
+- Checkpoint/acknowledge
+- Reconnect/recover
+- Report health and metrics
+
+Connector types:
+
+- REST API connector
+- WebSocket streaming connector
+- FIX session connector
+- Broker API connector
+- SFTP/FTP file connector
+- Bulk download connector
+- RSS/Atom connector
+- Webhook receiver
+- SDMX connector
+- Database connector
+- Message-queue connector
+- Permitted web extraction connector
+
+Har connector ko same universal transport mein force nahi karna. Protocol adapters source ke native protocol ko support karenge, phir common event envelope mein publish karenge.
+
+## 3. Streaming Ingestion Engine
+
+Continuous feeds ke liye persistent connections maintain karega:
+
+- Live FX bid/ask quotes aur ticks
+- Available depth/order-book updates
+- Futures/venue market data
+- Broker account, order aur execution events
+- News/event streams jahan provider support karta ho
+
+Requirements:
+
+- Subscribe/unsubscribe management
+- Heartbeats aur connection health
+- Sequence numbers/gap detection jab provider support kare
+- Reconnect with bounded exponential backoff and jitter
+- Snapshot plus incremental update recovery, jab available ho
+- Duplicate detection/idempotent processing
+- Backpressure aur overload handling
+- Per-source latency and lag metrics
+- Raw message preservation for replay
+
+Streaming ka matlab yeh nahi ke har source har waqt data bhejta hai. Kuch feeds session-based hoti hain, kuch market hours ke mutabiq, aur kuch sirf events par update hoti hain.
+
+## 4. API and Polling Engine
+
+REST aur doosri request/response APIs se scheduled ya on-demand data fetch karega.
+
+Capabilities:
+
+- Periodic polling schedules
+- Incremental fetch using cursor, watermark, ETag ya updatedAfter jahan supported ho
+- Pagination
+- Rate-limit aware throttling
+- Retry policy
+- HTTP status/error handling
+- Conditional requests
+- Historical backfill
+- On-demand requests from authorized internal services
+
+Polling interval source ki publication frequency aur provider limits ke mutabiq set hoga. Daily macro series ko har second poll karna bekaar load hoga.
+
+## 5. Batch and Historical Backfill Engine
+
+Historical datasets aur large files ke liye:
+
+- Bulk CSV/JSON/XML/Parquet downloads
+- SFTP deliveries
+- Historical tick/bar imports
+- Official statistical releases
+- Reprocessing of selected date ranges
+- Incremental updates and backfill jobs
+
+Har backfill job ka source, requested period, completion state, checksum, row count aur failure details record hon.
+
+## 6. Event and Webhook Gateway
+
+Jab provider push-based notification support kare, webhook receive karega. Incoming webhook ko authenticate, verify, deduplicate aur event bus par publish karega. Webhooks ke liye signed payload verification, replay protection aur request-size limits zaroori hain.
+
+## 7. Raw Data Landing Zone
+
+Original provider payload ko as-received form mein preserve karega, jahan licence aur storage policy allow kare.
+
+Record ke saath:
+
+- Source ID
+- Connector name/version
+- Received timestamp (UTC)
+- Provider event/publication timestamp, if supplied
+- Request/subscription context
+- Payload format/schema version
+- Checksum or message ID
+- Licence/retention classification
+- Ingestion job/stream partition and offset, where applicable
+
+Raw zone audit aur reprocessing ke liye hai. Is data ko automatically clean ya overwrite nahi karna. Corrections/revisions new version ya new event ke taur par record hon.
+
+## 8. Event Bus / Message Streaming Backbone
+
+Connectors aur consumers ko decouple karega. Ek hi ingested event ko multiple authorized consumers independently receive kar sakte hain.
+
+Candidate technology: Apache Kafka / compatible event-streaming platform. Kafka Connect source connectors external systems se Kafka mein data la sakte hain aur sink connectors Kafka se external storage/systems mein data bhej sakte hain. Lekin final selection throughput, operations, durability, latency, deployment cost aur team capability ke benchmark ke baad hoga.
+
+Topics/streams ko domain aur event type ke hisaab se organize kiya ja sakta hai, misaal:
+
+- fx.quotes.raw
+- fx.trades.raw
+- macro.releases.raw
+- centralbank.documents.raw
+- derivatives.options.raw
+- positioning.cot.raw
+- [news.events](http://news.events).raw
+- broker.orders.raw
+- broker.executions.raw
+- [connector.health](http://connector.health)
+
+Yeh illustrative names hain, final schema/topic registry nahi.
+
+## 9. Schema and Contract Registry
+
+Har event/data type ka versioned contract hoga:
+
+- Field names and types
+- Required/optional fields
+- Units and currency conventions
+- Instrument/country identifiers
+- Timestamp semantics
+- Nullability and precision
+- Schema compatibility rules
+- Source-specific extension fields
+
+Schema changes controlled hon. Consumer ko silently incompatible payload na mile. Avro, Protobuf ya JSON Schema jaise formats evaluate kiye ja sakte hain.
+
+## 10. Connector Operations and Control Plane
+
+Central management:
+
+- Connector create/update/pause/resume
+- Credential reference and secret rotation
+- Subscription management
+- Rate limits and quota budgets
+- Retry and timeout configuration
+- Source health and lag dashboards
+- Connector version deployment and rollback
+- Access control and audit trail
+- Dead-letter queue inspection and replay
+- Cost and licence usage monitoring
+
+Credentials secrets manager mein hon; code, logs ya event payloads mein passwords/API keys kabhi expose na hon.
+
+# Common connector contract
+
+Har connector ko ek common lifecycle aur standard output envelope implement karna chahiye. Example conceptual event:
+
+```json
+{
+  "event_id": "unique-id",
+  "source_id": "provider-or-institution",
+  "connector_id": "connector-name",
+  "connector_version": "1.0.0",
+  "data_domain": "fx_quotes",
+  "event_type": "quote_update",
+  "instrument_id": "EURUSD",
+  "provider_event_time": "2026-11-23T12:00:00.123Z",
+  "received_at": "2026-11-23T12:00:00.140Z",
+  "schema_version": "1",
+  "payload_format": "json",
+  "payload": {},
+  "licence_class": "licensed_internal_use"
+}
+```
+
+Yeh sirf illustrative envelope hai. Actual schema domain-specific hoga. Original raw payload ko alag immutable object ke taur par store karna bhi zaroori ho sakta hai.
+
+# Data delivery patterns
+
+| Pattern | Kab use hoga | Example |
+| --- | --- | --- |
+| Streaming push | Continuous, low-latency updates | FX quotes, broker events |
+| WebSocket | Persistent provider connection | Live market data |
+| FIX session | Institutional trading/market-data messaging | Quotes, depth, execution |
+| REST polling | Periodic snapshots or updated records | Economic series, metadata |
+| Webhook | Provider pushes event to us | News alert, release notification |
+| Batch/file | Large or scheduled data | Historical datasets, daily files |
+| SDMX | Official statistical data and metadata | ECB, BIS, IMF |
+| Manual-reviewed import | Source has no suitable automated access | Approved one-off research files |
+
+Har data type ke liye correct pattern choose hoga. Low-latency market data ko slow polling se replace nahi karna aur daily statistics ko unnecessary permanent WebSocket connection mein force nahi karna.
+
+# Example: naya data source add karne ka workflow
+
+Misaal ke taur par future mein kisi layer ko shipping activity data chahiye:
+
+1. Layer owner data requirement register karega.
+2. Source registry mein approved provider/source add hoga.
+3. Licence, permitted use, coverage, history, update frequency aur cost verify honge.
+4. Existing connector type available ho to configure/reuse hoga.
+5. Naya protocol ho to plugin contract ke mutabiq connector develop hoga.
+6. Connector test environment mein sample payloads ke saath validate hoga.
+7. Schema contract register hoga.
+8. Data raw landing zone aur event bus mein publish hoga.
+9. Layer 01 quality/provenance checks karegi.
+10. Authorized consumer subscription ke zariye data use karega.
+11. Monitoring, alerts, quota aur cost controls activate honge.
+
+Nayi layer ya naya model apni marzi se internet access ya credentials nahi le sakta. Data request controlled registry aur permission process se guzregi.
+
+# Error recovery aur reliability requirements
+
+- At-least-once delivery ko default practical assumption samjhen; consumers idempotent hon.
+- Exactly-once claims ko end-to-end verify kiye baghair assume na karein.
+- Checkpoint/offset persist hon taake restart ke baad recovery ho.
+- Duplicate messages ko event ID/sequence/source keys se handle karein.
+- Missing sequence ya stream gap detect ho to provider snapshot/recovery request try karein.
+- Retry bounded ho; permanent errors dead-letter queue mein jayen.
+- Poison messages baqi stream ko block na karein.
+- Provider outage par stale-data status downstream ko expose ho.
+- Backpressure se memory/buffer uncontrolled na barhe.
+- Raw data retention aur replay policy domain/licence ke mutabiq ho.
+- Clock synchronization aur received-time/event-time distinction maintain ho.
+- Disaster recovery aur backup restore tests hon.
+
+# Security, licensing aur legal boundaries
+
+- Provider API keys/credentials secrets manager mein store hon.
+- Least privilege aur separate development/test/production credentials.
+- TLS in transit aur encryption at rest.
+- Connector egress allowlists aur network segmentation.
+- Rate limits, quotas aur budget alarms.
+- Provider terms, exchange redistribution rules aur derived-data rights record hon.
+- Scraping sirf terms, robots/access restrictions aur applicable law ke mutabiq; login/paywall bypass ya access controls evade nahi karne.
+- Personal/confidential data ko unnecessary collect na karein.
+- Licence expiry ya entitlement revoke hone par connector data access rok sake.
+- Data sharing downstream mein licence policy enforce ho.
+
+# DAC aur doosri layers ka connection
+
+| Downstream layer | DAC se kya receive karegi |
+| --- | --- |
+| 01 Data, Sensing & Evidence | Raw records, source metadata, timestamps, payloads |
+| 02 Market Structure | Quotes, trades, available depth, venue data |
+| 03 Macro & Policy | Economic releases, central-bank publications, fiscal/trade data |
+| 04 Rates & Derivatives | Yields, swaps, forwards, options, cross-asset feeds |
+| 05 Positioning & Narrative | COT, reports, news, event/calendar feeds |
+| 06 Market State & Prediction | Validated upstream datasets and derived features via data platform |
+| 07 Strategy & Portfolio | Research datasets, strategy inputs, account/market snapshots |
+| 08 Risk & Execution | Broker streams, quotes, orders, fills, account updates |
+| 09 Learning & Evaluation | Historical archives, replay streams, experiment data |
+| 10 Reliability & Governance | Connector health, audit events, access and entitlement logs |
+
+DAC ka direct consumer sirf AI models nahi. Layer 01, storage services, analytics, monitoring aur authorized research tools bhi consumers honge.
+
+# Data source examples to evaluate
+
+Yeh initial source map hai, final provider approval ya complete coverage ka claim nahi:
+
+## Official macro/statistical sources
+
+- FRED / ALFRED: [https://fred.stlouisfed.org/docs/api/fred/overview.html](https://fred.stlouisfed.org/docs/api/fred/overview.html) — REST API se FRED aur vintage-aware ALFRED data access. Historical revisions aur release timing ke liye useful.
+- ECB Data Portal: [https://data.ecb.europa.eu/help/api/overview](https://data.ecb.europa.eu/help/api/overview) — SDMX REST API, data retrieval aur discovery.
+- BIS Statistics: [https://stats.bis.org/api-doc/v2/](https://stats.bis.org/api-doc/v2/) — SDMX REST API se public statistics aur metadata.
+- IMF Data APIs: [https://data.imf.org/en/Resource-Pages/IMF-API](https://data.imf.org/en/Resource-Pages/IMF-API) — SDMX 2.1 aur 3.0 access.
+- CFTC COT: [https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) — weekly positioning reports aur public reporting API. COT Tuesday positions ko report karta hai aur aam tor par Friday release hota hai; isay real-time positioning nahi samajhna.
+
+## Market connectivity and standards
+
+- FIX Trading Community: [https://fixtrading.org/standards/fix-protocol/](https://fixtrading.org/standards/fix-protocol/) — FIX application-layer standard; market data, orders aur execution workflows.
+- FIX Technical Standards: [https://fixtrading.org/standards/technical-standards/](https://fixtrading.org/standards/technical-standards/) — TagValue, FIXML, SBE, FAST aur related encodings.
+- Interactive Brokers API: [https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data](https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data) — streaming market-data API; live access subscription/entitlement aur instrument rules ke mutabiq.
+- Apache Kafka Connect: [https://kafka.apache.org/44/kafka-connect/](https://kafka.apache.org/44/kafka-connect/) — external systems ke saath scalable connector integration.
+- Kafka Connector Development: [https://kafka.apache.org/44/kafka-connect/connector-development-guide/](https://kafka.apache.org/44/kafka-connect/connector-development-guide/) — source aur sink connector development.
+
+In examples mein official sources, public datasets, broker connectivity aur infrastructure standards mix hain. Har source ke liye coverage, freshness, history, licensing, uptime, quotas aur actual FX relevance separately validate karni hogi.
+
+# Is layer ke design ke liye proposed technology categories
+
+Final vendor/tool selection abhi nahi karni. Candidate categories:
+
+- Connector runtime: custom Python/Go/Java services, Kafka Connect ya compatible connector framework.
+- Streaming backbone: Apache Kafka ya equivalent durable event platform.
+- Stream processing: Kafka Streams, Flink ya equivalent; need aur complexity ke mutabiq.
+- Schema contracts: Protobuf, Avro, JSON Schema.
+- Raw storage: object storage with immutable/versioned objects.
+- Operational metadata: relational database.
+- Secrets: dedicated secrets manager.
+- Observability: metrics, logs, traces, alerts.
+- Scheduling: workflow scheduler for polling/backfills.
+- API gateway/service layer: controlled internal data access.
+
+Agno ya agent framework is layer ka central ingestion engine nahi hona chahiye. Agents data requirements submit ya query kar sakte hain, lekin persistent connectors, retries, offsets, storage aur delivery deterministic infrastructure services ke zariye chalne chahiye.
+
+# Performance and acceptance metrics
+
+- Source availability and connector uptime
+- End-to-end ingestion latency (source event time to durable publish)
+- Freshness lag per source
+- Message loss/gap detection rate
+- Duplicate rate
+- Parse/schema failure rate
+- Backfill completeness
+- Recovery time after provider/network outage
+- Retry and dead-letter rates
+- Throughput and backlog
+- Storage growth and retention compliance
+- API quota utilization and cost per source/domain
+- Licence/entitlement violations (target: zero)
+- Connector deployment/rollback success
+- Replay reproducibility
+
+Har source ke liye separate SLO define hoga. Daily macro dataset aur millisecond market feed ko ek hi latency target nahi diya ja sakta.
+
+# Implementation sequence
+
+1. Source registry aur data requirement catalogue.
+2. Connector interface/specification and test harness.
+3. Initial REST polling connector and scheduled backfill.
+4. Raw immutable landing zone and metadata envelope.
+5. Event bus and schema registry.
+6. WebSocket streaming connector with reconnect/gap handling.
+7. Broker/FIX connector after broker and data entitlement decisions.
+8. Webhook, SFTP, SDMX and batch connector families.
+9. Connector control plane, secrets, monitoring and alerting.
+10. Replay, disaster recovery, licensing and security tests.
+
+# Open decisions
+
+- Primary deployment: cloud, on-premises ya hybrid?
+- First broker/data vendor aur jurisdiction?
+- Required latency classes: low-latency, seconds, minutes, daily?
+- Expected instruments, event volume, retention and historical depth?
+- Kafka vs managed equivalent vs simpler initial message bus?
+- Data residency, licensing and redistribution constraints?
+- Which sources can provide executable prices vs indicative/reference data?
+
+# Key architecture decision
+
+<b>DAC ko Layer 01 ke andar merge nahi karna.</b> Isay independent upstream platform layer banana hai. DAC source connectivity aur reliable delivery own karegi; Layer 01 data trust, validation aur evidence integrity own karegi. Is separation se naya data source add karna modular hoga aur har intelligence layer ko apna scraper/API client likhne ki zarurat nahi padegi.
+
+# Research references
+
+- [Apache Kafka: Event Streaming](https://kafka.apache.org/36/documentation/) — event capture, durable storage, real-time processing aur routing.
+- [Apache Kafka Connect](https://kafka.apache.org/44/kafka-connect/) — connectors ke zariye external systems integration.
+- [FIX Protocol](https://fixtrading.org/standards/fix-protocol/) — standardized financial messaging aur protocol/transport separation.
+- [FIX Technical Standards](https://fixtrading.org/standards/technical-standards/) — encodings and high-performance market-data options.
+- [FRED API](https://fred.stlouisfed.org/docs/api/fred/overview.html) — programmatic macroeconomic data access.
+- [ECB SDMX API](https://data.ecb.europa.eu/help/api/overview) — official statistics retrieval/discovery.
+- [BIS API](https://stats.bis.org/api-doc/v2/) — public statistical data and metadata.
+- [IMF Data API](https://data.imf.org/en/Resource-Pages/IMF-API) — SDMX data access.
+- [CFTC COT](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) — public positioning reports and timing caveats.
+- [IBKR Streaming Data](https://www.interactivebrokers.com/docs/tws-api/doc/md/streaming-data) — example broker API streaming model.
+
+# Current status
+
+- [x] Dedicated acquisition/connectivity layer gap identified.
+- [x] Layer 00 proposed as upstream of Layer 01.
+- [x] Connector families and delivery patterns documented.
+- [x] Raw landing, event bus, schema, retries, replay and control plane specified at conceptual level.
+- [x] Initial official source and standards examples researched.
+- [ ] Validate exact data sources required by all 100 capabilities.
+- [ ] Define source registry fields and connector contract formally.
+- [ ] Select infrastructure stack after volume/latency/cost benchmarks.
+- [ ] Build and test first connectors.
+- [ ] Integrate with Layer 01 and downstream data services.

@@ -1,0 +1,64 @@
+{
+  "id": "eurusd_3m_uncovered_interest_parity_up",
+  "version": 1,
+  "instrument": "EURUSD",
+  "horizon": "3m",
+  "horizon_days": 63,
+  "direction": "up",
+  "family": "carry",
+  "mechanism": {
+    "key": "uncovered_interest_parity",
+    "rationale": "Uncovered interest parity: the higher-yielding currency depreciates so the forward premium equals realised spot depreciation.",
+    "source": "04_rates/03_fx_forward"
+  },
+  "claim": "EURUSD: the higher-yielding currency (USD 4.03% vs EUR 2.443%) depreciates so EURUSD is expected to appreciate over the next 63 trading bars by the rate differential.",
+  "prediction": "EURUSD spot return over the next 63 bars is positive on average and matches the forward-implied rate differential.",
+  "falsification": {
+    "condition": "Realised EURUSD return over 63 bars has the opposite sign to the rate differential, or does not match forward-implied depreciation.",
+    "status": "pending"
+  },
+  "inputs": [
+    "04_rates/03_fx_forward/forward/EURUSD/2026-12-19.json"
+  ],
+  "data_required": [
+    {
+      "name": "interbank_forward_points",
+      "available": false,
+      "detail": "interbank forward points ka koi approved source nahi"
+    },
+    {
+      "name": "realised_depreciation_panel",
+      "available": false,
+      "detail": "UIP test ke liye forward points aur realised depreciation ka long panel chahiye"
+    }
+  ],
+  "data_ready": false,
+  "created_from": [
+    {
+      "record": "04_rates/03_fx_forward/forward/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "field": "uip",
+      "measured": false
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "blocked",
+  "status_reason": "missing: interbank_forward_points, realised_depreciation_panel",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "blocked",
+      "reason": "missing: interbank_forward_points, realised_depreciation_panel",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "0fd262f97828d84d",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

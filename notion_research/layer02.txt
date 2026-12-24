@@ -1,0 +1,269 @@
+
+# Maqsad aur scope
+
+Yeh group samajhta hai ke FX market kis tarah organized hai, liquidity kahan se aati hai, orders price ko kaise move karte hain aur participants ki mumkin motives kya hoti hain. Retail feed se tamam global order flow dekhna mumkin nahi.
+
+# Is group ki layers
+
+## 1. Participant and Motive Intelligence
+
+<b>Is layer ka kaam:</b> Banks, dealers, asset managers, hedge funds, corporates, central banks aur retail participants ke mumkin objectives classify karna. Classification evidence-based aur probabilistic hogi.
+
+<b>Inputs aur outputs:</b> Inputs: public disclosures, COT, venue/flow data where licensed, corporate calendars, market context. Outputs: participant hypotheses with confidence and evidence.
+
+<b>Doosri layers se connection:</b> Connection: Order Flow, Corporate Hedging, Positioning aur Scenario layers ko context deta hai.
+
+<b>Failure risks aur controls:</b> Failure: kisi trade ko bina evidence kisi institution se attribute kar dena. Control: label 'inferred' vs 'observed'; no unsupported identity claims.
+
+<b>Performance kaise naapenge:</b> Measure: hypothesis calibration, source coverage, false attribution rate.
+
+## 2. Order-Flow Intelligence
+
+<b>Is layer ka kaam:</b> Available transaction/quote data se aggressive buying/selling pressure aur order imbalance estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: trades, aggressor flags if available, quote changes, volume and tick data. Outputs: signed-flow estimates, imbalance and uncertainty.
+
+<b>Doosri layers se connection:</b> Connection: Liquidity, Price Discovery, Adverse Selection aur short-horizon prediction ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: broker tick volume ko global volume kehna; inaccurate trade signing. Control: data-scope labels, multiple proxies, confidence intervals.
+
+<b>Performance kaise naapenge:</b> Measure: flow estimate stability, predictive value after costs.
+
+## 3. Liquidity Topology Intelligence
+
+<b>Is layer ka kaam:</b> Venues, dealers, RFQ systems, central limit order books, single-dealer platforms aur internal liquidity pools ka network model banana.
+
+<b>Inputs aur outputs:</b> Inputs: venue metadata, execution reports, provider coverage, market structure research. Outputs: liquidity network map and access/coverage profile.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Price Discovery, Market Impact aur Counterparty layers ko support karta hai.
+
+<b>Failure risks aur controls:</b> Failure: hidden/internalized liquidity ko visible samajhna. Control: coverage limitations explicitly record karna.
+
+<b>Performance kaise naapenge:</b> Measure: venue coverage, routing outcomes, topology freshness.
+
+## 4. Dealer Inventory and Balance-Sheet Intelligence
+
+<b>Is layer ka kaam:</b> Dealer inventory, risk warehousing aur balance-sheet constraints ke mumkin effects ko samajhna.
+
+<b>Inputs aur outputs:</b> Inputs: public dealer data, spreads, quote behaviour, funding conditions, available flow proxies. Outputs: inventory-pressure hypotheses and stress indicators.
+
+<b>Doosri layers se connection:</b> Connection: Liquidity, Spread State, Price Discovery aur Intervention analysis se linked.
+
+<b>Failure risks aur controls:</b> Failure: opaque dealer positions ko directly observe karne ka daawa. Control: inferential labels and alternative explanations.
+
+<b>Performance kaise naapenge:</b> Measure: hypothesis calibration, stress-event usefulness.
+
+## 5. Bid-Ask and Spread State Intelligence
+
+<b>Is layer ka kaam:</b> Quoted aur effective spread ko session, volatility, venue aur instrument ke mutabiq monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: bid/ask quotes, fills, timestamps, instrument metadata. Outputs: spread state, widening alerts and expected spread cost.
+
+<b>Doosri layers se connection:</b> Connection: Market Regime, Execution Quality, Cost Model aur Trade Permission ko input deta hai.
+
+<b>Failure risks aur controls:</b> Failure: mid-price par backtest karna aur spread cost ignore karna. Control: executable bid/ask prices and realistic spread distributions.
+
+<b>Performance kaise naapenge:</b> Measure: spread forecast error, realized spread paid.
+
+## 6. Depth and Resilience Intelligence
+
+<b>Is layer ka kaam:</b> Available depth, liquidity replenishment aur price impact ke baad market ki recovery estimate karna, jab depth data available ho.
+
+<b>Inputs aur outputs:</b> Inputs: order-book snapshots, quote updates, fills, venue coverage. Outputs: depth profile, resilience estimates and fragility alerts.
+
+<b>Doosri layers se connection:</b> Connection: Market Impact, Execution Strategy aur Stress Risk ko support karta hai.
+
+<b>Failure risks aur controls:</b> Failure: incomplete book ko full-market depth samajhna. Control: venue-specific depth and missingness indicators.
+
+<b>Performance kaise naapenge:</b> Measure: depth estimate error, recovery-time accuracy.
+
+## 7. Price Discovery Intelligence
+
+<b>Is layer ka kaam:</b> Identify karna ke kis venue ya instrument mein price information pehle reflect hoti nazar aati hai.
+
+<b>Inputs aur outputs:</b> Inputs: synchronized multi-venue spot, futures, options and rates data. Outputs: lead-lag estimates and current price-discovery map.
+
+<b>Doosri layers se connection:</b> Connection: Cross-Feed Reconciliation, Order Flow, Execution aur Forecasting ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: correlation ko causation ya permanent leadership samajhna. Control: rolling tests, regime segmentation and causal caution.
+
+<b>Performance kaise naapenge:</b> Measure: out-of-sample lead-lag stability.
+
+## 8. Market Impact Intelligence
+
+<b>Is layer ka kaam:</b> Order size, urgency, volatility, liquidity aur venue ke mutabiq execution se expected price movement estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: order/fill history, spread, depth, volatility, participation rate. Outputs: impact curve and expected implementation shortfall.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio sizing, Execution Strategy aur Trade Cost Intelligence se direct link.
+
+<b>Failure risks aur controls:</b> Failure: small historical orders se large-order impact extrapolate karna. Control: size buckets, conservative bounds, live-vs-model monitoring.
+
+<b>Performance kaise naapenge:</b> Measure: impact forecast error and realized shortfall.
+
+## 9. Adverse Selection Intelligence
+
+<b>Is layer ka kaam:</b> Estimate karna ke fill milne ke baad price against move hone ka risk kitna hai.
+
+<b>Inputs aur outputs:</b> Inputs: quote updates, post-fill returns, volatility, order-flow and latency. Outputs: adverse-selection score and quote toxicity indicators.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Liquidity Provider selection aur trade entry timing ko guide karta hai.
+
+<b>Failure risks aur controls:</b> Failure: normal volatility ko toxicity samajhna. Control: matched benchmarks and context-conditioned analysis.
+
+<b>Performance kaise naapenge:</b> Measure: post-fill markout and score calibration.
+
+## 10. Market Integrity and Anomaly Intelligence
+
+<b>Is layer ka kaam:</b> Abnormal price/quote patterns, disorderly conditions aur suspicious activity indicators flag karna; yeh legal accusation engine nahi hoga.
+
+<b>Inputs aur outputs:</b> Inputs: quote/trade anomalies, venue notices, official alerts, cross-feed divergence. Outputs: anomaly alerts and evidence packet.
+
+<b>Doosri layers se connection:</b> Connection: Data Quality, Monitoring, Governance aur Safety Plane ko escalate karta hai.
+
+<b>Failure risks aur controls:</b> Failure: false accusation ya real disorder ko miss karna. Control: neutral labels, human review, conservative trade pause triggers.
+
+<b>Performance kaise naapenge:</b> Measure: detection precision/recall and alert resolution time.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🏦"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-23T13:39:38.149Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour","url":"https://app.notion.com/p/4212c4569eb581098784c82267d44cc6?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb581098784c82267d44cc6 as of 2026-11-23T13:39:38.171Z:
+<page url="https://app.notion.com/p/4212c4569eb581098784c82267d44cc6" icon="🏦">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 02 — Market Structure aur Participant Behaviour"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🏦"}</iconMetadata>
+<content>
+# Maqsad aur scope
+
+Yeh group samajhta hai ke FX market kis tarah organized hai, liquidity kahan se aati hai, orders price ko kaise move karte hain aur participants ki mumkin motives kya hoti hain. Retail feed se tamam global order flow dekhna mumkin nahi.
+
+# Is group ki layers
+
+## 1. Participant and Motive Intelligence
+
+<b>Is layer ka kaam:</b> Banks, dealers, asset managers, hedge funds, corporates, central banks aur retail participants ke mumkin objectives classify karna. Classification evidence-based aur probabilistic hogi.
+
+<b>Inputs aur outputs:</b> Inputs: public disclosures, COT, venue/flow data where licensed, corporate calendars, market context. Outputs: participant hypotheses with confidence and evidence.
+
+<b>Doosri layers se connection:</b> Connection: Order Flow, Corporate Hedging, Positioning aur Scenario layers ko context deta hai.
+
+<b>Failure risks aur controls:</b> Failure: kisi trade ko bina evidence kisi institution se attribute kar dena. Control: label 'inferred' vs 'observed'; no unsupported identity claims.
+
+<b>Performance kaise naapenge:</b> Measure: hypothesis calibration, source coverage, false attribution rate.
+
+## 2. Order-Flow Intelligence
+
+<b>Is layer ka kaam:</b> Available transaction/quote data se aggressive buying/selling pressure aur order imbalance estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: trades, aggressor flags if available, quote changes, volume and tick data. Outputs: signed-flow estimates, imbalance and uncertainty.
+
+<b>Doosri layers se connection:</b> Connection: Liquidity, Price Discovery, Adverse Selection aur short-horizon prediction ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: broker tick volume ko global volume kehna; inaccurate trade signing. Control: data-scope labels, multiple proxies, confidence intervals.
+
+<b>Performance kaise naapenge:</b> Measure: flow estimate stability, predictive value after costs.
+
+## 3. Liquidity Topology Intelligence
+
+<b>Is layer ka kaam:</b> Venues, dealers, RFQ systems, central limit order books, single-dealer platforms aur internal liquidity pools ka network model banana.
+
+<b>Inputs aur outputs:</b> Inputs: venue metadata, execution reports, provider coverage, market structure research. Outputs: liquidity network map and access/coverage profile.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Price Discovery, Market Impact aur Counterparty layers ko support karta hai.
+
+<b>Failure risks aur controls:</b> Failure: hidden/internalized liquidity ko visible samajhna. Control: coverage limitations explicitly record karna.
+
+<b>Performance kaise naapenge:</b> Measure: venue coverage, routing outcomes, topology freshness.
+
+## 4. Dealer Inventory and Balance-Sheet Intelligence
+
+<b>Is layer ka kaam:</b> Dealer inventory, risk warehousing aur balance-sheet constraints ke mumkin effects ko samajhna.
+
+<b>Inputs aur outputs:</b> Inputs: public dealer data, spreads, quote behaviour, funding conditions, available flow proxies. Outputs: inventory-pressure hypotheses and stress indicators.
+
+<b>Doosri layers se connection:</b> Connection: Liquidity, Spread State, Price Discovery aur Intervention analysis se linked.
+
+<b>Failure risks aur controls:</b> Failure: opaque dealer positions ko directly observe karne ka daawa. Control: inferential labels and alternative explanations.
+
+<b>Performance kaise naapenge:</b> Measure: hypothesis calibration, stress-event usefulness.
+
+## 5. Bid-Ask and Spread State Intelligence
+
+<b>Is layer ka kaam:</b> Quoted aur effective spread ko session, volatility, venue aur instrument ke mutabiq monitor karna.
+
+<b>Inputs aur outputs:</b> Inputs: bid/ask quotes, fills, timestamps, instrument metadata. Outputs: spread state, widening alerts and expected spread cost.
+
+<b>Doosri layers se connection:</b> Connection: Market Regime, Execution Quality, Cost Model aur Trade Permission ko input deta hai.
+
+<b>Failure risks aur controls:</b> Failure: mid-price par backtest karna aur spread cost ignore karna. Control: executable bid/ask prices and realistic spread distributions.
+
+<b>Performance kaise naapenge:</b> Measure: spread forecast error, realized spread paid.
+
+## 6. Depth and Resilience Intelligence
+
+<b>Is layer ka kaam:</b> Available depth, liquidity replenishment aur price impact ke baad market ki recovery estimate karna, jab depth data available ho.
+
+<b>Inputs aur outputs:</b> Inputs: order-book snapshots, quote updates, fills, venue coverage. Outputs: depth profile, resilience estimates and fragility alerts.
+
+<b>Doosri layers se connection:</b> Connection: Market Impact, Execution Strategy aur Stress Risk ko support karta hai.
+
+<b>Failure risks aur controls:</b> Failure: incomplete book ko full-market depth samajhna. Control: venue-specific depth and missingness indicators.
+
+<b>Performance kaise naapenge:</b> Measure: depth estimate error, recovery-time accuracy.
+
+## 7. Price Discovery Intelligence
+
+<b>Is layer ka kaam:</b> Identify karna ke kis venue ya instrument mein price information pehle reflect hoti nazar aati hai.
+
+<b>Inputs aur outputs:</b> Inputs: synchronized multi-venue spot, futures, options and rates data. Outputs: lead-lag estimates and current price-discovery map.
+
+<b>Doosri layers se connection:</b> Connection: Cross-Feed Reconciliation, Order Flow, Execution aur Forecasting ko feed karta hai.
+
+<b>Failure risks aur controls:</b> Failure: correlation ko causation ya permanent leadership samajhna. Control: rolling tests, regime segmentation and causal caution.
+
+<b>Performance kaise naapenge:</b> Measure: out-of-sample lead-lag stability.
+
+## 8. Market Impact Intelligence
+
+<b>Is layer ka kaam:</b> Order size, urgency, volatility, liquidity aur venue ke mutabiq execution se expected price movement estimate karna.
+
+<b>Inputs aur outputs:</b> Inputs: order/fill history, spread, depth, volatility, participation rate. Outputs: impact curve and expected implementation shortfall.
+
+<b>Doosri layers se connection:</b> Connection: Portfolio sizing, Execution Strategy aur Trade Cost Intelligence se direct link.
+
+<b>Failure risks aur controls:</b> Failure: small historical orders se large-order impact extrapolate karna. Control: size buckets, conservative bounds, live-vs-model monitoring.
+
+<b>Performance kaise naapenge:</b> Measure: impact forecast error and realized shortfall.
+
+## 9. Adverse Selection Intelligence
+
+<b>Is layer ka kaam:</b> Estimate karna ke fill milne ke baad price against move hone ka risk kitna hai.
+
+<b>Inputs aur outputs:</b> Inputs: quote updates, post-fill returns, volatility, order-flow and latency. Outputs: adverse-selection score and quote toxicity indicators.
+
+<b>Doosri layers se connection:</b> Connection: Execution Strategy, Liquidity Provider selection aur trade entry timing ko guide karta hai.
+
+<b>Failure risks aur controls:</b> Failure: normal volatility ko toxicity samajhna. Control: matched benchmarks and context-conditioned analysis.
+
+<b>Performance kaise naapenge:</b> Measure: post-fill markout and score calibration.
+
+## 10. Market Integrity and Anomaly Intelligence
+
+<b>Is layer ka kaam:</b> Abnormal price/quote patterns, disorderly conditions aur suspicious activity indicators flag karna; yeh legal accusation engine nahi hoga.
+
+<b>Inputs aur outputs:</b> Inputs: quote/trade anomalies, venue notices, official alerts, cross-feed divergence. Outputs: anomaly alerts and evidence packet.
+
+<b>Doosri layers se connection:</b> Connection: Data Quality, Monitoring, Governance aur Safety Plane ko escalate karta hai.
+
+<b>Failure risks aur controls:</b> Failure: false accusation ya real disorder ko miss karna. Control: neutral labels, human review, conservative trade pause triggers.
+
+<b>Performance kaise naapenge:</b> Measure: detection precision/recall and alert resolution time.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.

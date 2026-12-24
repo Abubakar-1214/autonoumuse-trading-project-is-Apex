@@ -1,0 +1,1649 @@
+{
+  "symbol": "XAUUSDm",
+  "spec": {
+    "symbol": "XAUUSDm",
+    "point": "0.001",
+    "contract_size": "100",
+    "digits": 3
+  },
+  "bars": 200,
+  "spread_points_median": 200.0,
+  "spread_bps_median": 0.549,
+  "spread_bps_p95": 0.551,
+  "cost_per_lot_round_trip": 20.0,
+  "baselines": {
+    "London": {
+      "bars": 200,
+      "median_points": 200.0,
+      "median_bps": 0.549,
+      "p95_points": 200,
+      "max_points": 200
+    }
+  },
+  "widenings": [],
+  "widen_factor": 2.0,
+  "rows": [
+    {
+      "time": "2026-12-18T12:06:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.68
+    },
+    {
+      "time": "2026-12-18T12:07:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.468
+    },
+    {
+      "time": "2026-12-18T12:08:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.741
+    },
+    {
+      "time": "2026-12-18T12:09:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.186
+    },
+    {
+      "time": "2026-12-18T12:10:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.164
+    },
+    {
+      "time": "2026-12-18T12:11:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.096
+    },
+    {
+      "time": "2026-12-18T12:12:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.166
+    },
+    {
+      "time": "2026-12-18T12:13:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.414
+    },
+    {
+      "time": "2026-12-18T12:14:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.861
+    },
+    {
+      "time": "2026-12-18T12:15:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.675
+    },
+    {
+      "time": "2026-12-18T12:16:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.014
+    },
+    {
+      "time": "2026-12-18T12:17:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.961
+    },
+    {
+      "time": "2026-12-18T12:18:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.546,
+      "mid": 3659.861
+    },
+    {
+      "time": "2026-12-18T12:19:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3659.527
+    },
+    {
+      "time": "2026-12-18T12:20:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.591
+    },
+    {
+      "time": "2026-12-18T12:21:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.923
+    },
+    {
+      "time": "2026-12-18T12:22:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.831
+    },
+    {
+      "time": "2026-12-18T12:23:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.425
+    },
+    {
+      "time": "2026-12-18T12:24:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.264
+    },
+    {
+      "time": "2026-12-18T12:25:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.028
+    },
+    {
+      "time": "2026-12-18T12:26:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.202
+    },
+    {
+      "time": "2026-12-18T12:27:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.492
+    },
+    {
+      "time": "2026-12-18T12:28:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.329
+    },
+    {
+      "time": "2026-12-18T12:29:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.868
+    },
+    {
+      "time": "2026-12-18T12:30:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.116
+    },
+    {
+      "time": "2026-12-18T12:31:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.17
+    },
+    {
+      "time": "2026-12-18T12:32:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.953
+    },
+    {
+      "time": "2026-12-18T12:33:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.467
+    },
+    {
+      "time": "2026-12-18T12:34:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.838
+    },
+    {
+      "time": "2026-12-18T12:35:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.244
+    },
+    {
+      "time": "2026-12-18T12:36:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.762
+    },
+    {
+      "time": "2026-12-18T12:37:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3659.12
+    },
+    {
+      "time": "2026-12-18T12:38:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.61
+    },
+    {
+      "time": "2026-12-18T12:39:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.62
+    },
+    {
+      "time": "2026-12-18T12:40:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.458
+    },
+    {
+      "time": "2026-12-18T12:41:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.802
+    },
+    {
+      "time": "2026-12-18T12:42:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.182
+    },
+    {
+      "time": "2026-12-18T12:43:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.642
+    },
+    {
+      "time": "2026-12-18T12:44:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.36
+    },
+    {
+      "time": "2026-12-18T12:45:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.717
+    },
+    {
+      "time": "2026-12-18T12:46:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.08
+    },
+    {
+      "time": "2026-12-18T12:47:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.084
+    },
+    {
+      "time": "2026-12-18T12:48:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.741
+    },
+    {
+      "time": "2026-12-18T12:49:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.6
+    },
+    {
+      "time": "2026-12-18T12:50:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.261
+    },
+    {
+      "time": "2026-12-18T12:51:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.209
+    },
+    {
+      "time": "2026-12-18T12:52:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.032
+    },
+    {
+      "time": "2026-12-18T12:53:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.057
+    },
+    {
+      "time": "2026-12-18T12:54:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.251
+    },
+    {
+      "time": "2026-12-18T12:55:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.845
+    },
+    {
+      "time": "2026-12-18T12:56:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.382
+    },
+    {
+      "time": "2026-12-18T12:57:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.267
+    },
+    {
+      "time": "2026-12-18T12:58:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.675
+    },
+    {
+      "time": "2026-12-18T12:59:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.015
+    },
+    {
+      "time": "2026-12-18T13:00:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.572
+    },
+    {
+      "time": "2026-12-18T13:01:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.87
+    },
+    {
+      "time": "2026-12-18T13:02:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.945
+    },
+    {
+      "time": "2026-12-18T13:03:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3658.282
+    },
+    {
+      "time": "2026-12-18T13:04:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.134
+    },
+    {
+      "time": "2026-12-18T13:05:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.62
+    },
+    {
+      "time": "2026-12-18T13:06:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.466
+    },
+    {
+      "time": "2026-12-18T13:07:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.74
+    },
+    {
+      "time": "2026-12-18T13:08:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.857
+    },
+    {
+      "time": "2026-12-18T13:09:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.156
+    },
+    {
+      "time": "2026-12-18T13:10:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.998
+    },
+    {
+      "time": "2026-12-18T13:11:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.881
+    },
+    {
+      "time": "2026-12-18T13:12:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.175
+    },
+    {
+      "time": "2026-12-18T13:13:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3657.792
+    },
+    {
+      "time": "2026-12-18T13:14:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3656.884
+    },
+    {
+      "time": "2026-12-18T13:15:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3653.435
+    },
+    {
+      "time": "2026-12-18T13:16:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3654.477
+    },
+    {
+      "time": "2026-12-18T13:17:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.97
+    },
+    {
+      "time": "2026-12-18T13:18:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.861
+    },
+    {
+      "time": "2026-12-18T13:19:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.547,
+      "mid": 3655.266
+    },
+    {
+      "time": "2026-12-18T13:20:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.349
+    },
+    {
+      "time": "2026-12-18T13:21:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3651.072
+    },
+    {
+      "time": "2026-12-18T13:22:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.315
+    },
+    {
+      "time": "2026-12-18T13:23:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.723
+    },
+    {
+      "time": "2026-12-18T13:24:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.746
+    },
+    {
+      "time": "2026-12-18T13:25:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3651.667
+    },
+    {
+      "time": "2026-12-18T13:26:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.458
+    },
+    {
+      "time": "2026-12-18T13:27:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3651.811
+    },
+    {
+      "time": "2026-12-18T13:28:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3652.343
+    },
+    {
+      "time": "2026-12-18T13:29:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3650.959
+    },
+    {
+      "time": "2026-12-18T13:30:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3645.659
+    },
+    {
+      "time": "2026-12-18T13:31:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3646.258
+    },
+    {
+      "time": "2026-12-18T13:32:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3644.749
+    },
+    {
+      "time": "2026-12-18T13:33:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3643.454
+    },
+    {
+      "time": "2026-12-18T13:34:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.429
+    },
+    {
+      "time": "2026-12-18T13:35:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.748
+    },
+    {
+      "time": "2026-12-18T13:36:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.03
+    },
+    {
+      "time": "2026-12-18T13:37:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.156
+    },
+    {
+      "time": "2026-12-18T13:38:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.798
+    },
+    {
+      "time": "2026-12-18T13:39:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.519
+    },
+    {
+      "time": "2026-12-18T13:40:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3643.516
+    },
+    {
+      "time": "2026-12-18T13:41:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.698
+    },
+    {
+      "time": "2026-12-18T13:42:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.814
+    },
+    {
+      "time": "2026-12-18T13:43:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3644.074
+    },
+    {
+      "time": "2026-12-18T13:44:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3644.23
+    },
+    {
+      "time": "2026-12-18T13:45:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3646.799
+    },
+    {
+      "time": "2026-12-18T13:46:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.548,
+      "mid": 3648.386
+    },
+    {
+      "time": "2026-12-18T13:47:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3646.161
+    },
+    {
+      "time": "2026-12-18T13:48:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.513
+    },
+    {
+      "time": "2026-12-18T13:49:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.453
+    },
+    {
+      "time": "2026-12-18T13:50:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.981
+    },
+    {
+      "time": "2026-12-18T13:51:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.01
+    },
+    {
+      "time": "2026-12-18T13:52:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.73
+    },
+    {
+      "time": "2026-12-18T13:53:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.154
+    },
+    {
+      "time": "2026-12-18T13:54:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.006
+    },
+    {
+      "time": "2026-12-18T13:55:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.167
+    },
+    {
+      "time": "2026-12-18T13:56:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.018
+    },
+    {
+      "time": "2026-12-18T13:57:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.034
+    },
+    {
+      "time": "2026-12-18T13:58:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3639.825
+    },
+    {
+      "time": "2026-12-18T13:59:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.485
+    },
+    {
+      "time": "2026-12-18T14:00:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.63
+    },
+    {
+      "time": "2026-12-18T14:01:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.546
+    },
+    {
+      "time": "2026-12-18T14:02:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.253
+    },
+    {
+      "time": "2026-12-18T14:03:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.52
+    },
+    {
+      "time": "2026-12-18T14:04:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.089
+    },
+    {
+      "time": "2026-12-18T14:05:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.447
+    },
+    {
+      "time": "2026-12-18T14:06:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.371
+    },
+    {
+      "time": "2026-12-18T14:07:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.539
+    },
+    {
+      "time": "2026-12-18T14:08:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.446
+    },
+    {
+      "time": "2026-12-18T14:09:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.698
+    },
+    {
+      "time": "2026-12-18T14:10:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.36
+    },
+    {
+      "time": "2026-12-18T14:11:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.577
+    },
+    {
+      "time": "2026-12-18T14:12:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.867
+    },
+    {
+      "time": "2026-12-18T14:13:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.086
+    },
+    {
+      "time": "2026-12-18T14:14:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.595
+    },
+    {
+      "time": "2026-12-18T14:15:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.632
+    },
+    {
+      "time": "2026-12-18T14:16:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.209
+    },
+    {
+      "time": "2026-12-18T14:17:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.582
+    },
+    {
+      "time": "2026-12-18T14:18:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.07
+    },
+    {
+      "time": "2026-12-18T14:19:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.003
+    },
+    {
+      "time": "2026-12-18T14:20:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3641.054
+    },
+    {
+      "time": "2026-12-18T14:21:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3640.588
+    },
+    {
+      "time": "2026-12-18T14:22:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.802
+    },
+    {
+      "time": "2026-12-18T14:23:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.59
+    },
+    {
+      "time": "2026-12-18T14:24:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3642.357
+    },
+    {
+      "time": "2026-12-18T14:25:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3643.043
+    },
+    {
+      "time": "2026-12-18T14:26:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.37
+    },
+    {
+      "time": "2026-12-18T14:27:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.533
+    },
+    {
+      "time": "2026-12-18T14:28:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.093
+    },
+    {
+      "time": "2026-12-18T14:29:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.245
+    },
+    {
+      "time": "2026-12-18T14:30:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.549,
+      "mid": 3643.615
+    },
+    {
+      "time": "2026-12-18T14:31:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.336
+    },
+    {
+      "time": "2026-12-18T14:32:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.412
+    },
+    {
+      "time": "2026-12-18T14:33:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.136
+    },
+    {
+      "time": "2026-12-18T14:34:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3638.608
+    },
+    {
+      "time": "2026-12-18T14:35:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.177
+    },
+    {
+      "time": "2026-12-18T14:36:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.693
+    },
+    {
+      "time": "2026-12-18T14:37:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.803
+    },
+    {
+      "time": "2026-12-18T14:38:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.316
+    },
+    {
+      "time": "2026-12-18T14:39:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.091
+    },
+    {
+      "time": "2026-12-18T14:40:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.422
+    },
+    {
+      "time": "2026-12-18T14:41:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3630.988
+    },
+    {
+      "time": "2026-12-18T14:42:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.532
+    },
+    {
+      "time": "2026-12-18T14:43:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.27
+    },
+    {
+      "time": "2026-12-18T14:44:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3630.105
+    },
+    {
+      "time": "2026-12-18T14:45:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.966
+    },
+    {
+      "time": "2026-12-18T14:46:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.885
+    },
+    {
+      "time": "2026-12-18T14:47:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.792
+    },
+    {
+      "time": "2026-12-18T14:48:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.295
+    },
+    {
+      "time": "2026-12-18T14:49:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.857
+    },
+    {
+      "time": "2026-12-18T14:50:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.843
+    },
+    {
+      "time": "2026-12-18T14:51:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.033
+    },
+    {
+      "time": "2026-12-18T14:52:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.822
+    },
+    {
+      "time": "2026-12-18T14:53:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3630.951
+    },
+    {
+      "time": "2026-12-18T14:54:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.708
+    },
+    {
+      "time": "2026-12-18T14:55:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.046
+    },
+    {
+      "time": "2026-12-18T14:56:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.29
+    },
+    {
+      "time": "2026-12-18T14:57:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3634.388
+    },
+    {
+      "time": "2026-12-18T14:58:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.423
+    },
+    {
+      "time": "2026-12-18T14:59:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.287
+    },
+    {
+      "time": "2026-12-18T15:00:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.554
+    },
+    {
+      "time": "2026-12-18T15:01:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3630.07
+    },
+    {
+      "time": "2026-12-18T15:02:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.1
+    },
+    {
+      "time": "2026-12-18T15:03:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3630.401
+    },
+    {
+      "time": "2026-12-18T15:04:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3628.693
+    },
+    {
+      "time": "2026-12-18T15:05:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3629.541
+    },
+    {
+      "time": "2026-12-18T15:06:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.082
+    },
+    {
+      "time": "2026-12-18T15:07:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.082
+    },
+    {
+      "time": "2026-12-18T15:08:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.027
+    },
+    {
+      "time": "2026-12-18T15:09:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.802
+    },
+    {
+      "time": "2026-12-18T15:10:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.912
+    },
+    {
+      "time": "2026-12-18T15:11:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.766
+    },
+    {
+      "time": "2026-12-18T15:12:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.468
+    },
+    {
+      "time": "2026-12-18T15:13:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.187
+    },
+    {
+      "time": "2026-12-18T15:14:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.519
+    },
+    {
+      "time": "2026-12-18T15:15:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3631.768
+    },
+    {
+      "time": "2026-12-18T15:16:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.551,
+      "mid": 3632.694
+    },
+    {
+      "time": "2026-12-18T15:17:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3633.434
+    },
+    {
+      "time": "2026-12-18T15:18:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3635.355
+    },
+    {
+      "time": "2026-12-18T15:19:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.499
+    },
+    {
+      "time": "2026-12-18T15:20:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.684
+    },
+    {
+      "time": "2026-12-18T15:21:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.247
+    },
+    {
+      "time": "2026-12-18T15:22:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3639.091
+    },
+    {
+      "time": "2026-12-18T15:23:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3637.183
+    },
+    {
+      "time": "2026-12-18T15:24:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.21
+    },
+    {
+      "time": "2026-12-18T15:25:00Z",
+      "session": "London",
+      "spread_points": 200,
+      "spread_price": 0.2,
+      "spread_bps": 0.55,
+      "mid": 3636.816
+    }
+  ],
+  "broker": {
+    "broker_symbol": "XAUUSDm",
+    "digits": 3,
+    "point": "0.001"
+  },
+  "cost_table": [
+    {
+      "lots": "0.01",
+      "cost_quote": 0.2
+    },
+    {
+      "lots": "0.1",
+      "cost_quote": 2.0
+    },
+    {
+      "lots": "1",
+      "cost_quote": 20.0
+    }
+  ],
+  "generated_at": "2026-12-18T21:55:24+05:00",
+  "schema": "apex.spread.report/v1",
+  "schema_version": 1
+}

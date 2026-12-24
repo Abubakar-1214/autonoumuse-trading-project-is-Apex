@@ -1,0 +1,195 @@
+{
+  "instrument": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-19",
+  "estimated": true,
+  "thin_evidence": true,
+  "components": {
+    "spread": {
+      "bps": 1.0,
+      "bps_p95": null,
+      "estimated": true,
+      "thin_evidence": true,
+      "source": "conservative_default",
+      "record_date": null,
+      "age_days": null,
+      "bars": 0,
+      "sessions": [],
+      "reason": "no spread record for EURUSD; conservative default 1.0 bps"
+    },
+    "slippage": {
+      "model": "spread_multiple",
+      "slippage_bps": 1.0,
+      "multiple": 1.0,
+      "base_participation": 0.01,
+      "legs": 2,
+      "estimated": true,
+      "thin_evidence": true,
+      "source": "no_impact_curve",
+      "reason": "no market-impact curve for EURUSD; slippage = 1.0 x spread (conservative default) (spread itself estimated)"
+    },
+    "commission": {
+      "bps": 0.0,
+      "estimated": true,
+      "thin_evidence": true,
+      "available": false,
+      "source": "no_commission_record",
+      "reason": "exness.json has no commission field; zero assumed (spread account) \u2014 verify on an account statement"
+    },
+    "carry": {
+      "available": true,
+      "estimated": false,
+      "thin_evidence": true,
+      "source": "04_rates/03_fx_forward",
+      "carry_as_of": "2026-12-19",
+      "age_days": 1,
+      "kind": "fx_rate_carry",
+      "verdict": "carry_asymmetric",
+      "per_night_bps": {
+        "long": 0.5344,
+        "short": 0.0
+      },
+      "pct_per_year": {
+        "long": -1.951,
+        "short": 0.0
+      },
+      "rate_benchmark": {
+        "available": true,
+        "expected_long_carry_pct": -1.587
+      },
+      "note": "broker swap snapshot (what the account pays); per-night cost, negative pct = cost",
+      "reason": "broker swap snapshot; history nahi (single current swap)"
+    }
+  },
+  "base": {
+    "participation": 0.01,
+    "legs": 2,
+    "order_size_basis": "share of a median bar's tick volume",
+    "spread_bps": 1.0,
+    "slippage_bps": 1.0,
+    "commission_bps": 0.0,
+    "round_trip_ex_carry_bps": 2.0,
+    "min_edge_ex_carry_bps": 2.5
+  },
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "nights": 7.0,
+      "sides": {
+        "long": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 3.7408,
+          "round_trip_bps": 5.7408,
+          "safety_margin_bps": 1.4352,
+          "min_edge_bps": 7.176
+        },
+        "short": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 2.0,
+          "safety_margin_bps": 0.5,
+          "min_edge_bps": 2.5
+        }
+      }
+    },
+    "1m": {
+      "days": 21,
+      "nights": 29.4,
+      "sides": {
+        "long": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 15.7114,
+          "round_trip_bps": 17.7114,
+          "safety_margin_bps": 4.4279,
+          "min_edge_bps": 22.1393
+        },
+        "short": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 2.0,
+          "safety_margin_bps": 0.5,
+          "min_edge_bps": 2.5
+        }
+      }
+    },
+    "3m": {
+      "days": 63,
+      "nights": 88.2,
+      "sides": {
+        "long": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 47.1341,
+          "round_trip_bps": 49.1341,
+          "safety_margin_bps": 12.2835,
+          "min_edge_bps": 61.4176
+        },
+        "short": {
+          "spread_bps": 1.0,
+          "slippage_bps": 1.0,
+          "commission_bps": 0.0,
+          "carry_bps": 0.0,
+          "round_trip_bps": 2.0,
+          "safety_margin_bps": 0.5,
+          "min_edge_bps": 2.5
+        }
+      }
+    }
+  },
+  "capacity": {
+    "available": false,
+    "thin_evidence": true,
+    "reason": "no market-impact curve for EURUSD; capacity in participation space unavailable"
+  },
+  "spec": {
+    "base_participation": 0.01,
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "safety_margin_fraction": 0.25,
+    "default_spread_bps": {
+      "EURUSD": 1.0,
+      "XAUUSD": 1.5
+    },
+    "slippage_spread_multiple": 1.0,
+    "nights_per_bar": 1.4,
+    "nights_per_bar_rule": "5 trading bars = 7 charged swap nights (weekend + Wednesday triple swap)",
+    "max_source_age_days": 7,
+    "min_spread_bars": 500,
+    "min_spread_sessions": 2,
+    "capacity_edges_bps": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "legs": 2,
+    "sign_convention": "all components are cost in bps; positive = paid, negative = earned"
+  },
+  "limits": {
+    "no_commission_record": "broker spec (exness.json) mein commission field nahi \u2014 0 assume kiya, estimated",
+    "eurusd_spread_default": "EURUSD ka spread record nahi \u2014 1.0 bp conservative default, estimated",
+    "gold_spread_thin": "gold spread 0.549 bps 200 M1 bars se, ek London session \u2014 thin_evidence",
+    "impact_prior": "impact curve bar tick volume par calibrated hai, fills par nahi; curve record mein capture date nahi",
+    "lots_to_participation": "lots ko participation mein badalna identifiable nahi \u2014 capacity participation space mein hai",
+    "carry_current_swap": "broker swap aaj ka snapshot hai, historical swap nahi; triple swap nights_per_bar se average",
+    "carry_gold_no_rate_benchmark": "gold par rate differential benchmark nahi \u2014 broker swap use hua (long pays, short 0)",
+    "uip": "positive carry appreciation ka signal nahi \u2014 UIP empirically fail karta hai",
+    "slippage_legs": "round-trip slippage = 2 x one-side impact (entry + exit)",
+    "not_a_forecast": "yeh cost structure hai, price forecast nahi",
+    "stale_sources": "as_of se aage ya max_source_age_days se purana source use nahi hota"
+  },
+  "schema": "apex.cost.model/v1",
+  "schema_version": 1
+}

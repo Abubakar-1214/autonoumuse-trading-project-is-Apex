@@ -1,0 +1,240 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "observations": 14999,
+  "days": 13,
+  "period": [
+    "2026-12-04",
+    "2026-12-18"
+  ],
+  "windows": {
+    "wm_london": {
+      "window": "16:00-17:59 UTC",
+      "hours": [
+        16,
+        17
+      ],
+      "days": 11,
+      "bars": 1320,
+      "variance_share": 0.083,
+      "time_share": 0.0833,
+      "concentration": 1.0,
+      "mean_spread_points": 6.0,
+      "mean_spread_bp": 0.556,
+      "label": "normal"
+    },
+    "ecb": {
+      "window": "12:00-13:59 UTC",
+      "hours": [
+        12,
+        13
+      ],
+      "days": 11,
+      "bars": 1320,
+      "variance_share": 0.1885,
+      "time_share": 0.0833,
+      "concentration": 2.26,
+      "mean_spread_points": 6.0,
+      "mean_spread_bp": 0.556,
+      "label": "elevated"
+    }
+  },
+  "hourly": [
+    {
+      "hour_utc": 0,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 4.42,
+      "variance_share": 0.0196
+    },
+    {
+      "hour_utc": 1,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 5.22,
+      "variance_share": 0.0273
+    },
+    {
+      "hour_utc": 2,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 4.03,
+      "variance_share": 0.0164
+    },
+    {
+      "hour_utc": 3,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 3.49,
+      "variance_share": 0.0122
+    },
+    {
+      "hour_utc": 4,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 2.99,
+      "variance_share": 0.0089
+    },
+    {
+      "hour_utc": 5,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 3.48,
+      "variance_share": 0.0121
+    },
+    {
+      "hour_utc": 6,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 5.01,
+      "variance_share": 0.0252
+    },
+    {
+      "hour_utc": 7,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 6.9,
+      "variance_share": 0.0477
+    },
+    {
+      "hour_utc": 8,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 8.11,
+      "variance_share": 0.066
+    },
+    {
+      "hour_utc": 9,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 6.29,
+      "variance_share": 0.0397
+    },
+    {
+      "hour_utc": 10,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 6.21,
+      "variance_share": 0.0387
+    },
+    {
+      "hour_utc": 11,
+      "bars": 632,
+      "days": 11,
+      "vol_ann_pct": 5.32,
+      "variance_share": 0.03
+    },
+    {
+      "hour_utc": 12,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 6.3,
+      "variance_share": 0.0437
+    },
+    {
+      "hour_utc": 13,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 11.46,
+      "variance_share": 0.1448
+    },
+    {
+      "hour_utc": 14,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 9.36,
+      "variance_share": 0.097
+    },
+    {
+      "hour_utc": 15,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 9.03,
+      "variance_share": 0.0898
+    },
+    {
+      "hour_utc": 16,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 6.9,
+      "variance_share": 0.0526
+    },
+    {
+      "hour_utc": 17,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 5.25,
+      "variance_share": 0.0305
+    },
+    {
+      "hour_utc": 18,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 3.96,
+      "variance_share": 0.0172
+    },
+    {
+      "hour_utc": 19,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 9.58,
+      "variance_share": 0.1011
+    },
+    {
+      "hour_utc": 20,
+      "bars": 660,
+      "days": 11,
+      "vol_ann_pct": 5.52,
+      "variance_share": 0.0337
+    },
+    {
+      "hour_utc": 21,
+      "bars": 657,
+      "days": 11,
+      "vol_ann_pct": 4.05,
+      "variance_share": 0.018
+    },
+    {
+      "hour_utc": 22,
+      "bars": 570,
+      "days": 10,
+      "vol_ann_pct": 3.96,
+      "variance_share": 0.0149
+    },
+    {
+      "hour_utc": 23,
+      "bars": 600,
+      "days": 10,
+      "vol_ann_pct": 3.57,
+      "variance_share": 0.0128
+    }
+  ],
+  "direction": {
+    "value": null,
+    "reason": "fix window ka risk profile hai; one-way flow ka dawa jaan bujh kar nahi"
+  },
+  "spec": {
+    "windows": {
+      "wm_london": [
+        16,
+        17
+      ],
+      "ecb": [
+        12,
+        13
+      ]
+    },
+    "min_days": 10,
+    "concentration_floor": 1.5,
+    "point": 1e-05
+  },
+  "limits": {
+    "thin": "verdict `thin_evidence` jab capture 10 din se kam ho",
+    "dst": "window hours UTC hain; London fix DST ke saath shift hota hai",
+    "venue": "ek broker ki feed \u2014 interbank fix calculation nahi",
+    "not_a_signal": "yeh execution risk profile hai, trade signal nahi"
+  },
+  "schema": "apex.fixing.state/v1",
+  "schema_version": 1
+}

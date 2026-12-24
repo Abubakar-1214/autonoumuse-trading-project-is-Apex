@@ -1,0 +1,59 @@
+{
+  "id": "xauusd_1m_implied_vol_surface_two_sided",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "two_sided",
+  "family": "volatility",
+  "mechanism": {
+    "key": "implied_vol_surface",
+    "rationale": "Options-implied distribution (ATM vol, risk reversals, butterflies) carries positioning and variance-risk-premium information beyond trailing realised volatility.",
+    "source": "04_rates/06_volatility"
+  },
+  "claim": "XAUUSD: options-implied vol/skew forecasts the next 21 bars' realised vol and spot direction better than trailing realised vol.",
+  "prediction": "Implied-vol and skew features carry incremental Brier/pinball skill over a trailing-realised-vol baseline for the next horizon.",
+  "falsification": {
+    "condition": "Skill vs trailing realised vol <= 0 on walk-forward evaluation once an options surface is available.",
+    "status": "pending"
+  },
+  "inputs": [
+    "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json"
+  ],
+  "data_required": [
+    {
+      "name": "fx_options_surface",
+      "available": false,
+      "detail": "FX implied vol (ATM / RR / BF) ka koi approved source nahi"
+    }
+  ],
+  "data_ready": false,
+  "created_from": [
+    {
+      "record": "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "field": "implied",
+      "available": false
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "blocked",
+  "status_reason": "missing: fx_options_surface",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "blocked",
+      "reason": "missing: fx_options_surface",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "312303d843310bc3",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

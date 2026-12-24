@@ -1,0 +1,82 @@
+{
+  "contract": "EUR_FX",
+  "as_of": "2026-12-19",
+  "available": true,
+  "proxy": true,
+  "weeks": 102,
+  "period": [
+    "2025-W02",
+    "2026-W51"
+  ],
+  "contract_spec": {
+    "size": 125000.0,
+    "unit": "EUR",
+    "quote": "EURUSD",
+    "label": "CME EURO FX"
+  },
+  "categories": [
+    {
+      "category": "asset_manager",
+      "net_contracts": 241819,
+      "change_contracts": 94585,
+      "change_weeks": 4,
+      "notional_usd": 12610426894.0,
+      "price_used": 1.06659,
+      "week": "2026-W51",
+      "label": "adding",
+      "institutional": true
+    },
+    {
+      "category": "dealer",
+      "net_contracts": -190456,
+      "change_contracts": -72063,
+      "change_weeks": 4,
+      "notional_usd": -9607709396.0,
+      "price_used": 1.06659,
+      "week": "2026-W51",
+      "label": "reducing",
+      "institutional": true
+    },
+    {
+      "category": "leveraged_money",
+      "net_contracts": -79224,
+      "change_contracts": -2637,
+      "change_weeks": 4,
+      "notional_usd": -351574729.0,
+      "price_used": 1.06659,
+      "week": "2026-W51",
+      "label": "reducing",
+      "institutional": true
+    },
+    {
+      "category": "other_reportable",
+      "net_contracts": -9971,
+      "change_contracts": -24299,
+      "change_weeks": 4,
+      "notional_usd": -3239633801.0,
+      "price_used": 1.06659,
+      "week": "2026-W51",
+      "label": "reducing",
+      "institutional": false
+    }
+  ],
+  "institutional_net_notional_usd": 2651142769.0,
+  "spec": {
+    "change_weeks": 4,
+    "flat_floor_contracts": 250,
+    "min_weeks": 30
+  },
+  "alternatives": [
+    "net position price move se bhi badalti hai \u2014 naya trade zaroori nahi",
+    "futures positioning spot FX ka chhota hissa hai",
+    "notional maujooda price par hai, us waqt ke execution price par nahi"
+  ],
+  "limits": {
+    "proxy": "yeh flow ka proxy hai, flow nahi \u2014 `proxy: true` har record mein",
+    "coverage": "ek futures contract, ek exchange; spot aur options shamil nahi",
+    "lag": "COT Tuesday ki position, Friday release",
+    "gross_vs_net": "gross flows nahi, sirf net position ka change"
+  },
+  "schema": "apex.flow.state/v1",
+  "schema_version": 1
+}

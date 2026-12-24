@@ -1,0 +1,264 @@
+{
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-18",
+  "observations": 1500,
+  "period": [
+    "2022-03-02",
+    "2026-12-18"
+  ],
+  "currencies": [
+    "EUR",
+    "USD"
+  ],
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "vector": {
+        "EUR": {
+          "strength_pct": -0.552,
+          "rank": 2
+        },
+        "USD": {
+          "strength_pct": 0.552,
+          "rank": 1
+        }
+      },
+      "ranking": [
+        "USD",
+        "EUR"
+      ],
+      "dispersion_pct": 1.104,
+      "residual_pct": 0.0,
+      "pairs": {
+        "EURUSD": {
+          "return_pct": -1.104,
+          "vol_ann_pct": 6.51,
+          "z": -1.2
+        }
+      },
+      "stability": {
+        "available": true,
+        "window": 252,
+        "same_order_share": 0.599,
+        "flips": 52,
+        "note": "ranking kitni der ek jaisi rahi \u2014 jo flip karta rehta hai woh stability nahi"
+      }
+    },
+    "1m": {
+      "days": 21,
+      "vector": {
+        "EUR": {
+          "strength_pct": -1.367,
+          "rank": 2
+        },
+        "USD": {
+          "strength_pct": 1.367,
+          "rank": 1
+        }
+      },
+      "ranking": [
+        "USD",
+        "EUR"
+      ],
+      "dispersion_pct": 2.735,
+      "residual_pct": 0.0,
+      "pairs": {
+        "EURUSD": {
+          "return_pct": -2.735,
+          "vol_ann_pct": 6.51,
+          "z": -1.46
+        }
+      },
+      "stability": {
+        "available": true,
+        "window": 252,
+        "same_order_share": 0.69,
+        "flips": 18,
+        "note": "ranking kitni der ek jaisi rahi \u2014 jo flip karta rehta hai woh stability nahi"
+      }
+    },
+    "3m": {
+      "days": 63,
+      "vector": {
+        "EUR": {
+          "strength_pct": -2.677,
+          "rank": 2
+        },
+        "USD": {
+          "strength_pct": 2.677,
+          "rank": 1
+        }
+      },
+      "ranking": [
+        "USD",
+        "EUR"
+      ],
+      "dispersion_pct": 5.354,
+      "residual_pct": 0.0,
+      "pairs": {
+        "EURUSD": {
+          "return_pct": -5.354,
+          "vol_ann_pct": 6.51,
+          "z": -1.65
+        }
+      },
+      "stability": {
+        "available": true,
+        "window": 252,
+        "same_order_share": 0.786,
+        "flips": 21,
+        "note": "ranking kitni der ek jaisi rahi \u2014 jo flip karta rehta hai woh stability nahi"
+      }
+    }
+  },
+  "coverage": {
+    "pairs_available": [
+      "EURUSD"
+    ],
+    "pairs_missing": [
+      "EURGBP",
+      "EURAUD",
+      "EURNZD",
+      "EURCAD",
+      "EURCHF",
+      "EURSEK",
+      "EURNOK",
+      "EURJPY",
+      "GBPAUD",
+      "GBPNZD",
+      "GBPUSD",
+      "GBPCAD",
+      "GBPCHF",
+      "GBPSEK",
+      "GBPNOK",
+      "GBPJPY",
+      "AUDNZD",
+      "AUDUSD",
+      "AUDCAD",
+      "AUDCHF",
+      "AUDSEK",
+      "AUDNOK",
+      "AUDJPY",
+      "NZDUSD",
+      "NZDCAD",
+      "NZDCHF",
+      "NZDSEK",
+      "NZDNOK",
+      "NZDJPY",
+      "USDCAD",
+      "USDCHF",
+      "USDSEK",
+      "USDNOK",
+      "USDJPY",
+      "CADCHF",
+      "CADSEK",
+      "CADNOK",
+      "CADJPY",
+      "CHFSEK",
+      "CHFNOK",
+      "CHFJPY",
+      "SEKNOK",
+      "SEKJPY",
+      "NOKJPY"
+    ],
+    "pairs_missing_count": 44,
+    "currencies_present": [
+      "EUR",
+      "USD"
+    ],
+    "currencies_missing": [
+      "AUD",
+      "CAD",
+      "CHF",
+      "GBP",
+      "JPY",
+      "NOK",
+      "NZD",
+      "SEK"
+    ],
+    "universe_pairs": 45,
+    "rankable_currencies": 2,
+    "cross_section": false,
+    "ranking_informative": false,
+    "note": "sirf 2 currencies \u2014 vector ek hi pair ka sign hai (anti-symmetric), cross-section nahi; ranking ke liye >= 3 currencies chahiye"
+  },
+  "guard": {
+    "exposure": {
+      "EUR": {
+        "degree": 1,
+        "pairs": [
+          "EURUSD"
+        ],
+        "share_per_pair": 1.0,
+        "total_weight": 1.0
+      },
+      "USD": {
+        "degree": 1,
+        "pairs": [
+          "EURUSD"
+        ],
+        "share_per_pair": 1.0,
+        "total_weight": 1.0
+      }
+    },
+    "duplicates": [],
+    "independent_pairs": [
+      "EURUSD"
+    ],
+    "redundant_pairs": [],
+    "independent_rank": 1,
+    "components": [
+      [
+        "EUR",
+        "USD"
+      ]
+    ],
+    "note": "har currency ka total exposure weight 1 hai (degree se divide); cycle-closing pair redundant hai aur uski disagreement `residual_pct` mein dikhti hai"
+  },
+  "excluded": [
+    {
+      "name": "XAUUSD",
+      "kind": "metal",
+      "reason": "gold currency nahi \u2014 metal pair strength vector mein nahi jata"
+    },
+    {
+      "name": "DTWEXBGS",
+      "kind": "basket_index",
+      "reason": "FRED broad trade-weighted dollar index (monthly); ek basket hai, currency pair nahi \u2014 EURUSD ke saath milane se weights double count hote hain"
+    }
+  ],
+  "context": {
+    "available": true,
+    "as_of": "2026-12-19",
+    "appetite": "risk_off",
+    "agreement": 0.67,
+    "haven": "conditional_haven",
+    "note": "risk context hai, strength signal nahi \u2014 strength vector ka hissa nahi"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "stability_lookback": 252,
+    "vol_window": 21,
+    "min_bars": 64,
+    "min_rankable_currencies": 3
+  },
+  "limits": {
+    "relative_only": "har component mein strengths sum-zero hain \u2014 absolute level nahi, sirf pairs ke andar farq",
+    "no_double_count": "guard per-currency exposure weight 1 rakhta hai aur duplicate/cycle pairs naam se batata hai",
+    "rank_kind": "ranking sirf us ek pair ka sign hai; isay cross-section na samjhein",
+    "not_a_forecast": "yeh window ke returns ka decomposition hai, future ka forecast nahi \u2014 calibration 09_calibration mein",
+    "online": "har horizon aur stability sirf as_of tak ke bars se; future bars drop hote hain",
+    "components": "agar pairs alag components banayein to unke strengths ek doosre se compare nahi hote",
+    "portfolio_usefulness": {
+      "available": false,
+      "reason": "portfolio usefulness ke liye >= 3 independent currencies chahiye"
+    }
+  },
+  "schema": "apex.strength.state/v1",
+  "schema_version": 1
+}

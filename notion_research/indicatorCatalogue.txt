@@ -1,0 +1,843 @@
+
+# Is page ka maqsad
+
+Yeh Agex ke liye master reference list hai. Pehle categories, phir un categories ke andar indicator/feature names. Is list mein classic technical indicators ke saath statistical, market-structure, microstructure, macro, positioning aur risk features bhi hain. Har item ko technical indicator kehna technically sahi nahi; isi liye broad term <b>market features</b> use ki gayi hai.
+
+<b>Important:</b> yeh candidate catalogue hai. Iska matlab yeh nahi ke har feature implement karna hai. Data availability, source quality, redundancy, latency aur out-of-sample usefulness ke baad hi production selection hogi.
+
+# A. Trend Direction & Moving Averages
+
+- Simple Moving Average (SMA)
+- Exponential Moving Average (EMA)
+- Weighted Moving Average (WMA)
+- Volume-Weighted Moving Average (VWMA)
+- Double Exponential Moving Average (DEMA)
+- Triple Exponential Moving Average (TEMA)
+- Triple Exponential Moving Average T3
+- Zero-Lag EMA (ZLEMA)
+- Kaufman Adaptive Moving Average (KAMA)
+- McGinley Dynamic
+- Fractal Adaptive Moving Average (FRAMA)
+- Arnaud Legoux Moving Average (ALMA)
+- Guppy Multiple Moving Average (GMMA)
+- Moving Average Ribbon
+- Moving Average Crossovers
+- Linear Regression Moving Average
+- Hull Moving Average (HMA)
+- Ichimoku Cloud
+- Supertrend
+- Parabolic SAR
+
+# B. Trend Strength, Quality & Directional Movement
+
+- Average Directional Index (ADX)
+- +DI / -DI
+- Aroon Up / Aroon Down / Aroon Oscillator
+- Vortex Indicator (+VI / -VI)
+- Kaufman Efficiency Ratio (ER)
+- Choppiness Index
+- Linear Regression Slope
+- Linear Regression R-squared
+- Trend Persistence
+- Directional Movement Index (DMI)
+- Know Sure Thing (KST)
+- Average Trend Score (custom composite; define formula before use)
+
+# C. Momentum & Oscillators
+
+- Relative Strength Index (RSI)
+- Stochastic Oscillator (%K / %D)
+- Stochastic RSI
+- MACD Line / Signal / Histogram
+- Commodity Channel Index (CCI)
+- Williams %R
+- Rate of Change (ROC)
+- Momentum
+- True Strength Index (TSI)
+- Ultimate Oscillator
+- Relative Vigor Index (RVI)
+- Chande Momentum Oscillator (CMO)
+- Money Flow Index (MFI)
+- Fisher Transform
+- Coppock Curve
+- Awesome Oscillator
+- Accelerator Oscillator
+- Detrended Price Oscillator (DPO)
+- Percentage Price Oscillator (PPO)
+
+# D. Volatility & Range
+
+- Average True Range (ATR)
+- ATR Percentile / ATR Rank
+- Bollinger Bands
+- Bollinger Band Width
+- Bollinger %B
+- Keltner Channels
+- Donchian Channels
+- Standard Deviation of Returns
+- Historical/Realized Volatility
+- Parkinson Volatility
+- Garman-Klass Volatility
+- Rogers-Satchell Volatility
+- Yang-Zhang Volatility
+- Realized Variance
+- Realized Bipower Variation
+- Volatility-of-Volatility
+- Volatility Ratio
+- Range Expansion / Contraction
+- GARCH / EGARCH / GJR-GARCH Volatility Forecast
+- EWMA Volatility
+
+# E. Volume, Activity & Money Flow
+
+- Tick Volume
+- Tick Volume Moving Average
+- Volume Oscillator
+- On-Balance Volume (OBV)
+- Accumulation/Distribution Line (A/D)
+- Chaikin Money Flow (CMF)
+- Chaikin Oscillator
+- Volume Price Trend (VPT)
+- Ease of Movement (EOM)
+- Force Index
+- Volume Rate of Change
+- Positive Volume Index (PVI)
+- Negative Volume Index (NVI)
+- Volume-Weighted Average Price (VWAP)
+- Anchored VWAP
+- Rolling VWAP
+- VWAP Deviation Bands
+- Money Flow Index (MFI)
+- Cumulative Volume Delta (CVD; only with suitable trade-side data)
+- Volume Delta (venue/feed-specific)
+
+# F. Market Structure & Price Action Features
+
+- Swing High / Swing Low
+- Higher High (HH) / Higher Low (HL)
+- Lower High (LH) / Lower Low (LL)
+- Break of Structure (BOS)
+- Change of Character (CHoCH)
+- Market Structure Shift (MSS)
+- Support / Resistance Levels
+- Supply / Demand Zones
+- Equal Highs / Equal Lows
+- Liquidity Sweep / Stop Run Proxy
+- Failed Breakout / Failed Breakdown
+- Breakout / Breakdown
+- Displacement Candle
+- Fair Value Gap (FVG)
+- Order Block (rule-defined)
+- Breaker Block (rule-defined)
+- Mitigation Zone (rule-defined)
+- Fractals
+- ZigZag
+- Pivot High / Pivot Low
+- Fibonacci Retracement / Extension
+- Classic / Floor / Camarilla / Woodie Pivot Points
+- Opening Range High / Low
+- Session High / Low
+- Previous Day / Week High / Low
+- Inside Bar / Outside Bar
+
+# G. Candlestick & Chart Pattern Features
+
+Candlestick patterns:
+
+- Doji
+- Hammer
+- Hanging Man
+- Inverted Hammer
+- Shooting Star
+- Bullish Engulfing
+- Bearish Engulfing
+- Morning Star
+- Evening Star
+- Piercing Line
+- Dark Cloud Cover
+- Harami
+- Tweezer Top / Bottom
+- Three White Soldiers
+- Three Black Crows
+- Marubozu
+- Spinning Top
+
+Chart patterns:
+
+- Head and Shoulders / Inverse Head and Shoulders
+- Double Top / Double Bottom
+- Triple Top / Triple Bottom
+- Ascending / Descending / Symmetrical Triangle
+- Rising / Falling Wedge
+- Bull / Bear Flag
+- Pennant
+- Rectangle / Range
+- Cup and Handle
+- Rounding Top / Bottom
+
+Numerical candle features to prefer for ML:
+
+- Real body size / total range
+- Upper wick / total range
+- Lower wick / total range
+- Close location within candle range
+- Candle range / ATR
+- Gap size (where applicable)
+- Consecutive up/down candle count
+- Body direction and body-to-range ratio
+
+# H. Statistical & Time-Series Features
+
+- Rolling Mean / Median
+- Rolling Variance / Standard Deviation
+- Rolling Z-score
+- Rolling Skewness
+- Rolling Kurtosis
+- Jarque-Bera Statistic
+- Rolling Autocorrelation
+- Partial Autocorrelation
+- Hurst Exponent
+- Variance Ratio Test
+- Augmented Dickey-Fuller (ADF) Test
+- KPSS Test
+- Cointegration Tests
+- Half-Life of Mean Reversion
+- Ornstein-Uhlenbeck Parameter Estimates
+- Kalman Filter State / Innovation
+- Hidden Markov Model (HMM) Regime Probabilities
+- Bayesian Change-Point Detection
+- Structural Break Tests
+- GARCH-family Conditional Volatility
+- Residual / Forecast Error Z-score
+- Quantile / Tail Statistics
+
+# I. Regime Detection & Market State Features
+
+- Trend / Range Classification
+- High / Low Volatility Regime
+- High / Low Liquidity Regime
+- Risk-On / Risk-Off State
+- Session Regime
+- Event / Non-Event Regime
+- ADX-based Regime
+- Choppiness-based Regime
+- Efficiency-Ratio Regime
+- HMM State Probabilities
+- Change-Point / Transition Probability
+- Volatility Clustering State
+- Trend Persistence State
+- Correlation Regime
+- Custom Regime Classifier (versioned and validated)
+
+# J. Liquidity & Market Microstructure Features
+
+- Bid Price / Ask Price
+- Bid-Ask Spread
+- Relative Spread
+- Spread Z-score / Percentile
+- Quote Update Rate
+- Quote Arrival Intensity
+- Order Book Imbalance (OBI)
+- Depth Imbalance
+- Order Flow Imbalance (OFI)
+- Bid / Ask Depth
+- Order Book Slope
+- Order Book Resilience / Replenishment
+- Trade Arrival Rate / Trade Intensity
+- Buy / Sell Initiated Volume (if classified)
+- Effective Spread
+- Realized Spread
+- Price Impact
+- Kyle's Lambda
+- Amihud Illiquidity
+- Market Impact Estimate
+- Adverse Selection Estimate
+- Slippage Estimate
+- Requote / Reject Rate
+
+# K. Volume Profile & Auction-Market Features
+
+- Volume Profile
+- Fixed Range Volume Profile
+- Session Volume Profile
+- Visible Range Volume Profile
+- Point of Control (POC)
+- Value Area High (VAH)
+- Value Area Low (VAL)
+- High Volume Node (HVN)
+- Low Volume Node (LVN)
+- Developing POC
+- Developing Value Area
+- Volume-at-Price Distribution
+- Anchored VWAP
+- VWAP Bands
+- Auction Imbalance (data-dependent)
+
+# L. Intermarket & Cross-Currency Features
+
+- Currency Strength Index
+- Relative Currency Strength
+- Currency Basket Return
+- Rolling Correlation
+- Dynamic Correlation
+- Rolling Beta
+- Cross-Currency Momentum
+- DXY / Broad Dollar Index Features
+- EUR / GBP / JPY / CHF / AUD / CAD / NZD currency basket features
+- Gold / Oil / Commodity Returns and Correlations
+- Equity Index / Credit / Volatility Index Features
+- Bond Yield Differential
+- Real Yield Differential
+- Interest-Rate Differential
+- Cross-Asset Lead-Lag Features
+- Correlation Breakdown / Regime Shift
+
+# M. Macro & Fundamental Features
+
+- CPI / Core CPI Surprise
+- PPI Surprise
+- GDP Growth / Surprise
+- Employment / Unemployment / NFP Surprise
+- Wage Growth
+- PMI / ISM Manufacturing and Services
+- Retail Sales
+- Industrial Production
+- Trade Balance / Current Account
+- Fiscal Balance / Debt Metrics
+- Central-Bank Policy Rate
+- Policy-Rate Change
+- OIS / Futures-Implied Policy Path
+- Economic Surprise Index
+- Inflation Expectations
+- Real Interest Rate
+- Yield Curve Level / Slope
+- Terms of Trade
+- Purchasing Power Parity (PPP) Valuation
+- Real Effective Exchange Rate (REER)
+- Central-Bank Communication / Hawkish-Dovish Score (model-derived)
+- Release Revision / Surprise Persistence
+
+# N. Rates, Derivatives & Funding Features
+
+- FX Spot / Forward Points
+- FX Swap Points
+- Cross-Currency Basis
+- Overnight Indexed Swap (OIS) Rates
+- Government Bond Yields
+- Yield Curve Slope / Curvature
+- Real Yields
+- FX ATM Implied Volatility
+- Risk Reversal
+- Butterfly / Volatility Smile
+- Implied Volatility Term Structure
+- Option-Implied Probability Distribution
+- Put / Call Skew (where applicable)
+- Carry / Forward Premium
+- Funding Stress Proxies
+- Swap / Rollover Cost
+- Basis Swap Spreads
+
+# O. Sentiment, Positioning & Flow Features
+
+- CFTC Commitments of Traders (COT) Net Position
+- COT Position Change
+- COT Position Percentile / Z-score
+- Futures Open Interest
+- Open Interest Change
+- Futures Volume
+- Long / Short Ratio
+- Retail Positioning Sentiment
+- Fund / ETF Flow Proxies
+- Institutional Flow Proxies
+- Corporate Hedging Proxies
+- Risk Reversal / Options Skew
+- News Sentiment Score
+- News Topic / Novelty Score
+- Narrative Momentum
+- Consensus Crowding Proxy
+- Event Surprise versus Positioning
+
+# P. Time, Session & Seasonality Features
+
+- Hour of Day
+- Day of Week
+- Week of Month / Month / Quarter
+- Asia Session Flag
+- London Session Flag
+- New York Session Flag
+- London-New York Overlap
+- Session Opening Range
+- Time Since Session Open
+- Session High / Low / Range
+- Fixing Window Flags
+- Month-End / Quarter-End Flag
+- Holiday / Half-Day Flag
+- Daylight-Saving-Time State
+- Economic Event Proximity
+- Friday / Weekend / Gap Risk Flag
+- Calendar Seasonality Statistics
+
+# Q. Risk, Execution & Portfolio Metrics (not classic indicators)
+
+- Spread-to-ATR
+- Expected Slippage
+- Realized Slippage
+- Commission / Swap / Financing Cost
+- Implementation Shortfall
+- Value at Risk (VaR)
+- Expected Shortfall / CVaR
+- Maximum Drawdown
+- Current Drawdown
+- Risk per Trade
+- Risk-Reward Ratio
+- Position Size / Notional Exposure
+- Currency Exposure / Concentration
+- Correlated Exposure
+- Margin Used / Free Margin
+- Leverage
+- Stop Distance / ATR
+- Gap / Jump Risk
+- Consecutive Loss Count
+- Daily / Weekly Loss Limit Utilization
+- Portfolio Volatility
+- Tail Dependence
+
+# Data-source warnings
+
+- Spot FX decentralized OTC market hai. Broker tick volume global traded volume nahi hota.
+- Order book, OFI, depth aur trade-side delta ko tabhi calculate karo jab relevant quote/trade feed available ho. Ek broker ka feed global FX market ka complete order book nahi.
+- Volume Profile Forex mein aksar tick volume ya specific venue data par based hota hai. Is source ko output metadata mein label karo.
+- COT weekly report hai aur delayed positioning information deta hai. Isay intraday entry signal ka substitute mat banao.
+- Macro data ke release-time, consensus snapshot, revisions aur point-in-time availability ko preserve karo.
+- SMC terms jaise order block, FVG, liquidity sweep ki universal standardized definition nahi. Agex ke liye exact deterministic rule, parameters aur version define karna hoga.
+- Candlestick/chart patterns ke empirical results mixed hain. Transaction costs, multiple testing aur out-of-sample validation include karo.
+
+# Implementation rule
+
+Har category se features select karne se pehle formula, source, timeframe, update cadence, warm-up period, missing-data policy, normalization, output schema, compute cost, latency, redundancy aur validation result define karo.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"📚"},"full_width":true,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index / Autonomous Forex AI —11— Indicator & Market Feature Research","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-24T12:56:27.200Z"}
+{"metadata":{"type":"page"},"title":"Indicator & Market Feature Master Catalogue","url":"https://app.notion.com/p/4222c4569eb581f1a975f7e75d6f9ad5?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4222c4569eb581f1a975f7e75d6f9ad5 as of 2026-11-24T12:56:27.234Z:
+<page url="https://app.notion.com/p/4222c4569eb581f1a975f7e75d6f9ad5" icon="📚">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Indicator & Market Feature Master Catalogue"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"📚"}</iconMetadata>
+<content>
+# Is page ka maqsad
+
+Yeh Agex ke liye master reference list hai. Pehle categories, phir un categories ke andar indicator/feature names. Is list mein classic technical indicators ke saath statistical, market-structure, microstructure, macro, positioning aur risk features bhi hain. Har item ko technical indicator kehna technically sahi nahi; isi liye broad term <b>market features</b> use ki gayi hai.
+
+<b>Important:</b> yeh candidate catalogue hai. Iska matlab yeh nahi ke har feature implement karna hai. Data availability, source quality, redundancy, latency aur out-of-sample usefulness ke baad hi production selection hogi.
+
+# A. Trend Direction & Moving Averages
+
+- Simple Moving Average (SMA)
+- Exponential Moving Average (EMA)
+- Weighted Moving Average (WMA)
+- Volume-Weighted Moving Average (VWMA)
+- Double Exponential Moving Average (DEMA)
+- Triple Exponential Moving Average (TEMA)
+- Triple Exponential Moving Average T3
+- Zero-Lag EMA (ZLEMA)
+- Kaufman Adaptive Moving Average (KAMA)
+- McGinley Dynamic
+- Fractal Adaptive Moving Average (FRAMA)
+- Arnaud Legoux Moving Average (ALMA)
+- Guppy Multiple Moving Average (GMMA)
+- Moving Average Ribbon
+- Moving Average Crossovers
+- Linear Regression Moving Average
+- Hull Moving Average (HMA)
+- Ichimoku Cloud
+- Supertrend
+- Parabolic SAR
+
+# B. Trend Strength, Quality & Directional Movement
+
+- Average Directional Index (ADX)
+- +DI / -DI
+- Aroon Up / Aroon Down / Aroon Oscillator
+- Vortex Indicator (+VI / -VI)
+- Kaufman Efficiency Ratio (ER)
+- Choppiness Index
+- Linear Regression Slope
+- Linear Regression R-squared
+- Trend Persistence
+- Directional Movement Index (DMI)
+- Know Sure Thing (KST)
+- Average Trend Score (custom composite; define formula before use)
+
+# C. Momentum & Oscillators
+
+- Relative Strength Index (RSI)
+- Stochastic Oscillator (%K / %D)
+- Stochastic RSI
+- MACD Line / Signal / Histogram
+- Commodity Channel Index (CCI)
+- Williams %R
+- Rate of Change (ROC)
+- Momentum
+- True Strength Index (TSI)
+- Ultimate Oscillator
+- Relative Vigor Index (RVI)
+- Chande Momentum Oscillator (CMO)
+- Money Flow Index (MFI)
+- Fisher Transform
+- Coppock Curve
+- Awesome Oscillator
+- Accelerator Oscillator
+- Detrended Price Oscillator (DPO)
+- Percentage Price Oscillator (PPO)
+
+# D. Volatility & Range
+
+- Average True Range (ATR)
+- ATR Percentile / ATR Rank
+- Bollinger Bands
+- Bollinger Band Width
+- Bollinger %B
+- Keltner Channels
+- Donchian Channels
+- Standard Deviation of Returns
+- Historical/Realized Volatility
+- Parkinson Volatility
+- Garman-Klass Volatility
+- Rogers-Satchell Volatility
+- Yang-Zhang Volatility
+- Realized Variance
+- Realized Bipower Variation
+- Volatility-of-Volatility
+- Volatility Ratio
+- Range Expansion / Contraction
+- GARCH / EGARCH / GJR-GARCH Volatility Forecast
+- EWMA Volatility
+
+# E. Volume, Activity & Money Flow
+
+- Tick Volume
+- Tick Volume Moving Average
+- Volume Oscillator
+- On-Balance Volume (OBV)
+- Accumulation/Distribution Line (A/D)
+- Chaikin Money Flow (CMF)
+- Chaikin Oscillator
+- Volume Price Trend (VPT)
+- Ease of Movement (EOM)
+- Force Index
+- Volume Rate of Change
+- Positive Volume Index (PVI)
+- Negative Volume Index (NVI)
+- Volume-Weighted Average Price (VWAP)
+- Anchored VWAP
+- Rolling VWAP
+- VWAP Deviation Bands
+- Money Flow Index (MFI)
+- Cumulative Volume Delta (CVD; only with suitable trade-side data)
+- Volume Delta (venue/feed-specific)
+
+# F. Market Structure & Price Action Features
+
+- Swing High / Swing Low
+- Higher High (HH) / Higher Low (HL)
+- Lower High (LH) / Lower Low (LL)
+- Break of Structure (BOS)
+- Change of Character (CHoCH)
+- Market Structure Shift (MSS)
+- Support / Resistance Levels
+- Supply / Demand Zones
+- Equal Highs / Equal Lows
+- Liquidity Sweep / Stop Run Proxy
+- Failed Breakout / Failed Breakdown
+- Breakout / Breakdown
+- Displacement Candle
+- Fair Value Gap (FVG)
+- Order Block (rule-defined)
+- Breaker Block (rule-defined)
+- Mitigation Zone (rule-defined)
+- Fractals
+- ZigZag
+- Pivot High / Pivot Low
+- Fibonacci Retracement / Extension
+- Classic / Floor / Camarilla / Woodie Pivot Points
+- Opening Range High / Low
+- Session High / Low
+- Previous Day / Week High / Low
+- Inside Bar / Outside Bar
+
+# G. Candlestick & Chart Pattern Features
+
+Candlestick patterns:
+
+- Doji
+- Hammer
+- Hanging Man
+- Inverted Hammer
+- Shooting Star
+- Bullish Engulfing
+- Bearish Engulfing
+- Morning Star
+- Evening Star
+- Piercing Line
+- Dark Cloud Cover
+- Harami
+- Tweezer Top / Bottom
+- Three White Soldiers
+- Three Black Crows
+- Marubozu
+- Spinning Top
+
+Chart patterns:
+
+- Head and Shoulders / Inverse Head and Shoulders
+- Double Top / Double Bottom
+- Triple Top / Triple Bottom
+- Ascending / Descending / Symmetrical Triangle
+- Rising / Falling Wedge
+- Bull / Bear Flag
+- Pennant
+- Rectangle / Range
+- Cup and Handle
+- Rounding Top / Bottom
+
+Numerical candle features to prefer for ML:
+
+- Real body size / total range
+- Upper wick / total range
+- Lower wick / total range
+- Close location within candle range
+- Candle range / ATR
+- Gap size (where applicable)
+- Consecutive up/down candle count
+- Body direction and body-to-range ratio
+
+# H. Statistical & Time-Series Features
+
+- Rolling Mean / Median
+- Rolling Variance / Standard Deviation
+- Rolling Z-score
+- Rolling Skewness
+- Rolling Kurtosis
+- Jarque-Bera Statistic
+- Rolling Autocorrelation
+- Partial Autocorrelation
+- Hurst Exponent
+- Variance Ratio Test
+- Augmented Dickey-Fuller (ADF) Test
+- KPSS Test
+- Cointegration Tests
+- Half-Life of Mean Reversion
+- Ornstein-Uhlenbeck Parameter Estimates
+- Kalman Filter State / Innovation
+- Hidden Markov Model (HMM) Regime Probabilities
+- Bayesian Change-Point Detection
+- Structural Break Tests
+- GARCH-family Conditional Volatility
+- Residual / Forecast Error Z-score
+- Quantile / Tail Statistics
+
+# I. Regime Detection & Market State Features
+
+- Trend / Range Classification
+- High / Low Volatility Regime
+- High / Low Liquidity Regime
+- Risk-On / Risk-Off State
+- Session Regime
+- Event / Non-Event Regime
+- ADX-based Regime
+- Choppiness-based Regime
+- Efficiency-Ratio Regime
+- HMM State Probabilities
+- Change-Point / Transition Probability
+- Volatility Clustering State
+- Trend Persistence State
+- Correlation Regime
+- Custom Regime Classifier (versioned and validated)
+
+# J. Liquidity & Market Microstructure Features
+
+- Bid Price / Ask Price
+- Bid-Ask Spread
+- Relative Spread
+- Spread Z-score / Percentile
+- Quote Update Rate
+- Quote Arrival Intensity
+- Order Book Imbalance (OBI)
+- Depth Imbalance
+- Order Flow Imbalance (OFI)
+- Bid / Ask Depth
+- Order Book Slope
+- Order Book Resilience / Replenishment
+- Trade Arrival Rate / Trade Intensity
+- Buy / Sell Initiated Volume (if classified)
+- Effective Spread
+- Realized Spread
+- Price Impact
+- Kyle's Lambda
+- Amihud Illiquidity
+- Market Impact Estimate
+- Adverse Selection Estimate
+- Slippage Estimate
+- Requote / Reject Rate
+
+# K. Volume Profile & Auction-Market Features
+
+- Volume Profile
+- Fixed Range Volume Profile
+- Session Volume Profile
+- Visible Range Volume Profile
+- Point of Control (POC)
+- Value Area High (VAH)
+- Value Area Low (VAL)
+- High Volume Node (HVN)
+- Low Volume Node (LVN)
+- Developing POC
+- Developing Value Area
+- Volume-at-Price Distribution
+- Anchored VWAP
+- VWAP Bands
+- Auction Imbalance (data-dependent)
+
+# L. Intermarket & Cross-Currency Features
+
+- Currency Strength Index
+- Relative Currency Strength
+- Currency Basket Return
+- Rolling Correlation
+- Dynamic Correlation
+- Rolling Beta
+- Cross-Currency Momentum
+- DXY / Broad Dollar Index Features
+- EUR / GBP / JPY / CHF / AUD / CAD / NZD currency basket features
+- Gold / Oil / Commodity Returns and Correlations
+- Equity Index / Credit / Volatility Index Features
+- Bond Yield Differential
+- Real Yield Differential
+- Interest-Rate Differential
+- Cross-Asset Lead-Lag Features
+- Correlation Breakdown / Regime Shift
+
+# M. Macro & Fundamental Features
+
+- CPI / Core CPI Surprise
+- PPI Surprise
+- GDP Growth / Surprise
+- Employment / Unemployment / NFP Surprise
+- Wage Growth
+- PMI / ISM Manufacturing and Services
+- Retail Sales
+- Industrial Production
+- Trade Balance / Current Account
+- Fiscal Balance / Debt Metrics
+- Central-Bank Policy Rate
+- Policy-Rate Change
+- OIS / Futures-Implied Policy Path
+- Economic Surprise Index
+- Inflation Expectations
+- Real Interest Rate
+- Yield Curve Level / Slope
+- Terms of Trade
+- Purchasing Power Parity (PPP) Valuation
+- Real Effective Exchange Rate (REER)
+- Central-Bank Communication / Hawkish-Dovish Score (model-derived)
+- Release Revision / Surprise Persistence
+
+# N. Rates, Derivatives & Funding Features
+
+- FX Spot / Forward Points
+- FX Swap Points
+- Cross-Currency Basis
+- Overnight Indexed Swap (OIS) Rates
+- Government Bond Yields
+- Yield Curve Slope / Curvature
+- Real Yields
+- FX ATM Implied Volatility
+- Risk Reversal
+- Butterfly / Volatility Smile
+- Implied Volatility Term Structure
+- Option-Implied Probability Distribution
+- Put / Call Skew (where applicable)
+- Carry / Forward Premium
+- Funding Stress Proxies
+- Swap / Rollover Cost
+- Basis Swap Spreads
+
+# O. Sentiment, Positioning & Flow Features
+
+- CFTC Commitments of Traders (COT) Net Position
+- COT Position Change
+- COT Position Percentile / Z-score
+- Futures Open Interest
+- Open Interest Change
+- Futures Volume
+- Long / Short Ratio
+- Retail Positioning Sentiment
+- Fund / ETF Flow Proxies
+- Institutional Flow Proxies
+- Corporate Hedging Proxies
+- Risk Reversal / Options Skew
+- News Sentiment Score
+- News Topic / Novelty Score
+- Narrative Momentum
+- Consensus Crowding Proxy
+- Event Surprise versus Positioning
+
+# P. Time, Session & Seasonality Features
+
+- Hour of Day
+- Day of Week
+- Week of Month / Month / Quarter
+- Asia Session Flag
+- London Session Flag
+- New York Session Flag
+- London-New York Overlap
+- Session Opening Range
+- Time Since Session Open
+- Session High / Low / Range
+- Fixing Window Flags
+- Month-End / Quarter-End Flag
+- Holiday / Half-Day Flag
+- Daylight-Saving-Time State
+- Economic Event Proximity
+- Friday / Weekend / Gap Risk Flag
+- Calendar Seasonality Statistics
+
+# Q. Risk, Execution & Portfolio Metrics (not classic indicators)
+
+- Spread-to-ATR
+- Expected Slippage
+- Realized Slippage
+- Commission / Swap / Financing Cost
+- Implementation Shortfall
+- Value at Risk (VaR)
+- Expected Shortfall / CVaR
+- Maximum Drawdown
+- Current Drawdown
+- Risk per Trade
+- Risk-Reward Ratio
+- Position Size / Notional Exposure
+- Currency Exposure / Concentration
+- Correlated Exposure
+- Margin Used / Free Margin
+- Leverage
+- Stop Distance / ATR
+- Gap / Jump Risk
+- Consecutive Loss Count
+- Daily / Weekly Loss Limit Utilization
+- Portfolio Volatility
+- Tail Dependence
+
+# Data-source warnings
+
+- Spot FX decentralized OTC market hai. Broker tick volume global traded volume nahi hota.
+- Order book, OFI, depth aur trade-side delta ko tabhi calculate karo jab relevant quote/trade feed available ho. Ek broker ka feed global FX market ka complete order book nahi.
+- Volume Profile Forex mein aksar tick volume ya specific venue data par based hota hai. Is source ko output metadata mein label karo.
+- COT weekly report hai aur delayed positioning information deta hai. Isay intraday entry signal ka substitute mat banao.
+- Macro data ke release-time, consensus snapshot, revisions aur point-in-time availability ko preserve karo.
+- SMC terms jaise order block, FVG, liquidity sweep ki universal standardized definition nahi. Agex ke liye exact deterministic rule, parameters aur version define karna hoga.
+- Candlestick/chart patterns ke empirical results mixed hain. Transaction costs, multiple testing aur out-of-sample validation include karo.
+
+# Implementation rule
+
+Har category se features select karne se pehle formula, source, timeframe, update cadence, warm-up period, missing-data policy, normalization, output schema, compute cost, latency, redundancy aur validation result define karo.

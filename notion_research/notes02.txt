@@ -1,0 +1,523 @@
+
+This note studies how economists explain the relative value of currencies and the determination of exchange rates. It follows the first market-mechanics note and is intended to inform what the Autonomous Forex Trading AI should investigate, understand, and output.
+
+This is a theory and evidence reference, not a short-term trading signal or a claim that exchange rates can be forecast reliably.
+
+## 1. Start with the quote convention
+
+For all examples in this note, define:
+
+- $S$ = domestic-currency units per one unit of foreign currency.
+- Example: if the domestic currency is USD and foreign currency is EUR, $S=1.10$ means one euro costs 1.10 dollars.
+- An increase in $S$ means the foreign currency appreciates against the domestic currency; the domestic currency depreciates.
+
+Always store the pair orientation and quote convention with data. Many apparent formula disagreements are simply different quote conventions.
+
+## 2. Purchasing Power Parity (PPP)
+
+### Simple idea
+
+PPP connects exchange rates to the relative prices of goods and services in two countries. In its absolute form, the exchange rate would make a comparable basket cost the same after currency conversion.
+
+If $S$ is domestic currency per foreign currency, a simplified absolute-PPP benchmark is:
+
+$S_{PPP} = P_{domestic}/P_{foreign}$
+
+where each $P$ is a comparable price level or basket cost. This is a theoretical benchmark, not a live executable FX price.
+
+Example: if a comparable basket costs $110 in the domestic country and €100 abroad, absolute PPP implies $1.10 per euro.
+
+### Relative PPP
+
+Relative PPP focuses on inflation differences over time. With the quote convention above, the approximate relationship is:
+
+$Δ s ≈ π_{domestic} - π_{foreign}$
+
+where $s=\\ln(S)$ and $π$ denotes inflation. If domestic inflation persistently exceeds foreign inflation, the domestic currency is expected to depreciate over the longer run under the relative-PPP benchmark.
+
+### What PPP is useful for
+
+- Long-horizon valuation context.
+- Comparing price levels and real exchange rates.
+- Understanding how persistent inflation differentials can matter for nominal exchange rates.
+- A benchmark against which a currency may appear expensive or cheap.
+
+### Limits
+
+- PPP is not a reliable short-horizon timing tool.
+- Non-traded services, different consumption baskets, taxes, trade barriers, transport costs, productivity differences, and changing preferences complicate comparisons.
+- Exchange rates can be much more volatile than goods prices.
+- Relative PPP requires a base period; a misaligned base period can distort the benchmark.
+
+The Federal Reserve Bank of St. Louis explains why absolute PPP does not generally hold and why relative PPP is more plausibly a long-run proposition than a short-run rule. IMF material also discusses the conceptual and empirical limitations of PPP.
+
+Sources:
+
+- [IMF: Purchasing Power Parity: Weights Matter](https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Purchasing-Power-Parity-PPP)
+- [Federal Reserve Bank of St. Louis: Does PPP hold in the long run?](https://fred.stlouisfed.org/blog/2022/08/does-purchasing-power-parity-ppp-hold-in-the-long-run/)
+- [IMF: The Purchasing-Power-Parity Theory of Exchange Rates — A Review](https://www.elibrary.imf.org/view/journals/024/1976/001/article-A001-en.xml)
+- [Chinn: Purchasing Power Parity and Real Exchange Rates](https://academic.oup.com/edited-volume/61801/chapter-abstract/546451226)
+
+## 3. Interest Rate Parity (IRP)
+
+IRP is a family of relationships connecting spot exchange rates, forward exchange rates, and interest rates in two currencies. It is essential to distinguish covered interest parity (CIP) from uncovered interest parity (UIP).
+
+### Covered Interest Parity (CIP)
+
+CIP is a no-arbitrage relationship when currency risk is hedged with a forward contract. With the quote convention in this note:
+
+$F/S = (1+i_{domestic})/(1+i_{foreign})$
+
+for matching maturities and comparable instruments, where $F$ is the forward rate and $i$ represents the relevant interest rate over the period. In practice, compounding, day-count conventions, collateral, credit, funding, and transaction costs matter.
+
+Plain-language example: an investor compares a domestic deposit with a foreign deposit whose future currency conversion is locked using an FX forward. In frictionless markets, the covered returns should align; otherwise arbitrage pressure would tend to close the gap.
+
+### Why CIP deviations matter
+
+CIP is a benchmark, not an inviolable law in modern markets. Post-global-financial-crisis research documents persistent cross-currency basis deviations associated with hedging demand, balance-sheet constraints, funding costs, regulation, and limits to arbitrage.
+
+Sources:
+
+- [IMF: Covered Interest Parity Deviations — Macrofinancial Determinants](https://www.elibrary.imf.org/view/journals/001/2019/014/article-A001-en.xml)
+- [BIS: Covered interest parity lost — understanding the cross-currency basis](https://www.bis.org/publikations/qtrpdf/r_qt1609e.htm)
+
+### Uncovered Interest Parity (UIP)
+
+UIP compares interest differentials with the expected future spot-rate change when the currency exposure is not hedged. Under a simplified risk-neutral, frictionless formulation:
+
+$E_t[S_{t+1}]/S_t ≈ (1+i_{domestic})/(1+i_{foreign})$
+
+with the same quote convention and matched horizon.
+
+The key difference: CIP uses a contracted forward rate to hedge currency risk; UIP uses an expectation of the future spot rate and leaves currency risk unhedged.
+
+### The forward-premium / UIP puzzle
+
+Empirically, short-horizon currency movements have often failed to behave as the simplest UIP model predicts. High-interest-rate currencies have historically not reliably depreciated by the amount implied by the simple relationship; carry-trade returns and time-varying risk premia are part of the literature attempting to explain the evidence.
+
+This means the AI must not convert “higher interest rate” into a mechanical bullish or bearish currency rule. It should consider expected policy paths, risk premia, uncertainty, hedging demand, and the investment horizon.
+
+Sources:
+
+- [IMF: Monetary Policy and Long-Horizon Uncovered Interest Parity](https://www.elibrary.imf.org/view/journals/024/2004/003/article-A001-en.xml)
+- [Hassan & Mano (2019): Forward and Spot Exchange Rates in a Multi-Currency World](https://doi.org/10.1093/qje/qjy026)
+- [Federal Reserve Bank of St. Louis: Resolving the Unbiasedness and Forward Premium Puzzles](https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2007-014.pdf)
+
+## 4. Monetary models of exchange rates
+
+Monetary approaches explain exchange rates through the relative supply and demand for money and related macroeconomic variables in two countries. Depending on the model, important variables include:
+
+- relative money supplies;
+- relative real income or output;
+- money demand and velocity;
+- price levels;
+- nominal and real interest rates;
+- expectations about future monetary policy.
+
+Two broad variants are commonly distinguished:
+
+1. <b>Flexible-price monetary models:</b> goods prices adjust relatively quickly, so monetary changes are reflected in price levels and exchange rates.
+2. <b>Sticky-price monetary models:</b> asset markets and exchange rates can adjust faster than goods prices, creating short-run dynamics that differ from long-run relationships.
+
+These models help organize macroeconomic mechanisms, but their variables and coefficients are not a universal formula for forecasting every currency pair at every horizon.
+
+Source:
+
+- [IMF: Exchange Rate Economics — A Survey](https://www.imf.org/en/publications/wp/issues/2016/12/30/exchange-rate-economics-a-survey-940)
+
+## 5. Dornbusch Overshooting Model
+
+### Core intuition
+
+Dornbusch's 1976 model combines fast-moving asset markets with slower adjustment in goods prices. Exchange rates can jump immediately when monetary conditions or expectations change, while goods prices adjust gradually.
+
+In a canonical example of an unexpected permanent monetary expansion:
+
+1. Domestic interest rates may initially fall.
+2. The currency can depreciate immediately by more than its eventual long-run depreciation.
+3. Goods prices adjust over time.
+4. The exchange rate then moves back toward its new long-run level.
+
+The initial move beyond the eventual long-run adjustment is called <b>overshooting</b>.
+
+### Why this matters
+
+It provides a theoretical explanation for why exchange rates can react sharply to monetary news even when consumer prices and wages move slowly. It also shows why a short-run exchange-rate move can differ from the long-run direction or equilibrium adjustment.
+
+### Limits and evidence
+
+Overshooting depends on model assumptions, including price stickiness, expectations, asset-market adjustment, and the nature of the shock. Empirical results depend on identification and specification. It should be treated as a useful mechanism, not a guaranteed pattern after every rate announcement.
+
+Sources:
+
+- [Dornbusch (1976): Expectations and Exchange Rate Dynamics](https://people.ucsc.edu/~hutch/Econ241a/Articles/Dornbusch_overshooting.pdf)
+- [IMF: Dornbusch's Overshooting Model After Twenty-Five Years](https://www.imf.org/en/publications/wp/issues/2016/12/30/dornbuschs-overshooting-model-after-twenty-five-years-15653)
+- [Bjørnland (2009): Monetary policy and exchange rate overshooting](https://www.sciencedirect.com/science/article/pii/S0022199609000841)
+
+## 6. Balance of Payments and capital flows
+
+A country's external accounts record transactions between residents and non-residents. Relevant components include:
+
+- <b>Current account:</b> trade in goods and services, primary income, and secondary income.
+- <b>Capital account:</b> certain capital transfers and non-produced, non-financial assets.
+- <b>Financial account:</b> cross-border direct investment, portfolio investment, financial derivatives, and other investment.
+
+These accounts are linked by accounting identities, subject to statistical discrepancies and reserve/financing conventions. A current-account surplus does not mechanically guarantee currency appreciation: financial flows, expectations, hedging, valuation changes, policy, and the exchange-rate regime also matter.
+
+Capital can move because investors seek returns, diversify portfolios, hedge liabilities, meet funding needs, or respond to risk. The same flow can have different exchange-rate effects depending on how it is financed and hedged.
+
+The IMF's External Balance Assessment framework uses current-account and real-effective-exchange-rate models, external sustainability analysis, fundamentals, and desirable policy settings to assess external positions. It explicitly recognizes that some current-account and exchange-rate movements are justified by macroeconomic conditions and policies.
+
+Sources:
+
+- [IMF: 2022 Update of the External Balance Assessment Methodology](https://www.elibrary.imf.org/view/journals/001/2023/047/article-A001-en.xml)
+- [IMF: External Balance Assessment — Data and Estimates](https://www.imf.org/en/np/res/eba/data)
+- [IMF: External Positions and Policies](https://www.elibrary.imf.org/display/book/9798229017329/CH001.xml)
+
+## 7. Equilibrium exchange rates and the idea of “intrinsic value”
+
+A currency does not have one directly observable, universally agreed intrinsic value. Researchers estimate equilibrium or benchmark exchange rates using models and assumptions.
+
+Examples include:
+
+- PPP-based long-run benchmarks;
+- behavioral equilibrium exchange-rate approaches;
+- macro-balance and current-account norm approaches;
+- external-sustainability approaches;
+- IMF EBA current-account and REER models.
+
+The IMF's EBA framework compares observed external positions with model-implied norms based on fundamentals and desirable policies. These are estimates with uncertainty, not exact fair values or intraday entry prices. The IMF also warns that data coverage and proxy measures have limitations.
+
+The AI should therefore represent valuation as a range or model-dependent estimate with uncertainty, horizon, assumptions, and source provenance, rather than claiming one precise “true price.”
+
+## 8. The forecasting reality check: Meese–Rogoff
+
+Meese and Rogoff's influential 1983 study compared structural exchange-rate models with a random-walk benchmark. For major currencies and one-to-twelve-month horizons in their sample, the random walk performed as well as or better than the estimated models, even when the structural models were given realized future explanatory variables.
+
+Later work has explored conditions and horizons where fundamentals may help, but the result remains a major warning: explaining exchange rates after the fact is not the same as forecasting them in real time.
+
+Real-time data vintages matter too. Revisions to macroeconomic data can make a backtest look better than what a trader could have known at the time.
+
+Sources:
+
+- [Meese & Rogoff (1983): Empirical Exchange Rate Models of the Seventies — Do They Fit Out of Sample?](https://users.ssc.wisc.edu/~behansen/390/MeeseRogoff.pdf)
+- [Faust, Rogers & Wright (2003): Exchange Rate Forecasting — The Errors We've Really Made](https://www.sciencedirect.com/science/article/pii/S0022199602000582)
+- [Federal Reserve: The Taylor Rule and Interval Forecast for Exchange Rates](https://www.federalreserve.gov/pubs/ifdp/2009/963/ifdp963.htm)
+
+## 9. What this means for the trading AI
+
+The AI should not treat any one parity or macroeconomic model as a direct trading rule. Each framework answers a different question and often operates at a different horizon.
+
+| Framework | What the AI should investigate | Likely role and horizon |
+| --- | --- | --- |
+| PPP | Relative price levels and inflation trends | Long-run valuation context |
+| CIP | Spot/forward rates, matched interest rates, cross-currency basis | Pricing consistency, funding and hedging conditions |
+| UIP | Expected spot changes, rate differentials, risk premia | Macro/asset-pricing hypothesis; uncertain empirically |
+| Monetary models | Money, output, interest rates, money demand and policy expectations | Macro explanation and scenario context |
+| Dornbusch | Speed of asset-market versus goods-price adjustment | Short-run versus long-run response to monetary shocks |
+| Balance of Payments | Current-account and financial-account flows, reserves, external positions | Medium/long-run external-sector context |
+| Equilibrium-rate models | REER, fundamentals, policy settings, model uncertainty | Valuation ranges, not precise execution levels |
+
+### Candidate outputs for valuation intelligence
+
+For a currency pair and a specified horizon, the system could report:
+
+- quote convention and base/quote currencies;
+- PPP or REER valuation estimate, with model and data vintage;
+- inflation and interest-rate differentials;
+- forward points and cross-currency basis, where relevant;
+- current-account and capital-flow context;
+- monetary-policy expectations and surprise measures;
+- whether the evidence is short-, medium-, or long-horizon;
+- alternative explanations and conflicting evidence;
+- model uncertainty, confidence calibration, and missing data;
+- what observations would invalidate the current assessment.
+
+A valuation gap is not automatically a trade. The gap may persist, widen, or be offset by risk premia and capital flows. The AI must connect valuation context to a separate timing, liquidity, execution, and risk process.
+
+## 10. Open questions for further research
+
+- How should the system estimate PPP and REER benchmarks for individual currency pairs?
+- Which data vintages should be stored to prevent look-ahead bias?
+- How should interest-rate expectations be measured from OIS, futures, and swaps?
+- How should it estimate or proxy time-varying currency risk premia?
+- How should capital flows be classified as hedged versus unhedged?
+- Which horizons make each framework useful, and when does it fail?
+- How can valuation estimates be tested without confusing explanatory fit with tradable predictability?
+- How should model disagreement be represented in the final AI output?
+
+## Research status
+
+This note combines foundational theory and empirical caveats from the cited academic and institutional sources. It does not establish that any framework generates profitable signals. Further work is needed to verify source datasets, build real-time features, and test each hypothesis out of sample after trading costs.
+
+## Next research topic
+
+<b>Interest-rate expectations, central-bank reaction functions, and macroeconomic surprise transmission.</b>
+
+This will deepen the study of how markets form expectations, how actual releases differ from consensus, and how central-bank communication can alter expected currency returns.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"💱"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-12-11T08:32:49.990Z"}
+{"metadata":{"type":"page"},"title":"Currency Valuation & Exchange-Rate Determination — Research Notes 02","url":"https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae as of 2026-12-11T08:32:49.990Z:
+<page url="https://app.notion.com/p/4202c4569eb581f4bda8d3e4ff1b5cae" icon="💱">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Currency Valuation & Exchange-Rate Determination — Research Notes 02"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"💱"}</iconMetadata>
+<content>
+This note studies how economists explain the relative value of currencies and the determination of exchange rates. It follows the first market-mechanics note and is intended to inform what the Autonomous Forex Trading AI should investigate, understand, and output.
+
+This is a theory and evidence reference, not a short-term trading signal or a claim that exchange rates can be forecast reliably.
+
+## 1. Start with the quote convention
+
+For all examples in this note, define:
+
+- $S$ = domestic-currency units per one unit of foreign currency.
+- Example: if the domestic currency is USD and foreign currency is EUR, $S=1.10$ means one euro costs 1.10 dollars.
+- An increase in $S$ means the foreign currency appreciates against the domestic currency; the domestic currency depreciates.
+
+Always store the pair orientation and quote convention with data. Many apparent formula disagreements are simply different quote conventions.
+
+## 2. Purchasing Power Parity (PPP)
+
+### Simple idea
+
+PPP connects exchange rates to the relative prices of goods and services in two countries. In its absolute form, the exchange rate would make a comparable basket cost the same after currency conversion.
+
+If $S$ is domestic currency per foreign currency, a simplified absolute-PPP benchmark is:
+
+$S_{PPP} = P_{domestic}/P_{foreign}$
+
+where each $P$ is a comparable price level or basket cost. This is a theoretical benchmark, not a live executable FX price.
+
+Example: if a comparable basket costs $110 in the domestic country and €100 abroad, absolute PPP implies $1.10 per euro.
+
+### Relative PPP
+
+Relative PPP focuses on inflation differences over time. With the quote convention above, the approximate relationship is:
+
+$Δ s ≈ π_{domestic} - π_{foreign}$
+
+where $s=\\ln(S)$ and $π$ denotes inflation. If domestic inflation persistently exceeds foreign inflation, the domestic currency is expected to depreciate over the longer run under the relative-PPP benchmark.
+
+### What PPP is useful for
+
+- Long-horizon valuation context.
+- Comparing price levels and real exchange rates.
+- Understanding how persistent inflation differentials can matter for nominal exchange rates.
+- A benchmark against which a currency may appear expensive or cheap.
+
+### Limits
+
+- PPP is not a reliable short-horizon timing tool.
+- Non-traded services, different consumption baskets, taxes, trade barriers, transport costs, productivity differences, and changing preferences complicate comparisons.
+- Exchange rates can be much more volatile than goods prices.
+- Relative PPP requires a base period; a misaligned base period can distort the benchmark.
+
+The Federal Reserve Bank of St. Louis explains why absolute PPP does not generally hold and why relative PPP is more plausibly a long-run proposition than a short-run rule. IMF material also discusses the conceptual and empirical limitations of PPP.
+
+Sources:
+
+- [IMF: Purchasing Power Parity: Weights Matter](https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Purchasing-Power-Parity-PPP)
+- [Federal Reserve Bank of St. Louis: Does PPP hold in the long run?](https://fred.stlouisfed.org/blog/2022/08/does-purchasing-power-parity-ppp-hold-in-the-long-run/)
+- [IMF: The Purchasing-Power-Parity Theory of Exchange Rates — A Review](https://www.elibrary.imf.org/view/journals/024/1976/001/article-A001-en.xml)
+- [Chinn: Purchasing Power Parity and Real Exchange Rates](https://academic.oup.com/edited-volume/61801/chapter-abstract/546451226)
+
+## 3. Interest Rate Parity (IRP)
+
+IRP is a family of relationships connecting spot exchange rates, forward exchange rates, and interest rates in two currencies. It is essential to distinguish covered interest parity (CIP) from uncovered interest parity (UIP).
+
+### Covered Interest Parity (CIP)
+
+CIP is a no-arbitrage relationship when currency risk is hedged with a forward contract. With the quote convention in this note:
+
+$F/S = (1+i_{domestic})/(1+i_{foreign})$
+
+for matching maturities and comparable instruments, where $F$ is the forward rate and $i$ represents the relevant interest rate over the period. In practice, compounding, day-count conventions, collateral, credit, funding, and transaction costs matter.
+
+Plain-language example: an investor compares a domestic deposit with a foreign deposit whose future currency conversion is locked using an FX forward. In frictionless markets, the covered returns should align; otherwise arbitrage pressure would tend to close the gap.
+
+### Why CIP deviations matter
+
+CIP is a benchmark, not an inviolable law in modern markets. Post-global-financial-crisis research documents persistent cross-currency basis deviations associated with hedging demand, balance-sheet constraints, funding costs, regulation, and limits to arbitrage.
+
+Sources:
+
+- [IMF: Covered Interest Parity Deviations — Macrofinancial Determinants](https://www.elibrary.imf.org/view/journals/001/2019/014/article-A001-en.xml)
+- [BIS: Covered interest parity lost — understanding the cross-currency basis](https://www.bis.org/publikations/qtrpdf/r_qt1609e.htm)
+
+### Uncovered Interest Parity (UIP)
+
+UIP compares interest differentials with the expected future spot-rate change when the currency exposure is not hedged. Under a simplified risk-neutral, frictionless formulation:
+
+$E_t[S_{t+1}]/S_t ≈ (1+i_{domestic})/(1+i_{foreign})$
+
+with the same quote convention and matched horizon.
+
+The key difference: CIP uses a contracted forward rate to hedge currency risk; UIP uses an expectation of the future spot rate and leaves currency risk unhedged.
+
+### The forward-premium / UIP puzzle
+
+Empirically, short-horizon currency movements have often failed to behave as the simplest UIP model predicts. High-interest-rate currencies have historically not reliably depreciated by the amount implied by the simple relationship; carry-trade returns and time-varying risk premia are part of the literature attempting to explain the evidence.
+
+This means the AI must not convert “higher interest rate” into a mechanical bullish or bearish currency rule. It should consider expected policy paths, risk premia, uncertainty, hedging demand, and the investment horizon.
+
+Sources:
+
+- [IMF: Monetary Policy and Long-Horizon Uncovered Interest Parity](https://www.elibrary.imf.org/view/journals/024/2004/003/article-A001-en.xml)
+- [Hassan & Mano (2019): Forward and Spot Exchange Rates in a Multi-Currency World](https://doi.org/10.1093/qje/qjy026)
+- [Federal Reserve Bank of St. Louis: Resolving the Unbiasedness and Forward Premium Puzzles](https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2007-014.pdf)
+
+## 4. Monetary models of exchange rates
+
+Monetary approaches explain exchange rates through the relative supply and demand for money and related macroeconomic variables in two countries. Depending on the model, important variables include:
+
+- relative money supplies;
+- relative real income or output;
+- money demand and velocity;
+- price levels;
+- nominal and real interest rates;
+- expectations about future monetary policy.
+
+Two broad variants are commonly distinguished:
+
+1. <b>Flexible-price monetary models:</b> goods prices adjust relatively quickly, so monetary changes are reflected in price levels and exchange rates.
+2. <b>Sticky-price monetary models:</b> asset markets and exchange rates can adjust faster than goods prices, creating short-run dynamics that differ from long-run relationships.
+
+These models help organize macroeconomic mechanisms, but their variables and coefficients are not a universal formula for forecasting every currency pair at every horizon.
+
+Source:
+
+- [IMF: Exchange Rate Economics — A Survey](https://www.imf.org/en/publications/wp/issues/2016/12/30/exchange-rate-economics-a-survey-940)
+
+## 5. Dornbusch Overshooting Model
+
+### Core intuition
+
+Dornbusch's 1976 model combines fast-moving asset markets with slower adjustment in goods prices. Exchange rates can jump immediately when monetary conditions or expectations change, while goods prices adjust gradually.
+
+In a canonical example of an unexpected permanent monetary expansion:
+
+1. Domestic interest rates may initially fall.
+2. The currency can depreciate immediately by more than its eventual long-run depreciation.
+3. Goods prices adjust over time.
+4. The exchange rate then moves back toward its new long-run level.
+
+The initial move beyond the eventual long-run adjustment is called <b>overshooting</b>.
+
+### Why this matters
+
+It provides a theoretical explanation for why exchange rates can react sharply to monetary news even when consumer prices and wages move slowly. It also shows why a short-run exchange-rate move can differ from the long-run direction or equilibrium adjustment.
+
+### Limits and evidence
+
+Overshooting depends on model assumptions, including price stickiness, expectations, asset-market adjustment, and the nature of the shock. Empirical results depend on identification and specification. It should be treated as a useful mechanism, not a guaranteed pattern after every rate announcement.
+
+Sources:
+
+- [Dornbusch (1976): Expectations and Exchange Rate Dynamics](https://people.ucsc.edu/~hutch/Econ241a/Articles/Dornbusch_overshooting.pdf)
+- [IMF: Dornbusch's Overshooting Model After Twenty-Five Years](https://www.imf.org/en/publications/wp/issues/2016/12/30/dornbuschs-overshooting-model-after-twenty-five-years-15653)
+- [Bjørnland (2009): Monetary policy and exchange rate overshooting](https://www.sciencedirect.com/science/article/pii/S0022199609000841)
+
+## 6. Balance of Payments and capital flows
+
+A country's external accounts record transactions between residents and non-residents. Relevant components include:
+
+- <b>Current account:</b> trade in goods and services, primary income, and secondary income.
+- <b>Capital account:</b> certain capital transfers and non-produced, non-financial assets.
+- <b>Financial account:</b> cross-border direct investment, portfolio investment, financial derivatives, and other investment.
+
+These accounts are linked by accounting identities, subject to statistical discrepancies and reserve/financing conventions. A current-account surplus does not mechanically guarantee currency appreciation: financial flows, expectations, hedging, valuation changes, policy, and the exchange-rate regime also matter.
+
+Capital can move because investors seek returns, diversify portfolios, hedge liabilities, meet funding needs, or respond to risk. The same flow can have different exchange-rate effects depending on how it is financed and hedged.
+
+The IMF's External Balance Assessment framework uses current-account and real-effective-exchange-rate models, external sustainability analysis, fundamentals, and desirable policy settings to assess external positions. It explicitly recognizes that some current-account and exchange-rate movements are justified by macroeconomic conditions and policies.
+
+Sources:
+
+- [IMF: 2022 Update of the External Balance Assessment Methodology](https://www.elibrary.imf.org/view/journals/001/2023/047/article-A001-en.xml)
+- [IMF: External Balance Assessment — Data and Estimates](https://www.imf.org/en/np/res/eba/data)
+- [IMF: External Positions and Policies](https://www.elibrary.imf.org/display/book/9798229017329/CH001.xml)
+
+## 7. Equilibrium exchange rates and the idea of “intrinsic value”
+
+A currency does not have one directly observable, universally agreed intrinsic value. Researchers estimate equilibrium or benchmark exchange rates using models and assumptions.
+
+Examples include:
+
+- PPP-based long-run benchmarks;
+- behavioral equilibrium exchange-rate approaches;
+- macro-balance and current-account norm approaches;
+- external-sustainability approaches;
+- IMF EBA current-account and REER models.
+
+The IMF's EBA framework compares observed external positions with model-implied norms based on fundamentals and desirable policies. These are estimates with uncertainty, not exact fair values or intraday entry prices. The IMF also warns that data coverage and proxy measures have limitations.
+
+The AI should therefore represent valuation as a range or model-dependent estimate with uncertainty, horizon, assumptions, and source provenance, rather than claiming one precise “true price.”
+
+## 8. The forecasting reality check: Meese–Rogoff
+
+Meese and Rogoff's influential 1983 study compared structural exchange-rate models with a random-walk benchmark. For major currencies and one-to-twelve-month horizons in their sample, the random walk performed as well as or better than the estimated models, even when the structural models were given realized future explanatory variables.
+
+Later work has explored conditions and horizons where fundamentals may help, but the result remains a major warning: explaining exchange rates after the fact is not the same as forecasting them in real time.
+
+Real-time data vintages matter too. Revisions to macroeconomic data can make a backtest look better than what a trader could have known at the time.
+
+Sources:
+
+- [Meese & Rogoff (1983): Empirical Exchange Rate Models of the Seventies — Do They Fit Out of Sample?](https://users.ssc.wisc.edu/~behansen/390/MeeseRogoff.pdf)
+- [Faust, Rogers & Wright (2003): Exchange Rate Forecasting — The Errors We've Really Made](https://www.sciencedirect.com/science/article/pii/S0022199602000582)
+- [Federal Reserve: The Taylor Rule and Interval Forecast for Exchange Rates](https://www.federalreserve.gov/pubs/ifdp/2009/963/ifdp963.htm)
+
+## 9. What this means for the trading AI
+
+The AI should not treat any one parity or macroeconomic model as a direct trading rule. Each framework answers a different question and often operates at a different horizon.
+
+| Framework | What the AI should investigate | Likely role and horizon |
+| --- | --- | --- |
+| PPP | Relative price levels and inflation trends | Long-run valuation context |
+| CIP | Spot/forward rates, matched interest rates, cross-currency basis | Pricing consistency, funding and hedging conditions |
+| UIP | Expected spot changes, rate differentials, risk premia | Macro/asset-pricing hypothesis; uncertain empirically |
+| Monetary models | Money, output, interest rates, money demand and policy expectations | Macro explanation and scenario context |
+| Dornbusch | Speed of asset-market versus goods-price adjustment | Short-run versus long-run response to monetary shocks |
+| Balance of Payments | Current-account and financial-account flows, reserves, external positions | Medium/long-run external-sector context |
+| Equilibrium-rate models | REER, fundamentals, policy settings, model uncertainty | Valuation ranges, not precise execution levels |
+
+### Candidate outputs for valuation intelligence
+
+For a currency pair and a specified horizon, the system could report:
+
+- quote convention and base/quote currencies;
+- PPP or REER valuation estimate, with model and data vintage;
+- inflation and interest-rate differentials;
+- forward points and cross-currency basis, where relevant;
+- current-account and capital-flow context;
+- monetary-policy expectations and surprise measures;
+- whether the evidence is short-, medium-, or long-horizon;
+- alternative explanations and conflicting evidence;
+- model uncertainty, confidence calibration, and missing data;
+- what observations would invalidate the current assessment.
+
+A valuation gap is not automatically a trade. The gap may persist, widen, or be offset by risk premia and capital flows. The AI must connect valuation context to a separate timing, liquidity, execution, and risk process.
+
+## 10. Open questions for further research
+
+- How should the system estimate PPP and REER benchmarks for individual currency pairs?
+- Which data vintages should be stored to prevent look-ahead bias?
+- How should interest-rate expectations be measured from OIS, futures, and swaps?
+- How should it estimate or proxy time-varying currency risk premia?
+- How should capital flows be classified as hedged versus unhedged?
+- Which horizons make each framework useful, and when does it fail?
+- How can valuation estimates be tested without confusing explanatory fit with tradable predictability?
+- How should model disagreement be represented in the final AI output?
+
+## Research status
+
+This note combines foundational theory and empirical caveats from the cited academic and institutional sources. It does not establish that any framework generates profitable signals. Further work is needed to verify source datasets, build real-time features, and test each hypothesis out of sample after trading costs.
+
+## Next research topic
+
+<b>Interest-rate expectations, central-bank reaction functions, and macroeconomic surprise transmission.</b>
+
+This will deepen the study of how markets form expectations, how actual releases differ from consensus, and how central-bank communication can alter expected currency returns.

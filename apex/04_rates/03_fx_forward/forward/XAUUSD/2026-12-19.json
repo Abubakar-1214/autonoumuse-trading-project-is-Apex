@@ -1,0 +1,60 @@
+{
+  "pair": "XAUUSD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "kind": "metal_storage_carry",
+  "swap": {
+    "available": true,
+    "point": 0.001,
+    "price": 3656.967,
+    "swap_mode": 1,
+    "rollover_3days": 3,
+    "long": {
+      "points": -468.3,
+      "pct_per_night": -0.012806,
+      "pct_per_year": -4.674
+    },
+    "short": {
+      "points": 0.0,
+      "pct_per_night": 0.0,
+      "pct_per_year": 0.0
+    },
+    "point_is_not_a_pip": true
+  },
+  "rates": {
+    "base": null,
+    "quote": 4.03,
+    "expected_long_carry_pct": null,
+    "note": "policy/money-market rates, interbank forward points nahi",
+    "base_source": null,
+    "quote_source": "SOFR @ 2026-11"
+  },
+  "deviation": {},
+  "verdict": {
+    "label": "no_rate_benchmark",
+    "why": "metal carry storage aur lease ka function hai \u2014 sirf rate differential nahi"
+  },
+  "forward_points": {
+    "available": false,
+    "reason": "interbank forward points ka koi approved source nahi",
+    "implied_differential": "broker swap rate differential ka proxy hai, forward implied nahi"
+  },
+  "uip": {
+    "warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai",
+    "measured": false,
+    "why_not": "UIP test ke liye forward points aur realised depreciation ka long panel chahiye"
+  },
+  "spec": {
+    "nights_per_year": 365,
+    "markup_floor_bp": 25.0,
+    "asymmetry_floor": 0.5
+  },
+  "limits": {
+    "broker_not_interbank": "yeh ek retail broker ka swap hai; interbank forward points nahi",
+    "triple_swap": "Wednesday par triple swap lagta hai (rollover 3 days)",
+    "point_size": "point point hai, pip nahi \u2014 EURUSDm 5-digit (0.00001), gold 3-digit (0.001)",
+    "markup": "deviation mein broker markup aur CIP deviation alag nahi kiye ja sakte"
+  },
+  "schema": "apex.carry.state/v1",
+  "schema_version": 1
+}

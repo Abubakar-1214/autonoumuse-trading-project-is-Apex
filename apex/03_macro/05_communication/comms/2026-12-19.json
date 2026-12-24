@@ -1,0 +1,344 @@
+{
+  "as_of": "2026-12-19",
+  "decision": {
+    "action": "raise",
+    "basis_points": 25,
+    "quote": "The Governing Council today decided to raise the three key ECB interest rates by 25\u00a0basis points."
+  },
+  "previous_decision": {
+    "action": "hold",
+    "basis_points": null,
+    "quote": "The Governing Council today decided to keep the three key ECB interest rates unchanged."
+  },
+  "diff": {
+    "previous_sentences": 73,
+    "current_sentences": 72,
+    "matched_sentences": 16,
+    "matched_share": 0.222,
+    "added": [
+      "The energy shock that started in March has proved more persistent over recent months.",
+      "This is expected to generate stronger inflationary pressures, especially in the near term.",
+      "While the impact on underlying inflation and wages has been limited so far, the full effects of the shock are still unfolding.",
+      "Supported by the global AI buildout and government spending on infrastructure and defence, the economy has continued to grow, albeit at a slower pace.",
+      "Today\u2019s decision will help to contain the pass-through from higher energy prices to broader inflation, by contributing to tighter financing conditions and keeping longer-term inflation expectations well anchored.",
+      "The new Eurosystem staff projections see headline inflation averaging 3.1 per cent in 2026 and 2027, 2.3 per cent in 2028 and 2.0 per cent in 2029.",
+      "For inflation excluding energy and food, staff expect 2.4 per cent in 2026, 2.8 per cent in 2027, 2.4 per cent in 2028 and 2.3 per cent in 2029.",
+      "The inflation path has been revised up compared with the September projections, mainly reflecting persistently higher energy prices, which also gradually feed into higher core inflation.",
+      "Staff project the economy to grow by 1.1 per cent in 2026 and by 1.4 per cent in 2027, 2028 and 2029 respectively.",
+      "The outlook remains highly uncertain, and today\u2019s decision incorporates a comprehensive assessment of risks surrounding the paths of inflation and growth.",
+      "The risks to the growth outlook are still to the downside, particularly in the near term.",
+      "While the risks to the inflation outlook are still to the upside, they have become more balanced.",
+      "Economic activity\n\nThe economy continued to grow in the third quarter of the year, albeit at a slower pace.",
+      "Adjusting for the volatility of Irish GDP, growth slowed to 0.2 per cent from 0.3 per cent in the second quarter.",
+      "Growth was underpinned by consumption and the build-up of inventories, while investment and net exports declined.",
+      "The labour market remains solid overall, but is showing some softening.",
+      "Unemployment edged up to 6.6 per cent in October, from 6.5 per cent in September and 6.3 per cent before the start of the Middle East conflict.",
+      "Employment stagnated in the third quarter, while the demand for labour has cooled further.",
+      "In the near term, the economy is likely to continue growing modestly, but unevenly across sectors.",
+      "AI-related manufacturing and services are among the sectors that are expanding, while other sectors, such as tourism, are weakening.",
+      "At the same time, high energy prices are weighing on consumer confidence and private consumption.",
+      "More expensive credit is dampening demand in the parts of the economy most sensitive to higher interest rates, especially housing investment.",
+      "Over the medium term, growth should benefit from declining energy prices, improving confidence, sound private sector balance sheets and the solid labour market.",
+      "Private consumption, AI-related investment and government spending on infrastructure and defence are likely to be the main drivers of growth.",
+      "Exports should also pick up as foreign demand strengthens.",
+      "We welcome the Eurogroup statement on countries\u2019 draft budgetary plans for 2027 and the European Commission\u2019s call for prudent and differentiated fiscal policy, with more ambitious adjustment where needed to address high debt ratios.",
+      "We welcome the recent political agreement between the European Parliament and the Council on the Single Currency Package.",
+      "We are ready to move ahead with our preparations, including the digital euro pilot.",
+      "We reiterate the importance of completing the legislation as swiftly as possible, allowing us to progress towards delivering the digital euro for Europeans.",
+      "Inflation\n\nInflation declined to 3.7 per cent in November, from 4.0 per cent in October.",
+      "The rise in energy prices remained the most important driver of inflation, despite slowing to 17.9 per cent, from 21.0 per cent in October.",
+      "Diesel and petrol prices came down in November owing to lower oil prices and refining margins, while gas and electricity prices rose further.",
+      "Inflation excluding energy edged down to 2.2 per cent in November, from 2.3 per cent in October.",
+      "Inflation excluding energy and food decreased to 2.4 per cent in November, from 2.6 per cent in October.",
+      "While the impact of the energy shock on underlying inflation has been limited so far, it is driving up firms\u2019 production costs and import prices for intermediate goods.",
+      "While growth in unit profits has increased, wage pressures remained moderate in the third quarter.",
+      "However, many wage agreements are due around the turn of the year, and we will monitor them closely to assess how wages are adjusting to the energy shock.",
+      "Headline inflation is expected to rise further over the coming months, before declining markedly over the course of 2027, reflecting falling energy prices and base effects, as well as the impact of higher interest rates.",
+      "It is then expected to remain somewhat above target in 2028 as high energy prices, together with the depreciation of the euro, continue to feed gradually into food and core inflation.",
+      "Projected inflation in 2028 and 2029 embeds an upward effect from the introduction of the EU Emissions Trading System 2 (ETS2).",
+      "The outlook remains highly uncertain, and we will continue to monitor closely the risks surrounding it.",
+      "The Middle East conflict and Russia\u2019s unjustified war against Ukraine could disrupt energy supplies further, keeping energy prices higher and for longer than expected and weighing on real incomes, spending and investment.",
+      "A deterioration in global financial market sentiment, triggered for instance by a further fall in AI-related stock valuations, rising cyber threats or fiscal uncertainties, or further spillovers in global bond markets could tighten financing conditions and dampen demand.",
+      "A slowdown of the global AI buildout or renewed trade tensions could weigh on investment and exports.",
+      "While the risks to the inflation outlook are still to the upside, they have become more balanced.",
+      "Although energy prices have eased in recent weeks, the ongoing geopolitical conflicts could still keep these higher and for longer.",
+      "Extreme weather events, potentially reinforced by intensifying \u201cEl Ni\u00f1o\u201d conditions, and the unfold"
+    ],
+    "removed": [
+      "Energy prices have continued to rise, posing upside risks to the inflation outlook and downside risks to the growth outlook.",
+      "While the full effects of the energy shock are still unfolding, underlying inflation has remained broadly stable so far and wages do not show a material response at this stage.",
+      "The increased magnitude and duration of the energy shock, as well as the implications for indirect and second-round effects, are likely to drive up inflation and lower growth.",
+      "Financing conditions have tightened since our last meeting, which is likely to weigh on inflation and growth.",
+      "Economic activity\n\nThe incoming data suggest that the euro area economy continued to expand in the third quarter of the year.",
+      "Services have recovered, after weakening at the start of the Middle East conflict.",
+      "Manufacturing, digital services and exports are benefiting from AI-related business investment.",
+      "These factors should continue to underpin growth in the near term.",
+      "At the same time, renewed energy price increases have hit consumer confidence, and higher financing costs are likely to weigh on growth.",
+      "The unemployment rate remained at 6.4 per cent in August.",
+      "Growth in employment and the labour force remains subdued, while productivity has gradually picked up.",
+      "Over the medium term, a recovery in confidence and real incomes, driven by gradually declining energy prices and a robust labour market, should bolster domestic demand.",
+      "Investment in AI-related activities and government spending on infrastructure and defence should also continue to support growth.",
+      "Export growth should pick up on the back of strengthening foreign demand.",
+      "As the process for agreeing on the legal framework for the digital euro moves into its final stage, we reiterate the importance of reaching agreement on the Single Currency Package as quickly as possible.",
+      "Inflation\n\nInflation rose to 3.8 per cent in September, from 3.2 per cent in August.",
+      "Energy price inflation increased markedly, to 18.9 per cent, from 14.3 per cent in August.",
+      "Diesel and petrol prices reached new peaks in September, in part reflecting elevated refining margins.",
+      "Inflation excluding energy increased to 2.3 per cent in September, from 2.1 per cent in August.",
+      "Indicators of underlying inflation have remained broadly stable, although the early stages of the pricing chain point to upward pressures.",
+      "Wage pressures remain moderate.",
+      "Energy prices have increased beyond the baseline path foreseen in the September ECB staff projections.",
+      "This is likely to raise inflation further in the near term and keep headline inflation well above target over the coming quarters.",
+      "Thereafter, declining energy inflation, together with the effects of higher interest rates, should support the return of inflation to target.",
+      "This is due, in particular, to the Middle East conflict and recent developments in Russia\u2019s unjustified war against Ukraine.",
+      "Continued disruption of energy supplies could cause energy prices to rise further and for longer than currently expected.",
+      "This would weigh on real incomes, spending and investment.",
+      "A worsening of global financial market sentiment or intensifying spillovers in global bond markets could tighten financing conditions and thereby dampen demand.",
+      "Fiscal uncertainty may also further tighten financing conditions and weaken confidence, thereby lowering consumption and investment.",
+      "A resurgence of trade tensions between major economies could further disrupt supply chains, reduce exports and weaken consumption and investment.",
+      "The risks to the inflation outlook are to the upside.",
+      "This is due, in particular, to the Middle East conflict and recent developments in Russia\u2019s unjustified war against Ukraine.",
+      "The energy shock could intensify further and its effects on other prices and wages could be stronger than currently expected.",
+      "Extreme weather events, potentially reinforced by intensifying \u201cEl Ni\u00f1o\u201d conditions, and the unfolding climate and nature crises more broadly, could drive up food prices by more than expected.",
+      "By contrast, inflation could turn out to be lower if ongoing geopolitical conflicts were resolved sustainably or if indirect or second-round effects from higher energy prices proved less pronounced than anticipated.",
+      "More volatile and risk-averse financial markets, together with higher long-term interest rates, could weigh on demand and thereby lower inflation as well.",
+      "Financial and monetary conditions\n\nFinancial conditions have tightened since our previous meeting.",
+      "Interest rates have broadly moved up, while stock prices have fallen.",
+      "The cost of market-based debt for firms rose to 4.1 per cent in August, from 4.0 per cent in July, while bank lending rates for firms remained at 3.8 per cent.",
+      "Growth in bank lending to firms slowed to an annual rate of 4.2 per cent in August and September, from 4.4 per cent in July, while corporate bond issuance grew at an annual rate of 4.2 per cent in September, up from 3.8 per cent in August and 3.5 per cent in July.",
+      "Credit standards for loans to firms tightened in the third quarter, as reported in our latest bank lending survey, with banks citing concern about the economic risks faced by their customers.",
+      "Despite higher financing needs for inventories and working capital, corporate loan demand declined, reflecting in particular higher interest rates.",
+      "Mortgage rates rose to 3.6 per cent in August, from 3.5 per cent in July, while mortgage lending growth edged down to 3.0 per cent in September.",
+      "Credit standards for mortgage lending were unchanged in the third quarter, whereas demand for mortgages declined substantially given higher interest rates.",
+      "Conclusion \n\nThe Governing Council today decided to keep the three key ECB interest rates unchanged.",
+      "We are committed to setting monetary policy to ensure that inflation stabilises at our two per cent target in the medium term.",
+      "We will follow a data-dependent and meeting-by-meeting approach to determining the appropriate monetary policy stance.",
+      "Our interest rate decisions will be based on our assessment of the inflation outlook and the risks surrounding it, in light of the incoming economic and financial data, as well as the dynamics of underlying inflation and the strength of monetary policy transmission."
+    ],
+    "reworded": [
+      {
+        "was": "Monetary policy statement (with Q&A)\n\nChristine Lagarde The President of the European Central Bank\n\nBoris Vuj\u010di\u0107 Vice-President of the European Central Bank\n\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n\nFrankfurt am Main, 29 October 2026\n\nGood afternoon, the Vice-President and I welcome you to our press conference.",
+        "now": "- MONETARY POLICY STATEMENT\n\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n\nFrankfurt am Main, 17 December 2026\n\nJump to the transcript of the questions and answers\n\nGood afternoon, the Vice-President and I welcome you to our press conference.",
+        "similarity": 0.6
+      },
+      {
+        "was": "The Governing Council today decided to keep the three key ECB interest rates unchanged.",
+        "now": "The Governing Council today decided to raise the three key ECB interest rates by 25\u00a0basis points.",
+        "similarity": 0.58
+      },
+      {
+        "was": "Higher potential growth requires structural reform and has to be underpinned by sound public finances.",
+        "now": "Structural reforms, underpinned by sound public finances, are the basis for higher potential growth.",
+        "similarity": 0.67
+      },
+      {
+        "was": "Food price inflation increased to 1.3 per cent, from 1.1 per cent.",
+        "now": "Food price inflation increased to 1.6 per cent, from 1.5 per cent, because prices for unprocessed food rose at a faster pace.",
+        "similarity": 0.5
+      },
+      {
+        "was": "Services inflation increased to 3.2 per cent in September, from 3.0 per cent in August, while goods inflation declined to 1.1 per cent from 1.2 per cent.",
+        "now": "Services inflation eased to 3.1 per cent, from 3.3 per cent in October, while goods inflation declined to 1.1 per cent from 1.2 per cent.",
+        "similarity": 0.58
+      },
+      {
+        "was": "Compensation per employee grew by 3.3 per cent in the second quarter, down from 3.6 per cent in the first quarter, while rising productivity has helped contain the growth of unit labour costs.",
+        "now": "Growth in compensation per employee was unchanged at 3.3 per cent, while rising productivity helped contain the growth of unit labour costs.",
+        "similarity": 0.63
+      },
+      {
+        "was": "Our forward-looking wage tracker suggests that negotiated wage growth will fluctuate between 2.5 per cent and 2.8 per cent in the remaining months of 2026 and average 2.6 per cent in the first three quarters of 2027.",
+        "now": "Our forward-looking wage tracker suggests that negotiated wage growth will average 2.7 per cent in 2026 and 2027.",
+        "similarity": 0.61
+      },
+      {
+        "was": "Inflation expectations over shorter horizons have risen, but most measures of longer-term inflation expectations stand at around 2 per cent, supporting the stabilisation of inflation around target in the medium term.",
+        "now": "Most measures of longer-term inflation expectations stand at around 2 per cent, which should help inflation stabilise around target in the medium term.",
+        "similarity": 0.5
+      },
+      {
+        "was": "Risk assessment \n\nThe risks to the growth outlook are to the downside.",
+        "now": "Risk assessment\n\nThe risks to the growth outlook are still to the downside, particularly in the near term.",
+        "similarity": 0.6
+      }
+    ],
+    "change_score": 1.444
+  },
+  "themes": {
+    "policy": {
+      "theme": "policy",
+      "count": 7,
+      "quotes": [
+        "- MONETARY POLICY STATEMENT\n\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n\nFrankfurt am Main, 17 December 2026\n\nJump to the transcript of the questions and answers\n\nGood afternoon, the Vice-President and I welcome you to our press conference.",
+        "The Governing Council today decided to raise the three key ECB interest rates by 25\u00a0basis points.",
+        "We are committed to setting monetary policy to ensure that inflation stabilises at our two per cent target in the medium term."
+      ]
+    },
+    "energy": {
+      "theme": "energy",
+      "count": 21,
+      "quotes": [
+        "The energy shock that started in March has proved more persistent over recent months.",
+        "Today\u2019s decision will help to contain the pass-through from higher energy prices to broader inflation, by contributing to tighter financing conditions and keeping longer-term inflation expectations well anchored.",
+        "For inflation excluding energy and food, staff expect 2.4 per cent in 2026, 2.8 per cent in 2027, 2.4 per cent in 2028 and 2.3 per cent in 2029."
+      ]
+    },
+    "inflation": {
+      "theme": "inflation",
+      "count": 30,
+      "quotes": [
+        "This is expected to generate stronger inflationary pressures, especially in the near term.",
+        "While the impact on underlying inflation and wages has been limited so far, the full effects of the shock are still unfolding.",
+        "Today\u2019s decision will help to contain the pass-through from higher energy prices to broader inflation, by contributing to tighter financing conditions and keeping longer-term inflation expectations well anchored."
+      ]
+    },
+    "labour": {
+      "theme": "labour",
+      "count": 7,
+      "quotes": [
+        "While the impact on underlying inflation and wages has been limited so far, the full effects of the shock are still unfolding.",
+        "The labour market remains solid overall, but is showing some softening.",
+        "Unemployment edged up to 6.6 per cent in October, from 6.5 per cent in September and 6.3 per cent before the start of the Middle East conflict."
+      ]
+    },
+    "growth": {
+      "theme": "growth",
+      "count": 22,
+      "quotes": [
+        "Supported by the global AI buildout and government spending on infrastructure and defence, the economy has continued to grow, albeit at a slower pace.",
+        "Staff project the economy to grow by 1.1 per cent in 2026 and by 1.4 per cent in 2027, 2028 and 2029 respectively.",
+        "The outlook remains highly uncertain, and today\u2019s decision incorporates a comprehensive assessment of risks surrounding the paths of inflation and growth."
+      ]
+    },
+    "currency": {
+      "theme": "currency",
+      "count": 8,
+      "quotes": [
+        "The new Eurosystem staff projections see headline inflation averaging 3.1 per cent in 2026 and 2027, 2.3 per cent in 2028 and 2.0 per cent in 2029.",
+        "We welcome the Eurogroup statement on countries\u2019 draft budgetary plans for 2027 and the European Commission\u2019s call for prudent and differentiated fiscal policy, with more ambitious adjustment where needed to address high debt ratios.",
+        "We welcome the recent political agreement between the European Parliament and the Council on the Single Currency Package."
+      ]
+    },
+    "risks": {
+      "theme": "risks",
+      "count": 9,
+      "quotes": [
+        "The outlook remains highly uncertain, and today\u2019s decision incorporates a comprehensive assessment of risks surrounding the paths of inflation and growth.",
+        "The risks to the growth outlook are still to the downside, particularly in the near term.",
+        "While the risks to the inflation outlook are still to the upside, they have become more balanced."
+      ]
+    },
+    "fiscal": {
+      "theme": "fiscal",
+      "count": 4,
+      "quotes": [
+        "Fiscal sustainability is a crucial anchor for broader economic stability.",
+        "We welcome the Eurogroup statement on countries\u2019 draft budgetary plans for 2027 and the European Commission\u2019s call for prudent and differentiated fiscal policy, with more ambitious adjustment where needed to address high debt ratios.",
+        "Fiscal responses to the energy shock should be temporary, targeted and tailored."
+      ]
+    }
+  },
+  "previous_themes": {
+    "policy": {
+      "theme": "policy",
+      "count": 14,
+      "quotes": [
+        "Monetary policy statement (with Q&A)\n\nChristine Lagarde The President of the European Central Bank\n\nBoris Vuj\u010di\u0107 Vice-President of the European Central Bank\n\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n\nFrankfurt am Main, 29 October 2026\n\nGood afternoon, the Vice-President and I welcome you to our press conference.",
+        "The Governing Council today decided to keep the three key ECB interest rates unchanged.",
+        "We are committed to setting monetary policy to ensure that inflation stabilises at our two per cent target in the medium term."
+      ]
+    },
+    "currency": {
+      "theme": "currency",
+      "count": 5,
+      "quotes": [
+        "Monetary policy statement (with Q&A)\n\nChristine Lagarde The President of the European Central Bank\n\nBoris Vuj\u010di\u0107 Vice-President of the European Central Bank\n\n PRESS CONFERENCE\n\n Christine Lagarde, President of the ECB, Boris Vuj\u010di\u0107, Vice-President of the ECB\n\nFrankfurt am Main, 29 October 2026\n\nGood afternoon, the Vice-President and I welcome you to our press conference.",
+        "Economic activity\n\nThe incoming data suggest that the euro area economy continued to expand in the third quarter of the year.",
+        "As the process for agreeing on the legal framework for the digital euro moves into its final stage, we reiterate the importance of reaching agreement on the Single Currency Package as quickly as possible."
+      ]
+    },
+    "inflation": {
+      "theme": "inflation",
+      "count": 30,
+      "quotes": [
+        "Energy prices have continued to rise, posing upside risks to the inflation outlook and downside risks to the growth outlook.",
+        "While the full effects of the energy shock are still unfolding, underlying inflation has remained broadly stable so far and wages do not show a material response at this stage.",
+        "The increased magnitude and duration of the energy shock, as well as the implications for indirect and second-round effects, are likely to drive up inflation and lower growth."
+      ]
+    },
+    "growth": {
+      "theme": "growth",
+      "count": 21,
+      "quotes": [
+        "Energy prices have continued to rise, posing upside risks to the inflation outlook and downside risks to the growth outlook.",
+        "The increased magnitude and duration of the energy shock, as well as the implications for indirect and second-round effects, are likely to drive up inflation and lower growth.",
+        "Financing conditions have tightened since our last meeting, which is likely to weigh on inflation and growth."
+      ]
+    },
+    "energy": {
+      "theme": "energy",
+      "count": 17,
+      "quotes": [
+        "Energy prices have continued to rise, posing upside risks to the inflation outlook and downside risks to the growth outlook.",
+        "While the full effects of the energy shock are still unfolding, underlying inflation has remained broadly stable so far and wages do not show a material response at this stage.",
+        "The increased magnitude and duration of the energy shock, as well as the implications for indirect and second-round effects, are likely to drive up inflation and lower growth."
+      ]
+    },
+    "risks": {
+      "theme": "risks",
+      "count": 9,
+      "quotes": [
+        "Energy prices have continued to rise, posing upside risks to the inflation outlook and downside risks to the growth outlook.",
+        "We remain well positioned to navigate the current elevated uncertainty.",
+        "In particular, our interest rate decisions will be based on our assessment of the inflation outlook and the risks surrounding it, in light of the incoming economic and financial data, as well as the dynamics of underlying inflation and the strength of monetary policy transmission."
+      ]
+    },
+    "labour": {
+      "theme": "labour",
+      "count": 6,
+      "quotes": [
+        "While the full effects of the energy shock are still unfolding, underlying inflation has remained broadly stable so far and wages do not show a material response at this stage.",
+        "The unemployment rate remained at 6.4 per cent in August.",
+        "Growth in employment and the labour force remains subdued, while productivity has gradually picked up."
+      ]
+    },
+    "fiscal": {
+      "theme": "fiscal",
+      "count": 4,
+      "quotes": [
+        "Fiscal sustainability is a crucial anchor for broader economic stability.",
+        "Fiscal responses to the energy shock should be temporary, targeted and tailored.",
+        "Fiscal uncertainty may also further tighten financing conditions and weaken confidence, thereby lowering consumption and investment."
+      ]
+    }
+  },
+  "tone": {
+    "hawkish_hits": 3,
+    "dovish_hits": 5,
+    "lean": "dovish_words",
+    "is_a_label": false,
+    "caveat": "word counts are not a stance; the diff against the previous statement is"
+  },
+  "cross_check": {
+    "status": "conflict",
+    "stated": "raise",
+    "rate_change_bps": 0.0,
+    "reason": "the statement says 'raise' while the rate series moved +0.00 points over the window; one of the two is wrong and the conflict is reported, not resolved by preferring either"
+  },
+  "documents": {
+    "current_bytes": 10000,
+    "previous_bytes": 10000,
+    "truncated_at_bytes": 10000,
+    "comparable": false,
+    "comparability_reason": "only 22% of sentences appear in both captures; the pages differ in structure (one likely includes the Q&A), so the diff describes the documents more than the policy",
+    "note": "captures are truncated at the fetch limit, so the diff covers the opening statement only"
+  },
+  "limits": {
+    "truncation": "the Q&A section is longer than the capture; it is not diffed here",
+    "one_voice": "the statement is the official line, not every governor's view",
+    "label_danger": "hawkish/dovish labels require the diff and the decision, not word counts"
+  },
+  "note": "the diff against the previous statement carries the meaning; theme counts and word counts are supporting evidence with their sentences attached",
+  "rate_window_change_bps": 0.0,
+  "schema": "apex.comms.state/v1",
+  "schema_version": 1
+}

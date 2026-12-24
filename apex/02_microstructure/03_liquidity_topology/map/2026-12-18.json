@@ -1,0 +1,107 @@
+{
+  "as_of": "2026-12-18",
+  "instruments": {
+    "XAUUSD": {
+      "providers": [
+        "exness"
+      ],
+      "tradable_venues": 1,
+      "independent_tradable": 0,
+      "reference_only": [],
+      "verdict": "single_dealer_only",
+      "edges": [
+        {
+          "venue_id": "exness",
+          "venue_type": "retail_broker",
+          "dealer_role": "principal_counterparty",
+          "tradable": true,
+          "evidence": "observed",
+          "observed_through": "2026-12-18",
+          "internalisation": "unknown"
+        }
+      ]
+    },
+    "EURUSD": {
+      "providers": [
+        "ecb",
+        "exness"
+      ],
+      "tradable_venues": 1,
+      "independent_tradable": 0,
+      "reference_only": [
+        "ecb"
+      ],
+      "verdict": "single_dealer_only",
+      "edges": [
+        {
+          "venue_id": "ecb",
+          "venue_type": "reference_fixing",
+          "dealer_role": "none",
+          "tradable": false,
+          "evidence": "assumed",
+          "observed_through": null,
+          "internalisation": "not_applicable"
+        },
+        {
+          "venue_id": "exness",
+          "venue_type": "retail_broker",
+          "dealer_role": "principal_counterparty",
+          "tradable": true,
+          "evidence": "observed",
+          "observed_through": "2026-12-18",
+          "internalisation": "unknown"
+        }
+      ]
+    }
+  },
+  "single_dealer_instruments": [
+    "XAUUSD",
+    "EURUSD"
+  ],
+  "multi_venue_instruments": [],
+  "coverage_pct": 0.0,
+  "sources": {
+    "approved": [
+      "ecb",
+      "mt5"
+    ],
+    "proposed": [
+      "cftc_cot",
+      "fred"
+    ],
+    "observed_landing": {
+      "fred": "2026-12-11",
+      "mt5": "2026-12-18"
+    }
+  },
+  "freshness": [
+    {
+      "venue_id": "ecb",
+      "age_days": 5,
+      "stale": false,
+      "last_verified": "2026-12-13"
+    },
+    {
+      "venue_id": "exness",
+      "age_days": 0,
+      "stale": false,
+      "last_verified": "2026-12-18"
+    }
+  ],
+  "hidden_liquidity": {
+    "venues_with_unknown_internalisation": [
+      "exness"
+    ],
+    "unknown_share": 0.5,
+    "coverage_is_a_floor": true,
+    "note": "unpublished liquidity is unknown, not absent; no number is invented for it"
+  },
+  "headline": "0 of 2 instruments have more than one tradable venue",
+  "what_this_is_not": [
+    "a view of interbank liquidity",
+    "a count of venues we cannot reach",
+    "an estimate of hidden depth"
+  ],
+  "schema": "apex.topology.map/v1",
+  "schema_version": 1
+}

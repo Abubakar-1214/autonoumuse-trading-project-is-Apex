@@ -1,0 +1,60 @@
+{
+  "id": "xauusd_1m_risk_appetite_up",
+  "version": 1,
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "horizon_days": 21,
+  "direction": "up",
+  "family": "mechanism",
+  "mechanism": {
+    "key": "risk_appetite",
+    "rationale": "Safe-haven theory: risk-off (VIX up / S&P 500 down) mein gold ki demand barhti hai. Yeh theory hai \u2014 capture mein gold risk asset jaisa behave kar sakta hai, aur tab channel contradicted hoga.",
+    "source": "06_forecasting/07_mechanism"
+  },
+  "claim": "VIX ka rise / S&P 500 ka fall gold ke agle mahine ke return ko ooper karta hai.",
+  "prediction": "When VIX monthly change + S&P 500 monthly return rises over the month, XAUUSD return over the next 21 trading bars is positive.",
+  "falsification": {
+    "condition": "VIX change aur gold return ka correlation \u2264 \u22120.20, ya S&P 500 return aur gold return ka correlation \u2265 +0.20 (24+ mahine).",
+    "status": "falsified_in_capture"
+  },
+  "inputs": [
+    "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json"
+  ],
+  "data_required": [
+    {
+      "name": "channel_proxy:risk_appetite",
+      "available": true,
+      "detail": "VIX monthly change + S&P 500 monthly return"
+    }
+  ],
+  "data_ready": true,
+  "created_from": [
+    {
+      "record": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+      "as_of": "2026-12-24",
+      "field": "channels.risk_appetite",
+      "evidence_level": "contradicted",
+      "falsification_status": "falsified_in_capture"
+    }
+  ],
+  "created_as_of": "2026-12-24",
+  "status": "rejected",
+  "status_reason": "falsified_in_capture in 06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json: theory ke khilaf sign: sp500_return (r +0.205, n 57)",
+  "status_history": [
+    {
+      "as_of": "2026-12-24",
+      "status": "rejected",
+      "reason": "falsified_in_capture in 06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json: theory ke khilaf sign: sp500_return (r +0.205, n 57)",
+      "version": 1
+    }
+  ],
+  "duplicate_of": null,
+  "limits": {
+    "not_a_validation": "registration is not evidence; validation belongs to 07.02 research_protocol",
+    "claim_immutable": "claim/mechanism/horizon/direction/falsification cannot change; a new claim needs a new id",
+    "harking": "status may change after testing; the pre-registered claim may not"
+  },
+  "claim_digest": "7c92591a6b1d38ab",
+  "schema": "apex.hypothesis.record/v1",
+  "schema_version": 1
+}

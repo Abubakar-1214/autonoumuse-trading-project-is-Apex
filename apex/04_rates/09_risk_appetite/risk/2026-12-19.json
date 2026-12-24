@@ -1,0 +1,99 @@
+{
+  "as_of": "2026-12-19",
+  "available": true,
+  "vix": 21.85,
+  "appetite": {
+    "label": "risk_off",
+    "agreement": 0.67,
+    "counts": {
+      "risk_off": 2,
+      "risk_on": 0,
+      "neutral": 1
+    }
+  },
+  "components": [
+    {
+      "name": "volatility",
+      "value": 21.85,
+      "regime": "normal",
+      "stance": "neutral",
+      "source": "VIX (FRED VIXCLS), monthly end-of-period"
+    },
+    {
+      "name": "credit",
+      "value": 0.96,
+      "regime": "wide",
+      "stance": "risk_off",
+      "source": "BAMLC0A0CM (FRED), monthly end-of-period, 2024-01 se"
+    },
+    {
+      "name": "equity_momentum",
+      "value": -4.44,
+      "regime": "down",
+      "stance": "risk_off",
+      "source": "S&P 500 (FRED SP500), 3-period change"
+    }
+  ],
+  "haven": {
+    "ranked": true,
+    "label": "conditional_haven",
+    "episodes": 6,
+    "episode_months": [
+      "2021-01",
+      "2021-11",
+      "2022-02",
+      "2022-04",
+      "2022-08",
+      "2026-03"
+    ],
+    "months_compared": 57,
+    "ranking": [
+      {
+        "mean_stress": 1.779,
+        "mean_calm": -0.09,
+        "score": 1.868,
+        "stress_months": 7,
+        "episode_hit_rate": 0.5,
+        "label": "conditional_haven",
+        "asset": "dollar"
+      },
+      {
+        "mean_stress": -3.636,
+        "mean_calm": 1.931,
+        "score": -5.567,
+        "stress_months": 7,
+        "episode_hit_rate": 0.0,
+        "label": "risk_asset",
+        "asset": "gold"
+      },
+      {
+        "mean_stress": -3.982,
+        "mean_calm": 2.525,
+        "score": -6.506,
+        "stress_months": 7,
+        "episode_hit_rate": 0.0,
+        "label": "risk_asset",
+        "asset": "equity"
+      }
+    ],
+    "limits": {
+      "episodes_not_months": "a run of stress months is one episode, not several",
+      "window": "only months present in every asset are compared",
+      "caveat": "five years of history is not a regime library; ranking can still flip"
+    }
+  },
+  "spec": {
+    "stress_quantile": 0.85,
+    "calm_quantile": 0.5,
+    "min_episodes": 3,
+    "hit_rate_floor": 0.6,
+    "momentum_window": 3
+  },
+  "limits": {
+    "bands": "regimes are quantiles of this capture, so they are relative to the window, not absolute",
+    "proxies": "gold is one broker's XAUUSD; the dollar is a broad trade-weighted index, not EURUSD",
+    "missing": "JPY aur CHF haven behaviour capture nahi hui \u2014 yeh ranking unke bagair hai"
+  },
+  "schema": "apex.risk.state/v1",
+  "schema_version": 1
+}

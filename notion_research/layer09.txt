@@ -1,0 +1,269 @@
+
+# Maqsad aur scope
+
+Yeh group AI ko experience se seekhne, research repeat karne aur apni performance honestly measure karne deta hai. Live system mein self-modification bina approval aur testing ke allowed nahi hogi.
+
+# Is group ki layers
+
+## 1. Experience and Episodic Memory Intelligence
+
+<b>Is layer ka kaam:</b> Har decision ka market context, evidence, forecast, action, outcome aur baad ka lesson preserve karna.
+
+<b>Inputs aur outputs:</b> Inputs: decision logs, forecasts, orders, fills and outcomes. Outputs: searchable episodes and post-trade summaries.
+
+<b>Doosri layers se connection:</b> Connection: Research Memory, Attribution, Continual Learning and Explainability.
+
+<b>Failure risks aur controls:</b> Failure: outcome dekh kar original rationale rewrite ho jana. Control: immutable pre-trade snapshot and separate post-trade review.
+
+<b>Performance kaise naapenge:</b> Measure: memory completeness and retrieval usefulness.
+
+## 2. Knowledge Graph and Research Memory Intelligence
+
+<b>Is layer ka kaam:</b> Currencies, events, mechanisms, models, strategies, sources aur findings ke darmiyan relationships store karna.
+
+<b>Inputs aur outputs:</b> Inputs: verified research, citations, experiment results and decision records. Outputs: versioned knowledge graph and retrieval context.
+
+<b>Doosri layers se connection:</b> Connection: Strategy Discovery, Causal Reasoning, Model Registry and Memory.
+
+<b>Failure risks aur controls:</b> Failure: unsupported claims knowledge base mein fact ban jana. Control: evidence grade, source links and contradiction tracking.
+
+<b>Performance kaise naapenge:</b> Measure: provenance coverage and retrieval precision.
+
+## 3. Online Monitoring and Concept-Drift Intelligence
+
+<b>Is layer ka kaam:</b> Live data aur model errors mein distribution/relationship changes detect karna.
+
+<b>Inputs aur outputs:</b> Inputs: feature distributions, residuals, calibration, market regimes and execution metrics. Outputs: drift alerts and affected components.
+
+<b>Doosri layers se connection:</b> Connection: Structural Break, Model Risk, Continual Learning and Governance.
+
+<b>Failure risks aur controls:</b> Failure: false drift alerts ya slow detection. Control: multiple detectors and escalation thresholds.
+
+<b>Performance kaise naapenge:</b> Measure: detection delay and false alarm rate.
+
+## 4. Continual Learning and Controlled Adaptation Intelligence
+
+<b>Is layer ka kaam:</b> Models ko new data se update karne ka controlled process chalana, live model ko silently mutate nahi karna.
+
+<b>Inputs aur outputs:</b> Inputs: approved datasets, drift alerts, retraining configs and validation results. Outputs: candidate model versions for review.
+
+<b>Doosri layers se connection:</b> Connection: Drift Detection, Active Learning, Experiment Registry and Model Governance.
+
+<b>Failure risks aur controls:</b> Failure: catastrophic forgetting, leakage or unreviewed deployment. Control: shadow models, rollback and approval gates.
+
+<b>Performance kaise naapenge:</b> Measure: candidate-vs-champion improvement and regression rate.
+
+## 5. Active Learning and Data-Value Intelligence
+
+<b>Is layer ka kaam:</b> Identify karna ke kaunsa new data, label ya expert review sabse zyada uncertainty kam kar sakta hai.
+
+<b>Inputs aur outputs:</b> Inputs: model uncertainty, disagreement, unlabeled samples and research priorities. Outputs: prioritized data/label requests.
+
+<b>Doosri layers se connection:</b> Connection: Forecast Uncertainty, Data Acquisition, Research and Continual Learning.
+
+<b>Failure risks aur controls:</b> Failure: easy-to-label samples ko high-value samajhna. Control: value-of-information tests and selection-bias monitoring.
+
+<b>Performance kaise naapenge:</b> Measure: improvement per data/label cost.
+
+## 6. Simulation and Synthetic Scenario Intelligence
+
+<b>Is layer ka kaam:</b> Hypothetical shocks, price paths, liquidity deterioration aur execution conditions simulate karna.
+
+<b>Inputs aur outputs:</b> Inputs: calibrated market models, stress assumptions, event scenarios and execution models. Outputs: simulated paths and risk distributions.
+
+<b>Doosri layers se connection:</b> Connection: Scenario Generation, Stress Risk, Backtesting and Strategy Research.
+
+<b>Failure risks aur controls:</b> Failure: synthetic data real market dynamics represent na kare. Control: empirical calibration and clearly labelled assumptions.
+
+<b>Performance kaise naapenge:</b> Measure: realism diagnostics and stress coverage.
+
+## 7. Backtesting and Historical Replay Intelligence
+
+<b>Is layer ka kaam:</b> Historical point-in-time data par strategy ko replay karna, realistic fills, costs, latency aur financing ke saath.
+
+<b>Inputs aur outputs:</b> Inputs: as-of market data, strategy version, execution assumptions and account rules. Outputs: trades, equity curve and full event log.
+
+<b>Doosri layers se connection:</b> Connection: Data Reconstruction, Validation, Cost Intelligence and Attribution.
+
+<b>Failure risks aur controls:</b> Failure: look-ahead, survivorship, unrealistic fills and missing costs. Control: audit tests and conservative execution assumptions.
+
+<b>Performance kaise naapenge:</b> Measure: reproducibility and realism checks.
+
+## 8. Validation and Anti-Overfitting Intelligence
+
+<b>Is layer ka kaam:</b> Walk-forward, temporal holdout, purged validation, multiple-testing control aur baseline comparison se false discoveries kam karna.
+
+<b>Inputs aur outputs:</b> Inputs: hypotheses, datasets, model versions and experiment registry. Outputs: validation report and deployment eligibility.
+
+<b>Doosri layers se connection:</b> Connection: Backtesting, Model Risk, Strategy Library and Governance.
+
+<b>Failure risks aur controls:</b> Failure: repeated tuning on test set or cherry-picked metrics. Control: sealed holdout and independent review.
+
+<b>Performance kaise naapenge:</b> Measure: out-of-sample degradation and experiment correction.
+
+## 9. Performance Attribution Intelligence
+
+<b>Is layer ka kaam:</b> Profit/loss ko strategy, currency, factor, regime, timing, execution cost aur risk contribution mein break down karna.
+
+<b>Inputs aur outputs:</b> Inputs: fills, positions, benchmarks, financing and market context. Outputs: attribution report and loss drivers.
+
+<b>Doosri layers se connection:</b> Connection: Memory, Strategy Discovery, Execution Quality and Portfolio Construction.
+
+<b>Failure risks aur controls:</b> Failure: P&L attribution double-count ya missing exposure. Control: reconciled accounting and documented methodology.
+
+<b>Performance kaise naapenge:</b> Measure: attribution reconciliation error and actionable insight rate.
+
+## 10. Research Reproducibility and Experiment Registry Intelligence
+
+<b>Is layer ka kaam:</b> Dataset, code, prompts, model weights, parameters, seeds aur results ka exact version record karna.
+
+<b>Inputs aur outputs:</b> Inputs: experiment artifacts, configs, data hashes and execution environment. Outputs: reproducible experiment record.
+
+<b>Doosri layers se connection:</b> Connection: Strategy Library, Model Registry, Validation and Audit.
+
+<b>Failure risks aur controls:</b> Failure: result reproduce na hona ya hidden config change. Control: immutable experiment IDs and artifact retention.
+
+<b>Performance kaise naapenge:</b> Measure: reproduction success rate.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.
+</content>
+</page>","cover":null,"icon":{"type":"emoji","emoji":"🧪"},"full_width":false,"small_text":false,"path":"Autonomous Forex AI — Main Project Blueprint & Layer Index","verification":{"state":"unverified"},"page_last_edited_at":"2026-11-23T13:39:38.149Z"}
+{"metadata":{"type":"page"},"title":"Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation","url":"https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac?pvs=204","text":"Here is the result of "fetch" for the Page with URL https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac as of 2026-11-23T13:39:38.211Z:
+<page url="https://app.notion.com/p/4212c4569eb58178b2d0df33d08700ac" icon="🧪">
+<ancestor-path></ancestor-path>
+<properties>
+{"title":"Autonomous Forex AI — 09 — Learning, Research, Simulation aur Evaluation"}
+</properties>
+<iconMetadata>{"type":"emoji","emoji":"🧪"}</iconMetadata>
+<content>
+# Maqsad aur scope
+
+Yeh group AI ko experience se seekhne, research repeat karne aur apni performance honestly measure karne deta hai. Live system mein self-modification bina approval aur testing ke allowed nahi hogi.
+
+# Is group ki layers
+
+## 1. Experience and Episodic Memory Intelligence
+
+<b>Is layer ka kaam:</b> Har decision ka market context, evidence, forecast, action, outcome aur baad ka lesson preserve karna.
+
+<b>Inputs aur outputs:</b> Inputs: decision logs, forecasts, orders, fills and outcomes. Outputs: searchable episodes and post-trade summaries.
+
+<b>Doosri layers se connection:</b> Connection: Research Memory, Attribution, Continual Learning and Explainability.
+
+<b>Failure risks aur controls:</b> Failure: outcome dekh kar original rationale rewrite ho jana. Control: immutable pre-trade snapshot and separate post-trade review.
+
+<b>Performance kaise naapenge:</b> Measure: memory completeness and retrieval usefulness.
+
+## 2. Knowledge Graph and Research Memory Intelligence
+
+<b>Is layer ka kaam:</b> Currencies, events, mechanisms, models, strategies, sources aur findings ke darmiyan relationships store karna.
+
+<b>Inputs aur outputs:</b> Inputs: verified research, citations, experiment results and decision records. Outputs: versioned knowledge graph and retrieval context.
+
+<b>Doosri layers se connection:</b> Connection: Strategy Discovery, Causal Reasoning, Model Registry and Memory.
+
+<b>Failure risks aur controls:</b> Failure: unsupported claims knowledge base mein fact ban jana. Control: evidence grade, source links and contradiction tracking.
+
+<b>Performance kaise naapenge:</b> Measure: provenance coverage and retrieval precision.
+
+## 3. Online Monitoring and Concept-Drift Intelligence
+
+<b>Is layer ka kaam:</b> Live data aur model errors mein distribution/relationship changes detect karna.
+
+<b>Inputs aur outputs:</b> Inputs: feature distributions, residuals, calibration, market regimes and execution metrics. Outputs: drift alerts and affected components.
+
+<b>Doosri layers se connection:</b> Connection: Structural Break, Model Risk, Continual Learning and Governance.
+
+<b>Failure risks aur controls:</b> Failure: false drift alerts ya slow detection. Control: multiple detectors and escalation thresholds.
+
+<b>Performance kaise naapenge:</b> Measure: detection delay and false alarm rate.
+
+## 4. Continual Learning and Controlled Adaptation Intelligence
+
+<b>Is layer ka kaam:</b> Models ko new data se update karne ka controlled process chalana, live model ko silently mutate nahi karna.
+
+<b>Inputs aur outputs:</b> Inputs: approved datasets, drift alerts, retraining configs and validation results. Outputs: candidate model versions for review.
+
+<b>Doosri layers se connection:</b> Connection: Drift Detection, Active Learning, Experiment Registry and Model Governance.
+
+<b>Failure risks aur controls:</b> Failure: catastrophic forgetting, leakage or unreviewed deployment. Control: shadow models, rollback and approval gates.
+
+<b>Performance kaise naapenge:</b> Measure: candidate-vs-champion improvement and regression rate.
+
+## 5. Active Learning and Data-Value Intelligence
+
+<b>Is layer ka kaam:</b> Identify karna ke kaunsa new data, label ya expert review sabse zyada uncertainty kam kar sakta hai.
+
+<b>Inputs aur outputs:</b> Inputs: model uncertainty, disagreement, unlabeled samples and research priorities. Outputs: prioritized data/label requests.
+
+<b>Doosri layers se connection:</b> Connection: Forecast Uncertainty, Data Acquisition, Research and Continual Learning.
+
+<b>Failure risks aur controls:</b> Failure: easy-to-label samples ko high-value samajhna. Control: value-of-information tests and selection-bias monitoring.
+
+<b>Performance kaise naapenge:</b> Measure: improvement per data/label cost.
+
+## 6. Simulation and Synthetic Scenario Intelligence
+
+<b>Is layer ka kaam:</b> Hypothetical shocks, price paths, liquidity deterioration aur execution conditions simulate karna.
+
+<b>Inputs aur outputs:</b> Inputs: calibrated market models, stress assumptions, event scenarios and execution models. Outputs: simulated paths and risk distributions.
+
+<b>Doosri layers se connection:</b> Connection: Scenario Generation, Stress Risk, Backtesting and Strategy Research.
+
+<b>Failure risks aur controls:</b> Failure: synthetic data real market dynamics represent na kare. Control: empirical calibration and clearly labelled assumptions.
+
+<b>Performance kaise naapenge:</b> Measure: realism diagnostics and stress coverage.
+
+## 7. Backtesting and Historical Replay Intelligence
+
+<b>Is layer ka kaam:</b> Historical point-in-time data par strategy ko replay karna, realistic fills, costs, latency aur financing ke saath.
+
+<b>Inputs aur outputs:</b> Inputs: as-of market data, strategy version, execution assumptions and account rules. Outputs: trades, equity curve and full event log.
+
+<b>Doosri layers se connection:</b> Connection: Data Reconstruction, Validation, Cost Intelligence and Attribution.
+
+<b>Failure risks aur controls:</b> Failure: look-ahead, survivorship, unrealistic fills and missing costs. Control: audit tests and conservative execution assumptions.
+
+<b>Performance kaise naapenge:</b> Measure: reproducibility and realism checks.
+
+## 8. Validation and Anti-Overfitting Intelligence
+
+<b>Is layer ka kaam:</b> Walk-forward, temporal holdout, purged validation, multiple-testing control aur baseline comparison se false discoveries kam karna.
+
+<b>Inputs aur outputs:</b> Inputs: hypotheses, datasets, model versions and experiment registry. Outputs: validation report and deployment eligibility.
+
+<b>Doosri layers se connection:</b> Connection: Backtesting, Model Risk, Strategy Library and Governance.
+
+<b>Failure risks aur controls:</b> Failure: repeated tuning on test set or cherry-picked metrics. Control: sealed holdout and independent review.
+
+<b>Performance kaise naapenge:</b> Measure: out-of-sample degradation and experiment correction.
+
+## 9. Performance Attribution Intelligence
+
+<b>Is layer ka kaam:</b> Profit/loss ko strategy, currency, factor, regime, timing, execution cost aur risk contribution mein break down karna.
+
+<b>Inputs aur outputs:</b> Inputs: fills, positions, benchmarks, financing and market context. Outputs: attribution report and loss drivers.
+
+<b>Doosri layers se connection:</b> Connection: Memory, Strategy Discovery, Execution Quality and Portfolio Construction.
+
+<b>Failure risks aur controls:</b> Failure: P&L attribution double-count ya missing exposure. Control: reconciled accounting and documented methodology.
+
+<b>Performance kaise naapenge:</b> Measure: attribution reconciliation error and actionable insight rate.
+
+## 10. Research Reproducibility and Experiment Registry Intelligence
+
+<b>Is layer ka kaam:</b> Dataset, code, prompts, model weights, parameters, seeds aur results ka exact version record karna.
+
+<b>Inputs aur outputs:</b> Inputs: experiment artifacts, configs, data hashes and execution environment. Outputs: reproducible experiment record.
+
+<b>Doosri layers se connection:</b> Connection: Strategy Library, Model Registry, Validation and Audit.
+
+<b>Failure risks aur controls:</b> Failure: result reproduce na hona ya hidden config change. Control: immutable experiment IDs and artifact retention.
+
+<b>Performance kaise naapenge:</b> Measure: reproduction success rate.
+
+# Integration note
+
+Yeh layer group complete system ka ek hissa hai. Kisi layer ko live trading permission tab tak nahi milegi jab tak uska data contract, output format, failure handling, evaluation aur governance approval define na ho. Har model ka output deterministic risk aur permission checks ke neeche rahega.

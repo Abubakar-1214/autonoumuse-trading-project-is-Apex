@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-19",
+  "available": true,
+  "policy_rate": {
+    "value": 3.88,
+    "period": "2026-11",
+    "change_bp": 25.0
+  },
+  "market_rate": {
+    "value": 4.03,
+    "period": "2026-11"
+  },
+  "spread": {
+    "value_bp": 15.0,
+    "period": "2026-11",
+    "percentile": 0.901,
+    "history_months": 71,
+    "regime": "stressed",
+    "mean_bp": 4.14
+  },
+  "episodes": {
+    "count": 8,
+    "threshold_bp": 15.0,
+    "months": [
+      "2023-03",
+      "2023-07",
+      "2025-12",
+      "2026-09",
+      "2026-11"
+    ],
+    "note": "top-decile spread ke runs, monthly end-of-period par"
+  },
+  "dollar": {
+    "level": 124.3334,
+    "period": "2026-11",
+    "change_3m_pct": 5.77,
+    "regime": "strong"
+  },
+  "cycle": {
+    "label": "dollar_squeeze",
+    "why": "broad dollar strong aur funding tight \u2014 squeeze setup",
+    "dollar": "strong",
+    "funding": "stressed"
+  },
+  "spec": {
+    "change_window": 3,
+    "episode_quantile": 0.9,
+    "tight_quantile": 0.66,
+    "strong_quantile": 0.66
+  },
+  "limits": {
+    "basis": "cross-currency basis capture nahi hui \u2014 is liye 'global dollar shortage' ka dawa nahi",
+    "reserves": "bank reserves (WRESBAL) aur reverse repo capture nahi hue",
+    "resolution": "monthly end-of-period \u2014 Sep-2019 jaisa intraday repo spike isme nahi dikhega",
+    "policy_rate": "EFFR (FEDFUNDS), IORB nahi"
+  },
+  "schema": "apex.funding.state/v1",
+  "schema_version": 1
+}

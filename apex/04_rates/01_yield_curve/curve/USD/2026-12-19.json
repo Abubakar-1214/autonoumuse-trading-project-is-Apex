@@ -1,0 +1,51 @@
+{
+  "currency": "USD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "period": "2026-11",
+  "long_yield": 4.93,
+  "short_yield": 4.74,
+  "slope": 0.19,
+  "shape": "flat",
+  "long_change_bps": 18.0,
+  "short_change_bps": 40.0,
+  "spec": {
+    "flat_below": 0.25,
+    "steep_above": 1.0,
+    "change_window": 3,
+    "driver_floor_bps": 5.0
+  },
+  "limits": {
+    "term_premium": "no ACM or Kim-Wright term premium is computed; the split is an identity",
+    "curve_source": "government yields, not OIS; they carry credit and liquidity premium"
+  },
+  "decomposition": {
+    "available": true,
+    "nominal": 4.93,
+    "real": 2.78,
+    "breakeven": 2.15,
+    "residual": 0.0,
+    "note": "an accounting identity, not a term-premium model"
+  },
+  "driver": {
+    "label": "real_yield",
+    "nominal_change_bps": 18.0,
+    "real_change_bps": 34.0,
+    "breakeven_change_bps": -16.0,
+    "why": "real yields moved at least twice as much as breakevens"
+  },
+  "relative": {
+    "available": true,
+    "left": "USD",
+    "right": "EUR",
+    "left_long_yield": 4.93,
+    "right_long_yield": 3.214,
+    "long_differential": 1.716,
+    "left_slope": 0.19,
+    "right_slope": 0.245,
+    "slope_difference": -0.055,
+    "caveat": "US Treasuries and AAA euro-area yields differ in credit and liquidity, so the differential is not a clean rate spread"
+  },
+  "schema": "apex.curve.state/v1",
+  "schema_version": 1
+}

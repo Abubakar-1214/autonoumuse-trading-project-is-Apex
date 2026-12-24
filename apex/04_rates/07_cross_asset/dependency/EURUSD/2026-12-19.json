@@ -1,0 +1,156 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "observations": 57,
+  "period": [
+    "2022-04",
+    "2026-12"
+  ],
+  "drivers": [
+    {
+      "driver": "equity",
+      "available": true,
+      "observations": 56,
+      "period": [
+        "2022-04",
+        "2026-11"
+      ],
+      "correlation": 0.376,
+      "beta": 0.185,
+      "stability": {
+        "windows": 45,
+        "share_positive": 0.73,
+        "share_negative": 0.27,
+        "flips": 2,
+        "min": -0.404,
+        "max": 0.84
+      },
+      "regime_correlation": {
+        "risk_off": 0.809,
+        "risk_on": 0.205
+      },
+      "label": "regime_dependent",
+      "why": "rolling sign holds only 73% of windows"
+    },
+    {
+      "driver": "credit",
+      "available": true,
+      "observations": 34,
+      "period": [
+        "2024-02",
+        "2026-11"
+      ],
+      "correlation": 0.088,
+      "beta": 0.025,
+      "stability": {
+        "windows": 23,
+        "share_positive": 0.65,
+        "share_negative": 0.35,
+        "flips": 1,
+        "min": -0.463,
+        "max": 0.588
+      },
+      "regime_correlation": {
+        "risk_off": null,
+        "risk_on": 0.112
+      },
+      "label": "unstable",
+      "why": "|r| 0.09 < 0.3"
+    },
+    {
+      "driver": "dollar",
+      "available": true,
+      "observations": 56,
+      "period": [
+        "2022-04",
+        "2026-11"
+      ],
+      "correlation": -0.919,
+      "beta": -1.19,
+      "stability": {
+        "windows": 45,
+        "share_positive": 0.0,
+        "share_negative": 1.0,
+        "flips": 0,
+        "min": -0.964,
+        "max": -0.873
+      },
+      "regime_correlation": {
+        "risk_off": -0.955,
+        "risk_on": -0.911
+      },
+      "label": "stable",
+      "why": "sign rolling windows aur dono regimes mein barqarar"
+    },
+    {
+      "driver": "gold",
+      "available": true,
+      "observations": 57,
+      "period": [
+        "2022-04",
+        "2026-12"
+      ],
+      "correlation": 0.541,
+      "beta": 0.226,
+      "stability": {
+        "windows": 46,
+        "share_positive": 1.0,
+        "share_negative": 0.0,
+        "flips": 0,
+        "min": 0.126,
+        "max": 0.871
+      },
+      "regime_correlation": {
+        "risk_off": 0.051,
+        "risk_on": 0.54
+      },
+      "label": "stable",
+      "why": "sign rolling windows aur dono regimes mein barqarar"
+    },
+    {
+      "driver": "us_10y",
+      "available": true,
+      "observations": 56,
+      "period": [
+        "2022-04",
+        "2026-11"
+      ],
+      "correlation": -0.534,
+      "beta": -0.149,
+      "stability": {
+        "windows": 45,
+        "share_positive": 0.02,
+        "share_negative": 0.98,
+        "flips": 2,
+        "min": -0.783,
+        "max": 0.042
+      },
+      "regime_correlation": {
+        "risk_off": -0.768,
+        "risk_on": -0.435
+      },
+      "label": "stable",
+      "why": "sign rolling windows aur dono regimes mein barqarar"
+    }
+  ],
+  "usable_drivers": [
+    "dollar",
+    "gold",
+    "us_10y"
+  ],
+  "spec": {
+    "window": 12,
+    "strength_floor": 0.3,
+    "stability_floor": 0.75
+  },
+  "limits": {
+    "monthly": "per-driver observations alag hain kyunke har source ka span alag hai",
+    "error_bars": "monthly returns par correlation ka confidence interval chaura hai",
+    "small_n": "n < 30 par |r| ko evidence nahi, hint samajhna",
+    "regimes": "risk-off months VIX ke top quantile se tay hote hain, macro regime se nahi",
+    "not_causal": "beta ek saath chalne ka naap hai, wajah ka nahi"
+  },
+  "schema": "apex.crossasset.state/v1",
+  "schema_version": 1
+}

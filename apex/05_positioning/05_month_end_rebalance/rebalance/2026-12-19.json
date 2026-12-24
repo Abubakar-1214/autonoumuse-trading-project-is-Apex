@@ -1,0 +1,56 @@
+{
+  "pair": "EURUSD",
+  "as_of": "2026-12-19",
+  "available": true,
+  "months": 57,
+  "period": [
+    "2022-03",
+    "2026-11"
+  ],
+  "tail_days": 3,
+  "beta": -0.018,
+  "halves_beta": [
+    -0.031,
+    0.015
+  ],
+  "mean_tail_return": -0.062,
+  "mean_equity_return": 1.011,
+  "effect_bp": 1.79,
+  "label": "no_evidence",
+  "why": "sign halves mein barqarar nahi",
+  "recent": [
+    {
+      "month": "2026-08",
+      "equity": 2.62,
+      "fx_tail": -0.304
+    },
+    {
+      "month": "2026-09",
+      "equity": -0.45,
+      "fx_tail": -0.451
+    },
+    {
+      "month": "2026-10",
+      "equity": -0.93,
+      "fx_tail": 0.296
+    },
+    {
+      "month": "2026-11",
+      "equity": -3.1,
+      "fx_tail": -0.793
+    }
+  ],
+  "spec": {
+    "tail_days": 3,
+    "min_months": 24,
+    "floor_bp": 1.0
+  },
+  "limits": {
+    "unobservable_flow": "rebalancing ka actual flow nazar nahi aata \u2014 sirf price ka jawab",
+    "hedge_ratio": "hedge ratios public nahi; mechanical formula ko guaranteed flow nahi keh sakte",
+    "window": "month ke aakhri 3 trading din",
+    "overlap": "weekday/month patterns `06_seasonality` mein test hote hain, yahan sirf equity-conditioned sawal"
+  },
+  "schema": "apex.rebalance.state/v1",
+  "schema_version": 1
+}
