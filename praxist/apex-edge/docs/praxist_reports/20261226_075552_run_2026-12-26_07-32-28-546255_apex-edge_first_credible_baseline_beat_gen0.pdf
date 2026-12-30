@@ -1,0 +1,131 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 4370 >>
+stream
+BT /F1 16 Tf 54.00 738.00 Td (Praxist Run Report: run_2026-12-26_07-32-28-546255_apex-edge) Tj ET
+BT /F1 9 Tf 54.00 714.00 Td (Generated at: 2026-12-26T07:55:52Z) Tj ET
+BT /F1 9 Tf 54.00 701.00 Td (Trigger: first_credible_baseline_beat) Tj ET
+BT /F1 9 Tf 54.00 688.00 Td (Generation context: 0) Tj ET
+BT /F1 9 Tf 54.00 675.00 Td (Report kind: frontier_lineage_health) Tj ET
+BT /F1 9 Tf 54.00 662.00 Td (Run directory: /mnt/e/Desktop/autnoumuse) Tj ET
+BT /F1 9 Tf 54.00 649.00 Td (trading/praxist/apex-edge/experiments/run_2026-12-26_07-32-28-546255_apex-edge) Tj ET
+BT /F1 13 Tf 54.00 626.00 Td (A. Strongest Variants And Pareto Front) Tj ET
+BT /F1 9 Tf 54.00 605.00 Td (Clean frontier / Pareto entries:) Tj ET
+BT /F1 8 Tf 62.00 592.00 Td (- 1. gen0_peer1_vol_scal_mom_001 | gen 0 | oos_net_edge_bps=-33.9849 | clean frontier /) Tj ET
+BT /F1 8 Tf 62.00 580.00 Td (  complete) Tj ET
+BT /F1 9 Tf 54.00 564.00 Td (Mature dimension winners:) Tj ET
+BT /F1 8 Tf 62.00 551.00 Td (- lookahead_violations \(minimize\): gen0_peer1_vol_scal_mom_001 = 0; baseline unknown;) Tj ET
+BT /F1 8 Tf 62.00 539.00 Td (  promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 527.00 Td (- cells_positive_after_cost \(maximize\): gen0_peer1_vol_scal_mom_001 = 3; baseline unknown;) Tj ET
+BT /F1 8 Tf 62.00 515.00 Td (  promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 503.00 Td (- family_corrected_p \(minimize\): gen0_peer1_vol_scal_mom_001 = 1; ties baseline 1;) Tj ET
+BT /F1 8 Tf 62.00 491.00 Td (  promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 479.00 Td (- max_cell_drawdown_bps \(minimize\): gen0_peer1_vol_scal_mom_001 = 199574; baseline) Tj ET
+BT /F1 8 Tf 62.00 467.00 Td (  unknown; promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 455.00 Td (- oos_hit_rate_net \(maximize\): gen0_peer1_vol_scal_mom_001 = 0.476767; baseline unknown;) Tj ET
+BT /F1 8 Tf 62.00 443.00 Td (  promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 431.00 Td (- oos_n_trades \(maximize\): gen0_peer1_vol_scal_mom_001 = 4627; beats baseline 4183;) Tj ET
+BT /F1 8 Tf 62.00 419.00 Td (  promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 407.00 Td (- oos_net_edge_bps \(maximize\): gen0_peer1_vol_scal_mom_001 = -33.9849; worse than baseline) Tj ET
+BT /F1 8 Tf 62.00 395.00 Td (  -14.8828; promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 383.00 Td (- worst_cell_net_edge_bps \(maximize\): gen0_peer1_vol_scal_mom_001 = -379.105; worse than) Tj ET
+BT /F1 8 Tf 62.00 371.00 Td (  baseline -46.3235; promotion eligible) Tj ET
+BT /F1 9 Tf 54.00 355.00 Td (Strong signals requiring validation:) Tj ET
+BT /F1 8 Tf 62.00 342.00 Td (- lookahead_violations \(minimize\): gen0_peer1_vol_scal_mom_001 = 0;) Tj ET
+BT /F1 8 Tf 62.00 330.00 Td (  promotion_eligible=false) Tj ET
+BT /F1 8 Tf 62.00 318.00 Td (- cells_positive_after_cost \(maximize\): gen0_peer1_vol_scal_mom_001 = 3;) Tj ET
+BT /F1 8 Tf 62.00 306.00 Td (  required_ratio_not_computable) Tj ET
+BT /F1 8 Tf 62.00 294.00 Td (- family_corrected_p \(minimize\): gen0_peer1_vol_scal_mom_001 = 1; promotion_eligible=false) Tj ET
+BT /F1 8 Tf 62.00 282.00 Td (- max_cell_drawdown_bps \(minimize\): gen0_peer1_vol_scal_mom_001 = 15493;) Tj ET
+BT /F1 8 Tf 62.00 270.00 Td (  promotion_eligible=false) Tj ET
+BT /F1 8 Tf 62.00 258.00 Td (- oos_hit_rate_net \(maximize\): gen0_peer1_vol_scal_mom_001 = 0.670918;) Tj ET
+BT /F1 8 Tf 62.00 246.00 Td (  promotion_eligible=false) Tj ET
+BT /F1 8 Tf 62.00 234.00 Td (- oos_n_trades \(maximize\): gen0_peer1_vol_scal_mom_001 = 4627;) Tj ET
+BT /F1 8 Tf 62.00 222.00 Td (  required_ratio_not_computable) Tj ET
+BT /F1 8 Tf 62.00 210.00 Td (- oos_net_edge_bps \(maximize\): gen0_peer1_vol_scal_mom_001 = 108.736;) Tj ET
+BT /F1 8 Tf 62.00 198.00 Td (  promotion_eligible=false) Tj ET
+BT /F1 8 Tf 62.00 186.00 Td (- worst_cell_net_edge_bps \(maximize\): gen0_peer1_vol_scal_mom_001 = 16.3015;) Tj ET
+BT /F1 8 Tf 62.00 174.00 Td (  promotion_eligible=false) Tj ET
+BT /F1 13 Tf 54.00 154.00 Td (B. Strong-Variant Evolution And Lineage) Tj ET
+BT /F1 8 Tf 62.00 133.00 Td (- gen0_peer1_vol_scal_mom_001 | gen 0 | parent/source:) Tj ET
+BT /F1 8 Tf 62.00 121.00 Td (  results/gen_0/gen0_peer1/gen0_peer1_vol_scal_mom_001/complete/evaluation_summary.json |) Tj ET
+BT /F1 8 Tf 62.00 109.00 Td (  No principle summary declared.) Tj ET
+BT /F1 13 Tf 54.00 89.00 Td (C. Run Health And Evidence State) Tj ET
+BT /F1 8 Tf 62.00 68.00 Td (- Status: `unknown`, exit condition: `in_progress`.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 224 >>
+stream
+BT /F1 8 Tf 62.00 738.00 Td (- Generation progress: `0` / `2`.) Tj ET
+BT /F1 8 Tf 62.00 726.00 Td (- Structured findings visible: `3`.) Tj ET
+BT /F1 8 Tf 62.00 714.00 Td (- No explicit run-summary warnings were found.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1320 >>
+stream
+BT /F1 15 Tf 54.00 738.00 Td (Visual Companion) Tj ET
+BT /F1 12 Tf 54.00 715.00 Td (Single-metric winners by task dimension) Tj ET
+BT /F1 7 Tf 54.00 695.00 Td (lookahead_violations) Tj ET
+0.240 0.470 0.720 rg 204.00 693.00 0.00 7.00 re f
+BT /F1 7 Tf 209.00 695.00 Td (0) Tj ET
+BT /F1 7 Tf 54.00 680.00 Td (cells_positive_after_cost) Tj ET
+0.240 0.470 0.720 rg 204.00 678.00 0.00 7.00 re f
+BT /F1 7 Tf 209.00 680.00 Td (3) Tj ET
+BT /F1 7 Tf 54.00 665.00 Td (family_corrected_p) Tj ET
+0.240 0.470 0.720 rg 204.00 663.00 0.00 7.00 re f
+BT /F1 7 Tf 209.00 665.00 Td (1) Tj ET
+BT /F1 7 Tf 54.00 650.00 Td (max_cell_drawdown_bps) Tj ET
+0.240 0.470 0.720 rg 204.00 648.00 300.00 7.00 re f
+BT /F1 7 Tf 509.00 650.00 Td (199574) Tj ET
+BT /F1 7 Tf 54.00 635.00 Td (oos_hit_rate_net) Tj ET
+0.240 0.470 0.720 rg 204.00 633.00 0.00 7.00 re f
+BT /F1 7 Tf 209.00 635.00 Td (0.476767) Tj ET
+BT /F1 7 Tf 54.00 620.00 Td (oos_n_trades) Tj ET
+0.240 0.470 0.720 rg 204.00 618.00 6.96 7.00 re f
+BT /F1 7 Tf 215.96 620.00 Td (4627) Tj ET
+BT /F1 7 Tf 54.00 605.00 Td (oos_net_edge_bps) Tj ET
+0.240 0.470 0.720 rg 204.00 603.00 0.05 7.00 re f
+BT /F1 7 Tf 209.05 605.00 Td (-33.9849) Tj ET
+BT /F1 7 Tf 54.00 590.00 Td (worst_cell_net_edge_bps) Tj ET
+0.240 0.470 0.720 rg 204.00 588.00 0.57 7.00 re f
+BT /F1 7 Tf 209.57 590.00 Td (-379.105) Tj ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000000329 00000 n 
+0000004751 00000 n 
+0000004877 00000 n 
+0000005152 00000 n 
+0000005278 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6650
+%%EOF

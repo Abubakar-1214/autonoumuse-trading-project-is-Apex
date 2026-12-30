@@ -1,0 +1,698 @@
+{
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-20",
+  "risk_budget": {
+    "risk_per_trade_pct": 0.5,
+    "max_risk_per_trade_pct": 1.0,
+    "min_risk_pct": 0.01,
+    "kelly_fraction_of_full": 0.25,
+    "vol_target_horizon_pct": 1.0,
+    "carry_tail_haircut": 0.75,
+    "source": "spec_default_pending_07_09",
+    "risk_limits": {
+      "available": false,
+      "reason": "07.09 risk limits not implemented \u2014 spec default risk budget used; binding limit verdict pending"
+    }
+  },
+  "inputs": {
+    "forecast": {
+      "available": true,
+      "age_days": 0,
+      "as_of": "2026-12-20",
+      "reason": "fresh",
+      "source": "06_forecasting/09_calibration",
+      "pair": "XAUUSD",
+      "data_through": "2026-12-18",
+      "regime": "range_normal"
+    },
+    "cost": {
+      "available": true,
+      "age_days": 0,
+      "as_of": "2026-12-20",
+      "reason": "fresh",
+      "source": "07_strategy/06_cost_model",
+      "data_through": "2026-12-19",
+      "estimated": true
+    },
+    "carry": {
+      "available": true,
+      "side": "short",
+      "kind": "metal_storage_carry",
+      "verdict": "no_rate_benchmark",
+      "crash_tail": "crash_tail_present",
+      "long_pct_per_year": -4.674,
+      "short_pct_per_year": 0.0,
+      "carry_as_of": "2026-12-19",
+      "age_days": 0,
+      "uip_warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai",
+      "reason": "carry side and crash-tail label from 06.05; broker swap cost itself is already in 07.06 round_trip_bps"
+    },
+    "abstention": {
+      "available": true,
+      "decision": "no_trade",
+      "as_of": "2026-12-20",
+      "source": "06_forecasting/10_abstention"
+    },
+    "routing": {
+      "available": true,
+      "as_of": "2026-12-20",
+      "source": "07_strategy/05_regime_routing"
+    },
+    "strategy_library": {
+      "available": true,
+      "library_state": "empty",
+      "total": 0,
+      "active": 0,
+      "registered_total": 33,
+      "validated_ids": [],
+      "as_of": "2026-12-24",
+      "reason": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+    },
+    "equity": {
+      "available": false,
+      "value": null,
+      "reason": "account equity unavailable \u2014 execution/account is Layer 08"
+    },
+    "instrument_intel": {
+      "available": true,
+      "contract_size": "100",
+      "volume_min": "0.01",
+      "volume_step": "0.01",
+      "source": "01_integrity/07_instrument_intel"
+    }
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "kelly_fraction": 0.25,
+    "kelly_cap": 0.25,
+    "vol_target_horizon_pct": 1.0,
+    "risk_budget_pct": 0.5,
+    "max_risk_per_trade_pct": 1.0,
+    "min_risk_pct": 0.01,
+    "carry_tail_haircut": 0.75,
+    "min_skill_vs_random_walk": 0.0,
+    "max_source_age_days": 7,
+    "stop_quantiles": {
+      "long": "10",
+      "short": "90"
+    },
+    "sizing_rule": "min(fractional_kelly, vol_target, risk_cap) x route x (1 - uncertainty) x carry_tail"
+  },
+  "limits": {
+    "distribution_basis": "gross expected move = equal-weight mean of the calibrated quantile points (q10..q90) of 06.09's conditional log-return distribution; tails beyond q10/q90 are not captured",
+    "not_confidence": "size comes from the calibrated distribution and cost, never from a confidence score",
+    "skill_gate": "skill_vs_random_walk <= 0 on a horizon -> size 0 on that horizon",
+    "no_validated_strategy": "07.04 library has 0 active strategies (0 validated) -> no position regardless of the distribution",
+    "cost_gate": "gross edge must clear 07.06 min_edge_bps (round trip + 25% safety margin); net edge = gross - round_trip",
+    "kelly_approximation": "f* = mu_net / sigma^2 is the continuous (small-return) Kelly approximation; fractional cap <= 1/4 Kelly",
+    "kelly_fraction_cap": "kelly_fraction <= 0.25 enforced; no full-Kelly sizing",
+    "vol_target": "notional_pct = vol_target_horizon_pct / sigma_h; size is the minimum of Kelly, vol target and the per-trade risk cap",
+    "stop_is_distribution_edge": "stop_bps = |q10| (long) or q90 (short) of the same forecast \u2014 the 80% band edge, not a price stop from fills",
+    "uncertainty_shrink": "06.10 per-horizon model uncertainty score shrinks size by (1 - score); never sizes up",
+    "carry_tail_haircut": "if the side is the 06.05 carry side and crash_tail_present, size x carry_tail_haircut (negative skew prior)",
+    "equity_unavailable": "account equity and execution do not exist yet (Layer 08) -> lots/units and currency notional are unavailable; size is in % of equity",
+    "risk_limits_default": "07.09 risk limits not implemented -> spec default risk budget; flagged in risk_budget.risk_limits",
+    "routing_factor": "07.05 sizing_factor multiplies size (active 1.0, reduced 0.5, off 0.0); off -> no position",
+    "point_in_time": "inputs pinned to <= as_of; stale (> max_source_age_days) or future sources are refused",
+    "not_a_trade": "sizing record is a size, not an order \u2014 07.10 decision gate and Layer 08 execution own the trade"
+  },
+  "available": true,
+  "result": "no_position",
+  "reason": "no_position \u2014 route_off [1w,1m,3m]; no_validated_strategy [1w,1m,3m]; skill_non_positive [1m]; abstention_no_trade [3m]",
+  "reasons": [
+    {
+      "scope": "routing",
+      "rule": "route_off",
+      "value": 0.0,
+      "threshold": 0.0,
+      "detail": "max routing sizing_factor (after validation/change-point/transition gates) across 3 1w strategies = 0.0",
+      "horizons": [
+        "1w",
+        "1m",
+        "3m"
+      ]
+    },
+    {
+      "scope": "strategy",
+      "rule": "no_validated_strategy",
+      "value": 0,
+      "threshold": 1,
+      "detail": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate).",
+      "horizons": [
+        "1w",
+        "1m",
+        "3m"
+      ]
+    },
+    {
+      "scope": "calibration",
+      "rule": "skill_non_positive",
+      "value": -0.0017,
+      "threshold": 0.0,
+      "detail": "no calibrated skill over random walk \u2014 size 0",
+      "horizons": [
+        "1m"
+      ]
+    },
+    {
+      "scope": "abstention",
+      "rule": "abstention_no_trade",
+      "value": "no_trade",
+      "threshold": "trade_allowed",
+      "detail": null,
+      "horizons": [
+        "3m"
+      ]
+    }
+  ],
+  "data_through": "2026-12-20",
+  "horizons": {
+    "1w": {
+      "days": 5,
+      "decision": "no_position",
+      "side": "long",
+      "risk_pct": 0.0,
+      "notional_pct": 0.0,
+      "lots": {
+        "available": false,
+        "value": null,
+        "reason": "no_position \u2014 size 0"
+      },
+      "stop_bps": 504.72,
+      "invalidation_return_pct": -5.0472,
+      "distribution": {
+        "available": true,
+        "mean_pct": 0.2719,
+        "median_pct": -0.2057,
+        "sigma_pct": 3.8835,
+        "q10_pct": -5.0472,
+        "q90_pct": 5.989,
+        "n_points": 5,
+        "basis": "equal-weight mean and population sigma of the calibrated quantile points",
+        "p_up": 0.473,
+        "vol_daily_pct": 1.649,
+        "scale_pct": 3.687
+      },
+      "calibration": {
+        "available": true,
+        "skill_vs_random_walk": 0.0043,
+        "calibration_error": 0.041,
+        "effective_n": 244.0,
+        "n": 1220
+      },
+      "edge": {
+        "available": true,
+        "side": "long",
+        "gross_edge_bps": 27.19,
+        "round_trip_bps": 10.0954,
+        "min_edge_bps": 12.6192,
+        "safety_margin_bps": 2.5238,
+        "net_edge_bps": 17.0946,
+        "meets_min_edge": true,
+        "net_positive": true,
+        "passes": true,
+        "stop_bps": 504.72,
+        "invalidation_return_pct": -5.0472,
+        "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+      },
+      "by_side": {
+        "long": {
+          "available": true,
+          "side": "long",
+          "gross_edge_bps": 27.19,
+          "round_trip_bps": 10.0954,
+          "min_edge_bps": 12.6192,
+          "safety_margin_bps": 2.5238,
+          "net_edge_bps": 17.0946,
+          "meets_min_edge": true,
+          "net_positive": true,
+          "passes": true,
+          "stop_bps": 504.72,
+          "invalidation_return_pct": -5.0472,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        },
+        "short": {
+          "available": true,
+          "side": "short",
+          "gross_edge_bps": -27.19,
+          "round_trip_bps": 1.1312,
+          "min_edge_bps": 1.414,
+          "safety_margin_bps": 0.2828,
+          "net_edge_bps": -28.3212,
+          "meets_min_edge": false,
+          "net_positive": false,
+          "passes": false,
+          "stop_bps": 598.9,
+          "invalidation_return_pct": 5.989,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        }
+      },
+      "kelly": {
+        "fraction_of_full_kelly": 0.25,
+        "kelly_cap": 0.25,
+        "available": true,
+        "full_kelly": 1.133476,
+        "fractional_kelly": 0.283369,
+        "notional_pct": 28.3369,
+        "risk_pct": 143.022,
+        "reason": "f* = mu_net / sigma^2; notional_pct = 100 x kelly_fraction x f*; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "vol_target": {
+        "available": true,
+        "target_horizon_vol_pct": 1.0,
+        "horizon_vol_pct": 3.8835,
+        "notional_pct": 25.75,
+        "risk_pct": 129.9652,
+        "reason": "notional_pct = 100 x vol_target_horizon_pct / sigma_pct; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "cap": {
+        "risk_budget_pct": 0.5,
+        "max_risk_per_trade_pct": 1.0,
+        "binding": "risk_cap",
+        "risk_before_factors_pct": 0.5
+      },
+      "factors": {
+        "route": 0.0,
+        "route_label": "off",
+        "uncertainty": 0.59,
+        "uncertainty_score": 0.41,
+        "carry_tail": 1.0,
+        "carry_tail_applied": false,
+        "combined": 0.0
+      },
+      "abstention": {
+        "available": true,
+        "decision": "trade_allowed",
+        "score": 0.41,
+        "factor": 0.59,
+        "pair_decision": "no_trade",
+        "reason": "06.10 horizon decision trade_allowed; model uncertainty 0.41 shrinks size by (1 - score)"
+      },
+      "routing": {
+        "available": true,
+        "factor": 0.0,
+        "route": "off",
+        "strategies": 3,
+        "active": 0,
+        "reduced": 0,
+        "off": 3,
+        "reason": "max routing sizing_factor (after validation/change-point/transition gates) across 3 1w strategies = 0.0"
+      },
+      "carry": {
+        "available": true,
+        "side": "short",
+        "kind": "metal_storage_carry",
+        "verdict": "no_rate_benchmark",
+        "crash_tail": "crash_tail_present",
+        "long_pct_per_year": -4.674,
+        "short_pct_per_year": 0.0,
+        "carry_as_of": "2026-12-19",
+        "age_days": 0,
+        "uip_warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai",
+        "reason": "carry side and crash-tail label from 06.05; broker swap cost itself is already in 07.06 round_trip_bps",
+        "tail_factor": {
+          "factor": 1.0,
+          "applied": false,
+          "reason": "long is not the carry side; carry cost is already in round_trip_bps"
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          {
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor (after validation/change-point/transition gates) across 3 1w strategies = 0.0"
+          },
+          {
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+          }
+        ]
+      }
+    },
+    "1m": {
+      "days": 21,
+      "decision": "no_position",
+      "side": "short",
+      "risk_pct": 0.0,
+      "notional_pct": 0.0,
+      "lots": {
+        "available": false,
+        "value": null,
+        "reason": "no_position \u2014 size 0"
+      },
+      "stop_bps": 1274.19,
+      "invalidation_return_pct": 12.7419,
+      "distribution": {
+        "available": true,
+        "mean_pct": -0.4386,
+        "median_pct": -1.3879,
+        "sigma_pct": 9.0051,
+        "q10_pct": -11.8167,
+        "q90_pct": 12.7419,
+        "n_points": 5,
+        "basis": "equal-weight mean and population sigma of the calibrated quantile points",
+        "p_up": 0.432,
+        "vol_daily_pct": 1.649,
+        "scale_pct": 7.557
+      },
+      "calibration": {
+        "available": true,
+        "skill_vs_random_walk": -0.0017,
+        "calibration_error": 0.04,
+        "effective_n": 56.6,
+        "n": 1188
+      },
+      "edge": {
+        "available": true,
+        "side": "short",
+        "gross_edge_bps": 43.86,
+        "round_trip_bps": 1.1312,
+        "min_edge_bps": 1.414,
+        "safety_margin_bps": 0.2828,
+        "net_edge_bps": 42.7288,
+        "meets_min_edge": true,
+        "net_positive": true,
+        "passes": true,
+        "stop_bps": 1274.19,
+        "invalidation_return_pct": 12.7419,
+        "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+      },
+      "by_side": {
+        "long": {
+          "available": true,
+          "side": "long",
+          "gross_edge_bps": -43.86,
+          "round_trip_bps": 38.7808,
+          "min_edge_bps": 48.476,
+          "safety_margin_bps": 9.6952,
+          "net_edge_bps": -82.6408,
+          "meets_min_edge": false,
+          "net_positive": false,
+          "passes": false,
+          "stop_bps": 1181.67,
+          "invalidation_return_pct": -11.8167,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        },
+        "short": {
+          "available": true,
+          "side": "short",
+          "gross_edge_bps": 43.86,
+          "round_trip_bps": 1.1312,
+          "min_edge_bps": 1.414,
+          "safety_margin_bps": 0.2828,
+          "net_edge_bps": 42.7288,
+          "meets_min_edge": true,
+          "net_positive": true,
+          "passes": true,
+          "stop_bps": 1274.19,
+          "invalidation_return_pct": 12.7419,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        }
+      },
+      "kelly": {
+        "fraction_of_full_kelly": 0.25,
+        "kelly_cap": 0.25,
+        "available": true,
+        "full_kelly": 0.526919,
+        "fractional_kelly": 0.13173,
+        "notional_pct": 13.173,
+        "risk_pct": 167.8486,
+        "reason": "f* = mu_net / sigma^2; notional_pct = 100 x kelly_fraction x f*; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "vol_target": {
+        "available": true,
+        "target_horizon_vol_pct": 1.0,
+        "horizon_vol_pct": 9.0051,
+        "notional_pct": 11.1048,
+        "risk_pct": 141.4965,
+        "reason": "notional_pct = 100 x vol_target_horizon_pct / sigma_pct; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "cap": {
+        "risk_budget_pct": 0.5,
+        "max_risk_per_trade_pct": 1.0,
+        "binding": "risk_cap",
+        "risk_before_factors_pct": 0.5
+      },
+      "factors": {
+        "route": 0.0,
+        "route_label": "off",
+        "uncertainty": 0.6,
+        "uncertainty_score": 0.4,
+        "carry_tail": 0.75,
+        "carry_tail_applied": true,
+        "combined": 0.0
+      },
+      "abstention": {
+        "available": true,
+        "decision": "trade_allowed",
+        "score": 0.4,
+        "factor": 0.6,
+        "pair_decision": "no_trade",
+        "reason": "06.10 horizon decision trade_allowed; model uncertainty 0.4 shrinks size by (1 - score)"
+      },
+      "routing": {
+        "available": true,
+        "factor": 0.0,
+        "route": "off",
+        "strategies": 9,
+        "active": 0,
+        "reduced": 0,
+        "off": 9,
+        "reason": "max routing sizing_factor (after validation/change-point/transition gates) across 9 1m strategies = 0.0"
+      },
+      "carry": {
+        "available": true,
+        "side": "short",
+        "kind": "metal_storage_carry",
+        "verdict": "no_rate_benchmark",
+        "crash_tail": "crash_tail_present",
+        "long_pct_per_year": -4.674,
+        "short_pct_per_year": 0.0,
+        "carry_as_of": "2026-12-19",
+        "age_days": 0,
+        "uip_warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai",
+        "reason": "carry side and crash-tail label from 06.05; broker swap cost itself is already in 07.06 round_trip_bps",
+        "tail_factor": {
+          "factor": 0.75,
+          "applied": true,
+          "reason": "short is the 06.05 carry side and a crash tail is recorded \u2014 size x 0.75"
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          {
+            "scope": "calibration",
+            "rule": "skill_non_positive",
+            "value": -0.0017,
+            "threshold": 0.0,
+            "detail": "no calibrated skill over random walk \u2014 size 0"
+          },
+          {
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor (after validation/change-point/transition gates) across 9 1m strategies = 0.0"
+          },
+          {
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+          }
+        ]
+      }
+    },
+    "3m": {
+      "days": 63,
+      "decision": "no_position",
+      "side": "long",
+      "risk_pct": 0.0,
+      "notional_pct": 0.0,
+      "lots": {
+        "available": false,
+        "value": null,
+        "reason": "no_position \u2014 size 0"
+      },
+      "stop_bps": 1232.77,
+      "invalidation_return_pct": -12.3277,
+      "distribution": {
+        "available": true,
+        "mean_pct": 2.0957,
+        "median_pct": 0.3028,
+        "sigma_pct": 12.6111,
+        "q10_pct": -12.3277,
+        "q90_pct": 22.3691,
+        "n_points": 5,
+        "basis": "equal-weight mean and population sigma of the calibrated quantile points",
+        "p_up": 0.507,
+        "vol_daily_pct": 1.546,
+        "scale_pct": 12.268
+      },
+      "calibration": {
+        "available": true,
+        "skill_vs_random_walk": 0.0688,
+        "calibration_error": 0.159,
+        "effective_n": 16.9,
+        "n": 1062
+      },
+      "edge": {
+        "available": true,
+        "side": "long",
+        "gross_edge_bps": 209.57,
+        "round_trip_bps": 114.0801,
+        "min_edge_bps": 142.6001,
+        "safety_margin_bps": 28.52,
+        "net_edge_bps": 95.4899,
+        "meets_min_edge": true,
+        "net_positive": true,
+        "passes": true,
+        "stop_bps": 1232.77,
+        "invalidation_return_pct": -12.3277,
+        "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+      },
+      "by_side": {
+        "long": {
+          "available": true,
+          "side": "long",
+          "gross_edge_bps": 209.57,
+          "round_trip_bps": 114.0801,
+          "min_edge_bps": 142.6001,
+          "safety_margin_bps": 28.52,
+          "net_edge_bps": 95.4899,
+          "meets_min_edge": true,
+          "net_positive": true,
+          "passes": true,
+          "stop_bps": 1232.77,
+          "invalidation_return_pct": -12.3277,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        },
+        "short": {
+          "available": true,
+          "side": "short",
+          "gross_edge_bps": -209.57,
+          "round_trip_bps": 1.1312,
+          "min_edge_bps": 1.414,
+          "safety_margin_bps": 0.2828,
+          "net_edge_bps": -210.7012,
+          "meets_min_edge": false,
+          "net_positive": false,
+          "passes": false,
+          "stop_bps": 2236.91,
+          "invalidation_return_pct": 22.3691,
+          "reason": "gross edge = distribution mean for this side; net = gross - round_trip; pass needs net > 0 and gross >= min_edge_bps"
+        }
+      },
+      "kelly": {
+        "fraction_of_full_kelly": 0.25,
+        "kelly_cap": 0.25,
+        "available": true,
+        "full_kelly": 0.600415,
+        "fractional_kelly": 0.150104,
+        "notional_pct": 15.0104,
+        "risk_pct": 185.0434,
+        "reason": "f* = mu_net / sigma^2; notional_pct = 100 x kelly_fraction x f*; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "vol_target": {
+        "available": true,
+        "target_horizon_vol_pct": 1.0,
+        "horizon_vol_pct": 12.6111,
+        "notional_pct": 7.9295,
+        "risk_pct": 97.7528,
+        "reason": "notional_pct = 100 x vol_target_horizon_pct / sigma_pct; risk_pct = notional_pct x stop_bps / 100"
+      },
+      "cap": {
+        "risk_budget_pct": 0.5,
+        "max_risk_per_trade_pct": 1.0,
+        "binding": "risk_cap",
+        "risk_before_factors_pct": 0.5
+      },
+      "factors": {
+        "route": 0.0,
+        "route_label": "off",
+        "uncertainty": 0.0,
+        "uncertainty_score": 1.0,
+        "carry_tail": 1.0,
+        "carry_tail_applied": false,
+        "combined": 0.0
+      },
+      "abstention": {
+        "available": true,
+        "decision": "no_trade",
+        "score": 1.0,
+        "factor": 0.0,
+        "pair_decision": "no_trade",
+        "reason": "06.10 horizon decision no_trade; model uncertainty 1.0 shrinks size by (1 - score)"
+      },
+      "routing": {
+        "available": true,
+        "factor": 0.0,
+        "route": "off",
+        "strategies": 3,
+        "active": 0,
+        "reduced": 0,
+        "off": 3,
+        "reason": "max routing sizing_factor (after validation/change-point/transition gates) across 3 3m strategies = 0.0"
+      },
+      "carry": {
+        "available": true,
+        "side": "short",
+        "kind": "metal_storage_carry",
+        "verdict": "no_rate_benchmark",
+        "crash_tail": "crash_tail_present",
+        "long_pct_per_year": -4.674,
+        "short_pct_per_year": 0.0,
+        "carry_as_of": "2026-12-19",
+        "age_days": 0,
+        "uip_warning": "positive carry ka matlab appreciation nahi \u2014 UIP empirically fail karta hai",
+        "reason": "carry side and crash-tail label from 06.05; broker swap cost itself is already in 07.06 round_trip_bps",
+        "tail_factor": {
+          "factor": 1.0,
+          "applied": false,
+          "reason": "long is not the carry side; carry cost is already in round_trip_bps"
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          {
+            "scope": "abstention",
+            "rule": "abstention_no_trade",
+            "value": "no_trade",
+            "threshold": "trade_allowed",
+            "detail": null
+          },
+          {
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor (after validation/change-point/transition gates) across 3 3m strategies = 0.0"
+          },
+          {
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+          }
+        ]
+      }
+    }
+  },
+  "schema": "apex.sizing.state/v1",
+  "schema_version": 1
+}

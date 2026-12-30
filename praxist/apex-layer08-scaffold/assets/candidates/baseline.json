@@ -1,0 +1,178 @@
+{
+  "layer": {
+    "code": "08",
+    "name": "Risk, Execution & Trade Lifecycle",
+    "purpose": "Layer 07 ke trade intent ko checked, authorised, bheja hua aur tracked order mein badalna; order -> fill -> position -> close ka poora safar record karna.",
+    "non_negotiables": [
+      "Pure Python, zero LLM: risk governor plain service hai jo LLM ko bypass karta hai; koi limit/gate prompt mein nahi.",
+      "Fail-closed: missing/stale account state, missing broker config ya koi bhi check unavailable -> order reject.",
+      "Har step append-only hash-chained audit ledger mein.",
+      "Paper pehle, live sirf explicit gate par: mode armed + HITL confirmation + kill switch clear; pehle 100 live trades manual approval.",
+      "Layer 08 Layer 07 ka gate bypass nahi karti; no_trade ya intents [] -> koi order nahi."
+    ],
+    "data_reality": {
+      "available": [
+        "07.10 trade intents (dono instruments no_trade, intents [])",
+        "07.09 risk limits record (verdicts [], account.available false)",
+        "07.06 cost model",
+        "01.07 broker config exness.json (leverage 500, contract sizes, volume min/step/max, swap points, observed spread)",
+        "FX week session calendar; sparse events"
+      ],
+      "unavailable": [
+        "account equity / balance / margin / free margin (MT5 live account_info only, koi capture nahi)",
+        "open positions / orders (MT5 live only)",
+        "fills / deals / trade history (MT5 history_deals_get live only)",
+        "broker margin rate / margin call level / stop-out level / commission schedule (exness.json mein nahi)",
+        "HITL confirmation mechanism (abhi nahi)",
+        "live track record / trade count (0 fills)"
+      ]
+    },
+    "implementation_order": ["01", "08", "09", "02", "03", "10", "06", "04", "05", "07"],
+    "failure_modes": [
+      "LLM risk limit badal de -> pure Python governor, policy digest",
+      "Stale account state par order -> fail-closed account_unavailable",
+      "Duplicate order -> idempotency key + duplicate window",
+      "Bina insaan confirmation live order -> HITL confirmation + default paper",
+      "Internal book vs broker mismatch -> reconciliation + kill switch trip",
+      "Audit tamper -> hash chain + sequence verify"
+    ]
+  },
+  "components": [
+    {
+      "number": "01",
+      "name": "pre_trade_risk",
+      "purpose": "Independent deterministic risk governor: kill switch, mode, intent state, stale account, daily loss, drawdown, exposure, margin, spread, news freeze, duplicate order, price stop, lot size; approve/resize/reject.",
+      "reads": ["07.10 trade intent", "08.03 order plan", "07.09 limits", "08.08 kill switch", "08.09 mode", "MT5 account_info"],
+      "does": ["fixed-order checks sab chalte hain", "verdict approved/resized/rejected", "reason codes deterministic", "fail-closed unavailable"],
+      "writes": ["pretrade/<date>/<order_id>.json"],
+      "checks": ["har check ka row; unavailable kabhi pass nahi", "kill switch armed -> reject", "duplicate retry reject"],
+      "failure_modes": ["stale account state", "LLM bypass", "double submit", "missing stop"],
+      "record_schema": "apex.risk.pretrade/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "02",
+      "name": "stress_margin",
+      "purpose": "Margin, leverage, stop-out aur stress loss: margin forecast, liquidation distance, gap/crash/tail/reverse stress scenarios.",
+      "reads": ["exness.json broker config", "07.09 market_risk", "06.05 carry crash tail", "MT5 account_info"],
+      "does": ["margin snapshot + leverage estimate", "liquidation distance", "stress scenarios: var/cvar, carry crash, weekend gap, news jump, correlated tail, reverse stress"],
+      "writes": ["margin/<date>.json", "stress/<date>.json"],
+      "checks": ["margin rate unavailable labelled", "account missing -> utilization unavailable", "stop-out missing -> liquidation unavailable"],
+      "failure_modes": ["missing margin rate guessed", "equity invented", "stop-out ignored"],
+      "record_schema": "apex.risk.margin/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "03",
+      "name": "order_construction",
+      "purpose": "Intent ko concrete order plan mein badalna: broker symbol (EURUSDm/XAUUSDm), side, lots broker volume step par, entry, stop price from stop_bps, take-profit, expiry, deterministic order_id idempotency key.",
+      "reads": ["07.10 intent intents[]", "broker config", "07.06 cost model", "trading calendar", "MT5 tick"],
+      "does": ["order_id sha256 idempotency key", "lots = notional/(contract_size*price) step round", "stop price = entry +/- stop_bps", "expiry trading days", "broker symbol map"],
+      "writes": ["orders/<date>/<order_id>.json"],
+      "checks": ["same intent same order_id", "lots within volume min/step/max", "stop right side"],
+      "failure_modes": ["canonical symbol sent to broker", "point vs pip confusion", "lot out of bounds"],
+      "record_schema": "apex.order.plan/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "04",
+      "name": "order_routing",
+      "purpose": "Only door to broker: HITL confirmation record digest-pinned + pre-trade approved + mode gate + kill switch clear; paper simulated fill vs live MT5 order_send via broker bridge.",
+      "reads": ["08.01 pretrade verdict", "08.03 order plan", "08.09 mode", "08.08 kill switch", "confirmations/<order_id>.json", "MT5 bridge"],
+      "does": ["HITL confirmation record confirm/reject with TTL", "routing checks fixed order", "paper simulated fill from quote", "live order_send broker symbol + SL/TP + magic order_id", "max slippage + timeout cancel"],
+      "writes": ["confirmations/<order_id>.json", "routing/<date>/<order_id>.json"],
+      "checks": ["gate missing -> blocked, no broker call", "confirmation digest match", "paper mode no broker call"],
+      "failure_modes": ["live order without human confirmation", "duplicate send", "gate bypass", "slippage exceeded"],
+      "record_schema": "apex.order.routing/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "05",
+      "name": "fill_tracking",
+      "purpose": "Broker deals/fills padhna aur order se link karna: lots, price, slippage, commission/swap fees; paper simulated fills alag.",
+      "reads": ["08.04 routing record", "fills/<date>.jsonl", "broker config", "07.06 cost model", "MT5 history_deals_get"],
+      "does": ["fill record per deal", "partial fills cumulative lots", "fill_id idempotent read", "slippage_bps vs requested price", "execution quality grades"],
+      "writes": ["fills/<date>.jsonl", "fills/<order_id>.json"],
+      "checks": ["same deal once", "partial cumulative exact", "commission unavailable not zero"],
+      "failure_modes": ["double count fill", "orphan fill", "deals unavailable vs no fills"],
+      "record_schema": "apex.fill.report/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "06",
+      "name": "trade_lifecycle",
+      "purpose": "Canonical order/trade state machine: draft, approved, rejected, confirmed, submitted, accepted, partially_filled, filled, cancelled, rejected_by_broker, expired, failed; trade open, closing, closed, stopped_out.",
+      "reads": ["08.03 order plan", "08.01 pretrade", "08.04 routing", "08.05 fills", "07.10 intent"],
+      "does": ["allowed transition table", "idempotent events", "trade record with fills, exits, pnl, fees, mode", "predeclared stop/expiry/invalidation rules only"],
+      "writes": ["state/<order_id>.json", "trades/<trade_id>.json"],
+      "checks": ["invalid transition rejected", "duplicate fill no state change", "weighted avg entry"],
+      "failure_modes": ["duplicate order", "partial fill seen as full", "stale state after fill", "P&L % equity without equity"],
+      "record_schema": "apex.trade.lifecycle/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "07",
+      "name": "position_reconciliation",
+      "purpose": "Internal book vs broker positions/account match; mismatch alert + kill switch trip; account snapshot equity/balance/margin for other layers.",
+      "reads": ["08.06 trades", "08.05 fills", "08.04 routing", "broker config", "MT5 positions_get/orders_get/account_info"],
+      "does": ["broker snapshot with symbol mapping", "match per instrument direction/lots/entry", "account snapshot record", "status clean/mismatch/unavailable/no_book", "mismatch -> kill switch trip + audit"],
+      "writes": ["recon/<date>.json", "recon/account/<date>.json"],
+      "checks": ["both empty -> no_book", "mismatch trips kill switch", "broker unreachable unavailable not flat"],
+      "failure_modes": ["stale internal state", "broker unreachable treated as flat", "symbol suffix mismatch"],
+      "record_schema": "apex.position.recon/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "08",
+      "name": "kill_switch",
+      "purpose": "Independent kill switch: manual + automatic trip (daily loss, drawdown, margin level, reconciliation mismatch, broker unavailable); disarm only by human.",
+      "reads": ["state/kill_switch_manual.json", "08.01 pretrade", "08.07 recon", "08.02 margin", "07.09 limits", "MT5 account_info"],
+      "does": ["armed true/false state with trigger actor reason digest", "auto trip only, never disarm", "manual disarm record human only", "read contract fail-closed when missing", "cancel open orders signal"],
+      "writes": ["state/kill_switch.json"],
+      "checks": ["auto trip cannot disarm", "LLM disarm rejected + audit", "missing state -> pretrade reject"],
+      "failure_modes": ["bypass", "LLM disarm", "open orders remain after trip", "corrupt state"],
+      "record_schema": "apex.killswitch.state/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "09",
+      "name": "mode_gate",
+      "purpose": "Paper (default) / micro-live / live mode gate and staged promotion; live requires mode armed by human + HITL confirmation + kill switch clear + broker trade_allowed + fresh account/margin.",
+      "reads": ["state/mode.json", "08.08 kill switch", "08.05 fills", "08.06 trades", "07.04 library", "broker config"],
+      "does": ["default paper when mode missing", "live gate checks fixed order", "micro-live lot cap", "promotion policy paper -> micro_live -> live; first 100 live trades manual approval"],
+      "writes": ["state/mode.json"],
+      "checks": ["missing mode -> paper", "live without arm/confirmation reject", "promotion unavailable -> live reject"],
+      "failure_modes": ["default live assumed", "LLM arms live", "paper/live fill mix", "promotion without evidence"],
+      "record_schema": "apex.mode.gate/v1",
+      "status": "scaffolded"
+    },
+    {
+      "number": "10",
+      "name": "audit",
+      "purpose": "Append-only hash-chained audit ledger of every decision and event; order path cannot send without audit write.",
+      "reads": ["08.01..08.09 records", "audit/<yyyy-mm>.jsonl tail"],
+      "does": ["event line type actor mode payload prev_hash hash", "hash chain sha256", "sequence numbers monotonic", "verify_ledger", "actor restricted human/service/broker"],
+      "writes": ["audit/<yyyy-mm>.jsonl"],
+      "checks": ["hash chain verify", "ledger write fail blocks send", "existing line immutable"],
+      "failure_modes": ["gap or tamper", "audit written later after send", "secret in audit", "duplicate event"],
+      "record_schema": "apex.audit.event/v1",
+      "status": "scaffolded"
+    }
+  ],
+  "requirements": {
+    "pure_python_zero_llm": true,
+    "fail_closed": true,
+    "hitl_confirmation": "confirmation record digest-pinned, TTL; human confirmed_by; first 100 live trades manual approval",
+    "paper_default": true,
+    "staged_promotion": "paper -> micro_live -> live",
+    "idempotency": "deterministic order_id sha256 idempotency key + fill_id unique",
+    "kill_switch": {
+      "automatic": ["daily_loss", "drawdown", "margin_level", "reconciliation_mismatch", "broker_unavailable"],
+      "manual": true,
+      "disarm": "human only"
+    },
+    "reconciliation": "internal vs broker match; mismatch -> alert + kill switch trip",
+    "audit_chain": "append-only hash-chained jsonl",
+    "pre_trade_checks": ["kill_switch", "mode", "intent_state", "intent_freshness", "account_state", "daily_loss", "drawdown", "exposure", "margin", "spread", "news_freeze", "duplicate_order", "price_stop", "lot_size"]
+  }
+}

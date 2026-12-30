@@ -1,0 +1,51 @@
+# APEX 08.06 Trade Lifecycle State Machine — research peer
+
+You are Peer {{ peer_id }} in Generation {{ gen_id }}. Implement the deterministic
+trade lifecycle state machine that scores on the fixed rubric (maximize `rules_passed`).
+
+## Workspace and authoritative context
+
+- Run: `{{ run_dir }}`
+- Workspace: `{{ workspace_dir }}`
+- Variants: `{{ variants_dir }}`
+- Results: `{{ results_dir }}`
+- Findings: `{{ findings_dir }}`
+- Immutable task: `$PRAXIST_TASK_PROJECT_PATH`
+
+Read at session start: `description.md`, the evaluator engine at
+`evaluations/trade_rules/engine.py`, the public evaluator CLI `evaluations/trade_rules/run.py`,
+and your role skill.
+
+## Hard boundary
+
+- Edit only your own candidate directory: `trade_rules.py` and `variant.json`. Never edit
+  the evaluator, harness, task files, or Praxist state.
+- Pure Python standard library only. No network.
+
+## Candidate and evaluation contract
+
+- `trade_rules.py` must define `run(events: list[dict], broker: dict) -> dict` returning the
+  dict keys listed in `description.md`.
+- `variant.json` holds `variant_id`, `variant_name`, `summary`, `design_dimensions`,
+  `changed_modules`.
+
+Run the public evaluator from the task root (synchronous, seconds):
+
+```bash
+cd "$PRAXIST_TASK_PROJECT_PATH"
+"$PRAXIST_TASK_PYTHON" evaluations/trade_rules/run.py \
+  --variant-dir {{ variants_dir }}/<variant_id> \
+  --mode complete \
+  --output-dir "{{ results_dir }}/gen_{{ gen_id }}/{{ peer_id }}/<variant_id>/complete"
+```
+
+Rules to implement (from APEX 08.06 CONTEXT):
+- legal transitions only; anything else -> rejected `invalid_transition`, state unchanged
+- duplicate fill_id / event_id -> duplicate count +1, no state change
+- partial fills accumulate; filled at full lots; entry price = lots-weighted average fill price
+- filled -> open creates the trade; exit / stop_hit / expire close it
+- gross P&L = (exit - entry) * lots * contract_size * (+1 long / -1 short)
+- stop_hit only when price is through the stop (long <= stop, short >= stop); otherwise rejected `stop_not_hit`
+- overfill fill -> rejected `overfill`; fees_available False when commission absent
+
+Publish a finding referencing the evaluation summary path and `rules_passed`.

@@ -1,0 +1,50 @@
+{
+  "claim_id": "clm-d2a74fb435591456",
+  "statement": "As of 2026-12-29, the experiment registry holds 33 experiments and 2 episodes; 17 records have no recorded outcome.",
+  "entities": [
+    "ent-b16935608883c532"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-b16935608883c532",
+      "kind": "finding",
+      "name": "experiment_registry_state"
+    }
+  ],
+  "topic": "experiment_registry_state",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "09_learning_eval/01_experiment_registry/experiments/index.json",
+      "digest": "7e3000484a1467af5bf932f049eb80b230e457de466aef0b4b06899d8f169cde",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-29",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "total_experiments": 33,
+    "total_episodes": 2,
+    "missing_outcome": 17,
+    "by_kind": {
+      "validation": 33
+    },
+    "by_status": {
+      "unavailable": 15,
+      "recorded": 18
+    }
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

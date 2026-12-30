@@ -1,0 +1,33 @@
+schema_version: 1
+name: apex_order_construction_rules
+kind: evaluation
+version: 0.1.0
+protocol_version: 1
+stability: frozen
+description: >-
+  Deterministic rubric evaluator for APEX 08.03 order construction rules:
+  17 checks across 6 cases (EURUSD long, XAUUSD short, missing quote, lot below
+  min, lot above max, missing broker symbol).
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities:
+  - evaluation.deterministic_rules
+  - evaluation.evidence_maturity
+evaluation:
+  primary_metrics: [rules_passed]
+  evidence_stages: [canary, complete]
+  staged_protocols:
+    canary:
+      ranking_allowed: false
+      parent_promotion_allowed: false
+      purpose: wiring_check
+    complete:
+      ranking_allowed: true
+      parent_promotion_allowed: true
+      purpose: full_rubric_scoring
+agent_entrypoint: run.py
+code: [run.py]
+assets:
+  - ../../assets/task_assets_manifest.json

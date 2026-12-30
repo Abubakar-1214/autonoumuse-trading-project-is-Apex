@@ -1,0 +1,29 @@
+{
+  "entity_id": "ent-896f52b583df92b7",
+  "kind": "finding",
+  "name": "calibration_skill",
+  "claims": [
+    "clm-4d82b9fb6f5942a4",
+    "clm-aa784416bb46e95d"
+  ],
+  "related": [
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD",
+      "via": [
+        "clm-aa784416bb46e95d"
+      ]
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD",
+      "via": [
+        "clm-4d82b9fb6f5942a4"
+      ]
+    }
+  ],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

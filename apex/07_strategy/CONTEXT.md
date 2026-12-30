@@ -36,15 +36,15 @@ nahi bhejti, na account equity hold karti hai.
 | # | Folder | Kaam | Status |
 |---|---|---|---|
 | 01 | `01_hypothesis_registry/` | Strategy hypothesis ka pre-registered record aur discovery | `implemented` |
-| 02 | `02_research_protocol/` | Walk-forward validation, baseline, multiple-testing correction | `scaffolded` |
-| 03 | `03_signal_fusion/` | Validated signals ka fusion aur redundancy filter | `scaffolded` |
-| 04 | `04_strategy_library/` | Versioned strategy specifications | `scaffolded` |
-| 05 | `05_regime_routing/` | Regime, horizon aur change-point routing | `scaffolded` |
+| 02 | `02_research_protocol/` | Walk-forward validation, baseline, multiple-testing correction | `implemented` |
+| 03 | `03_signal_fusion/` | Validated signals ka fusion aur redundancy filter | `implemented` |
+| 04 | `04_strategy_library/` | Versioned strategy specifications | `implemented` |
+| 05 | `05_regime_routing/` | Regime, horizon aur change-point routing | `implemented` |
 | 06 | `06_cost_model/` | Spread, slippage, carry — cost aur breakeven edge | `implemented` |
-| 07 | `07_position_sizing/` | Calibrated distribution se size, risk budget | `scaffolded` |
-| 08 | `08_portfolio_construction/` | Exposure accounting aur portfolio target | `scaffolded` |
-| 09 | `09_risk_limits/` | Exposure, correlation, VaR/CVaR limits aur verdict | `scaffolded` |
-| 10 | `10_decision_gate/` | Forecast + abstention se final trade intent ya `no_trade` | `scaffolded` |
+| 07 | `07_position_sizing/` | Calibrated distribution se size, risk budget | `implemented` |
+| 08 | `08_portfolio_construction/` | Exposure accounting aur portfolio target | `implemented` |
+| 09 | `09_risk_limits/` | Exposure, correlation, VaR/CVaR limits aur verdict | `implemented` |
+| 10 | `10_decision_gate/` | Forecast + abstention se final trade intent ya `no_trade` | `implemented` |
 
 ## Data reality — kya maujood hai, kya nahi
 

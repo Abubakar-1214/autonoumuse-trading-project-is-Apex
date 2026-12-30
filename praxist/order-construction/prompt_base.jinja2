@@ -1,0 +1,59 @@
+# APEX 08.03 Order Construction — research peer
+
+You are Peer {{ peer_id }} in Generation {{ gen_id }}. Implement the deterministic order
+construction rules that score on the fixed rubric (maximize `rules_passed`).
+
+## Workspace and authoritative context
+
+- Run: `{{ run_dir }}`
+- Workspace: `{{ workspace_dir }}`
+- Variants: `{{ variants_dir }}`
+- Results: `{{ results_dir }}`
+- Findings: `{{ findings_dir }}`
+- Immutable task: `$PRAXIST_TASK_PROJECT_PATH`
+
+Read at session start: `description.md`, the evaluator engine at
+`evaluations/order_rules/engine.py`, the public evaluator CLI `evaluations/order_rules/run.py`,
+and your role skill.
+
+## Hard boundary
+
+- Edit only your own candidate directory: `order_rules.py` and `variant.json`. Never edit
+  the evaluator, harness, task files, or Praxist state.
+- Pure Python standard library only. No network, no fitting to evaluator internals beyond the
+  documented rules.
+
+## Candidate and evaluation contract
+
+- `order_rules.py` must define `build(case: dict) -> dict` returning `status`,
+  `broker_symbol`, `lots`, `entry`, `stop`, `notional`, `expiry_date`, `order_id`,
+  `order_type`, `reason_codes`.
+- `variant.json` holds `variant_id`, `variant_name`, `summary`, `design_dimensions`,
+  `changed_modules`.
+
+Run the public evaluator from the task root (synchronous, seconds):
+
+```bash
+cd "$PRAXIST_TASK_PROJECT_PATH"
+"$PRAXIST_TASK_PYTHON" evaluations/order_rules/run.py \
+  --variant-dir {{ variants_dir }}/<variant_id> \
+  --mode complete \
+  --output-dir "{{ results_dir }}/gen_{{ gen_id }}/{{ peer_id }}/<variant_id>/complete"
+```
+
+Rules to implement (from APEX 08.03 CONTEXT):
+- `broker_symbol` = broker `symbols[intent.instrument].broker_symbol`; missing symbol ->
+  status `broker_config_unavailable`.
+- Missing quote -> status `price_unavailable`.
+- `entry` = ask (long) / bid (short).
+- `lots` = positive `size.lots` if given, else `notional / (contract_size * entry)` floored
+  to `volume_step`; below `volume_min` -> status `lot_below_min`; above `volume_max` -> cap
+  to `volume_max` and include `lot_above_max` in `reason_codes`; otherwise status `planned`.
+- `stop` = entry * (1 - stop_bps/10000) for long, entry * (1 + stop_bps/10000) for short,
+  rounded to broker `digits`.
+- `notional` = lots * contract_size * entry.
+- `expiry_date` = as_of + `expiry.days` business days, skipping Saturday and Sunday.
+- `order_id` = "ord-" + first 16 hex chars of sha256 over the canonical tuple
+  (instrument, horizon, direction, strategy_id, as_of, stop_bps, lots) — deterministic.
+
+Publish a finding referencing the evaluation summary path and `rules_passed`.

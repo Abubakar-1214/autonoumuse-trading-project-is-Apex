@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp-201f60a9b28cbc5b",
+  "kind": "validation",
+  "hypothesis_id": "xauusd_1m_dollar_funding_down",
+  "hypothesis_ref": {
+    "id": "xauusd_1m_dollar_funding_down",
+    "path": "07_strategy/01_hypothesis_registry/registry/xauusd_1m_dollar_funding_down.json",
+    "digest": "a0b1fcd70a311d62d092ab0f58be6e76eb082e1d791e3c9c30829aa626ece4c6",
+    "claim_digest": "b6da22cd7d95090f"
+  },
+  "variant": "dollar_funding:down",
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_xauusd_d1.json",
+    "hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+    "rows": 1500,
+    "first": "2022-02-22",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "dollar_funding",
+    "direction": "down",
+    "family": "mechanism",
+    "claim_digest": "b6da22cd7d95090f",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "92cdef2e58027be6efd84f2c01cc7647c56934dff73c4b8a9cf7ee58b8f202b9",
+  "seed": null,
+  "result_summary": {
+    "verdict": "unavailable",
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+    "metrics": {
+      "available": false,
+      "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "checks": {
+      "available": false,
+      "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "multiple_testing": {
+      "available": false,
+      "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    }
+  },
+  "outcome": {
+    "verdict": "unavailable",
+    "available": false,
+    "validated": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/xauusd_1m_dollar_funding_down/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "5eb2b1b71074c115713cdd43c713ff7113c3d481db7c426ea772615b91fb86dd",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_dollar_funding_down/2026-12-20.json",
+      "digest": "5eb2b1b71074c115713cdd43c713ff7113c3d481db7c426ea772615b91fb86dd"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/xauusd_1m_dollar_funding_down.json",
+      "digest": "a0b1fcd70a311d62d092ab0f58be6e76eb082e1d791e3c9c30829aa626ece4c6"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_xauusd_d1.json",
+      "digest": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/XAUUSD/2026-12-20.json",
+      "digest": "9be522710c360d9d5033acafa39d62990f27760b728e3b640622c1d396ee8448"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "unavailable",
+  "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

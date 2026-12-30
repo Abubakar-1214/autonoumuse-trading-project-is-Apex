@@ -1,0 +1,139 @@
+{
+  "as_of": "2026-12-29",
+  "mode": "paper",
+  "counts": {
+    "days": 1,
+    "statuses": {
+      "no_track_record": 1
+    },
+    "strategies": 0
+  },
+  "latest": {
+    "as_of": "2026-12-29",
+    "status": "no_track_record",
+    "available": false,
+    "mode": "paper",
+    "counts": {
+      "fills": {
+        "paper": 0,
+        "micro_live": 0,
+        "live": 0
+      },
+      "trades": {
+        "paper": 0,
+        "micro_live": 0,
+        "live": 0
+      },
+      "closed_trades": {
+        "paper": 0,
+        "micro_live": 0,
+        "live": 0
+      },
+      "open_trades": {
+        "paper": 0,
+        "micro_live": 0,
+        "live": 0
+      },
+      "by_mode": {
+        "paper": {
+          "fills": 0,
+          "trades": 0,
+          "closed_trades": 0,
+          "open_trades": 0
+        },
+        "micro_live": {
+          "fills": 0,
+          "trades": 0,
+          "closed_trades": 0,
+          "open_trades": 0
+        },
+        "live": {
+          "fills": 0,
+          "trades": 0,
+          "closed_trades": 0,
+          "open_trades": 0
+        }
+      }
+    },
+    "live_trades_completed": {
+      "micro_live": 0,
+      "live": 0,
+      "total": 0
+    },
+    "live_track_record": false,
+    "equity": {
+      "value": 5826362.0,
+      "currency": "USD",
+      "basis": "account_snapshot",
+      "points": 1,
+      "as_of": "2026-12-29T23:59:59Z",
+      "source": "08_risk_execution/07_position_reconciliation/recon/account/2026-12-29.json",
+      "peak_equity": null,
+      "drawdown_pct": null,
+      "available": true,
+      "reason": "need_at_least_2_equity_points"
+    },
+    "path": "track_record/2026-12-29.json"
+  },
+  "live_track_record": false,
+  "strategies": [],
+  "records": [
+    {
+      "as_of": "2026-12-29",
+      "status": "no_track_record",
+      "available": false,
+      "path": "track_record/2026-12-29.json"
+    }
+  ],
+  "spec": {
+    "version": "track_record_v1",
+    "min_trades": 30,
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "live_modes": [
+      "micro_live",
+      "live"
+    ],
+    "terminal_states": [
+      "closed",
+      "stopped_out",
+      "expired"
+    ],
+    "open_states": [
+      "open",
+      "partially_closed",
+      "closing"
+    ],
+    "day_statuses": [
+      "no_track_record",
+      "insufficient_sample",
+      "reporting"
+    ],
+    "strategy_statuses": [
+      "reporting",
+      "insufficient_sample",
+      "no_history"
+    ],
+    "metrics": [
+      "net_edge_bps",
+      "hit_rate",
+      "max_drawdown_bps",
+      "avg_slippage_bps"
+    ]
+  },
+  "limits": {
+    "mode_split": "paper, micro_live and live counters are separate dicts and separate strategy files; paper and live are never summed",
+    "honest_zero": "0 fills and 0 trades -> status no_track_record, realized_pnl null; no number is invented",
+    "minimum_sample": "performance metrics are null unless closed trades in that strategy/mode reach min_trades (default 30)",
+    "equity_points": "one account snapshot is one point; peak equity and drawdown_pct stay null until at least two points exist",
+    "no_look_ahead": "every source is sliced at as_of (deal_time, opened_at, closed_at, snapshot date, mode state as_of, audit ts, decision date, replay as_of); future records are ignored",
+    "no_gate_authority": "this record is read-only evidence; it never promotes, approves or changes a strategy, limit, mode or live behaviour",
+    "missing_is_null": "a missing pnl / fee / slippage value stays null with a reason; zero is never assumed",
+    "derived_view": "the day record is derived from point-in-time sources; the same inputs produce the same record and a duplicate write is skipped"
+  },
+  "schema": "apex.trackrecord.index/v1",
+  "schema_version": 1
+}

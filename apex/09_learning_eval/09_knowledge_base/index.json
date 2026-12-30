@@ -1,0 +1,320 @@
+{
+  "as_of": "2026-12-29",
+  "status": "indexed",
+  "counts": {
+    "claims": 13,
+    "by_grade": {
+      "literature": 5,
+      "observed": 8
+    },
+    "by_status": {
+      "fact": 8,
+      "hypothesis": 5
+    },
+    "entities": 13,
+    "sources": 45,
+    "contradictions": {
+      "open": 0,
+      "resolved": 0
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "clm-20d11216806dca99",
+      "statement": "As of 2026-12-24, the hypothesis registry holds 33 hypotheses: 26 proposed, 0 testing, 0 validated, 2 rejected, 0 retired, 5 blocked.",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-24",
+      "topic": "hypothesis_registry_state",
+      "entities": [
+        "hypothesis_registry_state"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-21de9a78f4e0b28a",
+      "statement": "As of 2026-12-20, 33 hypothesis validation records exist: 0 validated, 8 rejected, 10 thin, 15 unavailable.",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-20",
+      "topic": "validation_state",
+      "entities": [
+        "EURUSD",
+        "XAUUSD",
+        "validation_state"
+      ],
+      "source_count": 33,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-3e8bc791bb844e1e",
+      "statement": "Knowledge graph and research memory stores relationships between currencies, events, mechanisms, models, strategies, sources and findings.",
+      "evidence_grade": "literature",
+      "status": "hypothesis",
+      "valid_as_of": "2026-12-11",
+      "topic": "knowledge_graph_scope",
+      "entities": [
+        "knowledge_graph"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-4d82b9fb6f5942a4",
+      "statement": "As of 2026-12-20, EURUSD calibration Brier skill vs random walk is -0.0144 (1w), -0.0631 (1m), -0.1527 (3m).",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-20",
+      "topic": "calibration_skill:EURUSD",
+      "entities": [
+        "EURUSD",
+        "calibration_skill"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-5ac33ea39fb5eee3",
+      "statement": "As of 2026-12-24, the strategy library is empty: 0 strategy specs.",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-24",
+      "topic": "strategy_library_state",
+      "entities": [
+        "strategy_library_state"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-7cb08fd5e7c86abb",
+      "statement": "Layer 09 uses Agno Knowledge + search_knowledge for research notes, the indicator catalogue and playbooks.",
+      "evidence_grade": "literature",
+      "status": "hypothesis",
+      "valid_as_of": "2026-12-11",
+      "topic": "research_retrieval",
+      "entities": [
+        "research_retrieval"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-9c0e56825a9216a5",
+      "statement": "Unsupported claims must not become facts in the knowledge base; the controls are evidence grade, source links and contradiction tracking.",
+      "evidence_grade": "literature",
+      "status": "hypothesis",
+      "valid_as_of": "2026-12-11",
+      "topic": "evidence_control",
+      "entities": [
+        "evidence_control"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-9dd90490f9e09477",
+      "statement": "As of 2026-12-20, EURUSD modeled round-trip cost excluding carry is 2.0 bps (min edge 2.5 bps; spread 1.0 bps, slippage 1.0 bps, commission 0.0 bps).",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-20",
+      "topic": "cost_model:EURUSD",
+      "entities": [
+        "EURUSD",
+        "cost_model"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-a369f904a6cfde2e",
+      "statement": "Live self-modification without approval and testing is not allowed in the learning layer.",
+      "evidence_grade": "literature",
+      "status": "hypothesis",
+      "valid_as_of": "2026-12-11",
+      "topic": "no_silent_self_modification",
+      "entities": [
+        "no_silent_self_modification"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-aa784416bb46e95d",
+      "statement": "As of 2026-12-20, XAUUSD calibration Brier skill vs random walk is 0.0043 (1w), -0.0017 (1m), 0.0688 (3m).",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-20",
+      "topic": "calibration_skill:XAUUSD",
+      "entities": [
+        "XAUUSD",
+        "calibration_skill"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-b8990ae947c5b60d",
+      "statement": "Signal research protocol is hypothesis -> test -> significance -> out-of-sample; backtest standards are walk-forward, purged CV and deflated Sharpe.",
+      "evidence_grade": "literature",
+      "status": "hypothesis",
+      "valid_as_of": "2026-12-11",
+      "topic": "research_protocol_standard",
+      "entities": [
+        "research_protocol_standard"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-d2a74fb435591456",
+      "statement": "As of 2026-12-29, the experiment registry holds 33 experiments and 2 episodes; 17 records have no recorded outcome.",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-29",
+      "topic": "experiment_registry_state",
+      "entities": [
+        "experiment_registry_state"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    },
+    {
+      "claim_id": "clm-f93980a79b19a603",
+      "statement": "As of 2026-12-20, XAUUSD modeled round-trip cost excluding carry is 1.1312 bps (min edge 1.414 bps; spread 0.549 bps, slippage 0.5822 bps, commission 0.0 bps).",
+      "evidence_grade": "observed",
+      "status": "fact",
+      "valid_as_of": "2026-12-20",
+      "topic": "cost_model:XAUUSD",
+      "entities": [
+        "XAUUSD",
+        "cost_model"
+      ],
+      "source_count": 1,
+      "supersedes": null,
+      "superseded_by": null,
+      "contradictions": []
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ent-2ce2f9393e23e773",
+      "kind": "finding",
+      "name": "knowledge_graph",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-362bdc003e094311",
+      "kind": "finding",
+      "name": "no_silent_self_modification",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-3be2485c7ae56068",
+      "kind": "finding",
+      "name": "cost_model",
+      "claims": 2,
+      "related": 2
+    },
+    {
+      "entity_id": "ent-4cb38a0d39f4cab0",
+      "kind": "finding",
+      "name": "validation_state",
+      "claims": 1,
+      "related": 2
+    },
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD",
+      "claims": 3,
+      "related": 4
+    },
+    {
+      "entity_id": "ent-6bc6739fa2b8550a",
+      "kind": "finding",
+      "name": "research_retrieval",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-7b2d3d6a36dc4e61",
+      "kind": "finding",
+      "name": "evidence_control",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-896f52b583df92b7",
+      "kind": "finding",
+      "name": "calibration_skill",
+      "claims": 2,
+      "related": 2
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD",
+      "claims": 3,
+      "related": 4
+    },
+    {
+      "entity_id": "ent-b16935608883c532",
+      "kind": "finding",
+      "name": "experiment_registry_state",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-b97c8ae7df1fc538",
+      "kind": "finding",
+      "name": "strategy_library_state",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-ca991762a71db0bf",
+      "kind": "finding",
+      "name": "research_protocol_standard",
+      "claims": 1,
+      "related": 0
+    },
+    {
+      "entity_id": "ent-d28fd641ad314623",
+      "kind": "finding",
+      "name": "hypothesis_registry_state",
+      "claims": 1,
+      "related": 0
+    }
+  ],
+  "contradictions": [],
+  "schema": "apex.knowledge.index/v1",
+  "schema_version": 1
+}

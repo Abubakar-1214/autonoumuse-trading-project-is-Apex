@@ -1,0 +1,313 @@
+{
+  "hypothesis_id": "xauusd_1w_reversal_two_sided",
+  "hypothesis": {
+    "claim": "XAUUSD: a close stretched >= 2.5 ATR above (below) SMA21 reverts over the next 5 trading bars; net-of-spread hit rate exceeds the baseline up-rate.",
+    "mechanism": "Short-horizon reversal: a stretch of >= 2.5 ATR from SMA21 reflects temporary liquidity pressure that mean-reverts (short-term reversal evidence in currencies and metals).",
+    "rule": "reversal",
+    "direction": "two_sided",
+    "status": "proposed",
+    "falsification": {
+      "condition": "Walk-forward net-of-cost edge <= 0 over at least 30 stretch events (hit_rate_net <= baseline_up_rate).",
+      "status": "pending"
+    },
+    "data_required": [
+      {
+        "name": "daily_bars",
+        "available": true,
+        "detail": "tests/fixtures/mt5_xauusd_d1.json"
+      },
+      {
+        "name": "round_trip_spread",
+        "available": true,
+        "detail": "spread points per bar"
+      }
+    ],
+    "created_from": [
+      {
+        "record": "06_forecasting/04_trend_momentum/trend/XAUUSD/2026-12-20.json",
+        "as_of": "2026-12-20",
+        "field": "hypotheses.reversal.horizons.1w",
+        "state": "inactive",
+        "direction": "none"
+      }
+    ],
+    "source": "registry"
+  },
+  "instrument": "XAUUSD",
+  "horizon": "1w",
+  "as_of": "2026-12-20",
+  "available": true,
+  "verdict": "rejected",
+  "data": {
+    "observations": 1500,
+    "period": [
+      "2022-02-22",
+      "2026-12-18"
+    ],
+    "data_through": "2026-12-18",
+    "horizon_days": 5,
+    "bars": "daily close; outcomes close-to-close simple returns"
+  },
+  "walk_forward": {
+    "available": true,
+    "train_bars": 300,
+    "folds": [
+      {
+        "fold": 1,
+        "train_period": [
+          "2022-02-22",
+          "2023-02-09"
+        ],
+        "train_bars": 300,
+        "test_period": [
+          "2023-02-10",
+          "2023-11-16"
+        ],
+        "test_bars": 239,
+        "signal_bars": 234,
+        "purged": 5,
+        "trades": 39,
+        "unconditional_n": 234,
+        "baseline_up_rate_train": 0.471,
+        "mean_net_pct": -0.1642,
+        "hit_rate_net": 0.487
+      },
+      {
+        "fold": 2,
+        "train_period": [
+          "2022-02-22",
+          "2023-11-16"
+        ],
+        "train_bars": 539,
+        "test_period": [
+          "2023-11-17",
+          "2024-08-25"
+        ],
+        "test_bars": 239,
+        "signal_bars": 234,
+        "purged": 5,
+        "trades": 36,
+        "unconditional_n": 234,
+        "baseline_up_rate_train": 0.463,
+        "mean_net_pct": -0.2634,
+        "hit_rate_net": 0.472
+      },
+      {
+        "fold": 3,
+        "train_period": [
+          "2022-02-22",
+          "2024-08-25"
+        ],
+        "train_bars": 778,
+        "test_period": [
+          "2024-08-26",
+          "2025-06-02"
+        ],
+        "test_bars": 239,
+        "signal_bars": 234,
+        "purged": 5,
+        "trades": 55,
+        "unconditional_n": 234,
+        "baseline_up_rate_train": 0.516,
+        "mean_net_pct": 0.1362,
+        "hit_rate_net": 0.455
+      },
+      {
+        "fold": 4,
+        "train_period": [
+          "2022-02-22",
+          "2025-06-02"
+        ],
+        "train_bars": 1017,
+        "test_period": [
+          "2025-06-03",
+          "2026-03-08"
+        ],
+        "test_bars": 239,
+        "signal_bars": 234,
+        "purged": 5,
+        "trades": 56,
+        "unconditional_n": 234,
+        "baseline_up_rate_train": 0.543,
+        "mean_net_pct": -1.0114,
+        "hit_rate_net": 0.304
+      },
+      {
+        "fold": 5,
+        "train_period": [
+          "2022-02-22",
+          "2026-03-08"
+        ],
+        "train_bars": 1256,
+        "test_period": [
+          "2026-03-09",
+          "2026-12-13"
+        ],
+        "test_bars": 239,
+        "signal_bars": 234,
+        "purged": 5,
+        "trades": 33,
+        "unconditional_n": 234,
+        "baseline_up_rate_train": 0.566,
+        "mean_net_pct": 0.9173,
+        "hit_rate_net": 0.667
+      }
+    ],
+    "n": 219,
+    "effective_n": 43.8,
+    "purged_bars_per_fold": 5,
+    "point_in_time": "signal bar i sirf rows[:i+1] se; outcome i+h fold ke andar"
+  },
+  "metrics": {
+    "available": true,
+    "n": 219,
+    "effective_n": 43.8,
+    "period": [
+      "2023-02-24",
+      "2026-11-26"
+    ],
+    "hit_rate_gross": 0.457,
+    "hit_rate_net": 0.457,
+    "mean_gross_pct": -0.1298,
+    "mean_net_pct": -0.1587,
+    "median_net_pct": -0.2205,
+    "net_sharpe_per_trade": -0.0513,
+    "net_sharpe_annualised": -0.364,
+    "max_drawdown_pct": 107.04,
+    "cost_bps_round_trip_median": 1.13,
+    "skipped_missing_cost": 0
+  },
+  "cost": {
+    "available": true,
+    "source": "cost_model",
+    "round_trip_bps_median": 1.13,
+    "side_costs_bps": {
+      "long": 10.0954,
+      "short": 1.1312
+    }
+  },
+  "baselines": {
+    "available": true,
+    "random_walk": {
+      "hit_rate": 0.5,
+      "mean_gross_pct": 0.0,
+      "mean_net_pct": -0.0289,
+      "note": "zero mean, direction 0.5 \u2014 net = -cost"
+    },
+    "unconditional": {
+      "n": 1170,
+      "side_used": "long",
+      "hit_rate_net": 0.533,
+      "mean_net_pct": 0.2206
+    },
+    "baseline_up_rate": 0.555,
+    "edge_hit_vs_random_walk": -0.043,
+    "edge_net_vs_unconditional_pct": -0.3793
+  },
+  "multiple_testing": {
+    "available": true,
+    "method": "deflated_sharpe_and_bonferroni",
+    "tests_family": 33,
+    "tests_family_source": "registry",
+    "family_ids": [
+      "eurusd_1m_carry_premium_down",
+      "eurusd_1m_cross_sectional_momentum_two_sided",
+      "eurusd_1m_dollar_funding_down",
+      "eurusd_1m_implied_vol_surface_two_sided",
+      "eurusd_1m_momentum_persistence_two_sided",
+      "eurusd_1m_positioning_down",
+      "eurusd_1m_rate_differential_down",
+      "eurusd_1m_real_yield_down",
+      "eurusd_1m_reversal_two_sided",
+      "eurusd_1m_risk_appetite_down",
+      "eurusd_1m_trend_continuation_two_sided",
+      "eurusd_1w_momentum_persistence_two_sided",
+      "eurusd_1w_reversal_two_sided",
+      "eurusd_1w_trend_continuation_two_sided",
+      "eurusd_3m_momentum_persistence_two_sided",
+      "eurusd_3m_reversal_two_sided",
+      "eurusd_3m_trend_continuation_two_sided",
+      "eurusd_3m_uncovered_interest_parity_up",
+      "xauusd_1m_carry_premium_down",
+      "xauusd_1m_dollar_funding_down",
+      "xauusd_1m_implied_vol_surface_two_sided",
+      "xauusd_1m_momentum_persistence_two_sided",
+      "xauusd_1m_positioning_down",
+      "xauusd_1m_real_yield_down",
+      "xauusd_1m_reversal_two_sided",
+      "xauusd_1m_risk_appetite_up",
+      "xauusd_1m_trend_continuation_two_sided",
+      "xauusd_1w_momentum_persistence_two_sided",
+      "xauusd_1w_reversal_two_sided",
+      "xauusd_1w_trend_continuation_two_sided",
+      "xauusd_3m_momentum_persistence_two_sided",
+      "xauusd_3m_reversal_two_sided",
+      "xauusd_3m_trend_continuation_two_sided"
+    ],
+    "raw_p": 0.68419,
+    "bonferroni_p": 1.0,
+    "deflated_p": 0.9998,
+    "corrected_p": 1.0,
+    "alpha": 0.05,
+    "deflated_sharpe_ratio": 0.0002,
+    "expected_max_sharpe": 0.4914,
+    "sharpe_variance_basis": "trial_sharpe_variance",
+    "raw_t_hac": -0.479,
+    "hac_lag": 5
+  },
+  "stability": {
+    "available": true,
+    "first_half": {
+      "n": 109,
+      "mean_net_pct": -0.1968,
+      "hit_rate_net": 0.459,
+      "sharpe_per_trade": -0.1004,
+      "effective_n": 21.8
+    },
+    "second_half": {
+      "n": 110,
+      "mean_net_pct": -0.121,
+      "hit_rate_net": 0.455,
+      "sharpe_per_trade": -0.0309,
+      "effective_n": 22.0
+    },
+    "same_side": true,
+    "second_half_positive": false,
+    "decay_pct": 0.0758
+  },
+  "checks": {
+    "sample": true,
+    "net_edge": false,
+    "beats_random_walk": false,
+    "beats_unconditional": false,
+    "second_half_same_side": false,
+    "significant": false
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "train_bars": 300,
+    "n_folds": 5,
+    "min_bars": 320,
+    "min_samples": 30,
+    "min_effective_n": 10.0,
+    "alpha": 0.05,
+    "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+    "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+    "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+  },
+  "limits": {
+    "gross_vs_net": "verdict sirf net-of-cost; gross sirf comparison ke liye",
+    "overlapping": "h-bar forward returns overlap karte hain \u2014 effective_n = n / h; HAC lag = h",
+    "deflated_sharpe": "DSR effective_n aur tests_family par based hai; variance floor 1/(effective_n - 1)",
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD); intraday, options aur live track record maujood nahi",
+    "no_fills": "fills / slippage record nahi \u2014 cost bar ke spread points + point size se (ya cost model override)",
+    "in_sample_regime": "yeh OOS validation hai magar volume aur micro-structure cost proxy spread-based hai"
+  },
+  "reason": "failed: net_edge, beats_random_walk, beats_unconditional, second_half_same_side, significant",
+  "schema": "apex.validation.report/v1",
+  "schema_version": 1
+}

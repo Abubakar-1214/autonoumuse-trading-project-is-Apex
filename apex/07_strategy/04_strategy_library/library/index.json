@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-24",
+  "total": 0,
+  "counts": {
+    "active": 0,
+    "suspended": 0,
+    "retired": 0
+  },
+  "strategies": [],
+  "registered": {
+    "total": 33,
+    "by_status": {
+      "proposed": 26,
+      "testing": 0,
+      "validated": 0,
+      "rejected": 2,
+      "retired": 0,
+      "blocked": 5
+    }
+  },
+  "validation": {
+    "records": 33,
+    "by_verdict": {
+      "validated": 0,
+      "rejected": 8,
+      "thin": 10,
+      "unavailable": 15
+    },
+    "validated_ids": [],
+    "validated_without_registry": []
+  },
+  "library_state": "empty",
+  "reason": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate).",
+  "how_to_add": {
+    "gate": "07.02 validation.verdict == 'validated' AND 07.06 cost assumption available AND instrument universe mein",
+    "steps": [
+      "01. 07.01 registry mein hypothesis ko testing -> validated karein (apply_status + reason; claim immutable)",
+      "02. python _tools/run_validation.py --date <date> \u2014 walk-forward verdict validated aana chahiye",
+      "03. python _tools/run_cost.py --date <date> \u2014 cost assumption (min_edge_bps) record ho",
+      "04. python _tools/run_strategy_library.py --date <date> \u2014 spec library/<strategy_id>.json banti hai"
+    ],
+    "library_path": "07_strategy/04_strategy_library/library/<strategy_id>.json",
+    "index_path": "07_strategy/04_strategy_library/library/index.json",
+    "no_manual_edit": "library records sirf build/publish se badalte hain; purana version versions/<id>/vN.json mein immutable rehta hai"
+  },
+  "inputs": {
+    "registry": "07_strategy/01_hypothesis_registry/registry",
+    "validation": "07_strategy/02_research_protocol/validation",
+    "cost_model": "07_strategy/06_cost_model/cost",
+    "as_of": "2026-12-24",
+    "point_in_time": "hypothesis created_as_of <= as_of; validation aur cost file date <= as_of"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "universe": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "entry_type": "bar_close",
+    "gate": "validation.verdict == validated + cost assumption available + instrument in universe",
+    "state_gate": "active = validated + cost + universe; warna suspended; retired manual",
+    "versioning": "immutable fields badle -> version bump; purana version versions/<id>/vN.json",
+    "direction_rule": "up -> long_only, down -> short_only, two_sided -> both sides",
+    "blackout_rule": "non-trading window / currency holiday / event blackout mein naya entry nahi"
+  },
+  "limits": {
+    "gate": "spec sirf validation.verdict == validated se banti hai; proposed/rejected/thin/unavailable kabhi nahi",
+    "empty_is_honest": "khali library matlab koi validated hypothesis nahi \u2014 number invent nahi hota",
+    "point_in_time": "hypothesis created_as_of <= as_of aur validation/cost ki file date <= as_of",
+    "no_backfill": "purani validation records se library backfill nahi hoti; har record apni date ke saath pin hota hai"
+  },
+  "schema": "apex.strategy.library/v1",
+  "schema_version": 1
+}

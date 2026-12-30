@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1849 >>
+stream
+BT /F1 16 Tf 54.00 738.00 Td (Praxist Run Report: run_2026-12-29_10-41-35-366617_order-construction) Tj ET
+BT /F1 9 Tf 54.00 714.00 Td (Generated at: 2026-12-29T10:47:10Z) Tj ET
+BT /F1 9 Tf 54.00 701.00 Td (Trigger: final_run_completion) Tj ET
+BT /F1 9 Tf 54.00 688.00 Td (Generation context: 0) Tj ET
+BT /F1 9 Tf 54.00 675.00 Td (Report kind: frontier_lineage_health) Tj ET
+BT /F1 9 Tf 54.00 662.00 Td (Run directory: /mnt/e/Desktop/autnoumuse) Tj ET
+BT /F1 9 Tf 54.00 649.00 Td (trading/praxist/order-construction/experiments/run_2026-12-29_10-41-35-366617_order-constructio) Tj ET
+BT /F1 13 Tf 54.00 626.00 Td (A. Strongest Variants And Pareto Front) Tj ET
+BT /F1 9 Tf 54.00 605.00 Td (Clean frontier / Pareto entries:) Tj ET
+BT /F1 8 Tf 62.00 592.00 Td (- 1. gen0_peer0 | gen 0 | rules_passed=18 | clean frontier / complete) Tj ET
+BT /F1 9 Tf 54.00 576.00 Td (Mature dimension winners:) Tj ET
+BT /F1 8 Tf 62.00 563.00 Td (- rule_score \(maximize\): gen0_peer0 = 1; beats baseline 0; promotion eligible) Tj ET
+BT /F1 8 Tf 62.00 551.00 Td (- rules_passed \(maximize\): gen0_peer0 = 18; beats baseline 0; promotion eligible) Tj ET
+BT /F1 13 Tf 54.00 531.00 Td (B. Strong-Variant Evolution And Lineage) Tj ET
+BT /F1 8 Tf 62.00 510.00 Td (- gen0_peer0 | gen 0 | parent/source:) Tj ET
+BT /F1 8 Tf 62.00 498.00 Td (  results/gen_0/gen0_peer0/gen0_peer0/complete/evaluation_summary.json | No principle) Tj ET
+BT /F1 8 Tf 62.00 486.00 Td (  summary declared.) Tj ET
+BT /F1 13 Tf 54.00 466.00 Td (C. Run Health And Evidence State) Tj ET
+BT /F1 8 Tf 62.00 445.00 Td (- Status: `succeeded`, exit condition: `max_generations`.) Tj ET
+BT /F1 8 Tf 62.00 433.00 Td (- Generation progress: `1` / `1`.) Tj ET
+BT /F1 8 Tf 62.00 421.00 Td (- Structured findings visible: `1`.) Tj ET
+BT /F1 8 Tf 62.00 409.00 Td (- No explicit run-summary warnings were found.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 408 >>
+stream
+BT /F1 15 Tf 54.00 738.00 Td (Visual Companion) Tj ET
+BT /F1 12 Tf 54.00 715.00 Td (Single-metric winners by task dimension) Tj ET
+BT /F1 7 Tf 54.00 695.00 Td (rule_score) Tj ET
+0.240 0.470 0.720 rg 204.00 693.00 16.67 7.00 re f
+BT /F1 7 Tf 225.67 695.00 Td (1) Tj ET
+BT /F1 7 Tf 54.00 680.00 Td (rules_passed) Tj ET
+0.240 0.470 0.720 rg 204.00 678.00 300.00 7.00 re f
+BT /F1 7 Tf 509.00 680.00 Td (18) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000323 00000 n 
+0000002224 00000 n 
+0000002350 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2809
+%%EOF

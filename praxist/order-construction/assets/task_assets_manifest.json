@@ -1,0 +1,14 @@
+{
+  "schema_version": "praxist.task_asset_closure.v1",
+  "task_id": "apex_order_construction",
+  "raw_dataset_packaged_with_task": false,
+  "external_data_root": "/mnt/e/Desktop/autnoumuse trading/apex",
+  "harness": {
+    "engine": "evaluations/order_rules/engine.py"
+  },
+  "baselines": {
+    "curated_results": "assets/baselines/results.jsonl",
+    "summary": "assets/baselines/curated_baseline_summary.md",
+    "status": "assets/baselines/baseline_performance_status.md"
+  }
+}

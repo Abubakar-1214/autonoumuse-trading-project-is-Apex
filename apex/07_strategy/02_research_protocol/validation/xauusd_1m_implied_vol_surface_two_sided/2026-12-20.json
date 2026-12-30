@@ -1,0 +1,90 @@
+{
+  "hypothesis_id": "xauusd_1m_implied_vol_surface_two_sided",
+  "hypothesis": {
+    "claim": "XAUUSD: options-implied vol/skew forecasts the next 21 bars' realised vol and spot direction better than trailing realised vol.",
+    "mechanism": "Options-implied distribution (ATM vol, risk reversals, butterflies) carries positioning and variance-risk-premium information beyond trailing realised volatility.",
+    "rule": "implied_vol_surface",
+    "direction": "two_sided",
+    "status": "blocked",
+    "data_required": [
+      {
+        "name": "fx_options_surface",
+        "available": false,
+        "detail": "FX implied vol (ATM / RR / BF) ka koi approved source nahi"
+      }
+    ],
+    "created_from": [
+      {
+        "record": "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json",
+        "as_of": "2026-12-19",
+        "field": "implied",
+        "available": false
+      }
+    ],
+    "source": "registry"
+  },
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "as_of": "2026-12-20",
+  "available": false,
+  "verdict": "unavailable",
+  "reason": "hypothesis blocked \u2014 missing data: fx_options_surface",
+  "data": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "walk_forward": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "metrics": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "cost": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "baselines": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "multiple_testing": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "stability": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "checks": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "train_bars": 300,
+    "n_folds": 5,
+    "min_bars": 320,
+    "min_samples": 30,
+    "min_effective_n": 10.0,
+    "alpha": 0.05,
+    "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+    "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+    "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+  },
+  "limits": {
+    "gross_vs_net": "verdict sirf net-of-cost; gross sirf comparison ke liye",
+    "overlapping": "h-bar forward returns overlap karte hain \u2014 effective_n = n / h; HAC lag = h",
+    "deflated_sharpe": "DSR effective_n aur tests_family par based hai; variance floor 1/(effective_n - 1)",
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD); intraday, options aur live track record maujood nahi",
+    "no_fills": "fills / slippage record nahi \u2014 cost bar ke spread points + point size se (ya cost model override)",
+    "in_sample_regime": "yeh OOS validation hai magar volume aur micro-structure cost proxy spread-based hai"
+  },
+  "schema": "apex.validation.report/v1",
+  "schema_version": 1
+}

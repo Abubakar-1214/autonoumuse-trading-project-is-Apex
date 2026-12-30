@@ -1,0 +1,40 @@
+{
+  "claim_id": "clm-7cb08fd5e7c86abb",
+  "statement": "Layer 09 uses Agno Knowledge + search_knowledge for research notes, the indicator catalogue and playbooks.",
+  "entities": [
+    "ent-6bc6739fa2b8550a"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-6bc6739fa2b8550a",
+      "kind": "finding",
+      "name": "research_retrieval"
+    }
+  ],
+  "topic": "research_retrieval",
+  "stance": "affirm",
+  "evidence_grade": "literature",
+  "status": "hypothesis",
+  "sources": [
+    {
+      "path": "../docs/agno-layer-research.md",
+      "digest": "f07e463c9d243f0a5f80b961ef67797127226f79726ce5246739a3673f023ff5",
+      "kind": "literature",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-11",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {},
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of",
+    "source_date": "valid_as_of is the source file's modification date (the note carries no publication date)"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

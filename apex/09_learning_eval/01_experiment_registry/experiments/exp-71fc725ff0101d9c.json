@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp-71fc725ff0101d9c",
+  "kind": "validation",
+  "hypothesis_id": "xauusd_1m_risk_appetite_up",
+  "hypothesis_ref": {
+    "id": "xauusd_1m_risk_appetite_up",
+    "path": "07_strategy/01_hypothesis_registry/registry/xauusd_1m_risk_appetite_up.json",
+    "digest": "5f91e5d71864116b75cd17617e89eddaa52e3040f1678a7b661ced89dea65aee",
+    "claim_digest": "7c92591a6b1d38ab"
+  },
+  "variant": "risk_appetite:up",
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_xauusd_d1.json",
+    "hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+    "rows": 1500,
+    "first": "2022-02-22",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "risk_appetite",
+    "direction": "up",
+    "family": "mechanism",
+    "claim_digest": "7c92591a6b1d38ab",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "84225fedc68d5bb642dedf1be8bb73c1a608cf446cdc5bb054de9f7f9225fa5a",
+  "seed": null,
+  "result_summary": {
+    "verdict": "unavailable",
+    "available": false,
+    "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+    "metrics": {
+      "available": false,
+      "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "checks": {
+      "available": false,
+      "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "multiple_testing": {
+      "available": false,
+      "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    }
+  },
+  "outcome": {
+    "verdict": "unavailable",
+    "available": false,
+    "validated": false,
+    "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/xauusd_1m_risk_appetite_up/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "d1f78905010985f1458206d2ac4484e12960325534e0418dffc35de222b18ed3",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_risk_appetite_up/2026-12-20.json",
+      "digest": "d1f78905010985f1458206d2ac4484e12960325534e0418dffc35de222b18ed3"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/xauusd_1m_risk_appetite_up.json",
+      "digest": "5f91e5d71864116b75cd17617e89eddaa52e3040f1678a7b661ced89dea65aee"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_xauusd_d1.json",
+      "digest": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/XAUUSD/2026-12-20.json",
+      "digest": "9be522710c360d9d5033acafa39d62990f27760b728e3b640622c1d396ee8448"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "unavailable",
+  "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

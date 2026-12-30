@@ -1,0 +1,768 @@
+{
+  "episode_id": "ep-38af836bafd092b2",
+  "decision_id": "dec-68105da64e4c20b9",
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-24",
+  "pre_snapshot": {
+    "instrument": "XAUUSD",
+    "as_of": "2026-12-24",
+    "available": true,
+    "decision": "no_trade",
+    "reason": "no_validated_strategy",
+    "reasons": [
+      {
+        "code": "abstention",
+        "horizons": [
+          "3m"
+        ],
+        "scope": "abstention",
+        "rule": "abstention_no_trade",
+        "value": "no_trade",
+        "threshold": "trade_allowed",
+        "detail": "06.10 3m decision no_trade (pair-level no_trade)"
+      },
+      {
+        "code": "no_validated_strategy",
+        "horizons": [
+          "1w",
+          "1m",
+          "3m"
+        ],
+        "scope": "strategy",
+        "rule": "no_validated_strategy",
+        "value": 0,
+        "threshold": 1,
+        "detail": "library_state empty; 33 registered, 0 validated; no active validated spec for this instrument x horizon"
+      },
+      {
+        "code": "route_off",
+        "horizons": [
+          "1w",
+          "1m",
+          "3m"
+        ],
+        "scope": "routing",
+        "rule": "route_off",
+        "value": 0.0,
+        "threshold": 0.0,
+        "detail": "max routing sizing_factor across 3 1w strategies = 0.0"
+      },
+      {
+        "code": "no_edge",
+        "horizons": [
+          "1m"
+        ],
+        "scope": "calibration",
+        "rule": "skill_non_positive",
+        "value": -0.0017,
+        "threshold": 0.0,
+        "detail": "skill_vs_random_walk <= 0 — no calibrated directional edge"
+      },
+      {
+        "code": "limit_blocked",
+        "horizons": [
+          "1w",
+          "1m",
+          "3m"
+        ],
+        "scope": "portfolio",
+        "rule": "portfolio_empty",
+        "value": "no_candidates",
+        "threshold": null,
+        "detail": "portfolio status no_candidates; no target for XAUUSD 1w"
+      }
+    ],
+    "data_through": "2026-12-24",
+    "inputs": {
+      "forecast": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "reason": null,
+        "pair": "XAUUSD",
+        "regime": "range_normal",
+        "data_through": "2026-12-18"
+      },
+      "abstention": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "reason": null,
+        "decision": "no_trade",
+        "pair_strict_no_trade": true
+      },
+      "routing": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "reason": null,
+        "strategies_total": 15
+      },
+      "cost": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "reason": null,
+        "estimated": true
+      },
+      "sizing": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "reason": null,
+        "result": "no_position"
+      },
+      "portfolio": {
+        "available": true,
+        "as_of": "2026-12-24",
+        "age_days": 0,
+        "reason": null,
+        "status": "no_candidates",
+        "empty": true,
+        "targets": 0,
+        "excluded": 0
+      },
+      "risk_limits": {
+        "available": true,
+        "as_of": "2026-12-24",
+        "age_days": 0,
+        "reason": null,
+        "verdicts": 0,
+        "binding": true
+      },
+      "strategy_library": {
+        "available": true,
+        "as_of": "2026-12-24",
+        "age_days": 0,
+        "reason": null,
+        "library_state": "empty",
+        "active": 0,
+        "registered_total": 33,
+        "validated_ids": [],
+        "index_reason": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+      }
+    },
+    "horizons": {
+      "1w": {
+        "horizon": "1w",
+        "days": 5,
+        "action": "no_trade",
+        "reason": "no_validated_strategy",
+        "reasons": [
+          {
+            "code": "no_validated_strategy",
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "library_state empty; 33 registered, 0 validated; no active validated spec for this instrument x horizon"
+          },
+          {
+            "code": "route_off",
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor across 3 1w strategies = 0.0"
+          },
+          {
+            "code": "limit_blocked",
+            "scope": "portfolio",
+            "rule": "portfolio_empty",
+            "value": "no_candidates",
+            "threshold": null,
+            "detail": "portfolio status no_candidates; no target for XAUUSD 1w"
+          }
+        ],
+        "direction": null,
+        "size": {
+          "unit": "quote_currency",
+          "notional": 0.0,
+          "risk_pct": 0.0,
+          "notional_pct": 0.0,
+          "lots": null,
+          "lots_available": false
+        },
+        "entry": {
+          "type": "next_bar_close",
+          "note": "intent only — Layer 08 selects venue/price and runs pre-trade risk"
+        },
+        "invalidation": {
+          "return_pct": -5.0472,
+          "stop_bps": 504.72,
+          "basis": "06.09 forecast distribution 80% band edge via 07.07 sizing; price stop is Layer 08"
+        },
+        "expiry": {
+          "days": 5,
+          "rule": "hold to horizon end (5 trading days); trading-day calendar is Layer 08"
+        },
+        "strategy_id": null,
+        "evidence": {
+          "forecast": {
+            "available": true,
+            "forecast_available": true,
+            "calibration_available": true,
+            "skill_vs_random_walk": 0.0043,
+            "skill_vs_unconditional": 0.0051,
+            "calibration_error": 0.041,
+            "calibration_n": 1220.0,
+            "effective_n": 244.0,
+            "p_up": 0.473,
+            "quantiles_pct": {
+              "10": -5.0472,
+              "25": -2.3525,
+              "50": -0.2057,
+              "75": 2.9761,
+              "90": 5.989
+            },
+            "mean_pct": 0.2719,
+            "sigma_pct": 3.8835,
+            "q10_pct": -5.0472,
+            "q90_pct": 5.989
+          },
+          "calibration": {
+            "available": true,
+            "skill_vs_random_walk": 0.0043,
+            "skill_vs_unconditional": 0.0051,
+            "calibration_error": 0.041,
+            "effective_n": 244.0
+          },
+          "cost": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "estimated": true,
+            "side": "long",
+            "round_trip_bps": 10.0954,
+            "min_edge_bps": 12.6192
+          },
+          "edge": {
+            "gross_edge_bps": 27.19,
+            "net_edge_bps": 17.0946,
+            "min_edge_bps": 12.6192,
+            "passes": true,
+            "source": "07.07 sizing edge"
+          },
+          "sizing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "result": "no_position",
+            "decision": "no_position",
+            "side": "long",
+            "risk_pct": 0.0,
+            "notional_pct": 0.0,
+            "stop_bps": 504.72,
+            "lots_available": false,
+            "gate_rules": [
+              "route_off",
+              "no_validated_strategy"
+            ]
+          },
+          "routing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "route": "off",
+            "factor": 0.0,
+            "strategies": 3
+          },
+          "abstention": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "pair_decision": "no_trade",
+            "pair_strict_no_trade": true,
+            "pair_decision_reasons": [
+              {
+                "scope": "model",
+                "rule": "max_calibration_error",
+                "value": 0.159,
+                "threshold": 0.1
+              },
+              {
+                "scope": "model",
+                "rule": "min_effective_n",
+                "value": 16.9,
+                "threshold": 30.0
+              },
+              {
+                "scope": "model",
+                "rule": "max_regime_coverage_error",
+                "value": 0.262,
+                "threshold": 0.2
+              }
+            ],
+            "decision": "trade_allowed",
+            "score": 0.41,
+            "source": "horizon"
+          },
+          "portfolio": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "status": "no_candidates",
+            "empty": true,
+            "target": null
+          },
+          "limits": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "verdict": null,
+            "reason": null
+          }
+        },
+        "rationale": "no_trade — no_validated_strategy; route_off; limit_blocked"
+      },
+      "1m": {
+        "horizon": "1m",
+        "days": 21,
+        "action": "no_trade",
+        "reason": "no_validated_strategy",
+        "reasons": [
+          {
+            "code": "no_validated_strategy",
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "library_state empty; 33 registered, 0 validated; no active validated spec for this instrument x horizon"
+          },
+          {
+            "code": "route_off",
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor across 9 1m strategies = 0.0"
+          },
+          {
+            "code": "no_edge",
+            "scope": "calibration",
+            "rule": "skill_non_positive",
+            "value": -0.0017,
+            "threshold": 0.0,
+            "detail": "skill_vs_random_walk <= 0 — no calibrated directional edge"
+          },
+          {
+            "code": "limit_blocked",
+            "scope": "portfolio",
+            "rule": "portfolio_empty",
+            "value": "no_candidates",
+            "threshold": null,
+            "detail": "portfolio status no_candidates; no target for XAUUSD 1m"
+          }
+        ],
+        "direction": null,
+        "size": {
+          "unit": "quote_currency",
+          "notional": 0.0,
+          "risk_pct": 0.0,
+          "notional_pct": 0.0,
+          "lots": null,
+          "lots_available": false
+        },
+        "entry": {
+          "type": "next_bar_close",
+          "note": "intent only — Layer 08 selects venue/price and runs pre-trade risk"
+        },
+        "invalidation": {
+          "return_pct": 12.7419,
+          "stop_bps": 1274.19,
+          "basis": "06.09 forecast distribution 80% band edge via 07.07 sizing; price stop is Layer 08"
+        },
+        "expiry": {
+          "days": 21,
+          "rule": "hold to horizon end (21 trading days); trading-day calendar is Layer 08"
+        },
+        "strategy_id": null,
+        "evidence": {
+          "forecast": {
+            "available": true,
+            "forecast_available": true,
+            "calibration_available": true,
+            "skill_vs_random_walk": -0.0017,
+            "skill_vs_unconditional": 0.0031,
+            "calibration_error": 0.04,
+            "calibration_n": 1188.0,
+            "effective_n": 56.6,
+            "p_up": 0.432,
+            "quantiles_pct": {
+              "10": -11.8167,
+              "25": -7.9716,
+              "50": -1.3879,
+              "75": 6.2414,
+              "90": 12.7419
+            },
+            "mean_pct": -0.4386,
+            "sigma_pct": 9.0051,
+            "q10_pct": -11.8167,
+            "q90_pct": 12.7419
+          },
+          "calibration": {
+            "available": true,
+            "skill_vs_random_walk": -0.0017,
+            "skill_vs_unconditional": 0.0031,
+            "calibration_error": 0.04,
+            "effective_n": 56.6
+          },
+          "cost": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "estimated": true,
+            "side": "short",
+            "round_trip_bps": 1.1312,
+            "min_edge_bps": 1.414
+          },
+          "edge": {
+            "gross_edge_bps": 43.86,
+            "net_edge_bps": 42.7288,
+            "min_edge_bps": 1.414,
+            "passes": true,
+            "source": "07.07 sizing edge"
+          },
+          "sizing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "result": "no_position",
+            "decision": "no_position",
+            "side": "short",
+            "risk_pct": 0.0,
+            "notional_pct": 0.0,
+            "stop_bps": 1274.19,
+            "lots_available": false,
+            "gate_rules": [
+              "skill_non_positive",
+              "route_off",
+              "no_validated_strategy"
+            ]
+          },
+          "routing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "route": "off",
+            "factor": 0.0,
+            "strategies": 9
+          },
+          "abstention": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "pair_decision": "no_trade",
+            "pair_strict_no_trade": true,
+            "pair_decision_reasons": [
+              {
+                "scope": "model",
+                "rule": "max_calibration_error",
+                "value": 0.159,
+                "threshold": 0.1
+              },
+              {
+                "scope": "model",
+                "rule": "min_effective_n",
+                "value": 16.9,
+                "threshold": 30.0
+              },
+              {
+                "scope": "model",
+                "rule": "max_regime_coverage_error",
+                "value": 0.262,
+                "threshold": 0.2
+              }
+            ],
+            "decision": "trade_allowed",
+            "score": 0.4,
+            "source": "horizon"
+          },
+          "portfolio": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "status": "no_candidates",
+            "empty": true,
+            "target": null
+          },
+          "limits": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "verdict": null,
+            "reason": null
+          }
+        },
+        "rationale": "no_trade — no_validated_strategy; route_off; no_edge; limit_blocked"
+      },
+      "3m": {
+        "horizon": "3m",
+        "days": 63,
+        "action": "no_trade",
+        "reason": "abstention",
+        "reasons": [
+          {
+            "code": "abstention",
+            "scope": "abstention",
+            "rule": "abstention_no_trade",
+            "value": "no_trade",
+            "threshold": "trade_allowed",
+            "detail": "06.10 3m decision no_trade (pair-level no_trade)"
+          },
+          {
+            "code": "no_validated_strategy",
+            "scope": "strategy",
+            "rule": "no_validated_strategy",
+            "value": 0,
+            "threshold": 1,
+            "detail": "library_state empty; 33 registered, 0 validated; no active validated spec for this instrument x horizon"
+          },
+          {
+            "code": "route_off",
+            "scope": "routing",
+            "rule": "route_off",
+            "value": 0.0,
+            "threshold": 0.0,
+            "detail": "max routing sizing_factor across 3 3m strategies = 0.0"
+          },
+          {
+            "code": "limit_blocked",
+            "scope": "portfolio",
+            "rule": "portfolio_empty",
+            "value": "no_candidates",
+            "threshold": null,
+            "detail": "portfolio status no_candidates; no target for XAUUSD 3m"
+          }
+        ],
+        "direction": null,
+        "size": {
+          "unit": "quote_currency",
+          "notional": 0.0,
+          "risk_pct": 0.0,
+          "notional_pct": 0.0,
+          "lots": null,
+          "lots_available": false
+        },
+        "entry": {
+          "type": "next_bar_close",
+          "note": "intent only — Layer 08 selects venue/price and runs pre-trade risk"
+        },
+        "invalidation": {
+          "return_pct": -12.3277,
+          "stop_bps": 1232.77,
+          "basis": "06.09 forecast distribution 80% band edge via 07.07 sizing; price stop is Layer 08"
+        },
+        "expiry": {
+          "days": 63,
+          "rule": "hold to horizon end (63 trading days); trading-day calendar is Layer 08"
+        },
+        "strategy_id": null,
+        "evidence": {
+          "forecast": {
+            "available": true,
+            "forecast_available": true,
+            "calibration_available": true,
+            "skill_vs_random_walk": 0.0688,
+            "skill_vs_unconditional": -0.0203,
+            "calibration_error": 0.159,
+            "calibration_n": 1062.0,
+            "effective_n": 16.9,
+            "p_up": 0.507,
+            "quantiles_pct": {
+              "10": -12.3277,
+              "25": -9.0079,
+              "50": 0.3028,
+              "75": 9.1421,
+              "90": 22.3691
+            },
+            "mean_pct": 2.0957,
+            "sigma_pct": 12.6111,
+            "q10_pct": -12.3277,
+            "q90_pct": 22.3691
+          },
+          "calibration": {
+            "available": true,
+            "skill_vs_random_walk": 0.0688,
+            "skill_vs_unconditional": -0.0203,
+            "calibration_error": 0.159,
+            "effective_n": 16.9
+          },
+          "cost": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "estimated": true,
+            "side": "long",
+            "round_trip_bps": 114.0801,
+            "min_edge_bps": 142.6001
+          },
+          "edge": {
+            "gross_edge_bps": 209.57,
+            "net_edge_bps": 95.4899,
+            "min_edge_bps": 142.6001,
+            "passes": true,
+            "source": "07.07 sizing edge"
+          },
+          "sizing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "result": "no_position",
+            "decision": "no_position",
+            "side": "long",
+            "risk_pct": 0.0,
+            "notional_pct": 0.0,
+            "stop_bps": 1232.77,
+            "lots_available": false,
+            "gate_rules": [
+              "abstention_no_trade",
+              "route_off",
+              "no_validated_strategy"
+            ]
+          },
+          "routing": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "route": "off",
+            "factor": 0.0,
+            "strategies": 3
+          },
+          "abstention": {
+            "available": true,
+            "as_of": "2026-12-20",
+            "pair_decision": "no_trade",
+            "pair_strict_no_trade": true,
+            "pair_decision_reasons": [
+              {
+                "scope": "model",
+                "rule": "max_calibration_error",
+                "value": 0.159,
+                "threshold": 0.1
+              },
+              {
+                "scope": "model",
+                "rule": "min_effective_n",
+                "value": 16.9,
+                "threshold": 30.0
+              },
+              {
+                "scope": "model",
+                "rule": "max_regime_coverage_error",
+                "value": 0.262,
+                "threshold": 0.2
+              }
+            ],
+            "decision": "no_trade",
+            "score": 1.0,
+            "source": "horizon"
+          },
+          "portfolio": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "status": "no_candidates",
+            "empty": true,
+            "target": null
+          },
+          "limits": {
+            "available": true,
+            "as_of": "2026-12-24",
+            "verdict": null,
+            "reason": null
+          }
+        },
+        "rationale": "no_trade — abstention; no_validated_strategy; route_off; limit_blocked"
+      }
+    },
+    "intents": [],
+    "gates": {
+      "hard_rules": [
+        "abstention per-horizon decision == trade_allowed",
+        "calibration available and skill_vs_random_walk > 0",
+        "active validated strategy for instrument x horizon (07.04)",
+        "routing sizing_factor > 0 (07.05)",
+        "gross_edge_bps >= min_edge_bps and net_edge_bps > 0 (07.06/07.07)",
+        "portfolio constructed with target (07.08) and not excluded",
+        "binding 07.09 limit verdict allowed or capped",
+        "all required inputs fresh (<= max_source_age_days, not future)"
+      ],
+      "reason_priority": [
+        "abstention",
+        "no_validated_strategy",
+        "route_off",
+        "no_edge",
+        "net_edge_below_cost",
+        "limit_blocked",
+        "missing_data",
+        "calibration_unavailable"
+      ],
+      "per_horizon": {
+        "1w": {
+          "action": "no_trade",
+          "reason": "no_validated_strategy",
+          "breaches": 3
+        },
+        "1m": {
+          "action": "no_trade",
+          "reason": "no_validated_strategy",
+          "breaches": 4
+        },
+        "3m": {
+          "action": "no_trade",
+          "reason": "abstention",
+          "breaches": 4
+        }
+      },
+      "outcome": "no_trade"
+    },
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "max_source_age_days": 7,
+      "min_skill_vs_random_walk": 0.0,
+      "entry_type": "next_bar_close",
+      "reason_priority": [
+        "abstention",
+        "no_validated_strategy",
+        "route_off",
+        "no_edge",
+        "net_edge_below_cost",
+        "limit_blocked",
+        "missing_data",
+        "calibration_unavailable"
+      ],
+      "decision_values": [
+        "propose",
+        "no_trade"
+      ],
+      "width": ">= 1 fresh source record per input; max_source_age_days enforced",
+      "gate_order": [
+        "abstention",
+        "no_validated_strategy",
+        "route_off",
+        "no_edge",
+        "net_edge_below_cost",
+        "limit_blocked",
+        "missing_data",
+        "calibration_unavailable"
+      ],
+      "execution_owner": "Layer 08 (Risk, Execution & Trade Lifecycle)"
+    },
+    "limits": {
+      "forecast_is_not_a_trade": "06.09 ka calibrated forecast ek probability hai; gate ke saare hard rules pass hone par hi propose banta hai",
+      "abstention_binding": "06.10 per-horizon decision != trade_allowed -> no_trade; pair-level strict decision evidence mein record hota hai",
+      "skill_gate": "skill_vs_random_walk <= 0 -> no_edge; calibration block missing -> calibration_unavailable",
+      "no_validated_strategy": "07.04 library mein is instrument x horizon ka active validated spec na ho -> no_trade",
+      "routing_gate": "07.05 routing ka max sizing_factor <= 0 -> route_off",
+      "cost_gate": "gross >= min_edge_bps aur net = gross - round_trip > 0 -> warna net_edge_below_cost",
+      "portfolio_and_limits": "07.08 portfolio consistent nahi / empty -> limit_blocked; 07.09 verdict blocked -> limit_blocked; verdict missing -> fail-closed missing_data",
+      "no_merged_horizons": "1w / 1m / 3m ka apna intent hai; ek horizon ka breach doosre ko nahi block karta",
+      "size_is_adjusted": "propose ka size 07.07/07.08/07.09 ka adjusted target hai — gate size up nahi karta",
+      "not_an_order": "trade intent proposal hai; Layer 08 pre-trade risk, venue/price aur execution ka malik hai",
+      "point_in_time": "inputs <= as_of pinned; stale (> max_source_age_days) ya future sources refuse",
+      "limits_source_pending": "07.09 limits record jab tak na ho, kisi bhi portfolio target par verdict missing -> fail-closed"
+    }
+  },
+  "pre_snapshot_digest": "5df6dfe140a1ddad49f9a0d93c0198b0ddbafa68f9fbf62a6064ec9f3a1ac18e",
+  "outcome": null,
+  "post_review": null,
+  "status": "open",
+  "created_as_of": "2026-12-24",
+  "source_record": {
+    "path": "07_strategy/10_decision_gate/decision/XAUUSD/2026-12-24.json",
+    "schema": "apex.decision.intent/v1",
+    "digest": "d21d45d3d2748544f7dfe24b1c279a09acc49e5becaff706944ed91984367ba0"
+  },
+  "supersedes": null,
+  "schema": "apex.memory.episode/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,91 @@
+{
+  "hypothesis_id": "xauusd_1m_dollar_funding_down",
+  "hypothesis": {
+    "claim": "Broad dollar ka rise aur funding spread ka tight hona gold ke agle mahine ke return ko neeche karta hai.",
+    "mechanism": "Dollar funding channel: broad dollar strong + funding tight (SOFR\u2013EFFR spread top decile) = dollar squeeze \u2192 gold neeche (dollar ke liye selling pressure). Do leg hain: broad dollar aur funding spread.",
+    "rule": "dollar_funding",
+    "direction": "down",
+    "status": "proposed",
+    "data_required": [
+      {
+        "name": "channel_proxy:dollar_funding",
+        "available": true,
+        "detail": "broad dollar (DTWEXBGS) monthly return + SOFR\u2212EFFR funding spread"
+      }
+    ],
+    "created_from": [
+      {
+        "record": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+        "as_of": "2026-12-24",
+        "field": "channels.dollar_funding",
+        "evidence_level": "measured",
+        "falsification_status": "holds_in_capture"
+      }
+    ],
+    "source": "registry"
+  },
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "as_of": "2026-12-20",
+  "available": false,
+  "verdict": "unavailable",
+  "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "data": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "walk_forward": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "metrics": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "cost": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "baselines": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "multiple_testing": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "stability": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "checks": {
+    "available": false,
+    "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "train_bars": 300,
+    "n_folds": 5,
+    "min_bars": 320,
+    "min_samples": 30,
+    "min_effective_n": 10.0,
+    "alpha": 0.05,
+    "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+    "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+    "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+  },
+  "limits": {
+    "gross_vs_net": "verdict sirf net-of-cost; gross sirf comparison ke liye",
+    "overlapping": "h-bar forward returns overlap karte hain \u2014 effective_n = n / h; HAC lag = h",
+    "deflated_sharpe": "DSR effective_n aur tests_family par based hai; variance floor 1/(effective_n - 1)",
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD); intraday, options aur live track record maujood nahi",
+    "no_fills": "fills / slippage record nahi \u2014 cost bar ke spread points + point size se (ya cost model override)",
+    "in_sample_regime": "yeh OOS validation hai magar volume aur micro-structure cost proxy spread-based hai"
+  },
+  "schema": "apex.validation.report/v1",
+  "schema_version": 1
+}

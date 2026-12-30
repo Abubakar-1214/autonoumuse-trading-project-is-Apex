@@ -1,0 +1,40 @@
+{
+  "claim_id": "clm-9c0e56825a9216a5",
+  "statement": "Unsupported claims must not become facts in the knowledge base; the controls are evidence grade, source links and contradiction tracking.",
+  "entities": [
+    "ent-7b2d3d6a36dc4e61"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-7b2d3d6a36dc4e61",
+      "kind": "finding",
+      "name": "evidence_control"
+    }
+  ],
+  "topic": "evidence_control",
+  "stance": "affirm",
+  "evidence_grade": "literature",
+  "status": "hypothesis",
+  "sources": [
+    {
+      "path": "../notion_research/layer09.md",
+      "digest": "0e9b30173425b2736ad8cdaf7c4091d571b328795cc2ada538aa36f1f27fa4c9",
+      "kind": "literature",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-11",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {},
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of",
+    "source_date": "valid_as_of is the source file's modification date (the note carries no publication date)"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,146 @@
+{
+  "as_of": "2026-12-29",
+  "available": true,
+  "status": "clear",
+  "armed": false,
+  "trigger": null,
+  "actor": "service:kill_switch",
+  "reason": "clear: no manual arm and no automatic trigger breached; unverified triggers: daily_loss, drawdown, margin_level, reconciliation_mismatch, broker_unavailable, broker_rejects",
+  "armed_at": null,
+  "disarmed_at": null,
+  "unverified_triggers": [
+    "daily_loss",
+    "drawdown",
+    "margin_level",
+    "reconciliation_mismatch",
+    "broker_unavailable",
+    "broker_rejects"
+  ],
+  "sequence": 0,
+  "cancel_open_orders": false,
+  "cancel_signal": {
+    "requested": false,
+    "scope": "all_open_orders",
+    "simulated_in_paper": true,
+    "reason": "clear: no manual arm and no automatic trigger breached; unverified triggers: daily_loss, drawdown, margin_level, reconciliation_mismatch, broker_unavailable, broker_rejects"
+  },
+  "last_manual": null,
+  "triggers": [
+    {
+      "name": "daily_loss",
+      "status": "unavailable",
+      "value": null,
+      "threshold": -2.0,
+      "detail": "no account snapshot on disk"
+    },
+    {
+      "name": "drawdown",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 8.0,
+      "detail": "no account snapshot on disk"
+    },
+    {
+      "name": "margin_level",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 150.0,
+      "detail": "no margin level on disk (08.02 margin record or account snapshot)"
+    },
+    {
+      "name": "reconciliation_mismatch",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 0,
+      "detail": "no reconciliation record"
+    },
+    {
+      "name": "broker_unavailable",
+      "status": "unavailable",
+      "value": null,
+      "threshold": null,
+      "detail": "no account snapshot on disk"
+    },
+    {
+      "name": "broker_rejects",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 3,
+      "detail": "no pretrade records for this date"
+    }
+  ],
+  "inputs": {
+    "account": {
+      "available": false,
+      "fresh": false,
+      "as_of": null,
+      "age_minutes": null,
+      "reason": "no account snapshot on disk"
+    },
+    "reconciliation": {
+      "available": false,
+      "fresh": false,
+      "as_of": null,
+      "status": null,
+      "mismatch": null,
+      "reason": "no reconciliation record"
+    },
+    "margin": {
+      "available": false,
+      "source": null,
+      "as_of": null,
+      "reason": "no margin level on disk (08.02 margin record or account snapshot)"
+    },
+    "pretrade": {
+      "available": false,
+      "records": 0,
+      "broker_rejects": 0,
+      "reason": "no pretrade records for this date"
+    },
+    "policy": {
+      "available": true,
+      "digest": "dfbe2f4c255a2855"
+    }
+  },
+  "spec": {
+    "trigger_priority": [
+      "daily_loss",
+      "drawdown",
+      "margin_level",
+      "reconciliation_mismatch",
+      "broker_unavailable",
+      "broker_rejects"
+    ],
+    "manual_actor_prefix": "human:",
+    "thresholds": {
+      "daily_loss_limit_pct": 2.0,
+      "max_drawdown_pct": 8.0,
+      "margin_level_min_pct": 150.0,
+      "max_account_age_minutes": 60,
+      "max_record_age_days": 7,
+      "max_broker_rejects": 3
+    },
+    "thresholds_source": "07_strategy/09_risk_limits",
+    "policy_digest": "dfbe2f4c255a2855",
+    "status_values": [
+      "clear",
+      "armed",
+      "unavailable"
+    ],
+    "state_path": "state/kill_switch.json",
+    "manual_path": "state/kill_switch_manual.json",
+    "audit_path": "audit/<yyyy-mm>.jsonl"
+  },
+  "limits": {
+    "dormant_triggers": "account equity/positions/fills have no on-disk capture \u2014 daily_loss, drawdown, margin_level, broker_unavailable and broker_rejects stay unavailable and never trip; they are listed in unverified_triggers",
+    "manual_disarm_only": "only a manual record with actor human:<id> can disarm; a service, LLM or strategy disarm attempt is rejected and audited",
+    "first_trigger_wins": "an armed switch keeps the first trigger and armed_at; later breaches do not bump sequence",
+    "reader_fail_closed": "missing, unreadable or digest-mismatched state is kill_switch_unavailable \u2014 callers reject, never default allow",
+    "cancel_signal": "cancel_open_orders is a signal for 04_order_routing; paper mode simulates the cancel",
+    "audit_placeholder": "audit lines are appended at 08_kill_switch/audit/<yyyy-mm>.jsonl in the 08.10 audit-event line shape until 08.10 exists",
+    "trip_at_policy": "daily_loss and max_drawdown thresholds come from 07.09 policy when present, else spec defaults"
+  },
+  "digest": "0503a1ba72e2dece",
+  "schema": "apex.killswitch.state/v1",
+  "schema_version": 1
+}

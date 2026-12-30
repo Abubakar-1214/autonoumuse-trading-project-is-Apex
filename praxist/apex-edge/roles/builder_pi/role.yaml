@@ -1,0 +1,26 @@
+schema_version: 1
+name: apex_daily_edge_builder_pi
+kind: role
+version: 0.1.0
+protocol_version: 1
+stability: stable
+description: APEX Daily-Edge Builder PI for the APEX daily-bar net-edge research task.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities: [role.skill]
+role:
+  role_id: builder
+  legacy_role_id: builder
+  display_name: APEX Daily-Edge Builder PI
+  role_kind: pi
+  default_model_profile_ref: strong_reasoner
+  output_schema_ref: core:pi_memo.v1
+  tool_scope: [filesystem.read_write_run_dir, evaluation_tools.peer, frontier_tools.peer, finding_graph_query.peer]
+  fixed_questions:
+    - What is the strongest mechanism explanation for net edge right now?
+    - Which signal family has the most remaining cost-adjusted headroom?
+    - Which next-generation peer contract advances the mainline?
+code: []
+assets: [skill.md]

@@ -1,0 +1,25 @@
+schema_version: 1
+name: apex_daily_edge_pi_agenda
+kind: task_audit
+version: 0.1.0
+protocol_version: 1
+stability: frozen
+mode: declarative
+description: Agenda-level checks that keep peer contracts inside the task scope.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+dependencies: []
+capabilities:
+  - audit.agenda
+audit:
+  checks:
+    - id: agenda_within_scope
+      severity: blocking
+      criteria:
+        - Every peer contract names a candidate strategy on the provided EURUSD/XAUUSD daily bars and a signal hypothesis.
+        - No contract asks a peer to edit the evaluator, data, cost model, or Praxist state.
+    - id: distinct_mechanism
+      severity: warning
+      criteria:
+        - Peer contracts in one generation should not duplicate the same mechanism family and parameter region.
+assets: []

@@ -1,0 +1,194 @@
+{
+  "experiment_id": "exp-2fa883212789ec7b",
+  "kind": "validation",
+  "hypothesis_id": "eurusd_1w_reversal_two_sided",
+  "hypothesis_ref": {
+    "id": "eurusd_1w_reversal_two_sided",
+    "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1w_reversal_two_sided.json",
+    "digest": "bd03c07453db55ffe3a53cf1d2a32743c44273361c254f9245f23e1a39377625",
+    "claim_digest": "91fe18bcd4afd9fa"
+  },
+  "variant": "reversal:two_sided",
+  "instrument": "EURUSD",
+  "horizon": "1w",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+    "hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+    "rows": 1500,
+    "first": "2022-03-02",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "reversal",
+    "direction": "two_sided",
+    "family": "trend_momentum",
+    "claim_digest": "91fe18bcd4afd9fa",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "216464a644eae6891f41d922a2273498036620035f3122ba8e9a1d5210b635e2",
+  "seed": null,
+  "result_summary": {
+    "verdict": "rejected",
+    "available": true,
+    "reason": "failed: significant",
+    "metrics": {
+      "available": true,
+      "n": 145,
+      "effective_n": 29.0,
+      "period": [
+        "2023-02-24",
+        "2026-12-03"
+      ],
+      "hit_rate_gross": 0.538,
+      "hit_rate_net": 0.517,
+      "mean_gross_pct": 0.1082,
+      "mean_net_pct": 0.0689,
+      "median_net_pct": 0.0318,
+      "net_sharpe_per_trade": 0.0968,
+      "net_sharpe_annualised": 0.687,
+      "max_drawdown_pct": 12.642,
+      "cost_bps_round_trip_median": 5.74,
+      "skipped_missing_cost": 0
+    },
+    "checks": {
+      "sample": true,
+      "net_edge": true,
+      "beats_random_walk": true,
+      "beats_unconditional": true,
+      "second_half_same_side": true,
+      "significant": false
+    },
+    "multiple_testing": {
+      "available": true,
+      "method": "deflated_sharpe_and_bonferroni",
+      "tests_family": 33,
+      "tests_family_source": "registry",
+      "family_ids": [
+        "eurusd_1m_carry_premium_down",
+        "eurusd_1m_cross_sectional_momentum_two_sided",
+        "eurusd_1m_dollar_funding_down",
+        "eurusd_1m_implied_vol_surface_two_sided",
+        "eurusd_1m_momentum_persistence_two_sided",
+        "eurusd_1m_positioning_down",
+        "eurusd_1m_rate_differential_down",
+        "eurusd_1m_real_yield_down",
+        "eurusd_1m_reversal_two_sided",
+        "eurusd_1m_risk_appetite_down",
+        "eurusd_1m_trend_continuation_two_sided",
+        "eurusd_1w_momentum_persistence_two_sided",
+        "eurusd_1w_reversal_two_sided",
+        "eurusd_1w_trend_continuation_two_sided",
+        "eurusd_3m_momentum_persistence_two_sided",
+        "eurusd_3m_reversal_two_sided",
+        "eurusd_3m_trend_continuation_two_sided",
+        "eurusd_3m_uncovered_interest_parity_up",
+        "xauusd_1m_carry_premium_down",
+        "xauusd_1m_dollar_funding_down",
+        "xauusd_1m_implied_vol_surface_two_sided",
+        "xauusd_1m_momentum_persistence_two_sided",
+        "xauusd_1m_positioning_down",
+        "xauusd_1m_real_yield_down",
+        "xauusd_1m_reversal_two_sided",
+        "xauusd_1m_risk_appetite_up",
+        "xauusd_1m_trend_continuation_two_sided",
+        "xauusd_1w_momentum_persistence_two_sided",
+        "xauusd_1w_reversal_two_sided",
+        "xauusd_1w_trend_continuation_two_sided",
+        "xauusd_3m_momentum_persistence_two_sided",
+        "xauusd_3m_reversal_two_sided",
+        "xauusd_3m_trend_continuation_two_sided"
+      ],
+      "raw_p": 0.24275,
+      "bonferroni_p": 1.0,
+      "deflated_p": 0.98308,
+      "corrected_p": 1.0,
+      "alpha": 0.05,
+      "deflated_sharpe_ratio": 0.0169,
+      "expected_max_sharpe": 0.4914,
+      "sharpe_variance_basis": "trial_sharpe_variance",
+      "raw_t_hac": 0.697,
+      "hac_lag": 5
+    }
+  },
+  "outcome": {
+    "verdict": "rejected",
+    "available": true,
+    "validated": false,
+    "reason": "failed: significant"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/eurusd_1w_reversal_two_sided/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "7ae57a31ceafd360c369ed32beea4b6d4cd0060929654fd1b0683cfb489d0f86",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1w_reversal_two_sided/2026-12-20.json",
+      "digest": "7ae57a31ceafd360c369ed32beea4b6d4cd0060929654fd1b0683cfb489d0f86"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1w_reversal_two_sided.json",
+      "digest": "bd03c07453db55ffe3a53cf1d2a32743c44273361c254f9245f23e1a39377625"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+      "digest": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "recorded",
+  "reason": "failed: significant",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

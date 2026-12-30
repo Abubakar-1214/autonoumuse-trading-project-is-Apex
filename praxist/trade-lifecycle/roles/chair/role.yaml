@@ -1,0 +1,22 @@
+schema_version: 1
+name: apex_daily_edge_chair
+kind: role
+version: 0.1.0
+protocol_version: 1
+stability: stable
+description: APEX Daily-Edge Chair for the APEX daily-bar net-edge research task.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities: [role.skill]
+role:
+  role_id: chair
+  legacy_role_id: chair
+  display_name: APEX Daily-Edge Chair
+  role_kind: chair
+  default_model_profile_ref: strong_reasoner
+  output_schema_ref: core:research_agenda.v1
+  tool_scope: [filesystem.read_write_run_dir, evaluation_tools.peer, frontier_tools.peer, finding_graph_query.peer]
+code: []
+assets: [skill.md]

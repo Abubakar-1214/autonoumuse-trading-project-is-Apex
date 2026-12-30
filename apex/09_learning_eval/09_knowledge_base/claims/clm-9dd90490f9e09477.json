@@ -1,0 +1,53 @@
+{
+  "claim_id": "clm-9dd90490f9e09477",
+  "statement": "As of 2026-12-20, EURUSD modeled round-trip cost excluding carry is 2.0 bps (min edge 2.5 bps; spread 1.0 bps, slippage 1.0 bps, commission 0.0 bps).",
+  "entities": [
+    "ent-3be2485c7ae56068",
+    "ent-9b72a214d345b16a"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-3be2485c7ae56068",
+      "kind": "finding",
+      "name": "cost_model"
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD"
+    }
+  ],
+  "topic": "cost_model:EURUSD",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-20",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "round_trip_ex_carry_bps": 2.0,
+    "min_edge_ex_carry_bps": 2.5,
+    "spread_bps": 1.0,
+    "slippage_bps": 1.0,
+    "commission_bps": 0.0,
+    "estimated": true,
+    "thin_evidence": true
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

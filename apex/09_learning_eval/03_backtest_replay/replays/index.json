@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-20",
+  "generated_by": "09.03.backtest_replay/v1",
+  "total": 2,
+  "by_status": {
+    "completed": 2
+  },
+  "library_state": "empty",
+  "library_specs": 0,
+  "replays": [
+    {
+      "replay_id": "2489ef7b5c140920",
+      "strategy_id": "hypothesis:xauusd_1m_momentum_persistence_two_sided",
+      "hypothesis_id": "xauusd_1m_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "completed",
+      "simulated": false,
+      "n_trades": 46,
+      "net_edge_bps": 114.901,
+      "events_path": "09_learning_eval/03_backtest_replay/replays/2489ef7b5c140920/events.jsonl"
+    },
+    {
+      "replay_id": "3c772133d8234b98",
+      "strategy_id": "hypothesis:eurusd_1w_momentum_persistence_two_sided",
+      "hypothesis_id": "eurusd_1w_momentum_persistence_two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "status": "completed",
+      "simulated": false,
+      "n_trades": 130,
+      "net_edge_bps": -3.4179,
+      "events_path": "09_learning_eval/03_backtest_replay/replays/3c772133d8234b98/events.jsonl"
+    }
+  ],
+  "limits": {
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD fixtures); intraday, tick aur order-book replay possible nahi",
+    "fill_model": "entry signal bar ke close par, exit close[i+horizon] par — slippage/latency bar-level (07.06 cost model)",
+    "single_position": "ek waqt mein ek position; position khuli ho to naya signal skip (event: signal, taken=false)",
+    "cost_source": "07.06 cost model ka per-side round-trip bps (spread + slippage + commission + carry) — missing → unavailable, zero cost nahi",
+    "margin_liquidation": "margin rate / stop-out config maujood nahi — liquidation simulation unavailable, claim nahi",
+    "no_gate_authority": "Layer 09 replay koi strategy validate nahi karta, library/validation verdict nahi likhta; 07.02 verdict overwrite nahi hota",
+    "drawdown_limit": "optional; realized cumulative net bps ka peak-to-trough limit par loop ruk jata hai (event: drawdown_limit)",
+    "parity": "hypothesis replay 07.02 ke overlapping-signal protocol numbers se compare hota hai — matches True tab hi jab n aur mean net 4 dp par barabar hon"
+  }
+}

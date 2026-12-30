@@ -1,0 +1,2672 @@
+{
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "data_through": "2026-12-20",
+  "regime": {
+    "available": true,
+    "label": "range_normal",
+    "trend": "range",
+    "vol_regime": "normal",
+    "transition_alert": false,
+    "last_change_bars_ago": 12,
+    "features": {
+      "efficiency_ratio": 0.1028,
+      "vol_ann_pct": 26.18
+    },
+    "as_of": "2026-12-20",
+    "source": "06_forecasting/02_market_regime"
+  },
+  "regime_context": {
+    "available": true,
+    "flip_rate": 0.235,
+    "spells": {
+      "range": 6.2,
+      "trend": 5.4,
+      "transition": 2.4
+    },
+    "transitions": 348,
+    "bars": 1479,
+    "transition_alert": false,
+    "uncertainty": "regime badalna process hai; `transition_alert` sirf haal ka signal hai, switch ka elaan nahi",
+    "bands": {
+      "trend_er": 0.35,
+      "range_er": 0.2,
+      "calm_quantile": 0.33,
+      "stressed_quantile": 0.66,
+      "note": "vol bands isi series ke quantiles hain \u2014 absolute thresholds nahi"
+    }
+  },
+  "changepoint": {
+    "available": true,
+    "break_state": "no_break",
+    "active": false,
+    "active_breaks": [],
+    "affected_models": [],
+    "as_of": "2026-12-20",
+    "source": "06_forecasting/03_change_point"
+  },
+  "horizons": {
+    "available": true,
+    "states": {
+      "1w": {
+        "label": "flat",
+        "z": -0.79,
+        "return_pct": -2.16,
+        "vol_ann_pct": 19.49,
+        "days": 5
+      },
+      "1m": {
+        "label": "flat",
+        "z": 0.39,
+        "return_pct": 2.98,
+        "vol_ann_pct": 26.18,
+        "days": 21
+      },
+      "3m": {
+        "label": "down",
+        "z": -1.0,
+        "return_pct": -12.22,
+        "vol_ann_pct": 24.54,
+        "days": 63
+      },
+      "12m": {
+        "label": "down",
+        "z": -1.21,
+        "return_pct": -29.46,
+        "vol_ann_pct": 24.43,
+        "days": 252
+      }
+    },
+    "conflicts": [],
+    "as_of": "2026-12-20",
+    "source": "06_forecasting/01_multi_timeframe"
+  },
+  "strategies": [
+    {
+      "strategy_id": "xauusd_1m_carry_premium_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "rule": "carry_premium",
+      "model_family": "carry_premium",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": null,
+          "conflict": false,
+          "note": "horizon state flat \u2014 no confirmation, no conflict"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_dollar_funding_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "rule": "dollar_funding",
+      "model_family": "dollar_funding",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "rule 'dollar_funding' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": null,
+          "conflict": false,
+          "note": "horizon state flat \u2014 no confirmation, no conflict"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_implied_vol_surface_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "rule": "implied_vol_surface",
+      "model_family": "implied_vol_surface",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "hypothesis blocked \u2014 missing data: fx_options_surface"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "rule": "momentum_persistence",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "rejected",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "failed: beats_unconditional, significant"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "rejected",
+          "reason": "strategy validation verdict is rejected \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:rejected"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_positioning_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "rule": "positioning",
+      "model_family": "positioning",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "rule 'positioning' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": null,
+          "conflict": false,
+          "note": "horizon state flat \u2014 no confirmation, no conflict"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_real_yield_down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "down",
+      "rule": "real_yield",
+      "model_family": "real_yield",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": null,
+          "conflict": false,
+          "note": "horizon state flat \u2014 no confirmation, no conflict"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "rule": "reversal",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "thin",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "sample chhota: n=195 (min 30), effective_n=9.3 (min 10.0)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "thin",
+          "reason": "strategy validation verdict is thin \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:thin"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_risk_appetite_up",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "up",
+      "rule": "risk_appetite",
+      "model_family": "risk_appetite",
+      "validation": {
+        "verdict": "unavailable",
+        "available": false,
+        "as_of": "2026-12-20",
+        "reason": "rule 'risk_appetite' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "unavailable",
+          "reason": "strategy validation verdict is unavailable \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": null,
+          "conflict": false,
+          "note": "horizon state flat \u2014 no confirmation, no conflict"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_unavailable"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1m_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "direction": "two_sided",
+      "rule": "trend_continuation",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "thin",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "sample chhota: n=105 (min 30), effective_n=5.0 (min 10.0)"
+      },
+      "current_regime": {
+        "n": 196,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0585,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 126,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1542,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1542 > 0.0 on n=126"
+        },
+        "trend_normal": {
+          "n": 79,
+          "metric": "skill_vs_random_walk",
+          "score": -0.062,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.062 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0022,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0022 > 0.0 on n=92"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0362,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0362 <= 0.0 \u2014 no regime skill"
+        },
+        "range_normal": {
+          "n": 196,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0585,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 230,
+          "metric": "skill_vs_random_walk",
+          "score": 0.025,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.025 > 0.0 on n=230"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0996,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0996 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 111,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0066,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0066 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 107,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0474,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0474 > 0.0 on n=107"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "thin",
+          "reason": "strategy validation verdict is thin \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0585 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:thin"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1w_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "rule": "momentum_persistence",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "rejected",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "failed: second_half_same_side, significant"
+      },
+      "current_regime": {
+        "n": 198,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0253,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 140,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0525,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0525 > 0.0 on n=140"
+        },
+        "trend_normal": {
+          "n": 83,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0188,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0188 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0459,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0459 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0222,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0222 > 0.0 on n=145"
+        },
+        "range_normal": {
+          "n": 198,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0253,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 235,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0072,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0072 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0372,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0372 > 0.0 on n=102"
+        },
+        "transition_normal": {
+          "n": 113,
+          "metric": "skill_vs_random_walk",
+          "score": -0.002,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.002 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 112,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0323 > 0.0 on n=112"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "rejected",
+          "reason": "strategy validation verdict is rejected \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:rejected"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1w_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "rule": "reversal",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "rejected",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "failed: net_edge, beats_random_walk, beats_unconditional, second_half_same_side, significant"
+      },
+      "current_regime": {
+        "n": 198,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0253,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 140,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0525,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0525 > 0.0 on n=140"
+        },
+        "trend_normal": {
+          "n": 83,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0188,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0188 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0459,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0459 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0222,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0222 > 0.0 on n=145"
+        },
+        "range_normal": {
+          "n": 198,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0253,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 235,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0072,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0072 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0372,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0372 > 0.0 on n=102"
+        },
+        "transition_normal": {
+          "n": 113,
+          "metric": "skill_vs_random_walk",
+          "score": -0.002,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.002 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 112,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0323 > 0.0 on n=112"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "rejected",
+          "reason": "strategy validation verdict is rejected \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:rejected"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_1w_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "direction": "two_sided",
+      "rule": "trend_continuation",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "rejected",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "failed: significant"
+      },
+      "current_regime": {
+        "n": 198,
+        "metric": "skill_vs_random_walk",
+        "score": -0.0253,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "off",
+        "evidence": "non_positive",
+        "sizing_factor": 0.0,
+        "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 140,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0525,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0525 > 0.0 on n=140"
+        },
+        "trend_normal": {
+          "n": 83,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0188,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0188 <= 0.0 \u2014 no regime skill"
+        },
+        "trend_stressed": {
+          "n": 92,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0459,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0459 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 145,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0222,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0222 > 0.0 on n=145"
+        },
+        "range_normal": {
+          "n": 198,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0253,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "range_stressed": {
+          "n": 235,
+          "metric": "skill_vs_random_walk",
+          "score": -0.0072,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.0072 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_calm": {
+          "n": 102,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0372,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0372 > 0.0 on n=102"
+        },
+        "transition_normal": {
+          "n": 113,
+          "metric": "skill_vs_random_walk",
+          "score": -0.002,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.002 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_stressed": {
+          "n": 112,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0323 > 0.0 on n=112"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "rejected",
+          "reason": "strategy validation verdict is rejected \u2014 not validated"
+        },
+        "regime": {
+          "passed": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk -0.0253 <= 0.0 \u2014 no regime skill"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "flat",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:rejected"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_3m_momentum_persistence_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "rule": "momentum_persistence",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "thin",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "sample chhota: n=548 (min 30), effective_n=8.7 (min 10.0)"
+      },
+      "current_regime": {
+        "n": 171,
+        "metric": "skill_vs_random_walk",
+        "score": 0.0231,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "active",
+        "evidence": "positive",
+        "sizing_factor": 1.0,
+        "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 119,
+          "metric": "skill_vs_random_walk",
+          "score": 0.303,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.303 > 0.0 on n=119"
+        },
+        "trend_normal": {
+          "n": 68,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0778,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0778 > 0.0 on n=68"
+        },
+        "trend_stressed": {
+          "n": 78,
+          "metric": "skill_vs_random_walk",
+          "score": -0.147,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.147 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 130,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1328,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1328 > 0.0 on n=130"
+        },
+        "range_normal": {
+          "n": 171,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0231,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "range_stressed": {
+          "n": 219,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1323 > 0.0 on n=219"
+        },
+        "transition_calm": {
+          "n": 84,
+          "metric": "skill_vs_random_walk",
+          "score": -0.1373,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.1373 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 98,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0802,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0802 > 0.0 on n=98"
+        },
+        "transition_stressed": {
+          "n": 95,
+          "metric": "skill_vs_random_walk",
+          "score": -0.035,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.035 <= 0.0 \u2014 no regime skill"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "thin",
+          "reason": "strategy validation verdict is thin \u2014 not validated"
+        },
+        "regime": {
+          "passed": true,
+          "route": "active",
+          "evidence": "positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "down",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:thin"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_3m_reversal_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "rule": "reversal",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "thin",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "sample chhota: n=140 (min 30), effective_n=2.2 (min 10.0)"
+      },
+      "current_regime": {
+        "n": 171,
+        "metric": "skill_vs_random_walk",
+        "score": 0.0231,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "active",
+        "evidence": "positive",
+        "sizing_factor": 1.0,
+        "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 119,
+          "metric": "skill_vs_random_walk",
+          "score": 0.303,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.303 > 0.0 on n=119"
+        },
+        "trend_normal": {
+          "n": 68,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0778,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0778 > 0.0 on n=68"
+        },
+        "trend_stressed": {
+          "n": 78,
+          "metric": "skill_vs_random_walk",
+          "score": -0.147,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.147 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 130,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1328,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1328 > 0.0 on n=130"
+        },
+        "range_normal": {
+          "n": 171,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0231,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "range_stressed": {
+          "n": 219,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1323 > 0.0 on n=219"
+        },
+        "transition_calm": {
+          "n": 84,
+          "metric": "skill_vs_random_walk",
+          "score": -0.1373,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.1373 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 98,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0802,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0802 > 0.0 on n=98"
+        },
+        "transition_stressed": {
+          "n": 95,
+          "metric": "skill_vs_random_walk",
+          "score": -0.035,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.035 <= 0.0 \u2014 no regime skill"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "thin",
+          "reason": "strategy validation verdict is thin \u2014 not validated"
+        },
+        "regime": {
+          "passed": true,
+          "route": "active",
+          "evidence": "positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "down",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:thin"
+      ]
+    },
+    {
+      "strategy_id": "xauusd_3m_trend_continuation_two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "direction": "two_sided",
+      "rule": "trend_continuation",
+      "model_family": "trend_momentum",
+      "validation": {
+        "verdict": "thin",
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": "sample chhota: n=81 (min 30), effective_n=1.3 (min 10.0)"
+      },
+      "current_regime": {
+        "n": 171,
+        "metric": "skill_vs_random_walk",
+        "score": 0.0231,
+        "source": "calibration_by_regime",
+        "thin": false,
+        "route": "active",
+        "evidence": "positive",
+        "sizing_factor": 1.0,
+        "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171",
+        "label": "range_normal"
+      },
+      "regime_applicability": {
+        "trend_calm": {
+          "n": 119,
+          "metric": "skill_vs_random_walk",
+          "score": 0.303,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.303 > 0.0 on n=119"
+        },
+        "trend_normal": {
+          "n": 68,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0778,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0778 > 0.0 on n=68"
+        },
+        "trend_stressed": {
+          "n": 78,
+          "metric": "skill_vs_random_walk",
+          "score": -0.147,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.147 <= 0.0 \u2014 no regime skill"
+        },
+        "range_calm": {
+          "n": 130,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1328,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1328 > 0.0 on n=130"
+        },
+        "range_normal": {
+          "n": 171,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0231,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "range_stressed": {
+          "n": 219,
+          "metric": "skill_vs_random_walk",
+          "score": 0.1323,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.1323 > 0.0 on n=219"
+        },
+        "transition_calm": {
+          "n": 84,
+          "metric": "skill_vs_random_walk",
+          "score": -0.1373,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.1373 <= 0.0 \u2014 no regime skill"
+        },
+        "transition_normal": {
+          "n": 98,
+          "metric": "skill_vs_random_walk",
+          "score": 0.0802,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "active",
+          "evidence": "positive",
+          "sizing_factor": 1.0,
+          "reason": "skill_vs_random_walk 0.0802 > 0.0 on n=98"
+        },
+        "transition_stressed": {
+          "n": 95,
+          "metric": "skill_vs_random_walk",
+          "score": -0.035,
+          "source": "calibration_by_regime",
+          "thin": false,
+          "route": "off",
+          "evidence": "non_positive",
+          "sizing_factor": 0.0,
+          "reason": "skill_vs_random_walk -0.035 <= 0.0 \u2014 no regime skill"
+        }
+      },
+      "gates": {
+        "validation": {
+          "passed": false,
+          "verdict": "thin",
+          "reason": "strategy validation verdict is thin \u2014 not validated"
+        },
+        "regime": {
+          "passed": true,
+          "route": "active",
+          "evidence": "positive",
+          "label": "range_normal",
+          "reason": "skill_vs_random_walk 0.0231 > 0.0 on n=171"
+        },
+        "changepoint": {
+          "applied": false,
+          "action": "none",
+          "affected": false,
+          "code": null,
+          "reason": "no active break (break_state=no_break)"
+        },
+        "regime_transition": {
+          "applied": false,
+          "action": "none",
+          "code": null,
+          "last_change_bars_ago": 12,
+          "reason": "no regime transition alert"
+        },
+        "horizon": {
+          "available": true,
+          "state_label": "down",
+          "aligned": true,
+          "conflict": false,
+          "note": "two-sided strategy \u2014 horizon direction not binding"
+        }
+      },
+      "route": "off",
+      "sizing_factor": 0.0,
+      "reasons": [
+        "strategy_not_validated:thin"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "active": 0,
+    "reduced": 0,
+    "off": 15,
+    "by_reason": {
+      "strategy_unavailable": 6,
+      "strategy_not_validated:rejected": 4,
+      "strategy_not_validated:thin": 5
+    },
+    "by_horizon": {
+      "1m": {
+        "active": 0,
+        "reduced": 0,
+        "off": 9
+      },
+      "1w": {
+        "active": 0,
+        "reduced": 0,
+        "off": 3
+      },
+      "3m": {
+        "active": 0,
+        "reduced": 0,
+        "off": 3
+      }
+    },
+    "regime_map_cells": {
+      "active": 66,
+      "reduced": 0,
+      "off": 69
+    },
+    "current_evidence_sources": {
+      "strategy_by_regime": 0,
+      "calibration_by_regime": 15,
+      "none": 0
+    },
+    "horizon_conflicts": 0,
+    "change_point_active": false,
+    "regime_transition_alert": false
+  },
+  "spec": {
+    "min_samples": 30,
+    "active_min_score": 0.0,
+    "reduced_sizing_factor": 0.5,
+    "max_source_age_days": 7,
+    "regimes": [
+      "trend_calm",
+      "trend_normal",
+      "trend_stressed",
+      "range_calm",
+      "range_normal",
+      "range_stressed",
+      "transition_calm",
+      "transition_normal",
+      "transition_stressed"
+    ],
+    "rule_family": {
+      "momentum_persistence": "trend_momentum",
+      "trend_continuation": "trend_momentum",
+      "reversal": "trend_momentum"
+    },
+    "sizing_policy": "active=1.0, reduced=reduced_sizing_factor (floor once), off=0.0",
+    "score_rule": "cell score > active_min_score -> active; score <= 0 -> off"
+  },
+  "limits": {
+    "not_a_trade_signal": "routing batata hai kaunsi strategy kis regime mein allowed hai; direction/entry yahan nahi",
+    "separate_from_fusion": "routing 03_signal_fusion se alag record hai \u2014 signals ka redundancy yahan nahi",
+    "strategy_level_evidence_absent": "07.02 validation reports aaj by_regime breakdown nahi rakhte; cells 06.09 calibration by_regime se aate hain",
+    "calibration_is_forecast_model": "06.09 by_regime skill forecast model ka Brier skill hai \u2014 strategy-specific PnL nahi",
+    "thin_cell_off": "n < min_samples ya thin cell -> unknown -> off; guess nahi",
+    "regime_is_context": "06.02 flip_rate 0.24-0.28 hai; routing ek gated switch hai, roz ka reaction nahi",
+    "changepoint_delay": "06.03 detection months late ho sakti hai; sirf active persistent break gate karta hai",
+    "changepoint_unavailable": "change-point record na ho to active strategies conservative reduce hote hain",
+    "two_sided_direction": "two_sided strategy horizon direction se conflict nahi karti",
+    "horizon_not_merged": "har strategy ek horizon par; horizon states alag, conflict sirf flag hota hai",
+    "point_in_time": "sirf as_of ya usse pehle ke records; stale/future source refuse"
+  },
+  "schema": "apex.routing.record/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,26 @@
+schema_version: 1
+name: apex_daily_edge_portfolio_pi
+kind: role
+version: 0.1.0
+protocol_version: 1
+stability: stable
+description: APEX Daily-Edge Portfolio PI for the APEX daily-bar net-edge research task.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities: [role.skill]
+role:
+  role_id: portfolio
+  legacy_role_id: portfolio
+  display_name: APEX Daily-Edge Portfolio PI
+  role_kind: pi
+  default_model_profile_ref: strong_reasoner
+  output_schema_ref: core:pi_memo.v1
+  tool_scope: [filesystem.read_write_run_dir, evaluation_tools.peer, frontier_tools.peer, finding_graph_query.peer]
+  fixed_questions:
+    - Which candidates diversify by mechanism rather than duplicate one idea?
+    - Which tradeoffs across net edge, worst cell, and drawdown matter?
+    - Which plausible family is under-explored?
+code: []
+assets: [skill.md]

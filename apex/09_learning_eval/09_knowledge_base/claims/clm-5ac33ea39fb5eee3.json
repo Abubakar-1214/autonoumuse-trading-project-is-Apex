@@ -1,0 +1,42 @@
+{
+  "claim_id": "clm-5ac33ea39fb5eee3",
+  "statement": "As of 2026-12-24, the strategy library is empty: 0 strategy specs.",
+  "entities": [
+    "ent-b97c8ae7df1fc538"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-b97c8ae7df1fc538",
+      "kind": "finding",
+      "name": "strategy_library_state"
+    }
+  ],
+  "topic": "strategy_library_state",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "07_strategy/04_strategy_library/library/index.json",
+      "digest": "c654848a59654f075362baacd141a1cc6b9bc7841cc47f70804ec39ec297a238",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-24",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "total": 0,
+    "library_state": "empty"
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

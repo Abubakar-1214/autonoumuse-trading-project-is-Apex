@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp-1390171364f70043",
+  "kind": "validation",
+  "hypothesis_id": "eurusd_1m_cross_sectional_momentum_two_sided",
+  "hypothesis_ref": {
+    "id": "eurusd_1m_cross_sectional_momentum_two_sided",
+    "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_cross_sectional_momentum_two_sided.json",
+    "digest": "b8c3105e761f7b6b804477fae5b18fb1bf39b7b447fde8162d61a9c6331f0566",
+    "claim_digest": "e496ce696d40341f"
+  },
+  "variant": "cross_sectional_momentum:two_sided",
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+    "hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+    "rows": 1500,
+    "first": "2022-03-02",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "cross_sectional_momentum",
+    "direction": "two_sided",
+    "family": "cross_section",
+    "claim_digest": "e496ce696d40341f",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "9e6c46baa70d55f9b535b51e52276834d27ad51c18488bc40e9b894bd17b4491",
+  "seed": null,
+  "result_summary": {
+    "verdict": "unavailable",
+    "available": false,
+    "reason": "hypothesis blocked — missing data: multi_pair_panel",
+    "metrics": {
+      "available": false,
+      "reason": "hypothesis blocked — missing data: multi_pair_panel"
+    },
+    "checks": {
+      "available": false,
+      "reason": "hypothesis blocked — missing data: multi_pair_panel"
+    },
+    "multiple_testing": {
+      "available": false,
+      "reason": "hypothesis blocked — missing data: multi_pair_panel"
+    }
+  },
+  "outcome": {
+    "verdict": "unavailable",
+    "available": false,
+    "validated": false,
+    "reason": "hypothesis blocked — missing data: multi_pair_panel"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/eurusd_1m_cross_sectional_momentum_two_sided/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "70d1608047b06532629ef24f473158bec1507377f3b6eb7126dd972aac488ea5",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_cross_sectional_momentum_two_sided/2026-12-20.json",
+      "digest": "70d1608047b06532629ef24f473158bec1507377f3b6eb7126dd972aac488ea5"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_cross_sectional_momentum_two_sided.json",
+      "digest": "b8c3105e761f7b6b804477fae5b18fb1bf39b7b447fde8162d61a9c6331f0566"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+      "digest": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "unavailable",
+  "reason": "hypothesis blocked — missing data: multi_pair_panel",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

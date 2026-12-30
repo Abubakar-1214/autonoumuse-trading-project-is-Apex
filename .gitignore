@@ -1,1 +1,5 @@
-.venv 
+.venv
+.claude/
+__pycache__/
+*.pyc
+praxist/**/experiments/

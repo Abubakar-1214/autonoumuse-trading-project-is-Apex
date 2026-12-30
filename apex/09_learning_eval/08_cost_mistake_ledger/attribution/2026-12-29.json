@@ -1,0 +1,162 @@
+{
+  "as_of": "2026-12-29",
+  "available": false,
+  "status": "no_fills",
+  "counts": {
+    "fills": 0,
+    "closed_trades": 0,
+    "attributed_trades": 0,
+    "cost_entries": 0,
+    "mistake_entries": 0
+  },
+  "total": {
+    "trades": 0,
+    "net_bps": null,
+    "gross_bps": null,
+    "net_currency": null,
+    "missing_notional": 0
+  },
+  "by_strategy": {
+    "available": false,
+    "reason": "no_attributed_trades",
+    "buckets": {}
+  },
+  "by_regime": {
+    "available": false,
+    "reason": "no_attributed_trades",
+    "buckets": {}
+  },
+  "by_timing": {
+    "available": false,
+    "reason": "no_attributed_trades",
+    "buckets": {}
+  },
+  "by_cost": {
+    "available": false,
+    "reason": "no_cost_entries_for_closed_trades",
+    "entries": 0,
+    "trades_with_cost": 0,
+    "trades_missing_cost": 0,
+    "realized_cost_bps": null,
+    "model_cost_bps": null,
+    "fee_bps_recorded": null,
+    "fee_bps_trades": 0
+  },
+  "by_risk": {
+    "available": false,
+    "reason": "no_closed_trades",
+    "trades_with_risk": 0,
+    "trades_missing_risk": 0,
+    "risk_bps_mean": null,
+    "r_multiple_mean": null,
+    "buckets": {}
+  },
+  "reconciliation_error_bps": null,
+  "ledger": {
+    "entries": 0,
+    "by_mode": {},
+    "realized_mean_bps": null,
+    "model_mean_bps": null,
+    "variance_mean_bps": null,
+    "variance_n": 0,
+    "fee_basis_unavailable": 0
+  },
+  "mistakes": {
+    "entries": 0,
+    "by_category": {},
+    "by_severity": {},
+    "open": 0
+  },
+  "reason": "no fills and no closed trades through 2026-12-29 — nothing to attribute",
+  "spec": {
+    "version": "cost_mistake_ledger_v1",
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "categories": [
+      "data",
+      "model",
+      "execution",
+      "process",
+      "risk",
+      "human"
+    ],
+    "severities": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "mistake_statuses": [
+      "open",
+      "reviewed",
+      "closed"
+    ],
+    "day_statuses": [
+      "no_fills",
+      "no_closed_trades",
+      "reporting"
+    ],
+    "timing_buckets": [
+      "same_day",
+      "1_to_3_days",
+      "4_to_10_days",
+      "over_10_days",
+      "unknown"
+    ],
+    "components": [
+      "spread_bps",
+      "slippage_bps",
+      "impact_bps",
+      "commission",
+      "swap"
+    ],
+    "sign_convention": "positive = cost paid; negative = earned"
+  },
+  "limits": {
+    "append_only": "ledger and mistake lines are never updated or deleted; a correction is a new entry carrying supersedes",
+    "honest_zero": "no fills -> status no_fills, zero cost entries and no number invented; missing components stay null",
+    "missing_fee_is_null": "a missing commission or swap stays null with fee_basis unavailable; zero is never assumed",
+    "cost_sign": "all cost components are cost-positive: a positive bps value is paid, negative is earned; commission and swap keep the broker sign",
+    "realized_cost_definition": "realized_cost_bps = slippage_bps + commission_bps + any recorded spread/impact bps; it is null unless both slippage and commission are known",
+    "model_cost_definition": "model_cost_bps = 07.06 base.round_trip_ex_carry_bps / legs (per-leg expected cost, ex carry) from the latest model dated on or before the fill",
+    "variance_definition": "variance_bps = realized_cost_bps - model_cost_bps; null when either side is unavailable",
+    "swap_not_in_variance": "swap is a financing (carry) item and is listed in components only; the 07.06 base is ex-carry so it is not mixed into the variance",
+    "deterministic_ids": "entry_id and mistake_id derive from the source record; re-running on the same input writes nothing new",
+    "no_look_ahead": "fills, trades, routes, reconciliations, audit events and cost models are sliced at their own date; a model dated after a fill is not applied",
+    "attribution_method": "closed trades with a known net P&L and notional are grouped by strategy, open-date regime, holding bucket, linked cost and stop risk; bucket sums must match the total net bps",
+    "risk_contribution": "risk contribution uses stop distance when a trade carries a stop; without one the trade is counted as missing risk, never assigned a default",
+    "no_gate_authority": "this record is read-only evidence; it never changes a strategy, a limit, a mode or live behaviour"
+  },
+  "inputs": {
+    "fills": {
+      "files": [],
+      "problems": []
+    },
+    "trades": {
+      "files": [],
+      "problems": []
+    },
+    "routing": {
+      "problems": []
+    },
+    "recon": {
+      "problems": []
+    },
+    "audit": {
+      "files": [
+        "2026-12.jsonl"
+      ],
+      "problems": []
+    },
+    "audit_events": 5,
+    "cost_models": {
+      "EURUSD": "2026-12-20",
+      "XAUUSD": "2026-12-20"
+    },
+    "manual_problems": []
+  },
+  "schema": "apex.attribution.report/v1",
+  "schema_version": 1
+}

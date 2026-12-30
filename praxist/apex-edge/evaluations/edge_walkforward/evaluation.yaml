@@ -1,0 +1,38 @@
+schema_version: 1
+name: apex_daily_edge_walkforward
+kind: evaluation
+version: 0.1.0
+protocol_version: 1
+stability: frozen
+description: >-
+  Purged walk-forward evaluator for daily-bar EURUSD/XAUUSD signal candidates.
+  Scores net edge after the frozen APEX 07.06 round-trip cost model on the
+  300-bar-trained, five-fold out-of-sample protocol of APEX 07.02, with online
+  causality checking and Bonferroni family correction over 33 registered
+  hypotheses.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities:
+  - evaluation.financial_signal
+  - evaluation.multi_metric_pareto
+  - evaluation.evidence_maturity
+  - evaluation.protocol_integrity
+evaluation:
+  primary_metrics: [oos_net_edge_bps]
+  evidence_stages: [canary, complete]
+  staged_protocols:
+    canary:
+      ranking_allowed: false
+      parent_promotion_allowed: false
+      purpose: wiring_check_on_last_fold_one_month_horizon
+    complete:
+      ranking_allowed: true
+      parent_promotion_allowed: true
+      purpose: full_five_fold_six_cell_protocol_on_both_instruments
+agent_entrypoint: run.py
+code: [run.py]
+assets:
+  - ../../assets/dataset_metadata/validation_protocol.json
+  - ../../assets/task_assets_manifest.json

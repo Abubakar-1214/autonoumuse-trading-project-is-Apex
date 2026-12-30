@@ -1,0 +1,54 @@
+{
+  "question_id": "q-4019d9abee3061f0",
+  "question": "eurusd_1m_implied_vol_surface_two_sided (EURUSD 1m) is blocked: which approved source would supply the missing input (fx_options_surface) so the hypothesis can be tested?",
+  "source": "blocked_hypothesis",
+  "source_ref": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_implied_vol_surface_two_sided.json",
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "priority": {
+    "score": 0.315,
+    "components": {
+      "evidence_gap": 1.0,
+      "data_ready": 0.0,
+      "cost_ease": 0.1,
+      "novelty": 0.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.1,
+    "recent_experiment": true
+  },
+  "data_required": [
+    {
+      "name": "fx_options_surface",
+      "available": false,
+      "detail": "FX implied vol (ATM / RR / BF) ka koi approved source nahi"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "hypothesis_id": "eurusd_1m_implied_vol_surface_two_sided",
+    "hypothesis": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_implied_vol_surface_two_sided.json",
+    "experiment": "exp-e5bfdb39653e01dd"
+  },
+  "reason": "missing: fx_options_surface",
+  "created_as_of": "2026-12-24",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,2 @@
+{"_protocol": "apex_trade_lifecycle_rules_v1"}
+{"baseline": "empty_stub", "rules_passed": 0, "rules_total": 25, "rule_score": 0.0, "stage": "complete", "source": "stub candidate returning {}"}

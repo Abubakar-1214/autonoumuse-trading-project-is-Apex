@@ -1,0 +1,267 @@
+schema_version: 1
+task_version: 0.1.0
+task_id: apex_order_construction
+task_name: "APEX 08.03 Order Construction Rules"
+description_file: description.md
+capabilities:
+  - task.deterministic_rules
+  - task.order_construction
+
+research_direction: |
+  Implement the deterministic order-construction rules of APEX component 08.03
+  as a pure-Python module `order_rules.py` exposing `build(case) -> dict`.
+
+  The input case carries a 07.10 trade intent (instrument, horizon, direction,
+  strategy_id, size.notional, size.lots, invalidation.stop_bps, expiry.days,
+  entry.type), the exness broker symbol map from
+  01_integrity/07_instrument_intel/instruments/brokers/exness.json, a live quote
+  {bid, ask} or None, and the as_of date.
+
+  The returned plan must cover: broker symbol mapping (EURUSD -> EURUSDm,
+  XAUUSD -> XAUUSDm), side-correct entry (long pays ask, short receives bid),
+  missing quote -> price_unavailable, lots from explicit size.lots or
+  notional / (contract_size * entry) floored to volume_step, below volume_min
+  -> lot_below_min, above volume_max -> capped to volume_max with reason
+  lot_above_max, stop price = entry * (1 -/+ stop_bps/10000) rounded to broker
+  digits, notional = lots * contract_size * entry, expiry_date = as_of +
+  expiry.days business days skipping Sat/Sun, deterministic order_id
+  ("ord-" + first 16 hex chars of sha256 over the canonical tuple
+  (instrument, horizon, direction, strategy_id, as_of, stop_bps, lots)), and
+  missing broker symbol -> broker_config_unavailable.
+
+  Scoring is a fixed rubric of 17 checks across 6 cases (rules_passed,
+  maximize). No fitting, no look-ahead, standard library only.
+
+prompt_layout:
+  base_template: prompt_base.jinja2
+  generation_template: prompt_generation.jinja2
+
+evaluation:
+  primary_metric: rules_passed
+  direction: maximize
+  aux_metrics:
+    - rules_total
+    - rule_score
+  seeds: [1]
+  aggregation: deterministic_sum
+  maturity_policy:
+    min_effort_ratio: 1.0
+    min_coverage_ratio: 1.0
+    require_ratio_gate: true
+    complete_stage_labels: [complete]
+    preliminary_stage_labels: [canary]
+  constructive_peer_mix_enabled: false
+  constructive_target_ratio: 0.75
+  launch_guard:
+    enabled: true
+    estimated_heavy_eval_minutes: 0.05
+    estimated_close_grade_eval_minutes: 0.05
+    safety_factor: 1.25
+  staged_protocols:
+    - name: canary
+      launch_allowed: true
+      ranking_allowed: false
+      mature_allowed: false
+      parent_allowed: false
+      close_allowed: false
+    - name: complete
+      launch_allowed: true
+      ranking_allowed: true
+      mature_allowed: true
+      parent_allowed: true
+      close_allowed: true
+  diversity_dimensions:
+    - name: mechanism_family
+      description: "Rule implementation family: explicit formula, table-driven, or shared helper pipeline."
+    - name: intervention_surface
+      description: "The single candidate file surface changed: order_rules.py only."
+    - name: intent
+      description: "Explore, exploit, repair, diagnose, or control."
+    - name: semantic_family
+      description: "Distinct rule family grouping, not a renamed parameter perturbation."
+    - name: parent_lineage
+      description: "Empty baseline, confirmed parent, or independent lineage."
+    - name: novelty_axis
+      description: "Concrete rule or edge case targeted."
+  must_explore_axes:
+    - name: lot_sizing
+      description: "Notional-to-lots conversion with volume_step floor and min/max bounds."
+    - name: stop_and_rounding
+      description: "Side-correct stop price from stop_bps rounded to broker digits."
+    - name: expiry_and_identity
+      description: "Business-day expiry and deterministic order_id from the canonical tuple."
+  frontier_lanes:
+    - name: confirmed
+      description: "All rubric checks passing on the complete protocol."
+      k: 3
+      cumulative_cap: 10
+      axes:
+        - {name: rules_passed, direction: maximize}
+      optional_axes:
+        - {name: rule_score, direction: maximize}
+      include_lanes: [confirmed, performance]
+      require_metrics: [rules_passed]
+      require_truthy_metrics: [scored_complete, protocol_integrity_passed]
+      require_falsey_metrics: [is_smoke_eval, partial, suspect_protocol, suspect_leakage]
+      parent_eligible: true
+      allow_missing_tier: true
+    - name: incubator
+      description: "Partial-credit candidates retained for follow-up."
+      k: 4
+      cumulative_cap: 20
+      admit_new_high: true
+      axes:
+        - {name: rules_passed, direction: maximize}
+      include_lanes: [incubator, performance]
+      require_metrics: [rules_passed]
+      parent_eligible: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+      allow_risk_violating: true
+    - name: task_candidate
+      description: "Canary and preliminary evidence."
+      k: 4
+      cumulative_cap: 15
+      axes:
+        - {name: rules_passed, direction: maximize}
+      include_lanes: [task_candidate, candidate, canary, preliminary, partial]
+      require_metrics: [rules_passed]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+    - name: diagnostic
+      description: "Controls and diagnostics."
+      k: 2
+      cumulative_cap: 8
+      axes:
+        - {name: rules_passed, direction: maximize}
+      include_lanes: [diagnostic, control, process, reference, negative_control]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+
+compute_budget:
+  per_experiment_gpu_hours: 0
+  max_parallel_runs_per_peer: 1
+  resource_scheduler:
+    mode: central
+    initial_concurrent_experiments: 2
+    min_concurrent_experiments: 1
+    max_concurrent_experiments: 2
+    supply_signal_enabled: true
+    supply_idle_samples: 3
+    supply_lease_seconds: 600
+    mature_supply_fraction: 0.25
+    mature_supply_redundancy: 3.0
+    mature_assessment_min_completion_probability: 0.25
+    default_profile: cpu_eval
+    profiles:
+      cpu_eval:
+        accelerator: cpu
+        pressure_domains: [cpu, memory]
+
+toolchain:
+  framework: pure_python_rules
+  entrypoint_template: evaluations/order_rules/engine.py
+  eval_entrypoint: evaluations/order_rules/run.py
+  benchmark_entrypoint: evaluations/order_rules/run.py
+
+task_entrypoints:
+  evaluation:
+    command: evaluations/order_rules/run.py
+    output_policy: "Use --output-dir results/gen_<N>/<peer_id>/<variant_id>/<mode>; write one evaluation_summary.json per evaluation."
+    purpose: "Only public scoring entrypoint for candidate order rules."
+
+task_assets:
+  manifest: assets/task_assets_manifest.json
+  baseline_variant: tests/smoke_candidate
+  baseline_results: assets/baselines/results.jsonl
+  baselines:
+    curated_results: assets/baselines/results.jsonl
+
+runtime_outputs:
+  root: experiments
+  gitignored: true
+  policy: "Variants, summaries, logs, and temporary outputs remain under this task-owned directory, the Praxist run directory, or scratch/."
+
+runtime_environment:
+  cwd: task_project
+  python: /usr/bin/python3
+  require_paths: true
+  env:
+    APEX_ROOT: "/mnt/e/Desktop/autnoumuse trading/apex"
+  protected_child_paths:
+    - assets
+    - evaluations
+    - audit_rules
+  writable_roots:
+    - scratch
+
+generation_policy:
+  max_generations: 1
+  cohort_size: 2
+  per_generation_hours: 2.0
+  promote_top_k: 2
+  promote_criterion: multi_metric_frontier_lanes
+
+synthesis_trigger:
+  enabled: true
+  min_findings: 2
+  min_interval_minutes: 2
+  max_interval_minutes: 120
+  min_contributing_peers: 1
+  mature_quorum_fraction: 0.25
+  poll_interval_seconds: 20
+  adaptive:
+    enabled: false
+    drain_grace_minutes: 2
+
+quality_diversity:
+  enabled: false
+
+dig_lite:
+  enabled: false
+
+gems:
+  enabled: false
+
+agent:
+  premium_mode: false
+  reasoning_effort: low
+
+baselines:
+  - name: empty_stub
+    metric_name: rules_passed
+    metric_value: 0
+    direction: maximize
+
+praxist_plugins:
+  task_ref: task:apex_order_construction
+  workflow:
+    stage: workflow_stage:research_loop
+  panel:
+    topology: panel_topology:legacy_multi_pi_two_round
+    roles:
+      - task_role:peer_generalist
+      - task_role:builder_pi
+      - task_role:skeptic_pi
+      - task_role:portfolio_pi
+      - task_role:chair
+  audit_rules:
+    - task_audit:scope_and_protocol
+  evaluations:
+    - task_evaluation:order_rules
+  tools:
+    - tool_server:evaluation_tools
+    - tool_server:frontier_tools
+    - tool_server:finding_graph_query
+    - tool_server:memory_tools
+    - tool_server:run_report
+  graph_maintainers:
+    - graph_maintainer:finding_graph_mvp
+  optional_workflow_stages:
+    ideation: workflow_stage:ideation_stub
+    paper_writing: workflow_stage:paper_writing_stub
+    reviewer: workflow_stage:reviewer_stub

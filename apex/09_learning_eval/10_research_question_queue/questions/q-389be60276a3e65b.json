@@ -1,0 +1,55 @@
+{
+  "question_id": "q-389be60276a3e65b",
+  "question": "xauusd_1m_positioning_down (XAUUSD 1m): validation is unavailable \u2014 rule 'positioning' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal). What executable rule or approved data input would make this claim testable?",
+  "source": "validation_unavailable",
+  "source_ref": "07_strategy/02_research_protocol/validation/xauusd_1m_positioning_down/2026-12-20.json",
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "priority": {
+    "score": 0.33,
+    "components": {
+      "evidence_gap": 1.0,
+      "data_ready": 0.0,
+      "cost_ease": 0.2,
+      "novelty": 0.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.1,
+    "recent_experiment": true
+  },
+  "data_required": [
+    {
+      "name": "executable_rule:positioning",
+      "available": false,
+      "detail": "rule 'positioning' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "hypothesis_id": "xauusd_1m_positioning_down",
+    "validation": "07_strategy/02_research_protocol/validation/xauusd_1m_positioning_down/2026-12-20.json",
+    "hypothesis": "07_strategy/01_hypothesis_registry/registry/xauusd_1m_positioning_down.json",
+    "experiment": "exp-89d30167ff231bb5"
+  },
+  "reason": "rule 'positioning' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "created_as_of": "2026-12-20",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

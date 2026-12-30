@@ -1,0 +1,34 @@
+schema_version: 1
+name: apex_trade_lifecycle_rules
+kind: evaluation
+version: 0.1.0
+protocol_version: 1
+stability: frozen
+description: >-
+  Deterministic rubric evaluator for APEX 08.06 trade lifecycle rules:
+  25 checks across 8 cases (full long round trip, partial fill weighted average,
+  invalid transition, duplicate fill, short gold P&L, stop hit, overfill +
+  stop-not-hit, expiry).
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities:
+  - evaluation.deterministic_rules
+  - evaluation.evidence_maturity
+evaluation:
+  primary_metrics: [rules_passed]
+  evidence_stages: [canary, complete]
+  staged_protocols:
+    canary:
+      ranking_allowed: false
+      parent_promotion_allowed: false
+      purpose: wiring_check
+    complete:
+      ranking_allowed: true
+      parent_promotion_allowed: true
+      purpose: full_rubric_scoring
+agent_entrypoint: run.py
+code: [run.py]
+assets:
+  - ../../assets/task_assets_manifest.json

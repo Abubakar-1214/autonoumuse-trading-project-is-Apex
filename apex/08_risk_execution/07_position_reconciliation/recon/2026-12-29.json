@@ -1,0 +1,151 @@
+{
+  "as_of": "2026-12-29",
+  "available": true,
+  "status": "no_book",
+  "mode": "paper",
+  "mismatch_count": 0,
+  "account": {
+    "as_of": "2026-12-29T23:59:59Z",
+    "available": true,
+    "source": "mt5.live",
+    "connected": true,
+    "currency": "USD",
+    "leverage": 500.0,
+    "balance": 5826362.0,
+    "equity": 5826362.0,
+    "margin_used": 0.0,
+    "free_margin": 5826362.0,
+    "margin_level_pct": null,
+    "margin_level_basis": "undefined when margin_used is 0 (no open exposure)",
+    "floating_pnl": 0.0,
+    "day_pnl_pct": null,
+    "drawdown_pct": null,
+    "peak_equity": null,
+    "positions_count": 0,
+    "orders_count": 0,
+    "reason": "account snapshot captured from the broker",
+    "spec": {
+      "entry_tolerance_bps": 5.0,
+      "lots_tolerance_steps": 0.5,
+      "default_volume_step": 0.01,
+      "max_broker_age_minutes": 60,
+      "default_mode": "paper",
+      "modes": [
+        "paper",
+        "micro_live",
+        "live"
+      ],
+      "statuses": [
+        "clean",
+        "mismatch",
+        "no_book",
+        "unavailable"
+      ],
+      "writes": {
+        "recon": "recon/<date>.json",
+        "account": "recon/account/<date>.json"
+      }
+    },
+    "limits": {
+      "broker_is_truth": "broker positions/account come from the live MT5 bridge or an explicit snapshot file; a bridge that did not answer is unavailable, never flat",
+      "internal_is_expected": "internal book is 08.06 trade records in an open state; fills without lifecycle trades make the internal book unverifiable",
+      "paper_not_compared": "paper positions live only in the internal book; they are reported separately and never compared with broker positions",
+      "symbol_mapping": "broker symbols (EURUSDm / XAUUSDm) map to canonical instruments via the broker config; an unmapped broker symbol is a mismatch",
+      "lots_tolerance": "lots difference is tolerated up to volume_step * lots_tolerance_steps (0.5 step default)",
+      "entry_tolerance": "entry difference is tolerated up to entry_tolerance_bps (5 bps default) on the broker entry",
+      "margin_level_definition": "margin_level_pct is null when margin_used is 0 \u2014 MT5 reports 0.0 on a flat account, which is undefined, not a 0% level",
+      "account_fields_not_invented": "day_pnl_pct, drawdown_pct and peak_equity stay null unless the capture carries them (account_info() does not)",
+      "no_credentials": "account snapshot carries whitelisted numbers only \u2014 login, server credentials and balances stay out of the record except the whitelisted fields",
+      "mismatch_trips_kill_switch": "a mismatch record carries alert.trigger reconciliation_mismatch; the run tool arms 08.08 kill switch with the same recon record",
+      "no_look_ahead": "broker snapshot as_of must not be in the future and must be fresh (<= max_broker_age_minutes); stale snapshots are refused"
+    }
+  },
+  "internal": {
+    "available": true,
+    "trades_seen": 0,
+    "fills_seen": 0,
+    "open_trades": 0,
+    "live_positions": [],
+    "paper_positions": [],
+    "unreadable": [],
+    "reason": null
+  },
+  "broker": {
+    "available": true,
+    "source": "mt5.live",
+    "as_of": "2026-12-29T23:59:59Z",
+    "age_minutes": 0.0,
+    "connected": true,
+    "positions": [],
+    "orders": [],
+    "positions_count": 0,
+    "orders_count": 0,
+    "orders_available": true,
+    "unmapped": [],
+    "reason": null
+  },
+  "matches": [],
+  "mismatches": [],
+  "alert": {
+    "raised": false,
+    "trigger": "reconciliation_mismatch",
+    "severity": null,
+    "count": 0
+  },
+  "tolerances": {
+    "lots_tolerance_steps": 0.5,
+    "default_volume_step": 0.01,
+    "entry_tolerance_bps": 5.0,
+    "max_broker_age_minutes": 60,
+    "per_instrument": {
+      "EURUSD": {
+        "volume_step": 0.01,
+        "lots_tolerance": 0.005
+      },
+      "XAUUSD": {
+        "volume_step": 0.01,
+        "lots_tolerance": 0.005
+      }
+    }
+  },
+  "internal_open_orders": [],
+  "reason": "internal book empty and broker flat (0 positions, 0 open orders) \u2014 nothing to reconcile",
+  "spec": {
+    "entry_tolerance_bps": 5.0,
+    "lots_tolerance_steps": 0.5,
+    "default_volume_step": 0.01,
+    "max_broker_age_minutes": 60,
+    "default_mode": "paper",
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "statuses": [
+      "clean",
+      "mismatch",
+      "no_book",
+      "unavailable"
+    ],
+    "writes": {
+      "recon": "recon/<date>.json",
+      "account": "recon/account/<date>.json"
+    }
+  },
+  "limits": {
+    "broker_is_truth": "broker positions/account come from the live MT5 bridge or an explicit snapshot file; a bridge that did not answer is unavailable, never flat",
+    "internal_is_expected": "internal book is 08.06 trade records in an open state; fills without lifecycle trades make the internal book unverifiable",
+    "paper_not_compared": "paper positions live only in the internal book; they are reported separately and never compared with broker positions",
+    "symbol_mapping": "broker symbols (EURUSDm / XAUUSDm) map to canonical instruments via the broker config; an unmapped broker symbol is a mismatch",
+    "lots_tolerance": "lots difference is tolerated up to volume_step * lots_tolerance_steps (0.5 step default)",
+    "entry_tolerance": "entry difference is tolerated up to entry_tolerance_bps (5 bps default) on the broker entry",
+    "margin_level_definition": "margin_level_pct is null when margin_used is 0 \u2014 MT5 reports 0.0 on a flat account, which is undefined, not a 0% level",
+    "account_fields_not_invented": "day_pnl_pct, drawdown_pct and peak_equity stay null unless the capture carries them (account_info() does not)",
+    "no_credentials": "account snapshot carries whitelisted numbers only \u2014 login, server credentials and balances stay out of the record except the whitelisted fields",
+    "mismatch_trips_kill_switch": "a mismatch record carries alert.trigger reconciliation_mismatch; the run tool arms 08.08 kill switch with the same recon record",
+    "no_look_ahead": "broker snapshot as_of must not be in the future and must be fresh (<= max_broker_age_minutes); stale snapshots are refused"
+  },
+  "digest": "ce187d795568434e",
+  "schema": "apex.position.recon/v1",
+  "schema_version": 1
+}

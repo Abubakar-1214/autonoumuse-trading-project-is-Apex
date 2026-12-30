@@ -1,0 +1,40 @@
+{
+  "claim_id": "clm-3e8bc791bb844e1e",
+  "statement": "Knowledge graph and research memory stores relationships between currencies, events, mechanisms, models, strategies, sources and findings.",
+  "entities": [
+    "ent-2ce2f9393e23e773"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-2ce2f9393e23e773",
+      "kind": "finding",
+      "name": "knowledge_graph"
+    }
+  ],
+  "topic": "knowledge_graph_scope",
+  "stance": "affirm",
+  "evidence_grade": "literature",
+  "status": "hypothesis",
+  "sources": [
+    {
+      "path": "../notion_research/layer09.md",
+      "digest": "0e9b30173425b2736ad8cdaf7c4091d571b328795cc2ada538aa36f1f27fa4c9",
+      "kind": "literature",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-11",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {},
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of",
+    "source_date": "valid_as_of is the source file's modification date (the note carries no publication date)"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

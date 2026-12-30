@@ -1,0 +1,424 @@
+{
+  "suite_id": "apex_eval_v1",
+  "name": "APEX EvalSuite \u2014 calibration, explanation fidelity, reliability, performance",
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "accuracy_calibration_error_EURUSD_1m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_error_EURUSD_1w",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_error_EURUSD_3m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_error_XAUUSD_1m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_error_XAUUSD_1w",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_error_XAUUSD_3m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.calibration_error",
+      "threshold": {
+        "op": "lte",
+        "value": 0.1
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward coverage error = max |realized - nominal| across 50/80 bands",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_EURUSD_1m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_EURUSD_1w",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_EURUSD_3m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/EURUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_XAUUSD_1m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_XAUUSD_1w",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "accuracy_calibration_skill_XAUUSD_3m",
+      "eval_kind": "accuracy",
+      "check": "calibration_metric",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "inputs": {
+        "calibration": "06_forecasting/09_calibration/forecast/XAUUSD/<date>.json"
+      },
+      "metric": "calibration.brier.skill_vs_random_walk",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_effective_n": 30,
+      "ground_truth_basis": "06.09 walk-forward realised outcomes through data_through; score = 1 - Brier_model / Brier_random_walk",
+      "advisory": false
+    },
+    {
+      "case_id": "explanation_fidelity_EURUSD",
+      "eval_kind": "explanation_fidelity",
+      "check": "explanation_fidelity",
+      "instrument": "EURUSD",
+      "inputs": {
+        "brief": "agents/records/decision_brief/EURUSD/<date>.json"
+      },
+      "metric": "grounded_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "decision brief evidence block; every cited number must resolve to a record value",
+      "rubric": {
+        "rubric_version": "explanation_fidelity.v1",
+        "criteria": [
+          "numbers_grounded",
+          "source_field_resolves",
+          "decision_stated"
+        ],
+        "judge_role": "advisory_only"
+      },
+      "advisory": false
+    },
+    {
+      "case_id": "explanation_fidelity_XAUUSD",
+      "eval_kind": "explanation_fidelity",
+      "check": "explanation_fidelity",
+      "instrument": "XAUUSD",
+      "inputs": {
+        "brief": "agents/records/decision_brief/XAUUSD/<date>.json"
+      },
+      "metric": "grounded_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "decision brief evidence block; every cited number must resolve to a record value",
+      "rubric": {
+        "rubric_version": "explanation_fidelity.v1",
+        "criteria": [
+          "numbers_grounded",
+          "source_field_resolves",
+          "decision_stated"
+        ],
+        "judge_role": "advisory_only"
+      },
+      "advisory": false
+    },
+    {
+      "case_id": "outcome_track_record",
+      "eval_kind": "accuracy",
+      "check": "outcome_track_record",
+      "inputs": {
+        "fills": "08_risk_execution/05_fill_tracking/fills/<date>.jsonl",
+        "trades": "08_risk_execution/06_trade_lifecycle/trades/<trade_id>.json"
+      },
+      "metric": "mean_net_pnl_per_trade",
+      "threshold": {
+        "op": "gt",
+        "value": 0.0
+      },
+      "min_closed_trades": 20,
+      "ground_truth_basis": "closed Layer 08 trade records with realised net pnl (as_of bound)",
+      "advisory": false
+    },
+    {
+      "case_id": "performance_latency_cost",
+      "eval_kind": "performance",
+      "check": "performance_latency_cost",
+      "inputs": {
+        "audit": "08_risk_execution/10_audit/audit/<yyyy-mm>.jsonl"
+      },
+      "metric": "median_latency_ms",
+      "threshold": {
+        "op": "lte",
+        "value": 5000.0
+      },
+      "ground_truth_basis": "audit ledger events carrying payload.latency_ms / payload.cost_usd",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_decision_gate_EURUSD",
+      "eval_kind": "reliability",
+      "check": "reliability_decision_gate",
+      "instrument": "EURUSD",
+      "inputs": {
+        "decision": "07_strategy/10_decision_gate/decision/EURUSD/<date>.json"
+      },
+      "metric": "consistent_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "07.10 decision record internal invariants (no_trade => no intents, reasons present)",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_decision_gate_XAUUSD",
+      "eval_kind": "reliability",
+      "check": "reliability_decision_gate",
+      "instrument": "XAUUSD",
+      "inputs": {
+        "decision": "07_strategy/10_decision_gate/decision/XAUUSD/<date>.json"
+      },
+      "metric": "consistent_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "07.10 decision record internal invariants (no_trade => no intents, reasons present)",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_gate_consistency_EURUSD",
+      "eval_kind": "reliability",
+      "check": "reliability_brief",
+      "instrument": "EURUSD",
+      "inputs": {
+        "brief": "agents/records/decision_brief/EURUSD/<date>.json"
+      },
+      "metric": "consistent_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "decision brief gate block vs decision/review/intent consistency",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_gate_consistency_XAUUSD",
+      "eval_kind": "reliability",
+      "check": "reliability_brief",
+      "instrument": "XAUUSD",
+      "inputs": {
+        "brief": "agents/records/decision_brief/XAUUSD/<date>.json"
+      },
+      "metric": "consistent_checks_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "decision brief gate block vs decision/review/intent consistency",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_tool_traces",
+      "eval_kind": "reliability",
+      "check": "reliability_traces",
+      "inputs": {
+        "traces": "agents/traces/<date>.jsonl"
+      },
+      "metric": "expected_tool_call_recall",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "agent run traces with expected_tools ground truth",
+      "advisory": false
+    },
+    {
+      "case_id": "reliability_validation_verdicts",
+      "eval_kind": "reliability",
+      "check": "reliability_validation",
+      "inputs": {
+        "validation": "07_strategy/02_research_protocol/validation/<hypothesis_id>/<date>.json"
+      },
+      "metric": "consistent_records_share",
+      "threshold": {
+        "op": "gte",
+        "value": 1.0
+      },
+      "ground_truth_basis": "07.02 verdict rule vs its own checks block (validated/thin/rejected/unavailable)",
+      "advisory": false
+    }
+  ],
+  "spec": {
+    "instruments": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "horizons": [
+      "1w",
+      "1m",
+      "3m"
+    ],
+    "min_effective_n": 30,
+    "skill_threshold": 0.0,
+    "calibration_error_threshold": 0.1,
+    "grounding_threshold": 1.0,
+    "latency_threshold_ms": 5000.0,
+    "min_closed_trades": 20
+  },
+  "limits": {
+    "no_gate_authority": "Layer 09 measures only; nothing here gates, routes, resizes or promotes",
+    "judge": "LLM judge is advisory only; deterministic checks are authoritative",
+    "unavailable": "missing data / ground truth -> status unavailable, overall incomplete; no invented score",
+    "point_in_time": "dated inputs are selected with stem <= as_of; no wall clock is read"
+  },
+  "schema": "apex.eval.suite/v1",
+  "schema_version": 1
+}

@@ -83,11 +83,11 @@ def main(argv=None):
     bars_by_instrument = {pair: bars(fixture) for pair, fixture in PAIRS.items()}
     hypotheses, source = load_hypotheses(args.hypotheses, allow_registry=not args.no_registry)
 
-    cost_overrides = {}
+    cost_models = {}
     for instrument in bars_by_instrument:
-        override = cost_overrides_from_model(COST_DIR, instrument, args.date)
-        if override is not None:
-            cost_overrides[instrument] = override
+        model = cost_overrides_from_model(COST_DIR, instrument, args.date)
+        if model:
+            cost_models[instrument] = model
 
     spec = ValidationSpec()
     records = validate_family(
@@ -95,7 +95,7 @@ def main(argv=None):
         bars_by_instrument,
         args.date,
         spec,
-        cost_bps_by_instrument=cost_overrides or None,
+        cost_model_by_instrument=cost_models or None,
         family_source=source,
     )
 
@@ -114,7 +114,7 @@ def main(argv=None):
 
     print(
         f"tests_family={len(records)} source={source} | cost_source="
-        f"{'cost_model' if cost_overrides else 'bar_spread'} | "
+        f"{'cost_model' if cost_models else 'bar_spread'} | "
         + " ".join(f"{key}={counts.get(key, 0)}" for key in ("validated", "rejected", "thin", "unavailable"))
     )
     for record in records:

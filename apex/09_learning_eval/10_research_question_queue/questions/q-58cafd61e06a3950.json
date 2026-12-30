@@ -1,0 +1,52 @@
+{
+  "question_id": "q-58cafd61e06a3950",
+  "question": "EURUSD stays at 'no_trade': which binding uncertainty component (min_skill_vs_random_walk, min_effective_n, max_regime_coverage_error) is most likely to clear first, and what would move it under threshold?",
+  "source": "uncertainty",
+  "source_ref": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+  "instrument": "EURUSD",
+  "horizon": null,
+  "priority": {
+    "score": 0.97,
+    "components": {
+      "evidence_gap": 1.0,
+      "data_ready": 1.0,
+      "cost_ease": 0.8,
+      "novelty": 1.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.0,
+    "recent_experiment": false
+  },
+  "data_required": [
+    {
+      "name": "model_uncertainty_evidence",
+      "available": true,
+      "detail": "3 rule(s) binding"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "abstention": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json"
+  },
+  "reason": "min_skill_vs_random_walk=-0.1527 vs -0.1; min_effective_n=16.9 vs 30; max_regime_coverage_error=0.221 vs 0.2",
+  "created_as_of": "2026-12-20",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

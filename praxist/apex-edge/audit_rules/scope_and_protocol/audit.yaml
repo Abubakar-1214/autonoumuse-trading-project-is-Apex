@@ -1,0 +1,49 @@
+schema_version: 1
+name: apex_daily_edge_scope_and_protocol
+kind: task_audit
+version: 0.1.0
+protocol_version: 1
+stability: frozen
+mode: declarative
+description: Blocking scope, data-integrity, causality, and evidence-maturity rules.
+compatibility:
+  praxist_core: ">=0.3.0,<1.0"
+dependencies: []
+capabilities:
+  - audit.scope_boundary
+  - audit.evidence_maturity
+audit:
+  checks:
+    - id: immutable_boundary
+      severity: blocking
+      criteria:
+        - Researchers may create and edit only candidate strategy.py and variant.json files.
+        - APEX data files, cost model records, evaluator, harness, audit rules, task.yaml, and Praxist state are immutable.
+        - The APEX folder E:/Desktop/autnoumuse trading/apex is read-only for this task.
+    - id: causality
+      severity: blocking
+      criteria:
+        - positions(bars, instrument, horizon) at index i may only use bars[0..i].
+        - Any prefix-invariance violation reported by the evaluator (lookahead_violations > 0) invalidates the result.
+    - id: no_outcome_fitting
+      severity: blocking
+      criteria:
+        - No parameter is fitted on out-of-sample fold outcomes; candidates are deterministic functions of causal bar history.
+        - Re-tuning the same signal family on fold results must be reported as a separate variant with its own variant_id.
+    - id: cost_after_net
+      severity: blocking
+      criteria:
+        - Net edge always subtracts the frozen APEX 07.06 round-trip cost per horizon and side.
+        - A candidate that only beats gross cost is not an edge.
+    - id: mature_evidence
+      severity: blocking
+      criteria:
+        - Only complete-protocol evidence (six cells x five folds, effort_ratio = coverage_ratio = 1.0) may mature, parent, or satisfy close.
+        - Canary, partial, suspect, or protocol-failed results are diagnostic or follow-up only.
+        - beats_random_walk requires oos_net_edge_bps > 0, at least 30 trades, and family_corrected_p <= 0.05.
+    - id: result_ownership
+      severity: blocking
+      criteria:
+        - Every evaluation writes one evaluation_summary.json under a unique --output-dir results/gen_<N>/<peer_id>/<variant_id>/<mode>.
+        - Peers never share an output directory and never hand-write frontier, Gems, or leaderboard state.
+assets: []

@@ -1,0 +1,194 @@
+{
+  "experiment_id": "exp-bfd8c426e96083bc",
+  "kind": "validation",
+  "hypothesis_id": "eurusd_3m_momentum_persistence_two_sided",
+  "hypothesis_ref": {
+    "id": "eurusd_3m_momentum_persistence_two_sided",
+    "path": "07_strategy/01_hypothesis_registry/registry/eurusd_3m_momentum_persistence_two_sided.json",
+    "digest": "839043cabfe547285331de99096856007faed3dc006ef394c1d85685f2c68d8a",
+    "claim_digest": "6d4487c71a86e29e"
+  },
+  "variant": "momentum_persistence:two_sided",
+  "instrument": "EURUSD",
+  "horizon": "3m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+    "hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+    "rows": 1500,
+    "first": "2022-03-02",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "momentum_persistence",
+    "direction": "two_sided",
+    "family": "trend_momentum",
+    "claim_digest": "6d4487c71a86e29e",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "29fa07dcf8052f47822a709b514d3268e8730992d6d9ebc2b5e2df39a5e4cf6f",
+  "seed": null,
+  "result_summary": {
+    "verdict": "thin",
+    "available": true,
+    "reason": "sample chhota: n=436 (min 30), effective_n=6.9 (min 10.0)",
+    "metrics": {
+      "available": true,
+      "n": 436,
+      "effective_n": 6.9,
+      "period": [
+        "2023-02-15",
+        "2026-07-24"
+      ],
+      "hit_rate_gross": 0.433,
+      "hit_rate_net": 0.401,
+      "mean_gross_pct": -0.6283,
+      "mean_net_pct": -0.9618,
+      "median_net_pct": -0.8298,
+      "net_sharpe_per_trade": -0.344,
+      "net_sharpe_annualised": -0.688,
+      "max_drawdown_pct": 496.952,
+      "cost_bps_round_trip_median": 49.13,
+      "skipped_missing_cost": 0
+    },
+    "checks": {
+      "sample": false,
+      "net_edge": false,
+      "beats_random_walk": false,
+      "beats_unconditional": false,
+      "second_half_same_side": false,
+      "significant": false
+    },
+    "multiple_testing": {
+      "available": true,
+      "method": "deflated_sharpe_and_bonferroni",
+      "tests_family": 33,
+      "tests_family_source": "registry",
+      "family_ids": [
+        "eurusd_1m_carry_premium_down",
+        "eurusd_1m_cross_sectional_momentum_two_sided",
+        "eurusd_1m_dollar_funding_down",
+        "eurusd_1m_implied_vol_surface_two_sided",
+        "eurusd_1m_momentum_persistence_two_sided",
+        "eurusd_1m_positioning_down",
+        "eurusd_1m_rate_differential_down",
+        "eurusd_1m_real_yield_down",
+        "eurusd_1m_reversal_two_sided",
+        "eurusd_1m_risk_appetite_down",
+        "eurusd_1m_trend_continuation_two_sided",
+        "eurusd_1w_momentum_persistence_two_sided",
+        "eurusd_1w_reversal_two_sided",
+        "eurusd_1w_trend_continuation_two_sided",
+        "eurusd_3m_momentum_persistence_two_sided",
+        "eurusd_3m_reversal_two_sided",
+        "eurusd_3m_trend_continuation_two_sided",
+        "eurusd_3m_uncovered_interest_parity_up",
+        "xauusd_1m_carry_premium_down",
+        "xauusd_1m_dollar_funding_down",
+        "xauusd_1m_implied_vol_surface_two_sided",
+        "xauusd_1m_momentum_persistence_two_sided",
+        "xauusd_1m_positioning_down",
+        "xauusd_1m_real_yield_down",
+        "xauusd_1m_reversal_two_sided",
+        "xauusd_1m_risk_appetite_up",
+        "xauusd_1m_trend_continuation_two_sided",
+        "xauusd_1w_momentum_persistence_two_sided",
+        "xauusd_1w_reversal_two_sided",
+        "xauusd_1w_trend_continuation_two_sided",
+        "xauusd_3m_momentum_persistence_two_sided",
+        "xauusd_3m_reversal_two_sided",
+        "xauusd_3m_trend_continuation_two_sided"
+      ],
+      "raw_p": 0.98998,
+      "bonferroni_p": 1.0,
+      "deflated_p": 0.99905,
+      "corrected_p": 1.0,
+      "alpha": 0.05,
+      "deflated_sharpe_ratio": 0.001,
+      "expected_max_sharpe": 0.8697,
+      "sharpe_variance_basis": "null_sampling_variance",
+      "raw_t_hac": -2.326,
+      "hac_lag": 63
+    }
+  },
+  "outcome": {
+    "verdict": "thin",
+    "available": true,
+    "validated": false,
+    "reason": "sample chhota: n=436 (min 30), effective_n=6.9 (min 10.0)"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/eurusd_3m_momentum_persistence_two_sided/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "fb014648b05b58a1252490f818376ba0d57ba2c498e385be5c4240fd54518473",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/eurusd_3m_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "fb014648b05b58a1252490f818376ba0d57ba2c498e385be5c4240fd54518473"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/eurusd_3m_momentum_persistence_two_sided.json",
+      "digest": "839043cabfe547285331de99096856007faed3dc006ef394c1d85685f2c68d8a"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+      "digest": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "recorded",
+  "reason": "sample chhota: n=436 (min 30), effective_n=6.9 (min 10.0)",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

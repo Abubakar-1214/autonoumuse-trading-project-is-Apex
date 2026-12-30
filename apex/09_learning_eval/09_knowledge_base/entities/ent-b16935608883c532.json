@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-b16935608883c532",
+  "kind": "finding",
+  "name": "experiment_registry_state",
+  "claims": [
+    "clm-d2a74fb435591456"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

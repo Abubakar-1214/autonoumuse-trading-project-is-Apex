@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-2ce2f9393e23e773",
+  "kind": "finding",
+  "name": "knowledge_graph",
+  "claims": [
+    "clm-3e8bc791bb844e1e"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

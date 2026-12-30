@@ -1,0 +1,14 @@
+## APEX Daily-Bar Net Edge Task
+
+Task: {{ task_spec.task_name }}
+
+### Research direction
+
+{{ task_spec.research_direction }}
+
+### Candidate contract
+
+- Write `strategy.py` with `positions(bars, instrument, horizon) -> list[int]`.
+- Write `variant.json` with a stable `variant_id` and the six `design_dimensions`.
+- Evaluate with `evaluations/edge_walkforward/run.py --mode complete` and publish the
+  summary path as evidence.

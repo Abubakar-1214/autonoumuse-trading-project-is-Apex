@@ -1,0 +1,28 @@
+{
+  "entity_id": "ent-4cb38a0d39f4cab0",
+  "kind": "finding",
+  "name": "validation_state",
+  "claims": [
+    "clm-21de9a78f4e0b28a"
+  ],
+  "related": [
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD",
+      "via": [
+        "clm-21de9a78f4e0b28a"
+      ]
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD",
+      "via": [
+        "clm-21de9a78f4e0b28a"
+      ]
+    }
+  ],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

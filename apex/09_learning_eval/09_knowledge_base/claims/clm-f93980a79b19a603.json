@@ -1,0 +1,53 @@
+{
+  "claim_id": "clm-f93980a79b19a603",
+  "statement": "As of 2026-12-20, XAUUSD modeled round-trip cost excluding carry is 1.1312 bps (min edge 1.414 bps; spread 0.549 bps, slippage 0.5822 bps, commission 0.0 bps).",
+  "entities": [
+    "ent-3be2485c7ae56068",
+    "ent-6b3a5c5d43c75713"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-3be2485c7ae56068",
+      "kind": "finding",
+      "name": "cost_model"
+    },
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD"
+    }
+  ],
+  "topic": "cost_model:XAUUSD",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "07_strategy/06_cost_model/cost/XAUUSD/2026-12-20.json",
+      "digest": "9be522710c360d9d5033acafa39d62990f27760b728e3b640622c1d396ee8448",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-20",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "round_trip_ex_carry_bps": 1.1312,
+    "min_edge_ex_carry_bps": 1.414,
+    "spread_bps": 0.549,
+    "slippage_bps": 0.5822,
+    "commission_bps": 0.0,
+    "estimated": true,
+    "thin_evidence": true
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

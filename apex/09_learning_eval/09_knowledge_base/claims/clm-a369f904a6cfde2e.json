@@ -1,0 +1,40 @@
+{
+  "claim_id": "clm-a369f904a6cfde2e",
+  "statement": "Live self-modification without approval and testing is not allowed in the learning layer.",
+  "entities": [
+    "ent-362bdc003e094311"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-362bdc003e094311",
+      "kind": "finding",
+      "name": "no_silent_self_modification"
+    }
+  ],
+  "topic": "no_silent_self_modification",
+  "stance": "affirm",
+  "evidence_grade": "literature",
+  "status": "hypothesis",
+  "sources": [
+    {
+      "path": "../notion_research/layer09.md",
+      "digest": "0e9b30173425b2736ad8cdaf7c4091d571b328795cc2ada538aa36f1f27fa4c9",
+      "kind": "literature",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-11",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {},
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of",
+    "source_date": "valid_as_of is the source file's modification date (the note carries no publication date)"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

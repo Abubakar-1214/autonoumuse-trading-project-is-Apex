@@ -1,0 +1,254 @@
+{
+  "claim_id": "clm-21de9a78f4e0b28a",
+  "statement": "As of 2026-12-20, 33 hypothesis validation records exist: 0 validated, 8 rejected, 10 thin, 15 unavailable.",
+  "entities": [
+    "ent-4cb38a0d39f4cab0",
+    "ent-6b3a5c5d43c75713",
+    "ent-9b72a214d345b16a"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-4cb38a0d39f4cab0",
+      "kind": "finding",
+      "name": "validation_state"
+    },
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD"
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD"
+    }
+  ],
+  "topic": "validation_state",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_carry_premium_down/2026-12-20.json",
+      "digest": "d4399c8f918c87852ae82f2f78faac92db0aa5475020d603d7b761d6e4710d37",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_cross_sectional_momentum_two_sided/2026-12-20.json",
+      "digest": "9335b2ebf6b0ee793a5fe900d75f73971a3fab1e3a0536082539eaf9efb26014",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_dollar_funding_down/2026-12-20.json",
+      "digest": "b7f28dc927ccee1fd06002fe08ffeb5be743c19bc2340117cccf6e14b2fb7958",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_implied_vol_surface_two_sided/2026-12-20.json",
+      "digest": "e8b34972d4747639eb5b8ff7b361eed77601161a00c87d240ed98c1f208c935f",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "c3f0aceb9198397d1ebe614fe9f80a272339e3a7786ba2c9febbb1d21d6dad8f",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_positioning_down/2026-12-20.json",
+      "digest": "f1767d8aa2b964967e7a50e1bb4393fd84798ad8829659f408aa8ff5bf291be2",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_rate_differential_down/2026-12-20.json",
+      "digest": "e96d82b0238093ccb45e241c92b3b6f450ef6a4b41c122ba8e9c59f3f377880e",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_real_yield_down/2026-12-20.json",
+      "digest": "d1849f3c02323ad4c85673581a62cd8ddb5351ed34ad5b04c187d3c6b5b92e76",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_reversal_two_sided/2026-12-20.json",
+      "digest": "de85e1bec303574b2f89ddad7ac73412cfccc686f9ca7df98331dda0f221ab41",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_risk_appetite_down/2026-12-20.json",
+      "digest": "513171ba460f4206b8816cff74dbfdd306d36e86d6067b664df1502ea024e17f",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "1f22f2211d30b1fadf4cd26fb27c8bd3cee1ff1a9d8cd6c55c5105ec3b680885",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1w_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "fd297a3944d8fcffd3dba8da4f7f9986de3e6c14f66195a993b10ac8bc23c9ce",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1w_reversal_two_sided/2026-12-20.json",
+      "digest": "5263f8409eb2dadce9d43d7beb3c5d6fa663055ae1fa1ffb7a23fb0b11fc4981",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1w_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "2df2107b6f05a6f95c49c26bca7bc55f9a026f3ad7b2d2d7d4dd3c4ec50b5d06",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_3m_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "eaa28a34ff444a0c1887372192bd8df08031b423f27e38e5ce4408c0878add87",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_3m_reversal_two_sided/2026-12-20.json",
+      "digest": "e8d0a5c7d122cdd491acde692ebbe14c717585a668001c5b83c56565c3ef5a2d",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_3m_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "a4b0cf4ea2387a80c81a61f30b7a964b782b72b240b15ed709e96f73c74a1e0a",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/eurusd_3m_uncovered_interest_parity_up/2026-12-20.json",
+      "digest": "1556db4ce66e9cee5784f85e982a8cda776f98c555106e3a16b0e5a960c09780",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_carry_premium_down/2026-12-20.json",
+      "digest": "966fdc2bb17eb4cb4946a9a3ee1e56bbe819f58eec1eb0d5347bb5733bd20b86",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_dollar_funding_down/2026-12-20.json",
+      "digest": "834c287c2560770fae0c7106a28a45a8affaedf7ee2ef6ee40a624703ea2eb0a",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_implied_vol_surface_two_sided/2026-12-20.json",
+      "digest": "7bce05f273bd5f09d00abd545d9788346305d81343933b9b9a761e419fefd6f8",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "2e09907ae4b87af26199069e38ff37e546975a113dad3ac9a6d5ca9543f15bc6",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_positioning_down/2026-12-20.json",
+      "digest": "2839f0b85e838962a3941b50dd6de63e1d04dcf6f71e41d8c50fc66708457e61",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_real_yield_down/2026-12-20.json",
+      "digest": "e550a1c1a1c457fa956225eea1cfd2487dee0b9f16460ef77f332edad0e06430",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_reversal_two_sided/2026-12-20.json",
+      "digest": "ec1b01760a535ff8ed8603084fc47f60a11b4b16fffcbcb428b65b01394b07e9",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_risk_appetite_up/2026-12-20.json",
+      "digest": "1c72ae89d7f10890eb2559bb31819fa3f63b56fa7b09755cd270e4aceb778ee5",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1m_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "2ded49d00d4d532351445cf363d4ab44aba4804c5d0834c6065c018e07d1a078",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1w_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "0980d642a556bce331749e3f72a6390bead7a854be715277c4b7fd9b74838f1e",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1w_reversal_two_sided/2026-12-20.json",
+      "digest": "b8d7a3c0496aba126e9c2d9d9ea30821b1bfa0ab0abae8d7b66050641369ba71",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_1w_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "766c5ee63b1e3d5a519f17fa0a25925c033c58240d8007fafcd2b8c6bb3f9207",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_3m_momentum_persistence_two_sided/2026-12-20.json",
+      "digest": "d9ded01ee13e841a673a754c2cd9eeaab6dd6c876cca189c3e932650509d53d6",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_3m_reversal_two_sided/2026-12-20.json",
+      "digest": "550148b883344a13b456a0f5e897d368f6962a51668edf570186146f3c3d8182",
+      "kind": "validation",
+      "exists": true
+    },
+    {
+      "path": "07_strategy/02_research_protocol/validation/xauusd_3m_trend_continuation_two_sided/2026-12-20.json",
+      "digest": "a1a315fc4f929dd059e0362b8ce9207167a4f023b8b01a1ee13f25a2050fcc3e",
+      "kind": "validation",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-20",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "total": 33,
+    "validated": 0,
+    "rejected": 8,
+    "thin": 10,
+    "unavailable": 15,
+    "by_verdict": {
+      "rejected": 8,
+      "thin": 10,
+      "unavailable": 15
+    }
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

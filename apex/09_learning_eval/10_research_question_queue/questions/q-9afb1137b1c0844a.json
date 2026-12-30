@@ -1,0 +1,52 @@
+{
+  "question_id": "q-9afb1137b1c0844a",
+  "question": "EURUSD 1m: forecast skill vs random walk is -0.0631 (brier) at effective_n 56.6. Which feature or conditioning would give the 1m forecast genuine edge?",
+  "source": "calibration_gap",
+  "source_ref": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "priority": {
+    "score": 0.8224,
+    "components": {
+      "evidence_gap": 0.631,
+      "data_ready": 1.0,
+      "cost_ease": 0.8,
+      "novelty": 1.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.0,
+    "recent_experiment": false
+  },
+  "data_required": [
+    {
+      "name": "forecast_outcomes",
+      "available": true,
+      "detail": "n=1188, effective_n=56.6"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "calibration": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json"
+  },
+  "reason": "skill_vs_random_walk=-0.0631; effective_n=56.6; calibration_error=0.046",
+  "created_as_of": "2026-12-20",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

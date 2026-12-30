@@ -1,0 +1,32 @@
+schema_version: 1
+name: apex_agno_design_primary
+kind: evaluation
+version: 0.1.0
+protocol_version: 1
+stability: template
+description: Deterministic rubric evaluator for the APEX Agno agent-layer design spec.
+compatibility:
+  praxist_core: ">=0.1.0,<1.0"
+  python: ">=3.11"
+dependencies: []
+capabilities:
+  - evaluation.design_rubric
+evaluation:
+  primary_metrics:
+    - design_score
+  evidence_stages:
+    - preliminary
+    - complete
+    - diagnostic
+    - control
+  staged_protocols:
+    preliminary:
+      ranking_allowed: false
+      purpose: wiring_failure_triage
+    complete:
+      ranking_allowed: true
+      parent_promotion_allowed: true
+agent_entrypoint: run.py
+code:
+  - run.py
+assets: []

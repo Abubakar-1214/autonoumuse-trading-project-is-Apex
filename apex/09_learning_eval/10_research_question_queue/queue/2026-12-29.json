@@ -1,0 +1,194 @@
+{
+  "as_of": "2026-12-29",
+  "status": "queued",
+  "total": 31,
+  "open_count": 31,
+  "by_source": {
+    "blocked_hypothesis": 5,
+    "calibration_gap": 4,
+    "uncertainty": 2,
+    "validation_thin": 10,
+    "validation_unavailable": 10
+  },
+  "by_status": {
+    "open": 31
+  },
+  "top": [
+    {
+      "question_id": "q-362b37409c855d38",
+      "question": "EURUSD 3m: forecast skill vs random walk is -0.1527 (brier) at effective_n 16.9. Which feature or conditioning would give the 3m forecast genuine edge?",
+      "source": "calibration_gap",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "score": 0.97,
+      "status": "open",
+      "answered_by": null,
+      "rank": 1
+    },
+    {
+      "question_id": "q-58cafd61e06a3950",
+      "question": "EURUSD stays at 'no_trade': which binding uncertainty component (min_skill_vs_random_walk, min_effective_n, max_regime_coverage_error) is most likely to clear first, and what would move it under threshold?",
+      "source": "uncertainty",
+      "instrument": "EURUSD",
+      "horizon": null,
+      "score": 0.97,
+      "status": "open",
+      "answered_by": null,
+      "rank": 2
+    },
+    {
+      "question_id": "q-eb5ad448e5e7f455",
+      "question": "XAUUSD stays at 'no_trade': which binding uncertainty component (max_calibration_error, min_effective_n, max_regime_coverage_error) is most likely to clear first, and what would move it under threshold?",
+      "source": "uncertainty",
+      "instrument": "XAUUSD",
+      "horizon": null,
+      "score": 0.97,
+      "status": "open",
+      "answered_by": null,
+      "rank": 3
+    },
+    {
+      "question_id": "q-9afb1137b1c0844a",
+      "question": "EURUSD 1m: forecast skill vs random walk is -0.0631 (brier) at effective_n 56.6. Which feature or conditioning would give the 1m forecast genuine edge?",
+      "source": "calibration_gap",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "score": 0.8224,
+      "status": "open",
+      "answered_by": null,
+      "rank": 4
+    },
+    {
+      "question_id": "q-b2e2380a9ed45070",
+      "question": "EURUSD 1w: forecast skill vs random walk is -0.0144 (brier) at effective_n 244. Which feature or conditioning would give the 1w forecast genuine edge?",
+      "source": "calibration_gap",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "score": 0.6276,
+      "status": "open",
+      "answered_by": null,
+      "rank": 5
+    },
+    {
+      "question_id": "q-6608756fdd35880a",
+      "question": "eurusd_3m_trend_continuation_two_sided (EURUSD 3m): sample is thin \u2014 effective_n 0.7 is below the 10 minimum (n=47). Would more history or a wider signal window lift the independent-observation count enough to test the claim (rule 'trend_continuation')?",
+      "source": "validation_thin",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "score": 0.627,
+      "status": "open",
+      "answered_by": null,
+      "rank": 6
+    },
+    {
+      "question_id": "q-52fbbead3f10ba3d",
+      "question": "xauusd_3m_trend_continuation_two_sided (XAUUSD 3m): sample is thin \u2014 effective_n 1.3 is below the 10 minimum (n=81). Would more history or a wider signal window lift the independent-observation count enough to test the claim (rule 'trend_continuation')?",
+      "source": "validation_thin",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "score": 0.603,
+      "status": "open",
+      "answered_by": null,
+      "rank": 7
+    },
+    {
+      "question_id": "q-6c107bf897d7c53e",
+      "question": "eurusd_3m_reversal_two_sided (EURUSD 3m): sample is thin \u2014 effective_n 1.4 is below the 10 minimum (n=90). Would more history or a wider signal window lift the independent-observation count enough to test the claim (rule 'reversal')?",
+      "source": "validation_thin",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "score": 0.599,
+      "status": "open",
+      "answered_by": null,
+      "rank": 8
+    },
+    {
+      "question_id": "q-692d896da4c81275",
+      "question": "XAUUSD 1m: forecast skill vs random walk is -0.0017 (brier) at effective_n 56.6. Which feature or conditioning would give the 1m forecast genuine edge?",
+      "source": "calibration_gap",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "score": 0.5768,
+      "status": "open",
+      "answered_by": null,
+      "rank": 9
+    },
+    {
+      "question_id": "q-da91340f44badf40",
+      "question": "xauusd_3m_reversal_two_sided (XAUUSD 3m): sample is thin \u2014 effective_n 2.2 is below the 10 minimum (n=140). Would more history or a wider signal window lift the independent-observation count enough to test the claim (rule 'reversal')?",
+      "source": "validation_thin",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "score": 0.567,
+      "status": "open",
+      "answered_by": null,
+      "rank": 10
+    }
+  ],
+  "queue_hash": "fd38aa52442d4481",
+  "spec": {
+    "formula": "score = w_evidence_gap*evidence_gap + w_data_ready*data_ready + w_cost_ease*cost_ease + w_novelty*novelty - duplicate_penalty",
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.1,
+    "recent_tested_days": 30,
+    "top_n": 10,
+    "skill_gap_scale": 0.1,
+    "cost_ease": {
+      "validation_thin": 0.7,
+      "validation_unavailable": 0.2,
+      "blocked_hypothesis": 0.1,
+      "calibration_gap": 0.8,
+      "uncertainty": 0.8,
+      "drift": 0.5,
+      "decay": 0.5,
+      "mistake": 0.5,
+      "knowledge_gap": 0.9,
+      "manual": 0.5
+    },
+    "sources": [
+      "validation_thin",
+      "validation_unavailable",
+      "blocked_hypothesis",
+      "calibration_gap",
+      "uncertainty",
+      "drift",
+      "decay",
+      "mistake",
+      "knowledge_gap",
+      "manual"
+    ],
+    "statuses": [
+      "open",
+      "queued",
+      "testing",
+      "answered",
+      "dropped"
+    ],
+    "resolution_kinds": [
+      "answered",
+      "dropped"
+    ],
+    "schemas": [
+      "apex.research.question/v1",
+      "apex.research.queue/v1",
+      "apex.research.resolution/v1"
+    ]
+  },
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.queue/v1",
+  "schema_version": 1
+}

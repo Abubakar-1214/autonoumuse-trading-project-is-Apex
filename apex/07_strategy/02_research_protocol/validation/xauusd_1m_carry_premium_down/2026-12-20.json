@@ -1,0 +1,95 @@
+{
+  "hypothesis_id": "xauusd_1m_carry_premium_down",
+  "hypothesis": {
+    "claim": "XAUUSD: the short side earns positive net carry over the next 21 trading bars without requiring spot appreciation.",
+    "mechanism": "Carry premium: the positive rate-differential side earns accrued interest; UIP empirically fails so carry is paid on average, with crash risk in risk-off states.",
+    "rule": "carry_premium",
+    "direction": "down",
+    "status": "blocked",
+    "data_required": [
+      {
+        "name": "carry_side",
+        "available": true,
+        "detail": "side=short"
+      },
+      {
+        "name": "rate_benchmark",
+        "available": false,
+        "detail": "metal carry storage aur lease ka function hai \u2014 rate differential benchmark nahi; broker swap best side (+0.00%/yr) ke saath crash tail dekhi jati hai"
+      }
+    ],
+    "created_from": [
+      {
+        "record": "06_forecasting/05_carry_premium/carry/XAUUSD/2026-12-20.json",
+        "as_of": "2026-12-20",
+        "field": "carry",
+        "verdict": "no_rate_benchmark"
+      }
+    ],
+    "source": "registry"
+  },
+  "instrument": "XAUUSD",
+  "horizon": "1m",
+  "as_of": "2026-12-20",
+  "available": false,
+  "verdict": "unavailable",
+  "reason": "hypothesis blocked \u2014 missing data: rate_benchmark",
+  "data": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "walk_forward": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "metrics": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "cost": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "baselines": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "multiple_testing": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "stability": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "checks": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: rate_benchmark"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "train_bars": 300,
+    "n_folds": 5,
+    "min_bars": 320,
+    "min_samples": 30,
+    "min_effective_n": 10.0,
+    "alpha": 0.05,
+    "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+    "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+    "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+  },
+  "limits": {
+    "gross_vs_net": "verdict sirf net-of-cost; gross sirf comparison ke liye",
+    "overlapping": "h-bar forward returns overlap karte hain \u2014 effective_n = n / h; HAC lag = h",
+    "deflated_sharpe": "DSR effective_n aur tests_family par based hai; variance floor 1/(effective_n - 1)",
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD); intraday, options aur live track record maujood nahi",
+    "no_fills": "fills / slippage record nahi \u2014 cost bar ke spread points + point size se (ya cost model override)",
+    "in_sample_regime": "yeh OOS validation hai magar volume aur micro-structure cost proxy spread-based hai"
+  },
+  "schema": "apex.validation.report/v1",
+  "schema_version": 1
+}

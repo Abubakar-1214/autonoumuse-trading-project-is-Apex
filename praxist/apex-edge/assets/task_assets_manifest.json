@@ -1,0 +1,28 @@
+{
+  "schema_version": "praxist.task_asset_closure.v1",
+  "task_id": "apex_daily_edge",
+  "raw_dataset_packaged_with_task": false,
+  "external_data_root": "/mnt/e/Desktop/autnoumuse trading/apex",
+  "harness": {
+    "engine": "assets/harness/edge_engine.py",
+    "features": "assets/harness/features.py"
+  },
+  "baselines": {
+    "curated_results": "assets/baselines/results.jsonl",
+    "summary": "assets/baselines/curated_baseline_summary.md",
+    "status": "assets/baselines/baseline_performance_status.md"
+  },
+  "literature": [
+    "assets/literature/research_directions.md"
+  ],
+  "dataset_metadata": {
+    "protocol": "assets/dataset_metadata/validation_protocol.json"
+  },
+  "reference_implementations": {
+    "root": "assets/reference_implementations",
+    "baseline": "assets/reference_implementations/random_walk"
+  },
+  "regression_fixtures": [
+    "assets/regression_fixtures/test_evaluator.py"
+  ]
+}

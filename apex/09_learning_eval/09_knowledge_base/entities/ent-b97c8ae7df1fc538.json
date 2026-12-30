@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-b97c8ae7df1fc538",
+  "kind": "finding",
+  "name": "strategy_library_state",
+  "claims": [
+    "clm-5ac33ea39fb5eee3"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

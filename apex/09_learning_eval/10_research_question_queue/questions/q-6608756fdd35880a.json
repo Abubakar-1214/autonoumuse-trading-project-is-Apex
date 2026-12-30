@@ -1,0 +1,60 @@
+{
+  "question_id": "q-6608756fdd35880a",
+  "question": "eurusd_3m_trend_continuation_two_sided (EURUSD 3m): sample is thin \u2014 effective_n 0.7 is below the 10 minimum (n=47). Would more history or a wider signal window lift the independent-observation count enough to test the claim (rule 'trend_continuation')?",
+  "source": "validation_thin",
+  "source_ref": "07_strategy/02_research_protocol/validation/eurusd_3m_trend_continuation_two_sided/2026-12-20.json",
+  "instrument": "EURUSD",
+  "horizon": "3m",
+  "priority": {
+    "score": 0.627,
+    "components": {
+      "evidence_gap": 0.93,
+      "data_ready": 1.0,
+      "cost_ease": 0.7,
+      "novelty": 0.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.1,
+    "recent_experiment": true
+  },
+  "data_required": [
+    {
+      "name": "daily_bars",
+      "available": true,
+      "detail": "tests/fixtures/mt5_eurusd_d1_long.json"
+    },
+    {
+      "name": "round_trip_spread",
+      "available": true,
+      "detail": "spread points per bar"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "hypothesis_id": "eurusd_3m_trend_continuation_two_sided",
+    "validation": "07_strategy/02_research_protocol/validation/eurusd_3m_trend_continuation_two_sided/2026-12-20.json",
+    "hypothesis": "07_strategy/01_hypothesis_registry/registry/eurusd_3m_trend_continuation_two_sided.json",
+    "experiment": "exp-d3c85d089697bc94"
+  },
+  "reason": "sample chhota: n=47 (min 30), effective_n=0.7 (min 10.0)",
+  "created_as_of": "2026-12-20",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

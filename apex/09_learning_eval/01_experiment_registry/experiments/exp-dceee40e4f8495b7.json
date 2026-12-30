@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp-dceee40e4f8495b7",
+  "kind": "validation",
+  "hypothesis_id": "eurusd_1m_real_yield_down",
+  "hypothesis_ref": {
+    "id": "eurusd_1m_real_yield_down",
+    "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_real_yield_down.json",
+    "digest": "164a022477877dd285e9b9a8bbbb7dfcabf61c7c8ba6f8b05ff473999a84a3e3",
+    "claim_digest": "ef53c0563f85857f"
+  },
+  "variant": "real_yield:down",
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+    "hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+    "rows": 1500,
+    "first": "2022-03-02",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "real_yield",
+    "direction": "down",
+    "family": "mechanism",
+    "claim_digest": "ef53c0563f85857f",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "7689b48f1459594d9516149ea28b407000227991fa98cd0b7cb50ddef613e5ab",
+  "seed": null,
+  "result_summary": {
+    "verdict": "unavailable",
+    "available": false,
+    "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+    "metrics": {
+      "available": false,
+      "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "checks": {
+      "available": false,
+      "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "multiple_testing": {
+      "available": false,
+      "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    }
+  },
+  "outcome": {
+    "verdict": "unavailable",
+    "available": false,
+    "validated": false,
+    "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/eurusd_1m_real_yield_down/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "15b9c1d3869eba298ac4ed602d9d81c2bab0619d7a3a73a7ac0b4ccdecc4badd",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_real_yield_down/2026-12-20.json",
+      "digest": "15b9c1d3869eba298ac4ed602d9d81c2bab0619d7a3a73a7ac0b4ccdecc4badd"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_real_yield_down.json",
+      "digest": "164a022477877dd285e9b9a8bbbb7dfcabf61c7c8ba6f8b05ff473999a84a3e3"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+      "digest": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "unavailable",
+  "reason": "rule 'real_yield' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

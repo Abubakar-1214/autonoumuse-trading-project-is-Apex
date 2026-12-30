@@ -1,0 +1,454 @@
+{
+  "report_id": "drift-6a2caed59031ec45",
+  "as_of": "2026-12-30",
+  "available": true,
+  "status": "drift",
+  "instruments": {
+    "EURUSD": {
+      "instrument": "EURUSD",
+      "available": true,
+      "status": "watch",
+      "alert_level": "watch",
+      "detectors": [
+        {
+          "name": "distribution_shift",
+          "status": "breach",
+          "value": 0.283636,
+          "threshold": 0.25,
+          "breached": true,
+          "basis": [
+            "tests/fixtures/mt5_eurusd_d1_long.json"
+          ],
+          "n_observations": 750,
+          "reason": "max PSI 0.283636 on log_tick_volume >= 0.25",
+          "detail": {
+            "features": {
+              "log_return": {
+                "evaluated": true,
+                "psi": 0.111096,
+                "ks_stat": 0.092,
+                "ks_p": 0.11249826,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              },
+              "range_pct": {
+                "evaluated": true,
+                "psi": 0.14002,
+                "ks_stat": 0.176,
+                "ks_p": 5.334e-05,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              },
+              "log_tick_volume": {
+                "evaluated": true,
+                "psi": 0.283636,
+                "ks_stat": 0.214,
+                "ks_p": 3.5e-07,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              }
+            },
+            "worst_feature": "log_tick_volume",
+            "baseline_n": 500,
+            "recent_n": 250,
+            "baseline_start": "2024-07-26",
+            "baseline_end": "2026-03-02",
+            "recent_start": "2026-03-03",
+            "recent_end": "2026-12-18",
+            "watch_threshold": 0.1,
+            "metric": "psi"
+          }
+        },
+        {
+          "name": "calibration_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.05,
+          "breached": false,
+          "basis": [
+            "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json"
+          ],
+          "n_observations": 1,
+          "reason": "1 calibration snapshot(s); need >= 2 (baseline + current)",
+          "detail": {}
+        },
+        {
+          "name": "regime_shift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.25,
+          "breached": false,
+          "basis": [
+            "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json"
+          ],
+          "n_observations": 21,
+          "reason": "21 regime labels (< 30 required)",
+          "detail": {}
+        },
+        {
+          "name": "relationship_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.3,
+          "breached": false,
+          "basis": [
+            "04_rates/07_cross_asset/dependency/EURUSD/2026-12-19.json"
+          ],
+          "n_observations": 1,
+          "reason": "1 cross-asset snapshot(s); need >= 2 (baseline + current)",
+          "detail": {}
+        },
+        {
+          "name": "execution_drift",
+          "status": "unavailable",
+          "value": null,
+          "threshold": 2.0,
+          "breached": false,
+          "basis": [],
+          "n_observations": 0,
+          "reason": "no fills / execution grades on or before as_of",
+          "detail": {}
+        },
+        {
+          "name": "error_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.5,
+          "breached": false,
+          "basis": [
+            "07_strategy/10_decision_gate/decision/EURUSD/2026-12-24.json"
+          ],
+          "n_observations": 0,
+          "reason": "0 residual observation(s) (< 20 required); 1 decision record(s), no realised outcome series",
+          "detail": {}
+        }
+      ],
+      "affected_components": [
+        "06.02_market_regime",
+        "06.09_calibration"
+      ],
+      "history_points": 0,
+      "escalation": {
+        "evaluated": [
+          "distribution_shift"
+        ],
+        "breached": [
+          "distribution_shift"
+        ],
+        "doubled": [],
+        "insufficient": [
+          "calibration_drift",
+          "regime_shift",
+          "relationship_drift",
+          "error_drift"
+        ],
+        "unavailable": [
+          "execution_drift"
+        ]
+      },
+      "reason": "1 detector breached (distribution_shift = 0.283636 >= 0.25)"
+    },
+    "XAUUSD": {
+      "instrument": "XAUUSD",
+      "available": true,
+      "status": "drift",
+      "alert_level": "alert",
+      "detectors": [
+        {
+          "name": "distribution_shift",
+          "status": "breach",
+          "value": 0.976631,
+          "threshold": 0.25,
+          "breached": true,
+          "basis": [
+            "tests/fixtures/mt5_xauusd_d1.json"
+          ],
+          "n_observations": 750,
+          "reason": "max PSI 0.976631 on log_tick_volume >= 0.25",
+          "detail": {
+            "features": {
+              "log_return": {
+                "evaluated": true,
+                "psi": 0.373683,
+                "ks_stat": 0.208,
+                "ks_p": 8.2e-07,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              },
+              "range_pct": {
+                "evaluated": true,
+                "psi": 0.612615,
+                "ks_stat": 0.34,
+                "ks_p": 0.0,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              },
+              "log_tick_volume": {
+                "evaluated": true,
+                "psi": 0.976631,
+                "ks_stat": 0.336,
+                "ks_p": 0.0,
+                "watch": true,
+                "baseline_n": 500,
+                "recent_n": 250
+              }
+            },
+            "worst_feature": "log_tick_volume",
+            "baseline_n": 500,
+            "recent_n": 250,
+            "baseline_start": "2024-07-24",
+            "baseline_end": "2026-03-01",
+            "recent_start": "2026-03-02",
+            "recent_end": "2026-12-18",
+            "watch_threshold": 0.1,
+            "metric": "psi"
+          }
+        },
+        {
+          "name": "calibration_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.05,
+          "breached": false,
+          "basis": [
+            "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json"
+          ],
+          "n_observations": 1,
+          "reason": "1 calibration snapshot(s); need >= 2 (baseline + current)",
+          "detail": {}
+        },
+        {
+          "name": "regime_shift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.25,
+          "breached": false,
+          "basis": [
+            "06_forecasting/02_market_regime/regime/XAUUSD/2026-12-20.json"
+          ],
+          "n_observations": 21,
+          "reason": "21 regime labels (< 30 required)",
+          "detail": {}
+        },
+        {
+          "name": "relationship_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.3,
+          "breached": false,
+          "basis": [],
+          "n_observations": 0,
+          "reason": "0 cross-asset snapshot(s); need >= 2 (baseline + current)",
+          "detail": {}
+        },
+        {
+          "name": "execution_drift",
+          "status": "unavailable",
+          "value": null,
+          "threshold": 2.0,
+          "breached": false,
+          "basis": [],
+          "n_observations": 0,
+          "reason": "no fills / execution grades on or before as_of",
+          "detail": {}
+        },
+        {
+          "name": "error_drift",
+          "status": "insufficient_history",
+          "value": null,
+          "threshold": 0.5,
+          "breached": false,
+          "basis": [
+            "07_strategy/10_decision_gate/decision/XAUUSD/2026-12-24.json"
+          ],
+          "n_observations": 0,
+          "reason": "0 residual observation(s) (< 20 required); 1 decision record(s), no realised outcome series",
+          "detail": {}
+        }
+      ],
+      "affected_components": [
+        "06.02_market_regime",
+        "06.09_calibration"
+      ],
+      "history_points": 0,
+      "escalation": {
+        "evaluated": [
+          "distribution_shift"
+        ],
+        "breached": [
+          "distribution_shift"
+        ],
+        "doubled": [
+          "distribution_shift"
+        ],
+        "insufficient": [
+          "calibration_drift",
+          "regime_shift",
+          "relationship_drift",
+          "error_drift"
+        ],
+        "unavailable": [
+          "execution_drift"
+        ]
+      },
+      "reason": "escalated: 1 detector(s) breached (distribution_shift); distribution_shift >= 2.0x threshold"
+    }
+  },
+  "detectors": [
+    {
+      "instrument": "EURUSD",
+      "name": "distribution_shift",
+      "status": "breach",
+      "value": 0.283636,
+      "threshold": 0.25,
+      "breached": true,
+      "n_observations": 750
+    },
+    {
+      "instrument": "EURUSD",
+      "name": "calibration_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.05,
+      "breached": false,
+      "n_observations": 1
+    },
+    {
+      "instrument": "EURUSD",
+      "name": "regime_shift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.25,
+      "breached": false,
+      "n_observations": 21
+    },
+    {
+      "instrument": "EURUSD",
+      "name": "relationship_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.3,
+      "breached": false,
+      "n_observations": 1
+    },
+    {
+      "instrument": "EURUSD",
+      "name": "execution_drift",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 2.0,
+      "breached": false,
+      "n_observations": 0
+    },
+    {
+      "instrument": "EURUSD",
+      "name": "error_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.5,
+      "breached": false,
+      "n_observations": 0
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "distribution_shift",
+      "status": "breach",
+      "value": 0.976631,
+      "threshold": 0.25,
+      "breached": true,
+      "n_observations": 750
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "calibration_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.05,
+      "breached": false,
+      "n_observations": 1
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "regime_shift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.25,
+      "breached": false,
+      "n_observations": 21
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "relationship_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.3,
+      "breached": false,
+      "n_observations": 0
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "execution_drift",
+      "status": "unavailable",
+      "value": null,
+      "threshold": 2.0,
+      "breached": false,
+      "n_observations": 0
+    },
+    {
+      "instrument": "XAUUSD",
+      "name": "error_drift",
+      "status": "insufficient_history",
+      "value": null,
+      "threshold": 0.5,
+      "breached": false,
+      "n_observations": 0
+    }
+  ],
+  "affected_components": [
+    "06.02_market_regime",
+    "06.09_calibration"
+  ],
+  "history_points": {
+    "EURUSD": 0,
+    "XAUUSD": 0
+  },
+  "reason": "drift on XAUUSD (EURUSD=watch, XAUUSD=drift)",
+  "spec": {
+    "version": "drift_v1",
+    "recent_bars": 250,
+    "baseline_bars": 500,
+    "min_observations": 60,
+    "psi_threshold": 0.25,
+    "psi_watch": 0.1,
+    "calibration_error_threshold": 0.05,
+    "coverage_threshold": 0.1,
+    "regime_min_observations": 30,
+    "regime_recent": 10,
+    "regime_threshold": 0.25,
+    "relationship_threshold": 0.3,
+    "execution_excess_bps_threshold": 2.0,
+    "error_min_observations": 20,
+    "error_relative_threshold": 0.5,
+    "escalation_min_detectors": 2,
+    "double_threshold_factor": 2.0
+  },
+  "limits": {
+    "advisory_only": "alerts carry notify / review_retraining only; this module never changes a model, strategy, threshold or live behaviour",
+    "honest_history": "a detector with fewer observations than it needs returns insufficient_history and no alert; no number is invented",
+    "point_in_time": "every detector reads only data dated on or before as_of; future records and future bars are ignored",
+    "distribution_scope": "distribution_shift compares the recent bar window against the preceding baseline window; a breach is evidence of feature distribution change, not by itself proof of model decay",
+    "single_snapshot": "calibration and relationship drift compare the earliest snapshot at or before as_of with the latest; one snapshot is insufficient_history",
+    "escalation": "one breached detector = watch; two or more breached, or one value at least double its threshold = drift (alert)",
+    "history_append_only": "drift/history.jsonl is append-only; an identical entry id is skipped, never rewritten",
+    "deterministic": "the same inputs give the same report_id, alert_id and history entry; a duplicate report write is skipped",
+    "no_wall_clock": "as_of comes from --date or the latest on-disk data date; no wall clock enters a detector",
+    "missing_is_not_zero": "an absent source is unavailable, a short series is insufficient_history; neither is treated as stable or as zero"
+  },
+  "schema": "apex.drift.report/v1",
+  "schema_version": 1
+}

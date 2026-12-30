@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-ca991762a71db0bf",
+  "kind": "finding",
+  "name": "research_protocol_standard",
+  "claims": [
+    "clm-b8990ae947c5b60d"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

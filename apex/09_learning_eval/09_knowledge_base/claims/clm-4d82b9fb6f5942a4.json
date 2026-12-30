@@ -1,0 +1,63 @@
+{
+  "claim_id": "clm-4d82b9fb6f5942a4",
+  "statement": "As of 2026-12-20, EURUSD calibration Brier skill vs random walk is -0.0144 (1w), -0.0631 (1m), -0.1527 (3m).",
+  "entities": [
+    "ent-896f52b583df92b7",
+    "ent-9b72a214d345b16a"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-896f52b583df92b7",
+      "kind": "finding",
+      "name": "calibration_skill"
+    },
+    {
+      "entity_id": "ent-9b72a214d345b16a",
+      "kind": "instrument",
+      "name": "EURUSD"
+    }
+  ],
+  "topic": "calibration_skill:EURUSD",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+      "digest": "a4336b6a1645e0ca3de878b980c0c7a2f1d54d90ba8dfa17d372018dc62ea75d",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-20",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "horizons": {
+      "1w": {
+        "skill_vs_random_walk": -0.0144,
+        "brier_model": 0.2536,
+        "brier_random_walk": 0.25
+      },
+      "1m": {
+        "skill_vs_random_walk": -0.0631,
+        "brier_model": 0.2658,
+        "brier_random_walk": 0.25
+      },
+      "3m": {
+        "skill_vs_random_walk": -0.1527,
+        "brier_model": 0.2882,
+        "brier_random_walk": 0.25
+      }
+    }
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

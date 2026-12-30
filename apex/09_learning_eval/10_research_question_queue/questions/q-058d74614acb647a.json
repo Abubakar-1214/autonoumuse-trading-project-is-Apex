@@ -1,0 +1,59 @@
+{
+  "question_id": "q-058d74614acb647a",
+  "question": "eurusd_3m_uncovered_interest_parity_up (EURUSD 3m) is blocked: which approved source would supply the missing input (interbank_forward_points, realised_depreciation_panel) so the hypothesis can be tested?",
+  "source": "blocked_hypothesis",
+  "source_ref": "07_strategy/01_hypothesis_registry/registry/eurusd_3m_uncovered_interest_parity_up.json",
+  "instrument": "EURUSD",
+  "horizon": "3m",
+  "priority": {
+    "score": 0.315,
+    "components": {
+      "evidence_gap": 1.0,
+      "data_ready": 0.0,
+      "cost_ease": 0.1,
+      "novelty": 0.0
+    },
+    "weights": {
+      "evidence_gap": 0.4,
+      "data_ready": 0.25,
+      "cost_ease": 0.15,
+      "novelty": 0.2
+    },
+    "duplicate_penalty": 0.1,
+    "recent_experiment": true
+  },
+  "data_required": [
+    {
+      "name": "interbank_forward_points",
+      "available": false,
+      "detail": "interbank forward points ka koi approved source nahi"
+    },
+    {
+      "name": "realised_depreciation_panel",
+      "available": false,
+      "detail": "UIP test ke liye forward points aur realised depreciation ka long panel chahiye"
+    }
+  ],
+  "expected_value": null,
+  "status": "open",
+  "answered_by": null,
+  "links": {
+    "hypothesis_id": "eurusd_3m_uncovered_interest_parity_up",
+    "hypothesis": "07_strategy/01_hypothesis_registry/registry/eurusd_3m_uncovered_interest_parity_up.json",
+    "experiment": "exp-9120c1c2781ffd7f"
+  },
+  "reason": "missing: interbank_forward_points, realised_depreciation_panel",
+  "created_as_of": "2026-12-24",
+  "limits": {
+    "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
+    "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
+    "immutable_questions": "an existing question file is never edited; answers and drops are separate resolution records under questions/resolutions/",
+    "answer_requires_link": "a question is answered only by a resolution record carrying the answered_by ref (experiment / validation / calibration / abstention); no silent status change",
+    "dropped_retained": "dropped questions keep their record and reason (selection-bias control)",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; future-dated records are ignored",
+    "no_gate_authority": "the queue asks questions only; it never pre-registers a hypothesis, writes a validation verdict, or changes a strategy, limit or live behaviour",
+    "expected_value_advisory": "expected_value is advisory and null unless supplied by a manual feed; it never enters the deterministic score"
+  },
+  "schema": "apex.research.question/v1",
+  "schema_version": 1
+}

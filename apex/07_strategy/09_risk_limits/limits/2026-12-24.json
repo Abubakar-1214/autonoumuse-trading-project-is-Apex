@@ -1,0 +1,524 @@
+{
+  "as_of": "2026-12-24",
+  "available": true,
+  "status": "no_proposals",
+  "reason": "07.08 portfolio status no_candidates (targets 0): no sized candidates: no position for EURUSD, XAUUSD; strategy library empty (0 validated of 33 hypotheses); no position without a validated strategy \u2014 no verdict needed, no exposure allowed",
+  "data_through": "2026-12-24",
+  "policy": {
+    "version": "v1",
+    "unit_basis": {
+      "pct_equity": {
+        "max_risk_per_trade_pct": 1.0,
+        "max_gross_exposure": 20.0,
+        "max_net_exposure": 15.0,
+        "max_per_instrument_pct": 10.0,
+        "max_per_currency_pct": 15.0,
+        "max_cluster_pct": 12.0,
+        "var_limit_pct": 2.0,
+        "cvar_limit_pct": 3.0,
+        "stress_limit_pct": 5.0
+      },
+      "quote_currency": {
+        "max_gross_notional": 200000.0,
+        "max_net_notional": 150000.0,
+        "max_instrument_notional": 100000.0,
+        "max_currency_notional": 150000.0,
+        "max_cluster_notional": 120000.0,
+        "var_limit_notional": 4000.0,
+        "cvar_limit_notional": 6000.0,
+        "stress_limit_notional": 10000.0
+      }
+    },
+    "daily_loss_limit_pct": 2.0,
+    "max_drawdown_pct": 8.0,
+    "var_confidence": 0.95,
+    "var_lookback_days": 250,
+    "var_min_observations": 60,
+    "cluster_correlation_threshold": 0.5,
+    "event_blackout_minutes": 30,
+    "high_impact_event_types": [
+      "cpi_yoy",
+      "cpi_mom",
+      "core_cpi",
+      "policy_rate",
+      "fomc",
+      "nfp",
+      "nonfarm_payrolls",
+      "gdp",
+      "pce",
+      "unemployment_rate"
+    ],
+    "fail_closed_on_unverifiable_limit": false,
+    "max_source_age_days": 7,
+    "digest": "dfbe2f4c255a2855",
+    "policy_id": "apex.risk_limits.policy"
+  },
+  "account": {
+    "available": false,
+    "equity": null,
+    "peak_equity": null,
+    "day_pnl_pct": null,
+    "drawdown_pct": null,
+    "drawdown_limit_pct": 8.0,
+    "daily_loss_limit_pct": 2.0,
+    "drawdown_breached": null,
+    "daily_loss_breached": null,
+    "reason": "account equity / peak / day P&L unavailable \u2014 Layer 08 (Risk, Execution & Trade Lifecycle) owns the account; drawdown stop and daily loss limit cannot be verified"
+  },
+  "inputs": {
+    "portfolio": {
+      "available": true,
+      "as_of": "2026-12-24",
+      "status": "no_candidates",
+      "empty": true,
+      "exposure_unit": "quote_currency",
+      "target_count": 0,
+      "reason": "no sized candidates: no position for EURUSD, XAUUSD; strategy library empty (0 validated of 33 hypotheses); no position without a validated strategy"
+    },
+    "instruments": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "instrument_legs": {
+      "EURUSD": {
+        "base": "EUR",
+        "quote": "USD"
+      },
+      "XAUUSD": {
+        "base": "XAU",
+        "quote": "USD"
+      }
+    },
+    "cross_asset": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "observations": 57,
+        "drivers": [
+          {
+            "driver": "equity",
+            "correlation": 0.376,
+            "label": "regime_dependent",
+            "stable_evidence": false
+          },
+          {
+            "driver": "credit",
+            "correlation": 0.088,
+            "label": "unstable",
+            "stable_evidence": false
+          },
+          {
+            "driver": "dollar",
+            "correlation": -0.919,
+            "label": "stable",
+            "stable_evidence": true
+          },
+          {
+            "driver": "gold",
+            "correlation": 0.541,
+            "label": "stable",
+            "stable_evidence": true
+          },
+          {
+            "driver": "us_10y",
+            "correlation": -0.534,
+            "label": "stable",
+            "stable_evidence": true
+          }
+        ],
+        "note": "driver correlation/beta context hai \u2014 instrument-pair correlation nahi"
+      },
+      "XAUUSD": {
+        "available": false,
+        "as_of": null,
+        "reason": "no cross_asset record"
+      }
+    },
+    "carry_crash_tail": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "label": "crash_tail_present",
+        "worst_day_return_pct": -2.8,
+        "worst_day_abs_pct": 2.8,
+        "worst_5day_return_pct": -4.2,
+        "worst_5day_abs_pct": 4.2,
+        "adverse_jumps": 5,
+        "total_jumps": 9,
+        "basis": "carry_crash_episodes_06_05",
+        "note": "episodes carry-side crash returns hain; stress symmetric (absolute worst) lagta hai",
+        "reason": null
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "label": "crash_tail_present",
+        "worst_day_return_pct": -6.58,
+        "worst_day_abs_pct": 6.58,
+        "worst_5day_return_pct": -10.51,
+        "worst_5day_abs_pct": 10.51,
+        "adverse_jumps": 7,
+        "total_jumps": 13,
+        "basis": "carry_crash_episodes_06_05",
+        "note": "episodes carry-side crash returns hain; stress symmetric (absolute worst) lagta hai",
+        "reason": null
+      }
+    },
+    "currency_strength": {
+      "available": true,
+      "as_of": "2026-12-20",
+      "cross_section": false,
+      "pairs_available": [
+        "EURUSD"
+      ],
+      "currencies_present": [
+        "EUR",
+        "USD"
+      ],
+      "currencies_missing": [
+        "AUD",
+        "CAD",
+        "CHF",
+        "GBP",
+        "JPY",
+        "NOK",
+        "NZD",
+        "SEK"
+      ],
+      "portfolio_usefulness": {
+        "available": false,
+        "reason": "portfolio usefulness ke liye >= 3 independent currencies chahiye"
+      },
+      "note": "cross_section false hai to strength se correlation/concentration ranking nahi \u2014 per-currency exposure look-through se aati hai"
+    },
+    "volatility": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "regime": "normal",
+        "realized_short_pct": 6.508,
+        "realized_long_pct": 5.462,
+        "jumps": 9
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "regime": "elevated",
+        "realized_short_pct": 26.177,
+        "realized_long_pct": 24.535,
+        "jumps": 13
+      }
+    },
+    "risk_appetite": {
+      "available": true,
+      "as_of": "2026-12-19",
+      "label": "risk_off",
+      "agreement": 0.67
+    },
+    "events": {
+      "available": true,
+      "considered": 2,
+      "mode": "day_level"
+    },
+    "bars": {
+      "EURUSD": {
+        "available": true,
+        "observations": 250,
+        "last_bar": "2026-12-18"
+      },
+      "XAUUSD": {
+        "available": true,
+        "observations": 250,
+        "last_bar": "2026-12-18"
+      }
+    }
+  },
+  "market_risk": {
+    "EURUSD": {
+      "standalone": {
+        "available": true,
+        "n": 250,
+        "as_of": "2026-12-18",
+        "var_1d_pct": 0.5911,
+        "cvar_1d_pct": 0.7773,
+        "tail_count": 13,
+        "worst_day_pct": -1.18,
+        "worst_5day_pct": -1.7608,
+        "reason": null
+      },
+      "var_by_horizon_pct": {
+        "1w": {
+          "scale": 2.2361,
+          "var_pct": 1.3217,
+          "cvar_pct": 1.7381
+        },
+        "1m": {
+          "scale": 4.5826,
+          "var_pct": 2.7088,
+          "cvar_pct": 3.562
+        },
+        "3m": {
+          "scale": 7.9373,
+          "var_pct": 4.6917,
+          "cvar_pct": 6.1696
+        }
+      },
+      "stress_5d_pct": 4.2,
+      "stress_basis": "carry_crash_episodes_06_05"
+    },
+    "XAUUSD": {
+      "standalone": {
+        "available": true,
+        "n": 250,
+        "as_of": "2026-12-18",
+        "var_1d_pct": 2.6648,
+        "cvar_1d_pct": 3.4223,
+        "tail_count": 13,
+        "worst_day_pct": -4.1446,
+        "worst_5day_pct": -11.2257,
+        "reason": null
+      },
+      "var_by_horizon_pct": {
+        "1w": {
+          "scale": 2.2361,
+          "var_pct": 5.9587,
+          "cvar_pct": 7.6525
+        },
+        "1m": {
+          "scale": 4.5826,
+          "var_pct": 12.2116,
+          "cvar_pct": 15.6829
+        },
+        "3m": {
+          "scale": 7.9373,
+          "var_pct": 21.1512,
+          "cvar_pct": 27.1637
+        }
+      },
+      "stress_5d_pct": 10.51,
+      "stress_basis": "carry_crash_episodes_06_05"
+    }
+  },
+  "clusters": {
+    "threshold": 0.5,
+    "pairs": {
+      "EURUSD|XAUUSD": {
+        "instruments": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "linked": true,
+        "bases": [
+          "cross_asset_driver:gold",
+          "shared_currency_leg:USD",
+          "return_correlation:0.5149"
+        ],
+        "evidence": {
+          "cross_asset_driver": {
+            "instrument": "EURUSD",
+            "driver": "gold",
+            "correlation": 0.541
+          },
+          "shared_currency_leg": [
+            "USD"
+          ],
+          "return_correlation": {
+            "correlation": 0.5149,
+            "overlap": 249
+          }
+        }
+      }
+    },
+    "clusters": [
+      {
+        "cluster_id": "cluster_1",
+        "members": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "basis": [
+          "cross_asset_driver:gold",
+          "return_correlation:0.5149",
+          "shared_currency_leg:USD"
+        ]
+      }
+    ]
+  },
+  "gates": {
+    "market_open": {
+      "available": true,
+      "status": "open",
+      "basis": "trading_calendar.fx_market_open",
+      "at": "2026-12-24T12:00:00+00:00",
+      "holiday_calendar": false,
+      "reason": null
+    },
+    "event_blackout": {
+      "available": true,
+      "active": false,
+      "mode": "day_level",
+      "events_considered": 2,
+      "high_impact_events": [],
+      "window_minutes": 30,
+      "reason": "no high-impact event in blackout window"
+    },
+    "account": {
+      "available": false,
+      "equity": null,
+      "peak_equity": null,
+      "day_pnl_pct": null,
+      "drawdown_pct": null,
+      "drawdown_limit_pct": 8.0,
+      "daily_loss_limit_pct": 2.0,
+      "drawdown_breached": null,
+      "daily_loss_breached": null,
+      "reason": "account equity / peak / day P&L unavailable \u2014 Layer 08 (Risk, Execution & Trade Lifecycle) owns the account; drawdown stop and daily loss limit cannot be verified"
+    }
+  },
+  "verdicts": [],
+  "summary": {
+    "proposals": 0,
+    "allowed": 0,
+    "capped": 0,
+    "blocked": 0,
+    "accepted_gross": 0.0,
+    "accepted_net": 0.0,
+    "by_instrument": {},
+    "by_currency": {},
+    "by_cluster": {},
+    "gross_utilization": 0.0,
+    "unverified_checks": [
+      "drawdown_stop",
+      "daily_loss"
+    ]
+  },
+  "book_risk": {
+    "unit": "quote_currency",
+    "var_1d": 0.0,
+    "cvar_1d": 0.0,
+    "basis": "empty",
+    "n": 0,
+    "available": true,
+    "by_horizon": {
+      "1w": {
+        "positions": 0,
+        "gross": 0.0,
+        "net": 0.0,
+        "var": 0.0,
+        "cvar": 0.0,
+        "basis": "empty",
+        "available": true
+      },
+      "1m": {
+        "positions": 0,
+        "gross": 0.0,
+        "net": 0.0,
+        "var": 0.0,
+        "cvar": 0.0,
+        "basis": "empty",
+        "available": true
+      },
+      "3m": {
+        "positions": 0,
+        "gross": 0.0,
+        "net": 0.0,
+        "var": 0.0,
+        "cvar": 0.0,
+        "basis": "empty",
+        "available": true
+      }
+    },
+    "caps": {
+      "gross": 200000.0,
+      "net": 150000.0,
+      "instrument": 100000.0,
+      "currency": 150000.0,
+      "cluster": 120000.0,
+      "var": 4000.0,
+      "cvar": 6000.0,
+      "stress": 10000.0
+    }
+  },
+  "spec": {
+    "horizons": [
+      "1w",
+      "1m",
+      "3m"
+    ],
+    "horizon_days": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "direction_sign": {
+      "long": 1,
+      "short": -1
+    },
+    "exposure_units": [
+      "quote_currency",
+      "pct_equity"
+    ],
+    "metals": [
+      "XAU",
+      "XAG",
+      "XPT",
+      "XPD"
+    ],
+    "node_aliases": {
+      "XAUUSD": [
+        "XAUUSD",
+        "GOLD",
+        "XAU"
+      ],
+      "EURUSD": [
+        "EURUSD"
+      ]
+    },
+    "high_impact_event_types": [
+      "cpi_yoy",
+      "cpi_mom",
+      "core_cpi",
+      "policy_rate",
+      "fomc",
+      "nfp",
+      "nonfarm_payrolls",
+      "gdp",
+      "pce",
+      "unemployment_rate"
+    ],
+    "proposal_contract": "instrument, horizon, direction (long|short), notional (quote_currency) or notional_pct (pct_equity), optional strategy_id/candidate_id/risk_pct",
+    "verdict_values": [
+      "allowed",
+      "capped",
+      "blocked"
+    ],
+    "gate_order": [
+      "proposal_valid",
+      "unit",
+      "market_open",
+      "event_blackout",
+      "drawdown_stop",
+      "daily_loss",
+      "exposure_caps",
+      "var_cvar",
+      "stress"
+    ],
+    "cap_rule": "deterministic sorted (instrument, horizon, strategy_id, direction, candidate_id); scale to min headroom, bisection for VaR/CVaR"
+  },
+  "limits": {
+    "policy_is_deterministic": "policy versioned hai; koi strategy ya signal isay override nahi kar sakta",
+    "verdict_binding": "08 portfolio construction aur 10 decision gate isi verdict par chalte hain: capped trim, blocked drop",
+    "equity_unavailable": "account equity / peak equity / day P&L Layer 08 ke paas hain \u2014 drawdown stop aur daily loss check `unavailable`, number invent nahi",
+    "holdings_unavailable": "current open positions / fills record nahi \u2014 limits proposed book par evaluate hote hain, maujooda book par nahi",
+    "var_method": "historical quantile VaR/CVaR daily bars se (as_of tak), joint history se correlation credit; overlap na ho to standalone sum (koi diversification credit nahi)",
+    "horizon_scaling": "VaR/CVaR sqrt(horizon_days) se scale hote hain \u2014 auto-correlation / vol clustering se tail under-state ho sakta hai",
+    "tail_stress": "06.05 carry crash episodes ek scenario hain, probability nahi; absolute worst episode dono sides par lagaya jata hai",
+    "cluster_evidence": "cluster sirf stable evidence se: cross-asset stable driver (|r| >= threshold) ya shared currency leg ya empirical return correlation",
+    "event_blackout": "events feed sparse ho to blackout `unverified` hota hai (known high-impact event window par hi block); farzi khali calendar nahi",
+    "holiday_calendar": "holiday file load nahi \u2014 market-open sirf FX week session se; holiday par iliquid market open samajhne ka risk record mein hai",
+    "point_in_time": "sirf as_of ya usse pehle ke records aur bars; stale/future source refuse",
+    "no_invented_numbers": "koi proposal na ho to verdicts khali; account state na ho to drawdown/daily-loss check unavailable"
+  },
+  "schema": "apex.risk.limits/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,521 @@
+{
+  "as_of": "2026-12-29",
+  "status": "recorded",
+  "total_experiments": 33,
+  "total_episodes": 2,
+  "counts": {
+    "by_kind": {
+      "validation": 33
+    },
+    "by_status": {
+      "unavailable": 15,
+      "recorded": 18
+    },
+    "by_instrument": {
+      "EURUSD": 18,
+      "XAUUSD": 15
+    },
+    "by_horizon": {
+      "1m": 20,
+      "1w": 6,
+      "3m": 7
+    },
+    "by_verdict": {
+      "unavailable": 15,
+      "rejected": 8,
+      "thin": 10
+    },
+    "episodes_by_status": {
+      "open": 2
+    },
+    "episodes_by_instrument": {
+      "XAUUSD": 1,
+      "EURUSD": 1
+    },
+    "episodes_by_decision": {
+      "no_trade": 2
+    }
+  },
+  "missing_outcome": {
+    "experiments": 15,
+    "episodes": 2,
+    "total": 17
+  },
+  "latest": {
+    "experiment": {
+      "experiment_id": "exp-e5bfdb39653e01dd",
+      "created_as_of": "2026-12-20"
+    },
+    "episode": {
+      "episode_id": "ep-474e925501a6745a",
+      "as_of": "2026-12-24"
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "exp-03559d16b5917178",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_risk_appetite_down",
+      "variant": "risk_appetite:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "5b7f8e6ede40a12670e0d43748aa786c1904337a8bec8b2e965467084bf4b918"
+    },
+    {
+      "experiment_id": "exp-1390171364f70043",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_cross_sectional_momentum_two_sided",
+      "variant": "cross_sectional_momentum:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "9e6c46baa70d55f9b535b51e52276834d27ad51c18488bc40e9b894bd17b4491"
+    },
+    {
+      "experiment_id": "exp-201f60a9b28cbc5b",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_dollar_funding_down",
+      "variant": "dollar_funding:down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "92cdef2e58027be6efd84f2c01cc7647c56934dff73c4b8a9cf7ee58b8f202b9"
+    },
+    {
+      "experiment_id": "exp-2fa883212789ec7b",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1w_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "216464a644eae6891f41d922a2273498036620035f3122ba8e9a1d5210b635e2"
+    },
+    {
+      "experiment_id": "exp-38fb46865799b67e",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1w_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "970515b6557256541c8e519eeb7f70bedece2334209d0c570a15e613a73a8d9f"
+    },
+    {
+      "experiment_id": "exp-3e529f4b61dd57a9",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "487c5e0e4b5376e414ed6bbb5ba2d54178cf83adf073238988c5a034856fe02d"
+    },
+    {
+      "experiment_id": "exp-4e06b905896b786f",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1w_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "d99a0dc8a047eaa5cea284fd4336bd4b0145cbbece0e0ec8adb7d45cb741b0c4"
+    },
+    {
+      "experiment_id": "exp-4e830caace565963",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "96cbd8f63fb6542893ada98920a93af191d891fd5184f71b711379dc87ebe128"
+    },
+    {
+      "experiment_id": "exp-516edbb22bcc407a",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "863b4e8918774f31f5c38316ccdfc7d0222a38dfe4e656c4b746bf83fd973336"
+    },
+    {
+      "experiment_id": "exp-57851434d3fa291a",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "c934b48482ba15a4cf5f5bda14ab58e9bb0b17d53dbed0ed8163c03ffb69f38f"
+    },
+    {
+      "experiment_id": "exp-6907f3ce07a34c1b",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1w_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "ce088b5229ddc45893df874a4ec209be4794bec50f77fccefc82f0a40fe69ec2"
+    },
+    {
+      "experiment_id": "exp-6d3d0703604d1a53",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_implied_vol_surface_two_sided",
+      "variant": "implied_vol_surface:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "883b53f9dfc99553df82654436c5f8c132741df643c29e037b9b1444a2035333"
+    },
+    {
+      "experiment_id": "exp-71fc725ff0101d9c",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_risk_appetite_up",
+      "variant": "risk_appetite:up",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "84225fedc68d5bb642dedf1be8bb73c1a608cf446cdc5bb054de9f7f9225fa5a"
+    },
+    {
+      "experiment_id": "exp-752901aadad82d61",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_real_yield_down",
+      "variant": "real_yield:down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "b5db5bfcfb5721fec7745e02b87966bb70bf215bc994fd4de34ae8e60d61dd5f"
+    },
+    {
+      "experiment_id": "exp-769090d6aed3aca6",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1w_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "1ead36c011248842c3343f90d020f01892645454b0de90ada39aa4e955c1a084"
+    },
+    {
+      "experiment_id": "exp-89d30167ff231bb5",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_positioning_down",
+      "variant": "positioning:down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "296a9db952660e7d708bf85ebf0eded765fe2eaf91f9b4a183ae74d9549b8ce6"
+    },
+    {
+      "experiment_id": "exp-8b96b122e8815d07",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_positioning_down",
+      "variant": "positioning:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "c2019c70fe0cb0a95b4ec26d5df3d864243129b77680213e2303eaae670d1338"
+    },
+    {
+      "experiment_id": "exp-9120c1c2781ffd7f",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_3m_uncovered_interest_parity_up",
+      "variant": "uncovered_interest_parity:up",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "fc7835a523250266b7a60b91f1d77f4b10cdd8ddf330a9d22e57d61ea668b938"
+    },
+    {
+      "experiment_id": "exp-94cccc4ef41df13e",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_3m_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "a4500a7a6965a1bfe34eb0b517ea4fab74541b3455e6300454ad12b9784f4909"
+    },
+    {
+      "experiment_id": "exp-953a260fdcfee39e",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "66a35a2fc1171fc3d268bbd8176fdd59a982120dfd578b4afd567f1d9349c425"
+    },
+    {
+      "experiment_id": "exp-9cd51c02fca87d9a",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_3m_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "fd3613d9c8057926501fa5d158039860b8afbbccbae28e12d76e96ee217dc161"
+    },
+    {
+      "experiment_id": "exp-9f8f5754404bf6e1",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_dollar_funding_down",
+      "variant": "dollar_funding:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "1ded13da0668ed85f6ff89bf87bb49ff92624d27bfd9d142bfb63cb337c65a7f"
+    },
+    {
+      "experiment_id": "exp-bf0af8fed38b13df",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_1m_carry_premium_down",
+      "variant": "carry_premium:down",
+      "instrument": "XAUUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "bc8888e4ab3e0cc634af3f769e13f7cd9e66b28f9da66785dbb7164d15d47f50"
+    },
+    {
+      "experiment_id": "exp-bfd8c426e96083bc",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_3m_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "29fa07dcf8052f47822a709b514d3268e8730992d6d9ebc2b5e2df39a5e4cf6f"
+    },
+    {
+      "experiment_id": "exp-c65749bca6df6380",
+      "kind": "validation",
+      "hypothesis_id": "xauusd_3m_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "XAUUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "d85055fa2ec79bd081ea263afce4dbc62e32ce910ec4795f91ddd2e1dff2bc64",
+      "config_digest": "d84b3d64fdf7bc3b8965aecbc8bf835edbeacd643fe266ff1bdc9aef3c2069a7"
+    },
+    {
+      "experiment_id": "exp-ca874524362333da",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_rate_differential_down",
+      "variant": "rate_differential:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "e54ca2474daf24143a92bc4a05573d52bfdbfec2faf194f6894aeb51681d7e79"
+    },
+    {
+      "experiment_id": "exp-cbf46dd7a174ff96",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1w_momentum_persistence_two_sided",
+      "variant": "momentum_persistence:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1w",
+      "status": "recorded",
+      "verdict": "rejected",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "7160867ed644a18c2048aa21528e7c25d1b9196909fdda4774d308be431888c2"
+    },
+    {
+      "experiment_id": "exp-d1f3f620e9177fad",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_3m_reversal_two_sided",
+      "variant": "reversal:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "b4fd1e2b74f2f2778a094ee103f8edc6f9df53870514b74e94ce9b9fbad75368"
+    },
+    {
+      "experiment_id": "exp-d3c85d089697bc94",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_3m_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "3m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "0c76b18840d476f8bf22e3b43a9db790c5bdca62c9f6f6791f5b7f1c98bfd838"
+    },
+    {
+      "experiment_id": "exp-dcbe5f3d06e1d73f",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_trend_continuation_two_sided",
+      "variant": "trend_continuation:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "recorded",
+      "verdict": "thin",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "deaa784b79fb8bdaa9f1d625e90a9294c02dd410b9d00a35645a9dc305713808"
+    },
+    {
+      "experiment_id": "exp-dceee40e4f8495b7",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_real_yield_down",
+      "variant": "real_yield:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "7689b48f1459594d9516149ea28b407000227991fa98cd0b7cb50ddef613e5ab"
+    },
+    {
+      "experiment_id": "exp-e3fbda993ec9245e",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_carry_premium_down",
+      "variant": "carry_premium:down",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "56b4764ec6556203fa1520c345d1fb77d908338fc4562da71b51d5d1d70c8157"
+    },
+    {
+      "experiment_id": "exp-e5bfdb39653e01dd",
+      "kind": "validation",
+      "hypothesis_id": "eurusd_1m_implied_vol_surface_two_sided",
+      "variant": "implied_vol_surface:two_sided",
+      "instrument": "EURUSD",
+      "horizon": "1m",
+      "status": "unavailable",
+      "verdict": "unavailable",
+      "created_as_of": "2026-12-20",
+      "data_hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+      "config_digest": "a7322950825666ba4a39d86c652a0db5e8ae4664eb585fbb6c8b7e3b04c7b3c9"
+    }
+  ],
+  "episodes": [
+    {
+      "episode_id": "ep-38af836bafd092b2",
+      "decision_id": "dec-68105da64e4c20b9",
+      "instrument": "XAUUSD",
+      "as_of": "2026-12-24",
+      "status": "open",
+      "decision": "no_trade",
+      "pre_snapshot_digest": "5df6dfe140a1ddad49f9a0d93c0198b0ddbafa68f9fbf62a6064ec9f3a1ac18e",
+      "outcome_attached": false,
+      "review_attached": false
+    },
+    {
+      "episode_id": "ep-474e925501a6745a",
+      "decision_id": "dec-2cfb5301e3c7f25e",
+      "instrument": "EURUSD",
+      "as_of": "2026-12-24",
+      "status": "open",
+      "decision": "no_trade",
+      "pre_snapshot_digest": "2e955ffc93c07b2d4e866f9089a204a000b2343e98284906a180a19926209dc7",
+      "outcome_attached": false,
+      "review_attached": false
+    }
+  ],
+  "limits": {
+    "immutable_records": "an existing experiment/episode/outcome/review file is never edited; a correction is a new record with supersedes",
+    "deterministic_id": "same input -> same experiment_id / episode_id; a duplicate is skipped, a differing id collision is refused",
+    "copy_not_recompute": "result_summary copies the upstream validation record (verdict, metrics, checks); nothing is recomputed",
+    "honest_missing": "missing data stays unavailable and outcome stays null; no number is invented",
+    "pre_snapshot_frozen": "episode pre_snapshot is frozen with a sha256 digest; outcome and post_review are separate records and cannot rewrite it",
+    "no_look_ahead": "created_as_of comes from the source record; sources dated after --date are ignored; no wall clock is read",
+    "no_gate_authority": "the registry remembers experiments and decisions only; it never promotes, approves or changes live behaviour",
+    "code_version_best_effort": "there is no git repo: code_version is the sha256 of the relevant module files (null + reason when a module is missing)"
+  },
+  "schema": "apex.experiment.index/v1",
+  "schema_version": 1
+}

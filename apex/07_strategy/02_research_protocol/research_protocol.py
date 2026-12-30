@@ -431,7 +431,7 @@ def _half_metrics(trades, horizon):
     return halves
 
 
-def _evaluate(hypothesis, rows, directions, spec, point_size, cost_bps):
+def _evaluate(hypothesis, rows, directions, spec, point_size, cost_models=None, cost_bps=None):
     """Ek hypothesis ka core walk-forward evidence (DSR/verdict baad mein)."""
     horizon_name, horizon = _resolve_horizon(hypothesis["horizon"], spec)
     if horizon is None:
@@ -440,15 +440,21 @@ def _evaluate(hypothesis, rows, directions, spec, point_size, cost_bps):
     if not folds:
         return None, {"reason": f"walk-forward ke liye bars kam (n={len(rows)}, train={spec.train_bars}, h={horizon})"}
 
-    side = hypothesis["direction"].lower()
-    if side in ("long_only", "long"):
-        side = LONG
-    elif side in ("short_only", "short"):
-        side = SHORT
-    elif side in ("both", "either", "any", "long_short"):
-        side = "both"
-    else:
+    side = DIRECTION_ALIASES.get(hypothesis["direction"].strip().lower())
+    if side is None:
         return None, {"reason": f"direction {hypothesis['direction']!r} samajh nahi aaya"}
+
+    side_costs = None
+    if isinstance(cost_models, dict):
+        side_costs = cost_models.get(horizon_name)
+        if not isinstance(side_costs, dict):
+            side_costs = None
+    if side_costs:
+        cost_source = "cost_model"
+    elif cost_bps is not None:
+        cost_source = "override"
+    else:
+        cost_source = "bar_spread"
 
     all_trades = []
     all_unconditional = []
@@ -458,7 +464,7 @@ def _evaluate(hypothesis, rows, directions, spec, point_size, cost_bps):
     skipped_cost = 0
     for fold in folds:
         trades, unconditional, raw, skipped = _fold_trades(
-            rows, directions, fold, horizon, side, point_size, cost_bps
+            rows, directions, fold, horizon, side, point_size, side_costs, cost_bps
         )
         skipped_cost += skipped
         all_trades.extend(trades)
@@ -528,6 +534,12 @@ def _evaluate(hypothesis, rows, directions, spec, point_size, cost_bps):
         "cost_bps_round_trip_median": round(statistics.median(costs) * 100.0, 2) if costs else None,
         "skipped_missing_cost": skipped_cost,
     }
+    cost = {
+        "available": True,
+        "source": cost_source,
+        "round_trip_bps_median": round(statistics.median(costs) * 100.0, 2) if costs else None,
+        "side_costs_bps": dict(side_costs) if side_costs else None,
+    }
 
     baselines = {
         "available": True,
@@ -577,6 +589,7 @@ def _evaluate(hypothesis, rows, directions, spec, point_size, cost_bps):
         "side": side,
         "trades": all_trades,
         "metrics": metrics,
+        "cost": cost,
         "baselines": baselines,
         "stability": stability,
         "folds": fold_summaries,
@@ -607,6 +620,7 @@ def _empty_record(hypothesis, as_of, spec, reason):
         "data": {"available": False, "reason": reason},
         "walk_forward": {"available": False, "reason": reason},
         "metrics": {"available": False, "reason": reason},
+        "cost": {"available": False, "reason": reason},
         "baselines": {"available": False, "reason": reason},
         "multiple_testing": {"available": False, "reason": reason},
         "stability": {"available": False, "reason": reason},
@@ -645,6 +659,7 @@ def _assemble(hypothesis, as_of, spec, rows, outcome):
             "rule": hypothesis.get("rule"),
             "direction": hypothesis.get("direction"),
             "status": hypothesis.get("status"),
+            "falsification": hypothesis.get("falsification"),
             "data_required": hypothesis.get("data_required"),
             "created_from": hypothesis.get("created_from"),
             "source": hypothesis.get("source"),
@@ -671,6 +686,7 @@ def _assemble(hypothesis, as_of, spec, rows, outcome):
             "point_in_time": "signal bar i sirf rows[:i+1] se; outcome i+h fold ke andar",
         },
         "metrics": metrics,
+        "cost": outcome["cost"],
         "baselines": baselines,
         "multiple_testing": {
             "available": True,
@@ -737,6 +753,7 @@ def validate_family(
     bars_by_instrument,
     as_of,
     spec=None,
+    cost_model_by_instrument=None,
     cost_bps_by_instrument=None,
     trend_spec=None,
     family_source="supplied",
@@ -747,6 +764,7 @@ def validate_family(
     as_of_text = str(as_of)[:10]
     hypotheses = list(hypotheses)
     family_ids = [_normalise_hypothesis(h)["id"] for h in hypotheses]
+    cost_model_by_instrument = cost_model_by_instrument or {}
     cost_bps_by_instrument = cost_bps_by_instrument or {}
 
     rows_by_instrument = {}
@@ -756,15 +774,22 @@ def validate_family(
     for raw_hypothesis in hypotheses:
         hypothesis = _normalise_hypothesis(raw_hypothesis)
         instrument = hypothesis["instrument"]
-        if hypothesis.get("status") == "blocked":
+        if hypothesis.get("status") == "blocked" or hypothesis.get("data_ready") is False:
             reason = "hypothesis blocked — missing data: " + ", ".join(
-                str(item) for item in (hypothesis.get("data_required") or []) or ["unknown"]
+                _missing_data_names(hypothesis.get("data_required"))
             )
             results.append((hypothesis, None, reason, None, None))
             continue
         if hypothesis["rule"] not in RULES:
             results.append(
-                (hypothesis, None, f"rule {hypothesis['rule']!r} supported nahi (supported: {', '.join(RULES)})", None, None)
+                (
+                    hypothesis,
+                    None,
+                    f"rule {hypothesis['rule']!r} ke liye daily-bar executable rule protocol mein nahi "
+                    f"(supported: {', '.join(RULES)})",
+                    None,
+                    None,
+                )
             )
             continue
         if instrument not in bars_by_instrument:
@@ -786,8 +811,9 @@ def validate_family(
             directions_cache[instrument][hypothesis["rule"]] = signal_directions(rows, hypothesis["rule"], trend_spec)
 
         point_size = POINT_SIZES.get(instrument)
+        cost_models = cost_model_by_instrument.get(instrument)
         cost_bps = cost_bps_by_instrument.get(instrument)
-        if point_size is None and cost_bps is None:
+        if point_size is None and cost_models is None and cost_bps is None:
             results.append(
                 (hypothesis, None, f"instrument {instrument!r} ka point size nahi aur cost override bhi nahi", None, None)
             )
@@ -799,6 +825,7 @@ def validate_family(
             directions_cache[instrument][hypothesis["rule"]],
             spec,
             point_size,
+            cost_models,
             cost_bps,
         )
         if error:
@@ -823,7 +850,17 @@ def validate_family(
     return records
 
 
-def validate_hypothesis(hypothesis, bars, as_of, spec=None, cost_bps=None, trend_spec=None, family_ids=None, family_source="single"):
+def validate_hypothesis(
+    hypothesis,
+    bars,
+    as_of,
+    spec=None,
+    cost_models=None,
+    cost_bps=None,
+    trend_spec=None,
+    family_ids=None,
+    family_source="single",
+):
     """Ek hypothesis — tests_family default 1 (standalone); family ke saath `validate_family` use karo."""
     spec = spec or ValidationSpec()
     trend_spec = trend_spec or TrendSpec()
@@ -835,15 +872,17 @@ def validate_hypothesis(hypothesis, bars, as_of, spec=None, cost_bps=None, trend
         return _empty_record(h, as_of_text, spec, "instrument missing")
     if len(rows) < spec.min_bars:
         return _empty_record(h, as_of_text, spec, f"only {len(rows)} daily bars; {spec.min_bars} needed")
-    if h["status"] == "blocked":
-        return _empty_record(h, as_of_text, spec, "hypothesis blocked — missing data")
+    if h["status"] == "blocked" or h.get("data_ready") is False:
+        return _empty_record(
+            h, as_of_text, spec, "hypothesis blocked — missing data: " + ", ".join(_missing_data_names(h.get("data_required")))
+        )
     if h["rule"] not in RULES:
         return _empty_record(h, as_of_text, spec, f"rule {h['rule']!r} supported nahi")
     point_size = POINT_SIZES.get(instrument)
-    if point_size is None and cost_bps is None:
+    if point_size is None and cost_models is None and cost_bps is None:
         return _empty_record(h, as_of_text, spec, f"instrument {instrument!r} ka point size nahi")
     directions = signal_directions(rows, h["rule"], trend_spec)
-    outcome, error = _evaluate(h, rows, directions, spec, point_size, cost_bps)
+    outcome, error = _evaluate(h, rows, directions, spec, point_size, cost_models, cost_bps)
     if error:
         return _empty_record(h, as_of_text, spec, error["reason"])
     record = _assemble(h, as_of_text, spec, rows, outcome)
@@ -910,7 +949,10 @@ def load_registry(registry_dir):
                             try:
                                 loaded = json.loads(path.read_text(encoding="utf-8"))
                                 if isinstance(loaded, dict):
-                                    merged = dict(loaded, **{k: v for k, v in merged.items() if v is not None})
+                                    merged = dict(loaded)
+                                    for key, value in entry.items():
+                                        if key not in merged or merged[key] is None:
+                                            merged[key] = value
                             except (ValueError, OSError):
                                 pass
                     items.append(merged)
@@ -932,7 +974,10 @@ def load_registry(registry_dir):
 
 
 def cost_overrides_from_model(cost_dir, instrument, as_of):
-    """07.06 ka `round_trip_bps` agar record maujood ho to override (bps, round trip)."""
+    """07.06 cost model -> {horizon: {"long": bps, "short": bps}} (round trip, bps).
+
+    Record maujood nahi ya `horizons` na ho to None (phir bar spread lagta hai).
+    """
     folder = Path(cost_dir) / instrument
     if not folder.exists():
         return None
@@ -943,7 +988,24 @@ def cost_overrides_from_model(cost_dir, instrument, as_of):
         record = json.loads(candidates[-1].read_text(encoding="utf-8"))
     except (ValueError, OSError):
         return None
+    horizons = record.get("horizons")
+    out = {}
+    if isinstance(horizons, dict):
+        for name, item in horizons.items():
+            sides = item.get("sides") if isinstance(item, dict) else None
+            if not isinstance(sides, dict):
+                continue
+            costs = {}
+            for side in ("long", "short"):
+                value = (sides.get(side) or {}).get("round_trip_bps")
+                if isinstance(value, (int, float)) and value >= 0:
+                    costs[side] = float(value)
+            if costs:
+                out[str(name)] = costs
+    if out:
+        return out
     value = record.get("round_trip_bps")
     if isinstance(value, (int, float)) and value >= 0:
-        return float(value)
+        days = {"1w": 5, "1m": 21, "3m": 63}
+        return {name: {"long": float(value), "short": float(value)} for name in days}
     return None

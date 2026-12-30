@@ -1,0 +1,169 @@
+{
+  "instrument": "XAUUSD",
+  "as_of": "2026-12-20",
+  "available": true,
+  "decision": "no_trade",
+  "reason": "abstention_gate",
+  "gate": {
+    "gate": "06.10_abstention_policy",
+    "approved": false,
+    "decision": "no_trade",
+    "breaches": [
+      {
+        "scope": "model",
+        "rule": "max_calibration_error",
+        "value": 0.159,
+        "threshold": 0.1
+      },
+      {
+        "scope": "model",
+        "rule": "min_effective_n",
+        "value": 16.9,
+        "threshold": 30.0
+      },
+      {
+        "scope": "model",
+        "rule": "max_regime_coverage_error",
+        "value": 0.262,
+        "threshold": 0.2
+      }
+    ]
+  },
+  "evidence": {
+    "pair": "XAUUSD",
+    "as_of": "2026-12-20",
+    "available": true,
+    "decision": "no_trade",
+    "decision_reasons": [
+      {
+        "scope": "model",
+        "rule": "max_calibration_error",
+        "value": 0.159,
+        "threshold": 0.1
+      },
+      {
+        "scope": "model",
+        "rule": "min_effective_n",
+        "value": 16.9,
+        "threshold": 30.0
+      },
+      {
+        "scope": "model",
+        "rule": "max_regime_coverage_error",
+        "value": 0.262,
+        "threshold": 0.2
+      }
+    ],
+    "uncertainty_scores": {
+      "data": 0.4,
+      "model": 1.0,
+      "disagreement": 0.5,
+      "missing": 0.24
+    },
+    "missing_core": [],
+    "horizons": {
+      "1w": {
+        "decision": "trade_allowed",
+        "model_uncertainty": 0.41,
+        "reasons": [],
+        "calibration_error": 0.041,
+        "skill_vs_random_walk": 0.0043,
+        "effective_n": 244.0
+      },
+      "1m": {
+        "decision": "trade_allowed",
+        "model_uncertainty": 0.4,
+        "reasons": [],
+        "calibration_error": 0.04,
+        "skill_vs_random_walk": -0.0017,
+        "effective_n": 56.6
+      },
+      "3m": {
+        "decision": "no_trade",
+        "model_uncertainty": 1.0,
+        "reasons": [
+          "model.max_calibration_error",
+          "model.min_effective_n",
+          "model.max_regime_coverage_error"
+        ],
+        "calibration_error": 0.159,
+        "skill_vs_random_walk": 0.0688,
+        "effective_n": 16.9
+      }
+    }
+  },
+  "review": {
+    "pair": "XAUUSD",
+    "as_of": "2026-12-20",
+    "gate_decision": "no_trade",
+    "explanation": "XAUUSD @ 2026-12-20: deterministic abstention policy ne no_trade kaha (3 breach). Allowed horizons: ['1w', '1m']; rejected: ['3m'].",
+    "blockers": [
+      "model.max_calibration_error",
+      "model.min_effective_n",
+      "model.max_regime_coverage_error"
+    ],
+    "counter_evidence": [
+      {
+        "statement": "1w horizon policy ne allow kiya (model_uncertainty=0.41, skill_vs_random_walk=+0.0043)",
+        "evidence_tier": "directly_observed",
+        "source_field": "horizons.1w.model_uncertainty"
+      },
+      {
+        "statement": "1m horizon policy ne allow kiya (model_uncertainty=0.4, skill_vs_random_walk=-0.0017)",
+        "evidence_tier": "directly_observed",
+        "source_field": "horizons.1m.model_uncertainty"
+      }
+    ],
+    "evidence_tier": "directly_observed",
+    "no_trade_reason": "model.max_calibration_error, model.min_effective_n, model.max_regime_coverage_error"
+  },
+  "intent": {
+    "decision": "not_evaluated",
+    "reason": "gate_stopped_before_decide",
+    "record": null,
+    "intents": []
+  },
+  "workflow": {
+    "name": "decision_cycle",
+    "runtime": "agno",
+    "steps": [
+      {
+        "step": "observe",
+        "stopped": false
+      },
+      {
+        "step": "review",
+        "stopped": false
+      },
+      {
+        "step": "gate",
+        "stopped": true
+      }
+    ],
+    "review_meta": {
+      "agent": "Abstention Reviewer",
+      "runtime": "dry_run",
+      "model_id": null,
+      "fallback_reason": null,
+      "guardrail_violations": [],
+      "scored_counter_claims": 2
+    }
+  },
+  "spec": {
+    "gate": "06.10_abstention_policy",
+    "horizons": [
+      "1w",
+      "1m",
+      "3m"
+    ]
+  },
+  "limits": {
+    "llm_role": "advisory_review_only",
+    "deterministic_gate": "06.10 abstention policy \u2014 agent override blocked",
+    "risk_execution": "Layer 08 nahi hai; yahan koi order nahi banta",
+    "dry_run": "APEX_AGENT_MODEL aur provider key na ho to koi network call nahi",
+    "selective_risk": "pilot mein skip (06.10 record alag se likhta hai)"
+  },
+  "schema": "apex.agents.decision_brief/v1",
+  "schema_version": 1
+}

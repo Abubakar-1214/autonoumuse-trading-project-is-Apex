@@ -1,0 +1,14 @@
+## APEX 08.06 Trade Lifecycle Task
+
+Task: {{ task_spec.task_name }}
+
+### Research direction
+
+{{ task_spec.research_direction }}
+
+### Candidate contract
+
+- Write `trade_rules.py` with `run(events, broker) -> dict`.
+- Write `variant.json` with a stable `variant_id` and the six `design_dimensions`.
+- Evaluate with `evaluations/trade_rules/run.py --mode complete` and publish the
+  summary path as evidence.

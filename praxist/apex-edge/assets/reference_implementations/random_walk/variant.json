@@ -1,0 +1,14 @@
+{
+  "variant_id": "random_walk_baseline",
+  "variant_name": "Random walk baseline (deterministic pseudo-random positions)",
+  "summary": "Frozen baseline: coin-flip positions after cost; expected net edge equals minus mean round-trip cost.",
+  "design_dimensions": {
+    "mechanism_family": "random_walk_baseline",
+    "intervention_surface": "none_baseline_control",
+    "intent": "control",
+    "semantic_family": "random_walk",
+    "parent_lineage": "frozen_baseline",
+    "novelty_axis": "no_signal_control"
+  },
+  "changed_modules": []
+}

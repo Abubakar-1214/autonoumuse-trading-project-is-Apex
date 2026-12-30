@@ -1,0 +1,458 @@
+{
+  "as_of": "2026-12-24",
+  "available": true,
+  "empty": true,
+  "status": "no_candidates",
+  "reason": "no sized candidates: no position for EURUSD, XAUUSD; strategy library empty (0 validated of 33 hypotheses); no position without a validated strategy",
+  "data_through": "2026-12-24",
+  "exposure_unit": "quote_currency",
+  "inputs": {
+    "instruments": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "instrument_legs": {
+      "EURUSD": {
+        "base": "EUR",
+        "quote": "USD"
+      },
+      "XAUUSD": {
+        "base": "XAU",
+        "quote": "USD"
+      }
+    },
+    "sizing": {
+      "EURUSD": {
+        "available": true,
+        "status": "no_position",
+        "as_of": "2026-12-20",
+        "reason": "no_position \u2014 skill_non_positive [1w,1m,3m]; route_off [1w,1m,3m]; no_validated_strategy [1w,1m,3m]; abstention_no_trade [3m]; gross_edge_below_min_edge [3m]"
+      },
+      "XAUUSD": {
+        "available": true,
+        "status": "no_position",
+        "as_of": "2026-12-20",
+        "reason": "no_position \u2014 route_off [1w,1m,3m]; no_validated_strategy [1w,1m,3m]; skill_non_positive [1m]; abstention_no_trade [3m]"
+      }
+    },
+    "cost_model": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": null
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "reason": null
+      }
+    },
+    "risk_limits": {
+      "available": false,
+      "as_of": null,
+      "verdicts": 0,
+      "reason": "no risk_limits record"
+    },
+    "strategy_library": {
+      "available": true,
+      "as_of": "2026-12-24",
+      "library_state": "empty",
+      "indexed_strategies": 0,
+      "registered_total": 33,
+      "validation_records": 33,
+      "by_verdict": {
+        "validated": 0,
+        "rejected": 8,
+        "thin": 10,
+        "unavailable": 15
+      },
+      "reason": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+    }
+  },
+  "targets": [],
+  "excluded": [],
+  "exposures": {
+    "unit": "quote_currency",
+    "gross": 0.0,
+    "net": 0.0,
+    "long": 0.0,
+    "short": 0.0,
+    "count": 0,
+    "caps": {
+      "gross": null,
+      "net": null,
+      "instrument": null,
+      "currency": null,
+      "cluster": null
+    },
+    "by_instrument": {
+      "EURUSD": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "cap": null,
+        "cap_utilization": null
+      },
+      "XAUUSD": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "cap": null,
+        "cap_utilization": null
+      }
+    },
+    "by_currency": {
+      "EUR": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "kind": "currency",
+        "instruments": [],
+        "cap": null,
+        "cap_utilization": null
+      },
+      "USD": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "kind": "currency",
+        "instruments": [],
+        "cap": null,
+        "cap_utilization": null
+      },
+      "XAU": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "kind": "metal",
+        "instruments": [],
+        "cap": null,
+        "cap_utilization": null
+      }
+    },
+    "by_cluster": {
+      "cluster_1": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0,
+        "members": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "basis": [
+          "spillover:EURUSD->GOLD"
+        ],
+        "cap": null,
+        "cap_utilization": null
+      }
+    },
+    "by_horizon": {
+      "1w": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0
+      },
+      "1m": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0
+      },
+      "3m": {
+        "gross": 0.0,
+        "net": 0.0,
+        "long": 0.0,
+        "short": 0.0,
+        "count": 0
+      }
+    }
+  },
+  "horizons": {
+    "1w": {
+      "count": 0,
+      "gross": 0.0,
+      "net": 0.0,
+      "target_ids": [],
+      "status": "flat"
+    },
+    "1m": {
+      "count": 0,
+      "gross": 0.0,
+      "net": 0.0,
+      "target_ids": [],
+      "status": "flat"
+    },
+    "3m": {
+      "count": 0,
+      "gross": 0.0,
+      "net": 0.0,
+      "target_ids": [],
+      "status": "flat"
+    }
+  },
+  "clusters": {
+    "method": "union_find_stable_spillover_else_shared_currency_leg",
+    "threshold": 0.5,
+    "source_available": true,
+    "source_as_of": "2026-12-19",
+    "source_reason": null,
+    "pairs": {
+      "EURUSD|XAUUSD": {
+        "linked": true,
+        "basis": "spillover:EURUSD->GOLD",
+        "evidence": {
+          "strength": 0.948,
+          "stable": true,
+          "shock_beta": 0.948,
+          "label": "dampens",
+          "source": "EURUSD",
+          "target": "GOLD",
+          "shock_months": 9,
+          "basis": "spillover:EURUSD->GOLD",
+          "shared_currencies": [
+            "USD"
+          ]
+        }
+      }
+    },
+    "clusters": [
+      {
+        "cluster_id": "cluster_1",
+        "members": [
+          "EURUSD",
+          "XAUUSD"
+        ],
+        "linked": true,
+        "basis": [
+          "spillover:EURUSD->GOLD"
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "per_target": [],
+    "turnover": {
+      "available": false,
+      "reason": "no current holdings / fills record \u2014 turnover vs current portfolio cannot be computed"
+    }
+  },
+  "context": {
+    "currency_strength": {
+      "available": true,
+      "as_of": "2026-12-20",
+      "cross_section": false,
+      "ranking_informative": false,
+      "pairs_available": [
+        "EURUSD"
+      ],
+      "currencies_present": [
+        "EUR",
+        "USD"
+      ],
+      "portfolio_usefulness": {
+        "available": false,
+        "reason": "portfolio usefulness ke liye >= 3 independent currencies chahiye"
+      },
+      "tilt_applied": false,
+      "reason": "currency strength is relative and context only: cross_section false and portfolio_usefulness unavailable with fewer than 3 independent currencies"
+    },
+    "cross_asset": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "observations": 57,
+        "usable_drivers": [
+          "dollar",
+          "gold",
+          "us_10y"
+        ],
+        "drivers": {
+          "equity": {
+            "correlation": 0.376,
+            "label": "regime_dependent"
+          },
+          "credit": {
+            "correlation": 0.088,
+            "label": "unstable"
+          },
+          "dollar": {
+            "correlation": -0.919,
+            "label": "stable"
+          },
+          "gold": {
+            "correlation": 0.541,
+            "label": "stable"
+          },
+          "us_10y": {
+            "correlation": -0.534,
+            "label": "stable"
+          }
+        },
+        "note": "driver correlation/beta context hai \u2014 instrument-pair correlation nahi"
+      },
+      "XAUUSD": {
+        "available": false,
+        "as_of": null,
+        "reason": "no cross_asset record"
+      }
+    },
+    "regime": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "label": "trend_stressed",
+        "trend": "trend",
+        "vol_regime": "stressed",
+        "transition_alert": true,
+        "last_change_bars_ago": 1
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "label": "range_normal",
+        "trend": "range",
+        "vol_regime": "normal",
+        "transition_alert": false,
+        "last_change_bars_ago": 12
+      }
+    },
+    "risk_appetite": {
+      "available": true,
+      "as_of": "2026-12-19",
+      "label": "risk_off",
+      "agreement": 0.67
+    },
+    "strategy_library": {
+      "available": true,
+      "as_of": "2026-12-24",
+      "library_state": "empty",
+      "indexed_strategies": 0,
+      "registered_total": 33,
+      "validation_records": 33,
+      "by_verdict": {
+        "validated": 0,
+        "rejected": 8,
+        "thin": 10,
+        "unavailable": 15
+      },
+      "reason": "0 validated hypotheses as of 2026-12-24: 33 validation records (validated=0, rejected=8, thin=10, unavailable=15) aur 33 registered hypotheses; strategy spec sirf validated hypothesis se banti hai (07.01 registry + 07.02 validation gate)."
+    }
+  },
+  "limits_applied": {
+    "source_available": false,
+    "as_of": null,
+    "binding": true,
+    "reason": "no risk_limits record",
+    "policy_caps": {
+      "gross": null,
+      "net": null,
+      "instrument": null,
+      "currency": null,
+      "cluster": null
+    },
+    "policy_cap_unit": "quote_currency",
+    "verdicts_matched": 0,
+    "trims": []
+  },
+  "spec": {
+    "horizons": [
+      "1w",
+      "1m",
+      "3m"
+    ],
+    "max_source_age_days": 7,
+    "correlation_threshold": 0.5,
+    "required_library_state": "active",
+    "metals": [
+      "XAU",
+      "XAG",
+      "XPT",
+      "XPD"
+    ],
+    "node_aliases": {
+      "XAUUSD": [
+        "XAUUSD",
+        "GOLD",
+        "XAU"
+      ],
+      "EURUSD": [
+        "EURUSD"
+      ]
+    },
+    "direction_sign": {
+      "long": 1,
+      "short": -1
+    },
+    "exposure_units": [
+      "quote_currency",
+      "pct_equity"
+    ],
+    "candidate_contract": "instrument, horizon, direction (long|short), notional (or notional_pct), strategy_id, optional risk_pct/lots/stop_bps/sizing_basis, and either net_edge_bps (post-cost from 07.07) or gross_edge_bps (netted here)",
+    "gate_order": [
+      "normalise",
+      "library",
+      "cost",
+      "limits_verdict",
+      "portfolio_caps"
+    ],
+    "cluster_rule": "stable spillover |shock_beta| >= threshold and label != unstable_sample; else shared currency leg",
+    "cap_rule": "greedy deterministic sorted (instrument, horizon, strategy_id, direction); trim to remaining headroom",
+    "policy_cap_keys": {
+      "pct_equity": [
+        "max_gross_exposure",
+        "max_net_exposure",
+        "max_per_instrument_pct",
+        "max_per_currency_pct",
+        "max_cluster_pct"
+      ],
+      "quote_currency": [
+        "max_gross_notional",
+        "max_net_notional",
+        "max_instrument_notional",
+        "max_currency_notional",
+        "max_cluster_notional"
+      ]
+    },
+    "policy_caps": {
+      "gross": null,
+      "net": null,
+      "instrument": null,
+      "currency": null,
+      "cluster": null
+    },
+    "exposure_unit": "quote_currency",
+    "cluster_rule_applied": "union_find_stable_spillover_else_shared_currency_leg"
+  },
+  "limits": {
+    "no_invented_positions": "koi sized candidate na ho to targets khali aur empty: true \u2014 default position nahi",
+    "exposure_is_notional": "exposures quote-currency notional (ya pct_equity) mein hain; account equity / fills Layer 08 ke paas",
+    "look_through_legs": "EURUSD long = +EUR / -USD legs; XAUUSD = XAU leg (metal) / -USD; per-currency exposure isi se banti hai",
+    "currency_strength_context_only": "06.06 aaj sirf EURUSD deta hai, cross_section false aur portfolio_usefulness false \u2014 strength se koi tilt nahi",
+    "cluster_basis": "cluster stable spillover shock-beta (>= threshold, unstable_sample nahi) se; spillover na ho to shared currency leg",
+    "correlation_not_permanent": "04.07 ke drivers regime-dependent ho sakte hain; cluster cap correlation ko permanent nahi maanta",
+    "limits_verdict_binding": "09 risk-limit verdict har candidate par chahiye: capped -> trim, blocked -> drop, missing -> drop",
+    "limits_source_absent": "09 limits record na ho to candidates excluded (limits_unavailable); risk verdict ke bagair target nahi",
+    "library_gate": "candidate ka strategy_id 07.04 library mein active spec hona chahiye; library empty -> sab excluded",
+    "cost_net_first": "har target ka net edge 06 cost model se verified: gross >= min_edge_bps ya sizing ka net_edge_bps > 0",
+    "horizon_not_merged": "targets aur exposure horizon buckets mein alag; koi merged horizon target nahi",
+    "turnover_unavailable": "current holdings / fills record nahi \u2014 turnover cost vs current portfolio compute nahi hota",
+    "point_in_time": "sirf as_of ya usse pehle ke records; stale/future source refuse"
+  },
+  "schema": "apex.portfolio.target/v1",
+  "schema_version": 1
+}

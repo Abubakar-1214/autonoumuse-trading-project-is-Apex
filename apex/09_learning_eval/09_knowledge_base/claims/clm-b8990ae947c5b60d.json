@@ -1,0 +1,40 @@
+{
+  "claim_id": "clm-b8990ae947c5b60d",
+  "statement": "Signal research protocol is hypothesis -> test -> significance -> out-of-sample; backtest standards are walk-forward, purged CV and deflated Sharpe.",
+  "entities": [
+    "ent-ca991762a71db0bf"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-ca991762a71db0bf",
+      "kind": "finding",
+      "name": "research_protocol_standard"
+    }
+  ],
+  "topic": "research_protocol_standard",
+  "stance": "affirm",
+  "evidence_grade": "literature",
+  "status": "hypothesis",
+  "sources": [
+    {
+      "path": "../docs/notion-research-map.md",
+      "digest": "653fd730455d1a4699bee6c5642265de9a6328ef5999d29d253dcabbba77c978",
+      "kind": "literature",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-11",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {},
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of",
+    "source_date": "valid_as_of is the source file's modification date (the note carries no publication date)"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-7b2d3d6a36dc4e61",
+  "kind": "finding",
+  "name": "evidence_control",
+  "claims": [
+    "clm-9c0e56825a9216a5"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,318 @@
+{
+  "instrument": "EURUSD",
+  "as_of": "2026-12-20",
+  "available": false,
+  "status": "no_validated_signals",
+  "reason": "no validated signals at or before 2026-12-20 (18 validation records: 4 rejected, 5 thin, 9 unavailable)",
+  "validation_counts": {
+    "records": 18,
+    "validated": 0,
+    "rejected": 4,
+    "thin": 5,
+    "unavailable": 9,
+    "as_of": "2026-12-20",
+    "by_horizon": {
+      "1w": {
+        "validated": 0,
+        "rejected": 3,
+        "thin": 0,
+        "unavailable": 0
+      },
+      "1m": {
+        "validated": 0,
+        "rejected": 1,
+        "thin": 2,
+        "unavailable": 8
+      },
+      "3m": {
+        "validated": 0,
+        "rejected": 0,
+        "thin": 3,
+        "unavailable": 1
+      }
+    }
+  },
+  "horizons": {
+    "1w": {
+      "available": false,
+      "status": "no_validated_signals",
+      "reason": "no validated signal in this horizon",
+      "validated_n": 0,
+      "active_n": 0,
+      "effective_signals": 0,
+      "direction": "flat",
+      "score": 0.0,
+      "conflict": false,
+      "opposing_share": 0.0,
+      "weights_sum": 0.0,
+      "clusters": [],
+      "contributing_signals": []
+    },
+    "1m": {
+      "available": false,
+      "status": "no_validated_signals",
+      "reason": "no validated signal in this horizon",
+      "validated_n": 0,
+      "active_n": 0,
+      "effective_signals": 0,
+      "direction": "flat",
+      "score": 0.0,
+      "conflict": false,
+      "opposing_share": 0.0,
+      "weights_sum": 0.0,
+      "clusters": [],
+      "contributing_signals": []
+    },
+    "3m": {
+      "available": false,
+      "status": "no_validated_signals",
+      "reason": "no validated signal in this horizon",
+      "validated_n": 0,
+      "active_n": 0,
+      "effective_signals": 0,
+      "direction": "flat",
+      "score": 0.0,
+      "conflict": false,
+      "opposing_share": 0.0,
+      "weights_sum": 0.0,
+      "clusters": [],
+      "contributing_signals": []
+    }
+  },
+  "signals": [],
+  "redundancy": {
+    "method": "pearson_signal_series_abs_corr_union_find",
+    "correlation_threshold": 0.7,
+    "lookback_bars": 252,
+    "min_corr_observations": 60,
+    "min_nonzero_signals": 10,
+    "pairs": [],
+    "unverified_pairs": [],
+    "clusters": []
+  },
+  "inputs": [
+    {
+      "kind": "validation",
+      "path": "07_strategy/02_research_protocol/validation",
+      "as_of": "2026-12-20",
+      "available": true,
+      "note": "18 record(s) for EURUSD"
+    },
+    {
+      "kind": "cross_asset",
+      "path": "04_rates/07_cross_asset/dependency/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "note": null
+    },
+    {
+      "kind": "spillover",
+      "path": "05_positioning/09_contagion_spillover/spillover/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "available": true,
+      "note": null
+    },
+    {
+      "kind": "timeframe",
+      "path": "06_forecasting/01_multi_timeframe/state/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "note": null
+    },
+    {
+      "kind": "regime",
+      "path": "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "available": true,
+      "note": null
+    }
+  ],
+  "context": {
+    "cross_asset": {
+      "available": true,
+      "record": "04_rates/07_cross_asset/dependency/EURUSD/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "reason": null,
+      "usable_drivers": [
+        "dollar",
+        "gold",
+        "us_10y"
+      ],
+      "drivers": [
+        {
+          "driver": "equity",
+          "correlation": 0.376,
+          "label": "regime_dependent"
+        },
+        {
+          "driver": "credit",
+          "correlation": 0.088,
+          "label": "unstable"
+        },
+        {
+          "driver": "dollar",
+          "correlation": -0.919,
+          "label": "stable"
+        },
+        {
+          "driver": "gold",
+          "correlation": 0.541,
+          "label": "stable"
+        },
+        {
+          "driver": "us_10y",
+          "correlation": -0.534,
+          "label": "stable"
+        }
+      ]
+    },
+    "spillover": {
+      "available": true,
+      "record": "05_positioning/09_contagion_spillover/spillover/2026-12-19.json",
+      "as_of": "2026-12-19",
+      "reason": null,
+      "node": "EURUSD",
+      "node_present": true,
+      "links": [
+        {
+          "source": "DXY",
+          "target": "EURUSD",
+          "shock_beta": -1.187,
+          "label": "transmits"
+        },
+        {
+          "source": "EURUSD",
+          "target": "DXY",
+          "shock_beta": -0.61,
+          "label": "dampens"
+        },
+        {
+          "source": "EURUSD",
+          "target": "GOLD",
+          "shock_beta": 0.948,
+          "label": "dampens"
+        },
+        {
+          "source": "EURUSD",
+          "target": "SPX",
+          "shock_beta": 0.405,
+          "label": "unstable_sample"
+        },
+        {
+          "source": "EURUSD",
+          "target": "UST10Y",
+          "shock_beta": -1.85,
+          "label": "transmits"
+        },
+        {
+          "source": "EURUSD",
+          "target": "VIX",
+          "shock_beta": -2.557,
+          "label": "unstable_sample"
+        },
+        {
+          "source": "GOLD",
+          "target": "EURUSD",
+          "shock_beta": 0.153,
+          "label": "unstable_sample"
+        },
+        {
+          "source": "SPX",
+          "target": "EURUSD",
+          "shock_beta": 0.233,
+          "label": "unstable_sample"
+        },
+        {
+          "source": "UST10Y",
+          "target": "EURUSD",
+          "shock_beta": -0.171,
+          "label": "unstable_sample"
+        },
+        {
+          "source": "VIX",
+          "target": "EURUSD",
+          "shock_beta": -0.038,
+          "label": "dampens"
+        }
+      ]
+    },
+    "timeframe": {
+      "available": true,
+      "record": "06_forecasting/01_multi_timeframe/state/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "reason": null,
+      "horizons": {
+        "1w": {
+          "label": "flat",
+          "return_pct": -1.1,
+          "z": -0.88,
+          "days": 5
+        },
+        "1m": {
+          "label": "down",
+          "return_pct": -2.7,
+          "z": -1.44,
+          "days": 21
+        },
+        "3m": {
+          "label": "down",
+          "return_pct": -5.21,
+          "z": -1.91,
+          "days": 63
+        },
+        "12m": {
+          "label": "down",
+          "return_pct": -9.72,
+          "z": -1.84,
+          "days": 252
+        }
+      }
+    },
+    "regime": {
+      "available": true,
+      "record": "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json",
+      "as_of": "2026-12-20",
+      "reason": null,
+      "regime": "trend_stressed",
+      "trend": "trend",
+      "vol_regime": "stressed",
+      "features": {
+        "efficiency_ratio": 0.4305,
+        "vol_ann_pct": 6.51
+      }
+    }
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "correlation_threshold": 0.7,
+    "corr_lookback_bars": 252,
+    "min_corr_observations": 60,
+    "min_nonzero_signals": 10,
+    "max_weight": 0.5,
+    "conflict_share_threshold": 0.4,
+    "flat_score_threshold": 0.1,
+    "min_bars": 320,
+    "weight_basis": "max(0, validation net_sharpe_annualised); cluster evidence = mean of active members",
+    "direction_basis": "rule signal_at on daily bars up to as_of; single-sided hypotheses fall back to fixed side",
+    "redundancy_basis": "pairwise Pearson correlation of daily signal series (-1/0/+1), lookback window ending as_of; |r| >= threshold -> same cluster",
+    "weight_rule": "cluster weight proportional to cluster evidence, capped at max_weight (>=2 clusters), sum = 1",
+    "conflict_rule": "conflict when opposing_share >= conflict_share_threshold -> direction flat",
+    "flat_rule": "direction flat when |score| < flat_score_threshold or conflict"
+  },
+  "limits": {
+    "validated_only": "sirf verdict == validated signals fusion mein; rejected/thin/unavailable counts mein",
+    "not_a_forecast": "composite ek weighted vote hai validated signals ka; naya signal ya probability nahi",
+    "no_horizon_merge": "har horizon ka apna composite; koi overall merged score nahi",
+    "redundancy_within_horizon": "clustering ek hi instrument x horizon ke andar; cross-instrument overlap cross-asset/spillover context mein",
+    "signal_series_daily": "daily bars se signal series (06.04 rule engine); intraday signal series maujood nahi",
+    "evidence_is_sharpe": "evidence = OOS net Sharpe (annualised) validation record se; sample chhota ho to validation ne validated nahi kaha hoga",
+    "context_only": "cross-asset, spillover, timeframe aur regime sirf context hain \u2014 composite mein vote nahi dalte",
+    "no_fills": "live fills / track record nahi; evidence walk-forward daily bars se"
+  },
+  "schema": "apex.fusion.view/v1",
+  "schema_version": 1
+}

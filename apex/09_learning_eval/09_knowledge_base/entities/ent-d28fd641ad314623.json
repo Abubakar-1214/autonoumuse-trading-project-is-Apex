@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-d28fd641ad314623",
+  "kind": "finding",
+  "name": "hypothesis_registry_state",
+  "claims": [
+    "clm-20d11216806dca99"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

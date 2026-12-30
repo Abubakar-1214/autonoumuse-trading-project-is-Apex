@@ -1,0 +1,11 @@
+{
+  "entity_id": "ent-362bdc003e094311",
+  "kind": "finding",
+  "name": "no_silent_self_modification",
+  "claims": [
+    "clm-a369f904a6cfde2e"
+  ],
+  "related": [],
+  "schema": "apex.knowledge.entity/v1",
+  "schema_version": 1
+}

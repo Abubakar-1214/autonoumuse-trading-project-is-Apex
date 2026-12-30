@@ -14,12 +14,16 @@ Ek autonomous Forex / metals / futures trading system. 10 layers, har layer apna
 | `05_positioning/` | **Layer 05** — Positioning, Flows, Calendar aur Narrative. Log kya hold kar rahe hain. |
 | `06_forecasting/` | **Layer 06** — Market State, Regime aur Forecasting. Samajh aur probability. |
 | `07_strategy/` | **Layer 07** — Strategy Research aur Portfolio Construction. Kya karna hai, kitna — evidence, cost aur limits ke saath. |
+| `08_risk_execution/` | **Layer 08** — Risk, Execution & Trade Lifecycle. Trade intent ko pre-trade risk check, order, HITL confirmation, fills, lifecycle aur reconciliation mein le jana. Pure Python, zero LLM. Abhi `implemented` (10/10). |
+| `09_learning_eval/` | **Layer 09** — Learning, Research, Simulation & Evaluation. Tajrube yaad rakhna aur sach par naapna: experiment registry, eval suite, backtest replay, drift, decay, retraining proposal, track record, cost/mistake ledger, knowledge base, research queue. Live behaviour silently nahi badalti. Abhi `scaffolded`. |
+| `agents/` | **Agno agent layer** — orchestration aur judgment (Workflow backbone + typed Agents) layers ke upar. Design: `agents/DESIGN.md`. Deterministic layers iske liye nahi badalti; Layer 08 mein zero LLM. |
 | `_shared/contracts/` | Schemas jo sab layers use karti hain (event envelope, connector lifecycle, quality verdict, as-of record, record envelope) |
 | `_shared/records.py` | Record envelope — har output apna schema batata hai, likhne se pehle validate hota hai |
 | `_shared/policies/` | Rules: licensing, security, retention |
+| `INTERFACES.md` | Layer-to-layer I/O contract — har layer kya leti hai, kise deti hai, aur blocked/unread gaps |
 | `_templates/` | Blank CONTEXT.md — naya component copy se banta hai |
 | `_tools/` | Scripts: `run_pipeline.py` (poora din, ek command), `mt5_probe.py`, `mt5_dump_fixture.py`, `links.py`, `paths.py`, `run_fred.py`, `run_quality.py`, `run_align.py`, `run_asof.py`, `run_lineage.py`, `run_intel.py`, `run_calendar.py`, `run_entitlement.py`, `run_events.py`, `run_recon.py`, `run_spread.py`, `run_anomaly.py`, `run_flow.py`, `run_adverse.py`, `run_impact.py`, `run_inventory.py`, `run_topology.py`, `run_discovery.py`, `run_positioning.py`, `run_resilience.py`, `run_macro.py`, `run_fred_capture.py`, `run_external.py`, `run_valuation.py`, `run_fiscal.py`, `run_tot.py`, `run_reaction.py`, `run_comms.py`, `run_curve.py`, `run_risk.py`, `run_cross_asset.py`, `run_vol.py`, `run_funding.py`, `run_carry.py`, `capture_swaps.py`, `run_positioning_state.py`, `run_seasonality.py`, `run_spillover.py`, `run_crowding.py`, `run_rebalance.py`, `run_narrative.py`, `run_flow_proxy.py`, `run_fixing.py`, `run_hedging.py`, `run_timeframe.py`, `run_regime.py`, `run_trend.py`, `run_changepoint.py`, `run_carry_premium.py`, `run_calibration.py`, `run_strength.py`, `run_mechanism.py`, `run_scenarios.py`, `run_abstention.py`, `run_hypothesis_registry.py`, `run_validation.py`, `run_cost.py`, `parsers.py`, `sources.py` |
-| `tests/` | Stdlib unittest — `python -m unittest discover -s tests` (1233 tests) |
+| `tests/` | Stdlib unittest — `python -m unittest discover -s tests` (1659 tests) |
 | `_archive/` | Purani cheezein. Delete nahi, yahan rakho. |
 
 ## Task ke hisaab se kahan jana hai
@@ -74,6 +78,30 @@ Ek autonomous Forex / metals / futures trading system. 10 layers, har layer apna
 | Portfolio construction | `07_strategy/08_portfolio_construction/CONTEXT.md` |
 | Risk limits aur constraint gate | `07_strategy/09_risk_limits/CONTEXT.md` |
 | Trade intent / decision gate (forecast + abstention) | `07_strategy/10_decision_gate/CONTEXT.md` |
+| Layer 08 ka poora scope | `08_risk_execution/CONTEXT.md` |
+| Pre-trade risk check (risk governor) | `08_risk_execution/01_pre_trade_risk/CONTEXT.md` |
+| Stress / margin / liquidation | `08_risk_execution/02_stress_margin/CONTEXT.md` |
+| Order construction (lots, stop price, order_id) | `08_risk_execution/03_order_construction/CONTEXT.md` |
+| Order routing / sending aur HITL confirmation | `08_risk_execution/04_order_routing/CONTEXT.md` |
+| Fill tracking (deals, slippage) | `08_risk_execution/05_fill_tracking/CONTEXT.md` |
+| Trade lifecycle state machine | `08_risk_execution/06_trade_lifecycle/CONTEXT.md` |
+| Position reconciliation (broker vs internal) | `08_risk_execution/07_position_reconciliation/CONTEXT.md` |
+| Kill switch (manual + automatic trip) | `08_risk_execution/08_kill_switch/CONTEXT.md` |
+| Paper / live mode gate aur staged promotion | `08_risk_execution/09_mode_gate/CONTEXT.md` |
+| Audit ledger (append-only hash chain) | `08_risk_execution/10_audit/CONTEXT.md` |
+| Layer 09 ka poora scope | `09_learning_eval/CONTEXT.md` |
+| Experiment registry aur research memory | `09_learning_eval/01_experiment_registry/CONTEXT.md` |
+| Evaluation harness (EvalSuite) | `09_learning_eval/02_evaluation_harness/CONTEXT.md` |
+| Walk-forward / simulation backtest replay | `09_learning_eval/03_backtest_replay/CONTEXT.md` |
+| Concept drift detection | `09_learning_eval/04_drift_detection/CONTEXT.md` |
+| Model / strategy decay monitoring | `09_learning_eval/05_decay_monitor/CONTEXT.md` |
+| Retraining queue aur continual learning gate | `09_learning_eval/06_retraining_queue/CONTEXT.md` |
+| Paper / live track record | `09_learning_eval/07_track_record/CONTEXT.md` |
+| Cost aur mistake ledger | `09_learning_eval/08_cost_mistake_ledger/CONTEXT.md` |
+| Knowledge base aur research graph | `09_learning_eval/09_knowledge_base/CONTEXT.md` |
+| Research question queue aur active learning | `09_learning_eval/10_research_question_queue/CONTEXT.md` |
+| Agent layer / Agno (workflow, agents, guardrails) | `agents/CONTEXT.md` |
+| Agent layer design spec (roster, LLM vs Python boundary) | `agents/DESIGN.md` |
 | Layer 05 ka poora scope | `05_positioning/CONTEXT.md` |
 | Layer 04 ka poora scope | `04_rates/CONTEXT.md` |
 | Quality verdict ka shape | `_shared/contracts/quality-verdict.md` |
@@ -90,6 +118,7 @@ Ek autonomous Forex / metals / futures trading system. 10 layers, har layer apna
 6. **Licence pehle, connector baad mein.** Bina licensed source ke connector nahi banta.
 7. **Ghalat data chupke se theek nahi hota.** Verdict do — pass, warn, ya quarantine. Correction naya record hai.
 8. **Event time aur receive time kabhi merge nahi hote.** Look-ahead bias isi merge se paida hota hai.
+9. **Agno agent layer (`agents/`) sirf orchestration aur judgment hai.** Deterministic gate authoritative hai — agent output use override nahi kar sakta; Layer 08 (risk / execution) mein zero LLM.
 
 ## Status kahan dikhta hai
 
@@ -97,4 +126,5 @@ Disk par — jo folder bana hua hai woh kaam shuru ho gaya hai. Har component ke
 
 ## Baaki layers
 
-Layers 08–10 abhi nahi bane. Jab banenge, root par `08_...`, `09_...`, `10_...` ke naam se aayenge.
+Layer 09 (`09_learning_eval`) scaffolded hai — 10 contracts likhe hue, code/records baaki.
+Layer 10 abhi nahi bana. Jab banega, root par `10_...` ke naam se aayega.

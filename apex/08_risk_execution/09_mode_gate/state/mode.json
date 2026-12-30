@@ -1,0 +1,274 @@
+{
+  "as_of": "2026-12-29T10:11:51+00:00",
+  "available": true,
+  "mode": "paper",
+  "mode_record_present": true,
+  "live_allowed": false,
+  "manual_approval_required": true,
+  "arm": {
+    "armed": false,
+    "mode": null,
+    "armed_by": null,
+    "armed_at": null,
+    "reason": null,
+    "max_lots_micro_live": 0.01,
+    "digest": null
+  },
+  "request": null,
+  "checks": [
+    {
+      "name": "arm_human_fresh",
+      "passed": false,
+      "reason": "mode_not_armed",
+      "detail": "paper mode \u2014 koi live arm nahi"
+    },
+    {
+      "name": "kill_switch_clear",
+      "passed": true,
+      "reason": null,
+      "detail": "kill switch clear (status='clear', armed=False)"
+    },
+    {
+      "name": "order_request",
+      "passed": false,
+      "reason": "order_request_missing",
+      "detail": "order digest + lots ke bagair live send verify nahi hota"
+    },
+    {
+      "name": "hitl_confirmation",
+      "passed": false,
+      "reason": "confirmation_missing",
+      "detail": "HITL confirmation record maujood nahi"
+    },
+    {
+      "name": "validated_strategy",
+      "passed": false,
+      "reason": "no_validated_strategy",
+      "detail": "library_state=empty validated=0"
+    },
+    {
+      "name": "intent_propose",
+      "passed": false,
+      "reason": "intent_not_propose",
+      "detail": "intent_decision=None"
+    },
+    {
+      "name": "broker_trade_allowed",
+      "passed": true,
+      "reason": null,
+      "detail": "trade_allowed true, observed 2026-12-29T10:11:43+00:00"
+    },
+    {
+      "name": "account_fresh",
+      "passed": false,
+      "reason": "account_unavailable",
+      "detail": "account equity snapshot available nahi"
+    },
+    {
+      "name": "margin_fresh",
+      "passed": false,
+      "reason": "margin_unavailable",
+      "detail": "margin snapshot available nahi"
+    },
+    {
+      "name": "lot_cap",
+      "passed": false,
+      "reason": "lot_cap_exceeded",
+      "detail": "order lots missing/<= 0"
+    }
+  ],
+  "reason_codes": [
+    "mode_paper",
+    "mode_not_armed",
+    "order_request_missing",
+    "confirmation_missing",
+    "no_validated_strategy",
+    "intent_not_propose",
+    "account_unavailable",
+    "margin_unavailable",
+    "lot_cap_exceeded",
+    "promotion_unavailable"
+  ],
+  "counters": {
+    "evidence_available": false,
+    "paper_trades": null,
+    "live_trades_completed": null,
+    "kill_switch_trips": null,
+    "reconciliation_clean": null,
+    "manual_approval_required": true,
+    "manual_approval_remaining": null
+  },
+  "promotion": {
+    "stage": "paper",
+    "next": "micro_live",
+    "eligible": false,
+    "complete": false,
+    "evidence_available": false,
+    "blockers": [
+      "promotion_unavailable",
+      "no_validated_strategy"
+    ],
+    "required": {
+      "min_paper_trades": 20,
+      "max_kill_switch_trips": 0,
+      "reconciliation_clean": true,
+      "validated_strategy": true
+    },
+    "observed": {
+      "paper_trades": null,
+      "kill_switch_trips": null,
+      "reconciliation_clean": null
+    }
+  },
+  "evidence": {
+    "kill_switch": {
+      "armed": false,
+      "status": "clear",
+      "trigger": null
+    },
+    "library": {
+      "available": true,
+      "library_state": "empty",
+      "validated": 0,
+      "active": 0,
+      "total": 0
+    },
+    "broker": {
+      "trade_allowed": true,
+      "observed_at": "2026-12-29T10:11:43+00:00",
+      "source": "mt5.terminal_info"
+    },
+    "account": {
+      "available": false,
+      "equity": null,
+      "as_of": "2026-12-24"
+    },
+    "margin": null,
+    "promotion": {
+      "available": false,
+      "paper_trades": null,
+      "live_trades": null,
+      "kill_switch_trips": null,
+      "reconciliation_clean": null
+    }
+  },
+  "policy": {
+    "arm_ttl_hours": 24.0,
+    "confirmation_ttl_minutes": 15.0,
+    "max_terminal_age_hours": 24.0,
+    "max_account_age_days": 1,
+    "manual_approval_trades": 100,
+    "max_lots_micro_live": 0.01,
+    "min_paper_trades": 20,
+    "min_live_trades": 100,
+    "promotion_window_days": 30,
+    "max_kill_switch_trips": 0,
+    "require_reconciliation_clean": true,
+    "require_validated_strategy": true,
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "default_mode": "paper",
+    "fail_closed": true,
+    "arm_requires_human": true,
+    "promotion": {
+      "paper": "micro_live",
+      "micro_live": "live",
+      "live": null
+    },
+    "arm_digest": "sha256[:16] over canonical {mode, armed_by, armed_at, reason, max_lots_micro_live}"
+  },
+  "spec": {
+    "reason_codes": [
+      "mode_missing_default_paper",
+      "mode_paper",
+      "mode_not_armed",
+      "mode_arm_stale",
+      "arm_digest_mismatch",
+      "arm_actor_not_human",
+      "kill_switch_armed",
+      "kill_switch_unavailable",
+      "order_request_missing",
+      "confirmation_missing",
+      "confirmation_not_approved",
+      "confirmation_digest_mismatch",
+      "confirmation_expired",
+      "confirmation_actor_not_human",
+      "no_validated_strategy",
+      "intent_not_propose",
+      "broker_trade_not_allowed",
+      "broker_status_unavailable",
+      "account_unavailable",
+      "margin_unavailable",
+      "lot_cap_exceeded",
+      "promotion_unavailable",
+      "insufficient_paper_trades",
+      "insufficient_live_trades",
+      "reconciliation_not_clean",
+      "kill_switch_trips_in_window",
+      "already_live"
+    ],
+    "checks": [
+      "arm_human_fresh",
+      "kill_switch_clear",
+      "order_request",
+      "hitl_confirmation",
+      "validated_strategy",
+      "intent_propose",
+      "broker_trade_allowed",
+      "account_fresh",
+      "margin_fresh",
+      "lot_cap"
+    ],
+    "default_mode": "paper",
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "live_modes": [
+      "micro_live",
+      "live"
+    ],
+    "next_stage": {
+      "paper": "micro_live",
+      "micro_live": "live",
+      "live": null
+    },
+    "gate_order": [
+      "mode",
+      "arm_human_fresh",
+      "kill_switch_clear",
+      "order_request",
+      "hitl_confirmation",
+      "validated_strategy",
+      "intent_propose",
+      "broker_trade_allowed",
+      "account_fresh",
+      "margin_fresh",
+      "lot_cap"
+    ],
+    "owner": "08.09 mode_gate",
+    "consumers": [
+      "08.01",
+      "08.04",
+      "08.10"
+    ]
+  },
+  "limits": {
+    "default_paper": "mode record missing/corrupt -> paper; live kabhi default nahi",
+    "fail_closed": "koi bhi live check unavailable (kill switch, confirmation, broker flag, account, margin) -> live_allowed false",
+    "human_arm_only": "arm record armed_by insaan; llm/agent/auto/system ids reject; arm digest tamper -> invalid",
+    "arm_freshness": "armed_at <= now aur now - armed_at <= arm_ttl_hours (default 24h)",
+    "promotion_needs_evidence": "paper->micro_live >= min_paper_trades + reconciliation clean + 0 kill-switch trips; micro_live->live >= min_live_trades + reconciliation clean + account/margin verified; evidence missing -> promotion_unavailable",
+    "manual_approval": "pehle manual_approval_trades live trades par HITL confirmation; count unknown -> manual_approval_required true",
+    "lot_cap_micro_live": "micro_live mein order lots <= max_lots_micro_live (arm override ya policy default); live mein cap policy-level par nahi",
+    "no_look_ahead": "sirf <= as_of records; arm future timestamp invalid; confirmation/terminal/account freshness enforced",
+    "gate_is_not_order": "yeh gate verdict hai; 01 pre-trade risk aur 04 routing apne checks rakhte hain aur ise bypass nahi karte",
+    "promotion_is_evidence": "promotion eligibility sirf evidence haqeeqat batati hai; mode badalne ke liye insaan ka arm record chahiye"
+  },
+  "schema": "apex.mode.gate/v1",
+  "schema_version": 1
+}

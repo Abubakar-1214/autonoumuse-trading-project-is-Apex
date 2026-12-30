@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp-ca874524362333da",
+  "kind": "validation",
+  "hypothesis_id": "eurusd_1m_rate_differential_down",
+  "hypothesis_ref": {
+    "id": "eurusd_1m_rate_differential_down",
+    "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_rate_differential_down.json",
+    "digest": "500dc6b21432585497263147e943f652fa6eefce54dce2615fc2464d3e990d12",
+    "claim_digest": "bcc283b41b680748"
+  },
+  "variant": "rate_differential:down",
+  "instrument": "EURUSD",
+  "horizon": "1m",
+  "created_as_of": "2026-12-20",
+  "data_snapshot": {
+    "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+    "hash": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f",
+    "rows": 1500,
+    "first": "2022-03-02",
+    "last": "2026-12-18",
+    "available": true,
+    "reason": null
+  },
+  "code_version": {
+    "modules": [
+      {
+        "path": "07_strategy/01_hypothesis_registry/hypothesis_registry.py",
+        "sha256": "fa91080fbb4c9a7641232810fdf596b467ee1b7cb4c836b6c3dd1f97ee7c97cf",
+        "available": true
+      },
+      {
+        "path": "07_strategy/02_research_protocol/research_protocol.py",
+        "sha256": "e748c539473b25e7a9a91e36da5cb8b0f268868a9f08510c750ede0ccc609bb9",
+        "available": true
+      },
+      {
+        "path": "_shared/records.py",
+        "sha256": "818278f92939b0ca698bb4824276d7124c13bf08c6352ab9ae3f5409d9d30a3a",
+        "available": true
+      }
+    ],
+    "digest": "9f90975542f538ab417419f0efee29249baa0d07c0d3adf206114fe19c714a97",
+    "available": true,
+    "reason": null
+  },
+  "config": {
+    "rule": "rate_differential",
+    "direction": "down",
+    "family": "mechanism",
+    "claim_digest": "bcc283b41b680748",
+    "spec": {
+      "horizons": {
+        "1w": 5,
+        "1m": 21,
+        "3m": 63
+      },
+      "train_bars": 300,
+      "n_folds": 5,
+      "min_bars": 320,
+      "min_samples": 30,
+      "min_effective_n": 10.0,
+      "alpha": 0.05,
+      "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+      "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+      "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+    }
+  },
+  "config_digest": "e54ca2474daf24143a92bc4a05573d52bfdbfec2faf194f6894aeb51681d7e79",
+  "seed": null,
+  "result_summary": {
+    "verdict": "unavailable",
+    "available": false,
+    "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+    "metrics": {
+      "available": false,
+      "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "checks": {
+      "available": false,
+      "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    },
+    "multiple_testing": {
+      "available": false,
+      "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+    }
+  },
+  "outcome": {
+    "verdict": "unavailable",
+    "available": false,
+    "validated": false,
+    "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)"
+  },
+  "evaluation_record": {
+    "path": "07_strategy/02_research_protocol/validation/eurusd_1m_rate_differential_down/2026-12-20.json",
+    "schema": "apex.validation.report/v1",
+    "digest": "9a17416e04547b5984566e9242175308c1323f8a9fa4f2d2467cabf8c71ba33e",
+    "date": "2026-12-20"
+  },
+  "evidence": [
+    {
+      "role": "validation",
+      "path": "07_strategy/02_research_protocol/validation/eurusd_1m_rate_differential_down/2026-12-20.json",
+      "digest": "9a17416e04547b5984566e9242175308c1323f8a9fa4f2d2467cabf8c71ba33e"
+    },
+    {
+      "role": "hypothesis",
+      "path": "07_strategy/01_hypothesis_registry/registry/eurusd_1m_rate_differential_down.json",
+      "digest": "500dc6b21432585497263147e943f652fa6eefce54dce2615fc2464d3e990d12"
+    },
+    {
+      "role": "data",
+      "path": "tests/fixtures/mt5_eurusd_d1_long.json",
+      "digest": "84ff198075cc160204be9ea2bf3bff7db4db8d56350da1e6cfeb32cf4204a52f"
+    },
+    {
+      "role": "cost",
+      "path": "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+      "digest": "aa0f2f729670d8f1c74ff14b8f6df999afff1cc42f9705db9d5b1d3f7b101ffc"
+    }
+  ],
+  "artifacts": [],
+  "reproduce": "python _tools/run_validation.py --date 2026-12-20",
+  "status": "unavailable",
+  "reason": "rule 'rate_differential' ke liye daily-bar executable rule protocol mein nahi (supported: momentum_persistence, trend_continuation, reversal)",
+  "supersedes": null,
+  "schema": "apex.experiment.record/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,49 @@
+{
+  "claim_id": "clm-20d11216806dca99",
+  "statement": "As of 2026-12-24, the hypothesis registry holds 33 hypotheses: 26 proposed, 0 testing, 0 validated, 2 rejected, 0 retired, 5 blocked.",
+  "entities": [
+    "ent-d28fd641ad314623"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-d28fd641ad314623",
+      "kind": "finding",
+      "name": "hypothesis_registry_state"
+    }
+  ],
+  "topic": "hypothesis_registry_state",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "07_strategy/01_hypothesis_registry/registry/index.json",
+      "digest": "ef104c31f29c623d324427dd4ba6888e221efdf49a1ba371e72a48726f0e8747",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-24",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "total": 33,
+    "counts": {
+      "blocked": 5,
+      "proposed": 26,
+      "rejected": 2,
+      "retired": 0,
+      "testing": 0,
+      "validated": 0
+    }
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

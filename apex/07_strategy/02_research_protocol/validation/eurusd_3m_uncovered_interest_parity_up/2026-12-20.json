@@ -1,0 +1,95 @@
+{
+  "hypothesis_id": "eurusd_3m_uncovered_interest_parity_up",
+  "hypothesis": {
+    "claim": "EURUSD: the higher-yielding currency (USD 4.03% vs EUR 2.443%) depreciates so EURUSD is expected to appreciate over the next 63 trading bars by the rate differential.",
+    "mechanism": "Uncovered interest parity: the higher-yielding currency depreciates so the forward premium equals realised spot depreciation.",
+    "rule": "uncovered_interest_parity",
+    "direction": "up",
+    "status": "blocked",
+    "data_required": [
+      {
+        "name": "interbank_forward_points",
+        "available": false,
+        "detail": "interbank forward points ka koi approved source nahi"
+      },
+      {
+        "name": "realised_depreciation_panel",
+        "available": false,
+        "detail": "UIP test ke liye forward points aur realised depreciation ka long panel chahiye"
+      }
+    ],
+    "created_from": [
+      {
+        "record": "04_rates/03_fx_forward/forward/EURUSD/2026-12-19.json",
+        "as_of": "2026-12-19",
+        "field": "uip",
+        "measured": false
+      }
+    ],
+    "source": "registry"
+  },
+  "instrument": "EURUSD",
+  "horizon": "3m",
+  "as_of": "2026-12-20",
+  "available": false,
+  "verdict": "unavailable",
+  "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel",
+  "data": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "walk_forward": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "metrics": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "cost": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "baselines": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "multiple_testing": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "stability": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "checks": {
+    "available": false,
+    "reason": "hypothesis blocked \u2014 missing data: interbank_forward_points, realised_depreciation_panel"
+  },
+  "spec": {
+    "horizons": {
+      "1w": 5,
+      "1m": 21,
+      "3m": 63
+    },
+    "train_bars": 300,
+    "n_folds": 5,
+    "min_bars": 320,
+    "min_samples": 30,
+    "min_effective_n": 10.0,
+    "alpha": 0.05,
+    "walk_forward": "expanding train window; har fold ka outcome usi fold ke andar (i+h <= fold end)",
+    "multiple_testing": "deflated Sharpe (Bailey & Lopez de Prado 2014) + Bonferroni; corrected_p = max(dono)",
+    "verdict_rule": "validated = sample + net edge > 0 + beats baselines + corrected p <= alpha + second half same side"
+  },
+  "limits": {
+    "gross_vs_net": "verdict sirf net-of-cost; gross sirf comparison ke liye",
+    "overlapping": "h-bar forward returns overlap karte hain \u2014 effective_n = n / h; HAC lag = h",
+    "deflated_sharpe": "DSR effective_n aur tests_family par based hai; variance floor 1/(effective_n - 1)",
+    "daily_bars_only": "sirf daily bars (EURUSD/XAUUSD); intraday, options aur live track record maujood nahi",
+    "no_fills": "fills / slippage record nahi \u2014 cost bar ke spread points + point size se (ya cost model override)",
+    "in_sample_regime": "yeh OOS validation hai magar volume aur micro-structure cost proxy spread-based hai"
+  },
+  "schema": "apex.validation.report/v1",
+  "schema_version": 1
+}

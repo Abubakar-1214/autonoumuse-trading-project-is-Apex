@@ -1,0 +1,337 @@
+schema_version: 1
+task_version: 0.1.0
+task_id: apex_daily_edge
+task_name: "APEX Daily-Bar Net Edge Research (EURUSD / XAUUSD)"
+description_file: description.md
+capabilities:
+  - task.financial_signal
+  - task.multi_metric_pareto
+  - task.walk_forward_validation
+  - task.cost_aware_edge
+
+research_direction: |
+  Find a deterministic, purely mechanical signal or strategy on daily OHLCV bars
+  (1500 bars per instrument, data through 2026-12-18) for EURUSD and XAUUSD
+  that beats the random-walk baseline AFTER realistic transaction cost,
+  out-of-sample.
+
+  The only candidate contract is a Python module strategy.py exposing
+  positions(bars, instrument, horizon) -> list[int] of {-1, 0, +1}, the position
+  taken at the close of bar i for the next horizon bars (horizon in {5, 21, 63}).
+  The signal at index i may only use bars[0..i] (online, causal). No look-ahead,
+  no fitting on test outcomes, no editing the data, cost model, evaluator, or
+  harness.
+
+  Evaluation is the APEX 07.02 purged walk-forward protocol: train_bars=300,
+  five chronological non-overlapping out-of-sample folds, each fold's last h
+  bars carry no signal. Net edge per trade = position * forward return in bps
+  minus the APEX 07.06 per-horizon per-side round-trip cost (long carries the
+  broker swap cost; short EURUSD/XAUUSD carry is zero). Primary metric is
+  oos_net_edge_bps: the pooled mean net edge per trade across both instruments
+  and all three horizons. Random walk expected value is minus the mean cost
+  (about -20 bps per trade).
+
+  Prefer mechanisms that are economically plausible, parameter-light, and
+  survive cost on BOTH instruments and across horizons. A single lucky cell is
+  not enough; the worst cell, family-corrected p-value, and second-half
+  stability are reported.
+
+prompt_layout:
+  base_template: prompt_base.jinja2
+  generation_template: prompt_generation.jinja2
+
+evaluation:
+  primary_metric: oos_net_edge_bps
+  direction: maximize
+  aux_metrics:
+    - oos_gross_edge_bps
+    - oos_hit_rate_net
+    - oos_n_trades
+    - worst_cell_net_edge_bps
+    - cells_traded
+    - cells_positive_after_cost
+    - cells_second_half_positive
+    - eurusd_net_edge_bps
+    - xauusd_net_edge_bps
+    - h5_net_edge_bps
+    - h21_net_edge_bps
+    - h63_net_edge_bps
+    - mean_cell_sharpe_annualised
+    - family_corrected_p
+    - max_cell_drawdown_bps
+    - lookahead_violations
+  seeds: [1]
+  aggregation: deterministic_pooled_mean
+  maturity_policy:
+    min_effort_ratio: 1.0
+    min_coverage_ratio: 1.0
+    require_ratio_gate: true
+    complete_stage_labels: [complete]
+    preliminary_stage_labels: [canary]
+  constructive_peer_mix_enabled: true
+  constructive_target_ratio: 0.75
+  launch_guard:
+    enabled: true
+    estimated_heavy_eval_minutes: 0.1
+    estimated_close_grade_eval_minutes: 0.1
+    safety_factor: 1.25
+  staged_protocols:
+    - name: canary
+      launch_allowed: true
+      ranking_allowed: false
+      mature_allowed: false
+      parent_allowed: false
+      close_allowed: false
+    - name: complete
+      launch_allowed: true
+      ranking_allowed: true
+      mature_allowed: true
+      parent_allowed: true
+      close_allowed: true
+  diversity_dimensions:
+    - name: mechanism_family
+      description: "Signal family: momentum/trend, mean reversion, volatility/regime, breakout, calendar/seasonality, cross-instrument, or carry-proxy."
+    - name: intervention_surface
+      description: "The single candidate file surface changed: strategy.py only."
+    - name: intent
+      description: "Explore, exploit, bridge, repair, falsify, ablate, diagnose, or control."
+    - name: semantic_family
+      description: "Mechanistically distinct signal family, not a renamed parameter perturbation."
+    - name: parent_lineage
+      description: "Frozen random-walk baseline, confirmed parent, incubator parent, or independent lineage."
+    - name: novelty_axis
+      description: "The concrete new signal logic, filter, horizon allocation, or cost-aware rule targeted."
+  must_explore_axes:
+    - name: trend_momentum
+      description: "Time-series momentum or channel breakout on daily closes, cost-aware holding period."
+    - name: mean_reversion
+      description: "Short-horizon reversal after stretched moves (z-score vs moving average / ATR)."
+    - name: volatility_regime
+      description: "Volatility-scaled or regime-filtered exposure that trades less when cost dominates."
+    - name: calendar_seasonality
+      description: "Day-of-month, weekday, or month-turn effects with few trades."
+    - name: cross_asset
+      description: "Condition risk-on/risk-off or gold-dollar interaction using only the two provided series."
+  frontier_lanes:
+    - name: confirmed
+      description: "Complete, protocol-clean candidates that beat the random-walk baseline after cost."
+      k: 3
+      cumulative_cap: 12
+      axes:
+        - {name: oos_net_edge_bps, direction: maximize}
+        - {name: worst_cell_net_edge_bps, direction: maximize}
+      optional_axes:
+        - {name: family_corrected_p, direction: minimize}
+        - {name: oos_hit_rate_net, direction: maximize}
+        - {name: mean_cell_sharpe_annualised, direction: maximize}
+        - {name: max_cell_drawdown_bps, direction: minimize}
+      include_lanes: [confirmed, performance]
+      require_metrics: [oos_net_edge_bps, worst_cell_net_edge_bps]
+      require_truthy_metrics: [scored_complete, protocol_integrity_passed, beats_random_walk]
+      require_falsey_metrics: [is_smoke_eval, partial, suspect_protocol, suspect_leakage, lookahead_violations]
+      parent_eligible: true
+      allow_missing_tier: true
+    - name: incubator
+      description: "Durable Pareto library across net edge, worst cell, corrected significance, and Sharpe."
+      k: 6
+      cumulative_cap: 30
+      admit_new_high: true
+      axes:
+        - {name: oos_net_edge_bps, direction: maximize}
+        - {name: worst_cell_net_edge_bps, direction: maximize}
+        - {name: mean_cell_sharpe_annualised, direction: maximize}
+      optional_axes:
+        - {name: family_corrected_p, direction: minimize}
+        - {name: oos_hit_rate_net, direction: maximize}
+        - {name: cells_positive_after_cost, direction: maximize}
+        - {name: max_cell_drawdown_bps, direction: minimize}
+      include_lanes: [incubator, performance]
+      require_metrics: [oos_net_edge_bps, worst_cell_net_edge_bps]
+      require_truthy_metrics: [scored_complete, protocol_integrity_passed]
+      require_falsey_metrics: [is_smoke_eval, partial, suspect_protocol, suspect_leakage, lookahead_violations]
+      parent_eligible: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+      allow_risk_violating: true
+    - name: task_candidate
+      description: "Canary, preliminary, and diagnostic-scored evidence retained for follow-up, never a parent."
+      k: 5
+      cumulative_cap: 20
+      axes:
+        - {name: oos_net_edge_bps, direction: maximize}
+      optional_axes:
+        - {name: worst_cell_net_edge_bps, direction: maximize}
+      include_lanes: [task_candidate, candidate, canary, preliminary, partial]
+      require_metrics: [oos_net_edge_bps]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+    - name: diagnostic
+      description: "Controls, falsifiers, negative evidence, and protocol diagnostics."
+      k: 3
+      cumulative_cap: 12
+      axes:
+        - {name: oos_net_edge_bps, direction: maximize}
+      optional_axes:
+        - {name: oos_n_trades, direction: maximize}
+        - {name: lookahead_violations, direction: minimize}
+      include_lanes: [diagnostic, control, process, reference, negative_control]
+      require_metrics: [oos_net_edge_bps]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+
+compute_budget:
+  per_experiment_gpu_hours: 0
+  max_parallel_runs_per_peer: 1
+  resource_scheduler:
+    mode: central
+    initial_concurrent_experiments: 2
+    min_concurrent_experiments: 1
+    max_concurrent_experiments: 2
+    supply_signal_enabled: true
+    supply_idle_samples: 3
+    supply_lease_seconds: 600
+    mature_supply_fraction: 0.25
+    mature_supply_redundancy: 3.0
+    mature_assessment_min_completion_probability: 0.25
+    default_profile: cpu_eval
+    profiles:
+      cpu_eval:
+        accelerator: cpu
+        pressure_domains: [cpu, memory]
+
+toolchain:
+  framework: pure_python_daily_bars
+  entrypoint_template: assets/harness/edge_engine.py
+  eval_entrypoint: evaluations/edge_walkforward/run.py
+  benchmark_entrypoint: evaluations/edge_walkforward/run.py
+
+task_entrypoints:
+  evaluation:
+    command: evaluations/edge_walkforward/run.py
+    output_policy: "Use --output-dir results/gen_<N>/<peer_id>/<variant_id>/<mode>; write one evaluation_summary.json per evaluation."
+    purpose: "Only public scoring entrypoint for candidate strategies."
+
+task_assets:
+  manifest: assets/task_assets_manifest.json
+  baseline_variant: assets/reference_implementations/random_walk
+  baseline_results: assets/baselines/results.jsonl
+  baselines:
+    curated_results: assets/baselines/results.jsonl
+  dataset_protocol: assets/dataset_metadata/validation_protocol.json
+  resource_plan: assets/resource_plan.md
+  protocol_intent: assets/protocol_intent.md
+  research_directions: assets/literature/research_directions.md
+
+runtime_outputs:
+  root: experiments
+  gitignored: true
+  policy: "Variants, summaries, logs, and temporary outputs remain under this task-owned directory, the Praxist run directory, or scratch/."
+
+runtime_environment:
+  cwd: task_project
+  python: /usr/bin/python3
+  require_paths: true
+  env:
+    APEX_ROOT: "/mnt/e/Desktop/autnoumuse trading/apex"
+  protected_child_paths:
+    - assets
+    - evaluations
+    - audit_rules
+  writable_roots:
+    - scratch
+
+generation_policy:
+  max_generations: 1
+  cohort_size: 2
+  per_generation_hours: 1.0
+  promote_top_k: 2
+  promote_criterion: multi_metric_frontier_lanes
+
+synthesis_trigger:
+  enabled: true
+  min_findings: 2
+  min_interval_minutes: 3
+  max_interval_minutes: 45
+  min_contributing_peers: 1
+  mature_quorum_fraction: 0.25
+  poll_interval_seconds: 20
+  adaptive:
+    enabled: false
+    drain_grace_minutes: 2
+
+quality_diversity:
+  enabled: true
+  initial_generation_enabled: true
+  later_generations_enabled: false
+  max_same_diversity_cell_peers: 1
+  max_same_mechanism_family_fraction: 0.5
+  max_same_intervention_surface_fraction: 1.0
+
+dig_lite:
+  enabled: false
+  generation_scope: initial_only
+
+gems:
+  enabled: false
+  selection_policy: mature_evidence_top_k
+  min_mature_eval_units: 30
+  evidence_stage_min_units:
+    complete: 30
+  max_resets: 0
+  max_gems_per_reset: 0
+  max_gems_total: 0
+  min_frontier_entries: 1
+  archive_ordinary_findings: true
+  prompt_max_gems: 0
+  include_lanes: [confirmed, performance, incubator]
+  result_artifact_default_lane: task_candidate
+  result_artifact_default_family: apex_daily_edge_candidate
+  bottleneck_detector_mode: generic
+
+agent:
+  premium_mode: false
+  reasoning_effort: low
+
+baselines:
+  - name: random_walk_after_cost
+    metric_name: oos_net_edge_bps
+    metric_value: -20.41
+    direction: maximize
+
+praxist_plugins:
+  task_ref: task:apex_daily_edge
+  workflow:
+    stage: workflow_stage:research_loop
+  panel:
+    topology: panel_topology:legacy_multi_pi_two_round
+    roles:
+      - task_role:peer_generalist
+      - task_role:builder_pi
+      - task_role:skeptic_pi
+      - task_role:portfolio_pi
+      - task_role:chair
+    optional_roles:
+      literature_scout:
+        role: task_role:literature_scout
+        enabled: false
+        note: "Offline run: the operator disabled public literature lookup."
+  audit_rules:
+    - task_audit:scope_and_protocol
+  evaluations:
+    - task_evaluation:edge_walkforward
+  tools:
+    - tool_server:evaluation_tools
+    - tool_server:frontier_tools
+    - tool_server:finding_graph_query
+    - tool_server:memory_tools
+    - tool_server:run_report
+  graph_maintainers:
+    - graph_maintainer:finding_graph_mvp
+  optional_workflow_stages:
+    ideation: workflow_stage:ideation_stub
+    paper_writing: workflow_stage:paper_writing_stub
+    reviewer: workflow_stage:reviewer_stub

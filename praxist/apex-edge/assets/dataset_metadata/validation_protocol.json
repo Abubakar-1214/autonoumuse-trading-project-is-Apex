@@ -1,0 +1,32 @@
+{
+  "task_id": "apex_daily_edge",
+  "protocol": "apex_daily_edge_walkforward_v1",
+  "instruments": [
+    "EURUSD",
+    "XAUUSD"
+  ],
+  "bar_files": {
+    "EURUSD": "/mnt/e/Desktop/autnoumuse trading/apex/tests/fixtures/mt5_eurusd_d1_long.json",
+    "XAUUSD": "/mnt/e/Desktop/autnoumuse trading/apex/tests/fixtures/mt5_xauusd_d1.json"
+  },
+  "bars_per_instrument": 1500,
+  "data_through": "2026-12-18",
+  "horizons_bars": {
+    "1w": 5,
+    "1m": 21,
+    "3m": 63
+  },
+  "train_bars": 300,
+  "n_folds": 5,
+  "fold_policy": "chronological non-overlapping; each fold's last h bars carry no signal",
+  "cost_model_files": {
+    "EURUSD": "/mnt/e/Desktop/autnoumuse trading/apex/07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+    "XAUUSD": "/mnt/e/Desktop/autnoumuse trading/apex/07_strategy/06_cost_model/cost/XAUUSD/2026-12-20.json"
+  },
+  "cost_rule": "per horizon per side round_trip_bps (long pays broker swap carry; short carry zero)",
+  "min_trades_sample": 30,
+  "registered_hypotheses": 33,
+  "family_correction": "bonferroni over 33 registered hypotheses on the best cell HAC one-sided p (Newey-West lag = h)",
+  "primary_metric": "oos_net_edge_bps",
+  "direction": "maximize"
+}

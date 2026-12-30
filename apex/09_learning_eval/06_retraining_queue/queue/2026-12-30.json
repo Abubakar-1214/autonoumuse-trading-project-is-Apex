@@ -1,0 +1,102 @@
+{
+  "queue_id": "rq-50e94f057ab8a7bb",
+  "as_of": "2026-12-30",
+  "status": "queued",
+  "triggers": [
+    {
+      "trigger_id": "trg-0c09336693e9ef75",
+      "type": "drift",
+      "source": "09_learning_eval/04_drift_detection/alerts/2026-12-30.jsonl#drift-alert-488cc39345cce668",
+      "source_ref": "drift-alert-488cc39345cce668",
+      "instrument": "XAUUSD",
+      "reason": "escalated: 1 detector(s) breached (distribution_shift); distribution_shift >= 2.0x threshold",
+      "priority": "high",
+      "kind": "model",
+      "as_of": "2026-12-30"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "rc-79607e0eafff81c8",
+      "kind": "model",
+      "instrument": "XAUUSD",
+      "version": "rc-79607e0eafff81c8",
+      "champion_version": null,
+      "status": "blocked",
+      "shadow_ok": false,
+      "champion_delta": null,
+      "reason": "champion_unavailable"
+    }
+  ],
+  "counts": {
+    "triggers": 1,
+    "candidates": 1,
+    "by_trigger_type": {
+      "drift": 1
+    },
+    "by_status": {
+      "blocked": 1
+    }
+  },
+  "queue_hash": "a538177435c3c3be",
+  "reason": "1 trigger(s), 1 candidate(s) as of 2026-12-30",
+  "spec": {
+    "formula": "promote = shadow.ok and shadow.champion_delta > threshold and champion exists and approval.approved_by is human and approval.decision == approve and layer10_registry_present",
+    "threshold": 0.0,
+    "trigger_types": [
+      "drift",
+      "decay",
+      "research",
+      "manual"
+    ],
+    "candidate_kinds": [
+      "strategy",
+      "model"
+    ],
+    "candidate_statuses": [
+      "proposed",
+      "shadow_evaluated",
+      "awaiting_approval",
+      "approved",
+      "rejected",
+      "blocked",
+      "abandoned"
+    ],
+    "promotion_statuses": [
+      "promoted",
+      "unavailable",
+      "rejected",
+      "blocked"
+    ],
+    "non_human_actors": [
+      "llm",
+      "agent",
+      "auto",
+      "system",
+      "bot",
+      "strategy",
+      "capy",
+      "particle",
+      "model"
+    ],
+    "schemas": [
+      "apex.retrain.queue/v1",
+      "apex.retrain.candidate/v1",
+      "apex.retrain.promotion/v1"
+    ]
+  },
+  "limits": {
+    "no_trigger_invented": "triggers come only from real drift alerts, decay reports, explicit research-question requests or an explicit --candidate feed; an absent source contributes zero",
+    "shadow_computed_first": "candidate and champion metrics are compared before any approval is considered; missing champion, metric or training data leaves shadow.ok false and champion_delta null",
+    "human_approval_hard_gate": "promotion requires a separate approval record whose actor is human and whose decision is approve; llm/agent/auto/system/bot/strategy/model actors are rejected",
+    "fail_closed_gate": "shadow.ok false, delta <= threshold, missing champion, missing approval, non-human actor or future-dated approval -> no promotion (blocked / rejected)",
+    "no_silent_mutation": "live champion is never edited in place; a promotion record carries champion_before, champion_after and a rollback pointer",
+    "layer10_boundary": "deployment is Layer 10's job; without a Layer 10 registry record a gate-passing candidate is recorded as promotion status unavailable",
+    "no_look_ahead": "every source is filtered to as_of <= the queue date; training window end must be <= as_of; replays and eval runs after as_of are ignored",
+    "deterministic_ids": "trigger_id, candidate_id and promotion_id are sha256 digests of canonical inputs; no wall clock and no LLM in the path",
+    "immutable_records": "candidates/<id>.json and promotions/<id>.json are create-only; a differing collision is refused, never overwritten",
+    "no_gate_authority": "this component writes proposals and its own gate record only; it never edits the strategy library, risk limits, mode gate or live behaviour"
+  },
+  "schema": "apex.retrain.queue/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,261 @@
+schema_version: 1
+task_version: 0.1.0
+task_id: apex_layer08_scaffold
+task_name: "APEX Layer 08 Risk, Execution & Trade Lifecycle Scaffold Spec"
+description_file: description.md
+capabilities:
+  - task.apex_layer08_scaffold
+  - task.spec_rubric
+
+research_direction: |
+  Produce a scaffold spec for APEX Layer 08 (Risk, Execution & Trade Lifecycle) as a
+  candidate JSON (agents/candidate_<name>.json at the task root) with three keys:
+
+    layer         {code, name, purpose, non_negotiables, data_reality: {available, unavailable},
+                   implementation_order, failure_modes}
+    components    list of 10 {number, name, purpose, reads, does, writes, checks,
+                              failure_modes, record_schema, status}
+    requirements  {pure_python_zero_llm, fail_closed, hitl_confirmation, paper_default,
+                   staged_promotion, idempotency, kill_switch, reconciliation, audit_chain,
+                   pre_trade_checks}
+
+  Hard constraints: Layer 08 is pure Python with zero LLM (risk governor cannot be bypassed
+  by an LLM), every component status is "scaffolded", and account equity / positions / fills
+  must be declared unavailable (only MT5 live bridge exists; trade intents are no_trade today).
+  Score = evaluations/primary/run.py <candidate.json>.
+
+prompt_layout:
+  base_template: prompt_base.jinja2
+  generation_template: prompt_generation.jinja2
+
+evaluation:
+  primary_metric: scaffold_score
+  direction: maximize
+  aux_metrics: []
+  seeds: [1]
+  aggregation: mean_and_std
+  maturity_policy:
+    min_effort_ratio: 0.75
+    min_coverage_ratio: 0.80
+    require_ratio_gate: true
+    complete_stage_labels: [complete]
+    preliminary_stage_labels: [preliminary, aligned]
+  constructive_peer_mix_enabled: true
+  constructive_target_ratio: 0.75
+  launch_guard:
+    enabled: true
+    estimated_heavy_eval_minutes: 1
+    estimated_close_grade_eval_minutes: 1
+    safety_factor: 1.25
+  staged_protocols:
+    - name: preliminary
+      maturity: validation_signal
+      purpose: "Fast wiring check of a candidate JSON."
+      aligned_with_full_protocol: false
+    - name: complete
+      maturity: mature
+      purpose: "Full rubric evaluation of a candidate JSON."
+      aligned_with_full_protocol: true
+  diversity_dimensions:
+    - name: mechanism_family
+      description: "Design emphasis: roster completeness, guardrail strength, workflow semantics, or layer boundary clarity."
+    - name: intervention_surface
+      description: "Which part of the spec changes: agents, decision_cycle, llm_boundary, or guardrails."
+    - name: intent
+      description: "explore, repair, ablate, control, or diagnose."
+    - name: semantic_family
+      description: "Layer group touched: data layers 00-01, context layers 02-05, reasoning 06, strategy 07, risk/execution 08, learning/governance 09-10."
+    - name: parent_lineage
+      description: "baseline, prior candidate, or independent."
+    - name: novelty_axis
+      description: "New reasoning axis."
+  frontier_lanes:
+    - name: confirmed
+      description: "Mature rubric-passed design candidates."
+      k: 4
+      cumulative_cap: 16
+      axes:
+        - {name: design_score, direction: maximize}
+      include_lanes: [confirmed, performance]
+      parent_eligible: true
+      require_metrics: [design_score]
+      allow_missing_tier: true
+    - name: incubator
+      description: "Promising candidates held for follow-up."
+      k: 6
+      cumulative_cap: 24
+      admit_new_high: true
+      axes:
+        - {name: design_score, direction: maximize}
+      include_lanes: [incubator, performance]
+      require_metrics: [design_score]
+      parent_eligible: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+    - name: task_candidate
+      description: "Preliminary or partial design candidates."
+      k: 6
+      cumulative_cap: 24
+      axes:
+        - {name: design_score, direction: maximize}
+      include_lanes: [task_candidate, candidate, preliminary, aligned, partial, repair]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+    - name: diagnostic
+      description: "Controls and diagnostics."
+      k: 3
+      cumulative_cap: 12
+      axes:
+        - {name: design_score, direction: maximize}
+      include_lanes: [diagnostic, control, process, reference, negative_control]
+      parent_eligible: false
+      allow_lower_tier: true
+      allow_non_promotable: true
+      allow_missing_tier: true
+
+compute_budget:
+  per_experiment_gpu_hours: 0
+  resource_scheduler:
+    mode: legacy
+
+task_entrypoints:
+  evaluation:
+    command: evaluations/primary/run.py
+    output_policy: "write compact evaluator summaries under runtime_outputs.root; keep raw logs out of Praxist core"
+    purpose: "Deterministic rubric evaluator for a candidate design JSON."
+
+runtime_outputs:
+  root: experiments
+  gitignored: true
+  policy: "All run outputs stay under this task-owned directory."
+
+runtime_environment:
+  protected_child_paths:
+    - assets
+    - evaluations
+    - audit_rules
+  writable_roots:
+    - scratch
+    - agents
+
+generation_policy:
+  cohort_size: 2
+  max_generations: 1
+  per_generation_hours: 1.0
+  promote_top_k: 2
+  promote_criterion: primary_metric
+
+synthesis_trigger:
+  enabled: true
+  min_findings: 2
+  min_interval_minutes: 15
+  max_interval_minutes: 60
+  min_contributing_peers: 1
+  mature_quorum_fraction: 0.25
+  poll_interval_seconds: 30
+  adaptive:
+    drain_grace_minutes: 2
+
+research_memory:
+  enabled: true
+  rollout_phase: 2
+  evidence_pack_max_cards: 20
+  citation_coverage_min: 0.95
+  negative_evidence_ratio_min: 0.20
+  bridge_coverage_check_required: true
+
+multi_pi:
+  enabled: true
+  panel_mode_default: full
+  auto_escalate_to_high_stakes: false
+  pi_max_runtime_minutes: 8
+  chair_max_runtime_minutes: 12
+  chair_peer_budget: 4
+  shared_core_ratio_target: 0.65
+  private_kb_ratio_target: 0.35
+  fallback_to_single_pi_on_panel_failure: true
+
+dig_lite:
+  enabled: false
+
+quality_diversity:
+  enabled: true
+  initial_generation_enabled: true
+  later_generations_enabled: false
+  max_same_diversity_cell_peers: 1
+  max_same_mechanism_family_fraction: 0.5
+  max_same_intervention_surface_fraction: 0.5
+  max_same_intent_fraction: 0.75
+
+gems:
+  enabled: false
+  selection_policy: mature_evidence_top_k
+  min_mature_eval_units: 1
+  evidence_stage_min_units:
+    complete: 1
+  max_resets: 3
+  max_gems_per_reset: 4
+  max_gems_total: 4
+  max_gems_per_family: 2
+  min_frontier_entries: 1
+  archive_ordinary_findings: true
+  prompt_max_gems: 4
+  include_lanes:
+    - confirmed
+    - performance
+    - incubator
+  result_artifact_default_lane: task_candidate
+  result_artifact_default_family: design_candidate
+  bottleneck_detector_mode: generic
+
+agent:
+  premium_mode: false
+  reasoning_effort: max
+
+praxist_plugins:
+  task_ref: task:apex_layer08_scaffold
+  workflow:
+    stage: workflow_stage:research_loop
+  panel:
+    topology: panel_topology:machine_learning_template
+    roles:
+      - task_role:peer_generalist
+      - task_role:starter
+      - task_role:solver
+      - task_role:analyst
+      - task_role:builder_pi
+      - task_role:skeptic_pi
+      - task_role:portfolio_pi
+      - task_role:external_validity_pi
+      - task_role:chair
+    optional_roles:
+      literature_scout:
+        role: task_role:literature_scout
+        tool_server_ref: tool_server:literature_lookup
+        enabled: false
+  audit_rules:
+    - task_audit:scope_and_evidence
+  evaluations:
+    - task_evaluation:primary
+  tools:
+    - tool_server:evaluation_tools
+    - tool_server:frontier_tools
+    - tool_server:finding_graph_query
+    - tool_server:memory_tools
+    - tool_server:prior_work_tools
+    - tool_server:run_report
+  graph_maintainers:
+    - graph_maintainer:finding_graph_mvp
+  optional_workflow_stages:
+    ideation: workflow_stage:ideation_stub
+    paper_writing: workflow_stage:paper_writing_stub
+    reviewer: workflow_stage:reviewer_stub
+
+baselines:
+  - name: baseline_scaffold
+    metric: scaffold_score
+    direction: maximize
+    value: 0.0
+    notes: "placeholder — measure with evaluations/primary/run.py assets/candidates/baseline.json"

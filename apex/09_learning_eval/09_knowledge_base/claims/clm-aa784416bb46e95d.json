@@ -1,0 +1,63 @@
+{
+  "claim_id": "clm-aa784416bb46e95d",
+  "statement": "As of 2026-12-20, XAUUSD calibration Brier skill vs random walk is 0.0043 (1w), -0.0017 (1m), 0.0688 (3m).",
+  "entities": [
+    "ent-6b3a5c5d43c75713",
+    "ent-896f52b583df92b7"
+  ],
+  "entity_refs": [
+    {
+      "entity_id": "ent-6b3a5c5d43c75713",
+      "kind": "instrument",
+      "name": "XAUUSD"
+    },
+    {
+      "entity_id": "ent-896f52b583df92b7",
+      "kind": "finding",
+      "name": "calibration_skill"
+    }
+  ],
+  "topic": "calibration_skill:XAUUSD",
+  "stance": "affirm",
+  "evidence_grade": "observed",
+  "status": "fact",
+  "sources": [
+    {
+      "path": "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json",
+      "digest": "1cc9a26abc96b66a9dcd708a1387d7c476241f4f10ffbf90853536d397d94443",
+      "kind": "record",
+      "exists": true
+    }
+  ],
+  "valid_as_of": "2026-12-20",
+  "supersedes": null,
+  "superseded_by": null,
+  "contradictions": [],
+  "metrics": {
+    "horizons": {
+      "1w": {
+        "skill_vs_random_walk": 0.0043,
+        "brier_model": 0.2489,
+        "brier_random_walk": 0.25
+      },
+      "1m": {
+        "skill_vs_random_walk": -0.0017,
+        "brier_model": 0.2504,
+        "brier_random_walk": 0.25
+      },
+      "3m": {
+        "skill_vs_random_walk": 0.0688,
+        "brier_model": 0.2328,
+        "brier_random_walk": 0.25
+      }
+    }
+  },
+  "limits": {
+    "advisory_only": "knowledge base gives retrieval context; it is not a trading gate and makes no decision",
+    "evidence_rule": "fact needs an on-disk record (observed) or a validated validation record; research notes cap at literature + hypothesis",
+    "immutable": "claim files are append-only; corrections are new claims carrying supersedes",
+    "as_of": "a claim is valid as of valid_as_of; retrieval must filter valid_as_of <= as_of"
+  },
+  "schema": "apex.knowledge.claim/v1",
+  "schema_version": 1
+}

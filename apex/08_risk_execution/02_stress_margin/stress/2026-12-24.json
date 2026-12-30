@@ -1,0 +1,722 @@
+{
+  "as_of": "2026-12-24",
+  "available": false,
+  "status": "account_unavailable",
+  "reason": "account snapshot unavailable \u2014 margin utilization, margin level and liquidation distance unavailable; leverage-based margin rate estimate present",
+  "account": {
+    "available": false,
+    "fresh": false,
+    "equity": null,
+    "balance": null,
+    "margin_used": null,
+    "free_margin": null,
+    "margin_level_pct": null,
+    "as_of": null,
+    "age_minutes": null,
+    "reason": "account snapshot unavailable \u2014 live MT5 account_info() required"
+  },
+  "margin_level_pct": null,
+  "equity": null,
+  "margin_used": null,
+  "required_margin": null,
+  "margin_rate": null,
+  "broker_config": {
+    "available": true,
+    "valid": true,
+    "broker": "exness",
+    "server": "Exness-MT5Trial15",
+    "account_currency": "USD",
+    "leverage": 500.0,
+    "missing_fields": [
+      "margin_rate",
+      "margin_call_level",
+      "stop_out_level",
+      "commission_schedule"
+    ],
+    "validation_issues": [],
+    "symbols": [
+      "EURUSD",
+      "XAUUSD"
+    ]
+  },
+  "margin_schedule": {
+    "EURUSD": {
+      "broker_symbol": "EURUSDm",
+      "base": "EUR",
+      "quote": "USD",
+      "contract_size": 100000.0,
+      "volume_min": 0.01,
+      "volume_step": 0.01,
+      "volume_max": 200.0,
+      "margin_rate": 0.002,
+      "margin_rate_pct": 0.2,
+      "margin_rate_basis": "leverage_estimate",
+      "margin_call_level_pct": null,
+      "stop_out_level_pct": null,
+      "swap_long_points": -6.0,
+      "swap_short_points": 0.0,
+      "conversion_required": false,
+      "reason": null
+    },
+    "XAUUSD": {
+      "broker_symbol": "XAUUSDm",
+      "base": "XAU",
+      "quote": "USD",
+      "contract_size": 100.0,
+      "volume_min": 0.01,
+      "volume_step": 0.01,
+      "volume_max": 200.0,
+      "margin_rate": 0.002,
+      "margin_rate_pct": 0.2,
+      "margin_rate_basis": "leverage_estimate",
+      "margin_call_level_pct": null,
+      "stop_out_level_pct": null,
+      "swap_long_points": -476.0,
+      "swap_short_points": 0.0,
+      "conversion_required": false,
+      "reason": null
+    }
+  },
+  "instruments": [
+    "EURUSD",
+    "XAUUSD"
+  ],
+  "margin": {
+    "available": false,
+    "basis": "account_unavailable",
+    "equity": null,
+    "margin_used": null,
+    "free_margin": null,
+    "margin_level_pct": null,
+    "utilization_pct": null,
+    "reason": "account snapshot unavailable \u2014 live MT5 account_info() required"
+  },
+  "liquidation": {
+    "available": false,
+    "basis": "broker_stop_out_level_unavailable",
+    "stop_out_level_pct": null,
+    "margin_call_level_pct": null,
+    "margin_level_pct": null,
+    "distance_pct": null,
+    "distance_notional": null,
+    "margin_call_distance_pct": null,
+    "margin_call_distance_notional": null,
+    "near_liquidation": null,
+    "stop_out_breached": null,
+    "margin_call_breached": null,
+    "alert_distance_pct": 25.0,
+    "stop_out_basis": "missing",
+    "margin_call_basis": "missing",
+    "reason": "broker config has no stop-out level \u2014 liquidation distance cannot be computed (no conservative default is invented)"
+  },
+  "stress": {
+    "scenarios": [
+      {
+        "name": "var_1d_95",
+        "horizon_days": 1,
+        "per_instrument_pct": {
+          "EURUSD": 0.5911,
+          "XAUUSD": 2.6648
+        },
+        "available": true,
+        "basis": "07.09 risk_limits.market_risk.standalone.var_1d_pct",
+        "detail": "historical 95% VaR (1-day) per instrument; not a worst-case bound",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      },
+      {
+        "name": "cvar_1d_95",
+        "horizon_days": 1,
+        "per_instrument_pct": {
+          "EURUSD": 0.7773,
+          "XAUUSD": 3.4223
+        },
+        "available": true,
+        "basis": "07.09 risk_limits.market_risk.standalone.cvar_1d_pct",
+        "detail": "historical 95% CVaR (expected shortfall, 1-day) per instrument",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      },
+      {
+        "name": "carry_crash_5d",
+        "horizon_days": 5,
+        "per_instrument_pct": {
+          "EURUSD": 4.2,
+          "XAUUSD": 10.51
+        },
+        "available": true,
+        "basis": "06.05 carry_premium.performance.worst_5day (absolute)",
+        "detail": "worst carry-crash episode 5-day move, symmetric absolute loss",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      },
+      {
+        "name": "gap_weekend",
+        "horizon_days": 1,
+        "per_instrument_pct": {
+          "EURUSD": 0.3814,
+          "XAUUSD": 0.5664
+        },
+        "available": true,
+        "basis": "daily bars Friday close -> next open (>= 3 calendar days)",
+        "detail": "worst observed weekend/holiday gap per instrument",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      },
+      {
+        "name": "news_jump",
+        "horizon_days": 1,
+        "per_instrument_pct": {
+          "EURUSD": 2.8008,
+          "XAUUSD": 10.0595
+        },
+        "available": true,
+        "basis": "daily bars worst 1-day close-to-close",
+        "detail": "worst observed single-day move per instrument",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      },
+      {
+        "name": "correlated_tail",
+        "horizon_days": 5,
+        "per_instrument_pct": {
+          "EURUSD": 6.5474,
+          "XAUUSD": 6.5474
+        },
+        "available": true,
+        "basis": "07.09 cluster pair + daily bars equal-weight 5d overlap",
+        "detail": "worst joint 5-day equal-weight cluster move applied to each cluster member",
+        "missing": [],
+        "book": {
+          "available": false,
+          "gross_notional": null,
+          "loss_notional": null,
+          "loss_pct_equity": null,
+          "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+        },
+        "book_loss_notional": null,
+        "book_loss_pct_equity": null
+      }
+    ],
+    "per_instrument": {
+      "EURUSD": {
+        "scenarios": {
+          "var_1d_95": {
+            "loss_pct": 0.5911,
+            "available": true,
+            "basis": "07.09 risk_limits.market_risk.standalone.var_1d_pct"
+          },
+          "cvar_1d_95": {
+            "loss_pct": 0.7773,
+            "available": true,
+            "basis": "07.09 risk_limits.market_risk.standalone.cvar_1d_pct"
+          },
+          "carry_crash_5d": {
+            "loss_pct": 4.2,
+            "available": true,
+            "basis": "06.05 carry_premium.performance.worst_5day (absolute)"
+          },
+          "gap_weekend": {
+            "loss_pct": 0.3814,
+            "available": true,
+            "basis": "daily bars Friday close -> next open (>= 3 calendar days)"
+          },
+          "news_jump": {
+            "loss_pct": 2.8008,
+            "available": true,
+            "basis": "daily bars worst 1-day close-to-close"
+          },
+          "correlated_tail": {
+            "loss_pct": 6.5474,
+            "available": true,
+            "basis": "07.09 cluster pair + daily bars equal-weight 5d overlap"
+          }
+        },
+        "worst_scenario": "correlated_tail",
+        "worst_loss_pct": 6.5474,
+        "var_1d_95_pct": 0.5911,
+        "cvar_1d_95_pct": 0.7773,
+        "carry_crash_5d_pct": 4.2,
+        "gap_weekend_pct": 0.3814,
+        "news_jump_pct": 2.8008,
+        "correlated_tail_pct": 6.5474
+      },
+      "XAUUSD": {
+        "scenarios": {
+          "var_1d_95": {
+            "loss_pct": 2.6648,
+            "available": true,
+            "basis": "07.09 risk_limits.market_risk.standalone.var_1d_pct"
+          },
+          "cvar_1d_95": {
+            "loss_pct": 3.4223,
+            "available": true,
+            "basis": "07.09 risk_limits.market_risk.standalone.cvar_1d_pct"
+          },
+          "carry_crash_5d": {
+            "loss_pct": 10.51,
+            "available": true,
+            "basis": "06.05 carry_premium.performance.worst_5day (absolute)"
+          },
+          "gap_weekend": {
+            "loss_pct": 0.5664,
+            "available": true,
+            "basis": "daily bars Friday close -> next open (>= 3 calendar days)"
+          },
+          "news_jump": {
+            "loss_pct": 10.0595,
+            "available": true,
+            "basis": "daily bars worst 1-day close-to-close"
+          },
+          "correlated_tail": {
+            "loss_pct": 6.5474,
+            "available": true,
+            "basis": "07.09 cluster pair + daily bars equal-weight 5d overlap"
+          }
+        },
+        "worst_scenario": "carry_crash_5d",
+        "worst_loss_pct": 10.51,
+        "var_1d_95_pct": 2.6648,
+        "cvar_1d_95_pct": 3.4223,
+        "carry_crash_5d_pct": 10.51,
+        "gap_weekend_pct": 0.5664,
+        "news_jump_pct": 10.0595,
+        "correlated_tail_pct": 6.5474
+      }
+    },
+    "worst_case": {
+      "scenario": "carry_crash_5d",
+      "instrument": "XAUUSD",
+      "loss_pct": 10.51,
+      "basis": "max across available scenario rows"
+    },
+    "cluster": {
+      "pair": [
+        "EURUSD",
+        "XAUUSD"
+      ],
+      "linked": true,
+      "bases": [
+        "cross_asset_driver:gold",
+        "shared_currency_leg:USD",
+        "return_correlation:0.5149"
+      ],
+      "evidence": {
+        "cross_asset_driver": {
+          "instrument": "EURUSD",
+          "driver": "gold",
+          "correlation": 0.541
+        },
+        "shared_currency_leg": [
+          "USD"
+        ],
+        "return_correlation": {
+          "correlation": 0.5149,
+          "overlap": 249
+        }
+      },
+      "threshold": 0.5
+    },
+    "correlated_tail": {
+      "available": true,
+      "loss_pct": 6.5474,
+      "pair": [
+        "EURUSD",
+        "XAUUSD"
+      ],
+      "horizon_days": 5,
+      "from_date": "2026-01-22",
+      "to_date": "2026-01-28",
+      "overlap_bars": 1492,
+      "bar_correlation": 0.4071,
+      "linked": true,
+      "cluster_bases": [
+        "cross_asset_driver:gold",
+        "shared_currency_leg:USD",
+        "return_correlation:0.5149"
+      ],
+      "cluster_evidence": {
+        "cross_asset_driver": {
+          "instrument": "EURUSD",
+          "driver": "gold",
+          "correlation": 0.541
+        },
+        "shared_currency_leg": [
+          "USD"
+        ],
+        "return_correlation": {
+          "correlation": 0.5149,
+          "overlap": 249
+        }
+      },
+      "basis": "bars_equal_weight_cluster_5d",
+      "reason": null
+    },
+    "book": {
+      "available": false,
+      "gross_notional": null,
+      "loss_notional": null,
+      "loss_pct_equity": null,
+      "reason": "positions unavailable \u2014 live MT5 positions_get() required"
+    },
+    "reverse_stress": {
+      "basis": "max compounding notional before implied loss reaches drawdown_limit_pct of equity: notional / equity = limit_pct / loss_pct",
+      "drawdown_limit_pct": 8.0,
+      "equity_available": false,
+      "by_instrument": {
+        "EURUSD": {
+          "var_1d_95": {
+            "loss_pct": 0.5911,
+            "max_notional_pct_equity": 1353.4089,
+            "max_notional": null
+          },
+          "cvar_1d_95": {
+            "loss_pct": 0.7773,
+            "max_notional_pct_equity": 1029.2037,
+            "max_notional": null
+          },
+          "carry_crash_5d": {
+            "loss_pct": 4.2,
+            "max_notional_pct_equity": 190.4762,
+            "max_notional": null
+          },
+          "gap_weekend": {
+            "loss_pct": 0.3814,
+            "max_notional_pct_equity": 2097.5354,
+            "max_notional": null
+          },
+          "news_jump": {
+            "loss_pct": 2.8008,
+            "max_notional_pct_equity": 285.6327,
+            "max_notional": null
+          },
+          "correlated_tail": {
+            "loss_pct": 6.5474,
+            "max_notional_pct_equity": 122.1859,
+            "max_notional": null
+          }
+        },
+        "XAUUSD": {
+          "var_1d_95": {
+            "loss_pct": 2.6648,
+            "max_notional_pct_equity": 300.2101,
+            "max_notional": null
+          },
+          "cvar_1d_95": {
+            "loss_pct": 3.4223,
+            "max_notional_pct_equity": 233.7609,
+            "max_notional": null
+          },
+          "carry_crash_5d": {
+            "loss_pct": 10.51,
+            "max_notional_pct_equity": 76.118,
+            "max_notional": null
+          },
+          "gap_weekend": {
+            "loss_pct": 0.5664,
+            "max_notional_pct_equity": 1412.4294,
+            "max_notional": null
+          },
+          "news_jump": {
+            "loss_pct": 10.0595,
+            "max_notional_pct_equity": 79.5268,
+            "max_notional": null
+          },
+          "correlated_tail": {
+            "loss_pct": 6.5474,
+            "max_notional_pct_equity": 122.1859,
+            "max_notional": null
+          }
+        }
+      },
+      "stop_out": {
+        "available": false,
+        "max_notional_pct_equity": null,
+        "reason": "stop-out level missing in broker config \u2014 reverse stop-out distance unavailable"
+      },
+      "limitation": "historical scenario hai \u2014 future crisis guarantee nahi; hypothetical aur reverse stress sath padho"
+    },
+    "alerts": [
+      {
+        "name": "margin_level",
+        "status": "unavailable",
+        "value": null,
+        "threshold": 150.0,
+        "detail": "account snapshot unavailable \u2014 live MT5 account_info() required"
+      },
+      {
+        "name": "margin_utilization",
+        "status": "unavailable",
+        "value": null,
+        "threshold": 50.0,
+        "detail": "account snapshot unavailable \u2014 live MT5 account_info() required"
+      },
+      {
+        "name": "liquidation_distance",
+        "status": "unavailable",
+        "value": null,
+        "threshold": 25.0,
+        "detail": "broker config has no stop-out level \u2014 liquidation distance cannot be computed (no conservative default is invented)"
+      },
+      {
+        "name": "stop_out",
+        "status": "unavailable",
+        "value": null,
+        "threshold": null,
+        "detail": "stop-out level unavailable"
+      },
+      {
+        "name": "margin_call",
+        "status": "unavailable",
+        "value": null,
+        "threshold": null,
+        "detail": "margin-call level unavailable"
+      },
+      {
+        "name": "stress_over_drawdown_at_equity_exposure",
+        "status": "alert",
+        "value": 10.51,
+        "threshold": 8.0,
+        "detail": "worst XAUUSD carry_crash_5d 10.51% at 1x equity notional vs drawdown limit 8.0%"
+      }
+    ]
+  },
+  "inputs": {
+    "broker_config": {
+      "available": true,
+      "valid": true,
+      "source": "01_integrity/07_instrument_intel/instruments/brokers/exness.json",
+      "verified_at": "2026-12-13"
+    },
+    "risk_limits": {
+      "available": true,
+      "as_of": "2026-12-24",
+      "policy_digest": "dfbe2f4c255a2855",
+      "source": "07_strategy/09_risk_limits/limits"
+    },
+    "carry_crash": {
+      "EURUSD": {
+        "available": true,
+        "loss_pct": 4.2,
+        "as_of": "2026-12-20",
+        "end_date": "2022-11-11",
+        "source": "06.05 carry_premium.performance.worst_5day",
+        "reason": null
+      },
+      "XAUUSD": {
+        "available": true,
+        "loss_pct": 10.51,
+        "as_of": "2026-12-20",
+        "end_date": "2026-01-28",
+        "source": "06.05 carry_premium.performance.worst_5day",
+        "reason": null
+      }
+    },
+    "volatility": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "age_days": 5,
+        "source": "04.06 volatility",
+        "regime": "normal",
+        "realized_short_pct": 6.508,
+        "round_trip_ex_carry_bps": null,
+        "reason": null
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-19",
+        "age_days": 5,
+        "source": "04.06 volatility",
+        "regime": "elevated",
+        "realized_short_pct": 26.177,
+        "round_trip_ex_carry_bps": null,
+        "reason": null
+      }
+    },
+    "cost_model": {
+      "EURUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "source": "07.06 cost_model",
+        "regime": null,
+        "realized_short_pct": null,
+        "round_trip_ex_carry_bps": 2.0,
+        "reason": null
+      },
+      "XAUUSD": {
+        "available": true,
+        "as_of": "2026-12-20",
+        "age_days": 4,
+        "source": "07.06 cost_model",
+        "regime": null,
+        "realized_short_pct": null,
+        "round_trip_ex_carry_bps": 1.1312,
+        "reason": null
+      }
+    },
+    "bars": {
+      "EURUSD": {
+        "available": true,
+        "bars": 1500,
+        "first": "2022-03-02",
+        "last": "2026-12-18",
+        "as_of": "2026-12-24",
+        "source": "tests/fixtures/mt5_eurusd_d1_long.json"
+      },
+      "XAUUSD": {
+        "available": true,
+        "bars": 1500,
+        "first": "2022-02-22",
+        "last": "2026-12-18",
+        "as_of": "2026-12-24",
+        "source": "tests/fixtures/mt5_xauusd_d1.json"
+      }
+    },
+    "cluster": {
+      "pair": [
+        "EURUSD",
+        "XAUUSD"
+      ],
+      "linked": true,
+      "bases": [
+        "cross_asset_driver:gold",
+        "shared_currency_leg:USD",
+        "return_correlation:0.5149"
+      ],
+      "evidence": {
+        "cross_asset_driver": {
+          "instrument": "EURUSD",
+          "driver": "gold",
+          "correlation": 0.541
+        },
+        "shared_currency_leg": [
+          "USD"
+        ],
+        "return_correlation": {
+          "correlation": 0.5149,
+          "overlap": 249
+        }
+      },
+      "threshold": 0.5
+    },
+    "account": {
+      "available": false,
+      "as_of": null,
+      "reason": "account snapshot unavailable \u2014 live MT5 account_info() required",
+      "source": "MT5 account_info() snapshot or unavailable"
+    },
+    "positions": {
+      "available": false,
+      "count": null,
+      "source": "MT5 positions_get() snapshot or unavailable"
+    }
+  },
+  "spec": {
+    "component": "08.02 stress_margin",
+    "instruments": [
+      "EURUSD",
+      "XAUUSD"
+    ],
+    "margin_rate_formula": "broker margin_rate if present else 1 / leverage (labelled leverage_estimate)",
+    "margin_level_formula": "equity / margin_used * 100",
+    "utilization_formula": "margin_used / equity * 100",
+    "liquidation_formula": "distance = equity - margin_used * stop_out_level / 100; distance_pct = distance / equity * 100",
+    "reverse_stress_formula": "max_notional / equity = drawdown_limit_pct / scenario_loss_pct",
+    "scenarios": {
+      "var_1d_95": {
+        "horizon_days": 1,
+        "basis": "07.09 market_risk standalone historical VaR"
+      },
+      "cvar_1d_95": {
+        "horizon_days": 1,
+        "basis": "07.09 market_risk standalone historical CVaR"
+      },
+      "carry_crash_5d": {
+        "horizon_days": 5,
+        "basis": "06.05 carry_premium worst 5-day episode (absolute)"
+      },
+      "gap_weekend": {
+        "horizon_days": 1,
+        "basis": "daily bars Friday close -> next open gap"
+      },
+      "news_jump": {
+        "horizon_days": 1,
+        "basis": "daily bars worst 1-day close-to-close move"
+      },
+      "correlated_tail": {
+        "horizon_days": 5,
+        "basis": "cluster members equal-weight worst 5-day overlap"
+      }
+    },
+    "account_max_age_minutes": 60.0,
+    "max_source_age_days": 7,
+    "drawdown_limit_pct": 8.0,
+    "daily_loss_limit_pct": 2.0,
+    "margin_level_alert_pct": 150.0,
+    "margin_utilization_alert_pct": 50.0,
+    "liquidation_alert_distance_pct": 25.0,
+    "weekend_gap_min_days": 3,
+    "fail_closed": true,
+    "zero_llm": true
+  },
+  "limits": {
+    "no_invented_numbers": "account equity, margin level, stop-out level ya positions na hon to null + reason \u2014 zero ya default number nahi",
+    "margin_rate_basis": "broker margin_rate agar config mein ho (`broker_sheet`); warna 1/leverage (`leverage_estimate`); dono na hon to `unavailable`",
+    "leverage_estimate": "1/leverage ek estimate hai, broker margin sheet nahi; leverage badalne par rate badal jata hai",
+    "liquidation_needs_schedule": "broker stop-out level config mein na ho to liquidation distance `unavailable`; conservative default invent nahi hota",
+    "stress_is_historical": "VaR/CVaR, carry crash, gap, news jump aur cluster tail historical episodes hain \u2014 future crisis ki guarantee nahi; reverse stress sath padho",
+    "carry_crash_symmetric": "06.05 episodes carry-side crash returns hain; stress absolute worst (symmetric) lagta hai",
+    "weekend_gap": "daily bars se last Friday close -> next bar open; holiday calendar nahi hai to yeh approximation hai",
+    "cluster_tail": "EURUSD<->XAUUSD cluster 07.09 linked pair se; joint tail overlap bars ka equal-weight 5d return hai; overlap na ho to unavailable",
+    "reverse_stress": "max notional = equity * drawdown_limit_pct / scenario_loss_pct \u2014 equity na ho to sirf % equity ratio",
+    "account_freshness": "account snapshot ko as_of se account_max_age_minutes (60) ke andar hona chahiye; future-dated snapshot refuse",
+    "source_freshness": "07.09/06.05/04.06/07.06 records as_of din se max_source_age_days (7) ke andar; future source ignore",
+    "fail_closed": "config invalid ya account unavailable -> available false; pretrade margin check `margin_unavailable` par reject karta hai",
+    "currency_conversion": "account currency USD; non-USD quote leg ke liye conversion source nahi -> margin unavailable",
+    "zero_llm": "pure Python service; koi LLM is record ko modify nahi kar sakta"
+  },
+  "schema": "apex.risk.margin/v1",
+  "schema_version": 1
+}
