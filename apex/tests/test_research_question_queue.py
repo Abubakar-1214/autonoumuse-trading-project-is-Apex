@@ -414,7 +414,20 @@ class OptionalSourceTests(unittest.TestCase):
             decay = root / "09_learning_eval" / "05_decay_monitor" / "decay"
             decay.mkdir(parents=True)
             (decay / "2026-12-28.json").write_text(
-                json.dumps({"instrument": "EURUSD", "horizon": "1m", "detail": "rolling skill below baseline"}),
+                json.dumps(
+                    {
+                        "as_of": "2026-12-28",
+                        "status": "decaying",
+                        "signals": [
+                            {
+                                "signal_id": "d1",
+                                "instrument": "EURUSD",
+                                "horizon": "1m",
+                                "detail": "rolling skill below baseline",
+                            }
+                        ],
+                    }
+                ),
                 encoding="utf-8",
             )
             mistakes = root / "09_learning_eval" / "08_cost_mistake_ledger" / "mistakes"
@@ -499,6 +512,43 @@ class OptionalSourceTests(unittest.TestCase):
             )
             state = load_state(root, "2026-12-29")
             self.assertEqual(state["claims"], [])
+
+    def test_no_strategies_and_stable_decay_reports_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "09_learning_eval" / "05_decay_monitor" / "decay"
+            folder.mkdir(parents=True)
+            (folder / "2026-12-28.json").write_text(
+                json.dumps({"as_of": "2026-12-28", "available": False, "status": "no_strategies", "signals": []}),
+                encoding="utf-8",
+            )
+            (folder / "2026-12-27.json").write_text(
+                json.dumps({"as_of": "2026-12-27", "available": False, "status": "no_strategies"}),
+                encoding="utf-8",
+            )
+            (folder / "2026-12-26.json").write_text(
+                json.dumps(
+                    {
+                        "as_of": "2026-12-26",
+                        "status": "stable",
+                        "signals": [{"signal_id": "s1", "status": "stable", "instrument": "EURUSD"}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            state = load_state(root, "2026-12-29")
+            self.assertEqual(state["decay"], [])
+            questions, _ = questions_from_state(state, "2026-12-29", root, QueueSpec())
+            self.assertEqual(questions, [])
+
+    def test_real_decay_day_report_makes_no_question(self):
+        decay_path = APEX / "09_learning_eval" / "05_decay_monitor" / "decay" / "2026-12-29.json"
+        if not decay_path.exists():
+            self.skipTest("09.05 decay report not on disk yet")
+        state = load_state(APEX, "2026-12-29")
+        self.assertEqual(state["decay"], [])
+        questions, _ = questions_from_state(state, "2026-12-29", APEX, QueueSpec())
+        self.assertEqual([q for q in questions if q["source"] == "decay"], [])
 
 
 class ResolutionTests(unittest.TestCase):

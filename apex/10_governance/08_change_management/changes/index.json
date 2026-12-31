@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-12-30",
+  "status": "no_changes",
+  "counts": {
+    "total": 0,
+    "requested": 0,
+    "approved": 0,
+    "rejected": 0,
+    "blocked": 0,
+    "applied": 0,
+    "rolled_back": 0
+  },
+  "changes": [],
+  "pending_approval": [],
+  "failed_verification": [],
+  "freeze": {
+    "status": "unavailable",
+    "available": false,
+    "active": false,
+    "reason": null,
+    "source": null
+  },
+  "sources_checked": [
+    {
+      "name": "retraining_queue",
+      "available": true,
+      "status": "available",
+      "detail": "1 candidate(s) {'blocked': 1}, 0 promotion(s) <= as_of"
+    },
+    {
+      "name": "strategy_library",
+      "available": true,
+      "status": "empty",
+      "detail": "library_state=empty total=0"
+    },
+    {
+      "name": "experiment_registry",
+      "available": true,
+      "status": "available",
+      "detail": "33 experiment record(s) <= as_of"
+    },
+    {
+      "name": "mode_gate",
+      "available": true,
+      "status": "paper",
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "audit_ledger",
+      "available": true,
+      "status": "available",
+      "detail": "5 event(s) <= as_of; 1 mode_change"
+    },
+    {
+      "name": "registry_index",
+      "available": true,
+      "status": "registry_empty",
+      "detail": "entries=0 allowlist=0"
+    },
+    {
+      "name": "compliance_report",
+      "available": true,
+      "status": "paper_only",
+      "detail": "status=paper_only live_ready=False"
+    },
+    {
+      "name": "governance_signoffs",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 sign-off record(s) <= as_of"
+    },
+    {
+      "name": "freeze_config",
+      "available": false,
+      "status": "unavailable",
+      "detail": "no freeze config"
+    },
+    {
+      "name": "existing_changes",
+      "available": false,
+      "status": "empty",
+      "detail": "0 existing change record(s)"
+    },
+    {
+      "name": "existing_verifications",
+      "available": false,
+      "status": "empty",
+      "detail": "0 existing verification record(s)"
+    },
+    {
+      "name": "change_feed",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 feed item(s)"
+    },
+    {
+      "name": "approval_feed",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 feed item(s)"
+    },
+    {
+      "name": "verification_feed",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 feed item(s)"
+    }
+  ],
+  "spec": {
+    "component": "10.08_change_management",
+    "kinds": [
+      "model",
+      "strategy",
+      "config",
+      "code",
+      "policy",
+      "mode"
+    ],
+    "risk_levels": [
+      "low",
+      "medium",
+      "high",
+      "live_affecting"
+    ],
+    "statuses": [
+      "requested",
+      "approved",
+      "rejected",
+      "blocked",
+      "applied",
+      "rolled_back"
+    ],
+    "approval_decisions": [
+      "approve",
+      "reject"
+    ],
+    "verification_statuses": [
+      "pass",
+      "fail"
+    ],
+    "change_id": "chg-<sha256(kind|subject_ref|requested_at)[:16]>",
+    "approval_id": "apv-<sha256(change_id|decision|approved_by|approved_at)[:16]>",
+    "approval_rules": {
+      "human_only": "approval.approved_by must be a human actor; llm/agent/service/auto ids are rejected",
+      "separation_of_duties": "approved_by != requested_by",
+      "not_future": "approved_at >= requested_at and approved_at <= as_of",
+      "rollback_plan": "missing rollback_plan on a high/live_affecting change -> blocked (rollback_plan_missing)",
+      "freeze_window": "freeze.active -> blocked (freeze_window_active)",
+      "live_affecting": "requires compliance.live_ready=true and a human governance sign-off, else blocked",
+      "emergency": "an emergency change without approval keeps review_due=true and stays in pending_approval"
+    },
+    "status_rules": {
+      "rejected": "approval.decision == reject",
+      "blocked": "freeze active, missing rollback plan (high/live_affecting), live gate unmet, or applied evidence without a valid approval",
+      "approved": "human approval approve with every gate clear",
+      "applied": "approved plus applied_at and linked_version supplied",
+      "rolled_back": "applied plus rolled_back_at supplied",
+      "requested": "no approval yet and no blocker"
+    },
+    "writes": {
+      "change": "changes/<change_id>.json",
+      "verification": "changes/verifications/<change_id>.json",
+      "index": "changes/index.json"
+    },
+    "schemas": [
+      "apex.change.record/v1",
+      "apex.change.verification/v1",
+      "apex.change.index/v1"
+    ],
+    "advisory_only": "records and authorises only; never edits the library, registry, mode gate or Layer 08 state"
+  },
+  "limits": {
+    "no_change_invention": "no change record is created from source data alone; changes come only from an explicit --change feed",
+    "human_approval_only": "approval.approved_by must be a human actor — an llm, agent, service or auto id is rejected",
+    "separation_of_duties": "approved_by must differ from requested_by",
+    "rollback_plan_required": "high and live_affecting changes without a rollback_plan are recorded as blocked",
+    "live_affecting_gate": "a live_affecting change additionally requires compliance.live_ready=true and a human governance sign-off record; either missing -> blocked",
+    "freeze_window": "an active freeze window (changes/freeze.json or --freeze) blocks every non-rejected change",
+    "immutable_records": "change and verification files are create-only; a differing record for the same id is a conflict (exit 1)",
+    "approval_with_request": "an approval is submitted with the change request (embedded or a --approval item for a change in the same run); a later approval is a new change record",
+    "emergency_review": "an emergency change without approval carries review_due=true and stays in pending_approval",
+    "verification_after_apply": "post-change verification requires an applied (or rolled_back) change; failed checks land in failed_verification[]",
+    "advisory_only": "this component records and authorises only; the owner component performs the actual change",
+    "no_look_ahead": "only inputs dated <= as_of are read; future feed items and sources are ignored",
+    "no_wall_clock": "as_of comes from --date; no wall clock enters ids, status or the index",
+    "dedupe": "same change_id with the same canonical content is a duplicate skip"
+  },
+  "schema": "apex.change.index/v1",
+  "schema_version": 1
+}

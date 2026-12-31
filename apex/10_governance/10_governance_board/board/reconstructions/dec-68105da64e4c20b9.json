@@ -1,0 +1,60 @@
+{
+  "decision_id": "dec-68105da64e4c20b9",
+  "trade_id": null,
+  "instrument": "XAUUSD",
+  "decision_as_of": "2026-12-24",
+  "reconstructed_at": "2026-12-30",
+  "completeness": "partial",
+  "parts": [
+    {
+      "name": "decision_record",
+      "available": true,
+      "ref": "07_strategy/10_decision_gate/decision/XAUUSD/2026-12-24.json",
+      "digest": "d21d45d3d2748544",
+      "detail": "decision=no_trade reason=no_validated_strategy"
+    },
+    {
+      "name": "pre_trade_snapshot",
+      "available": true,
+      "ref": "09_learning_eval/01_experiment_registry/episodes/ep-38af836bafd092b2.json",
+      "digest": "5df6dfe140a1ddad49f9a0d93c0198b0ddbafa68f9fbf62a6064ec9f3a1ac18e",
+      "detail": "decision=no_trade reason=no_validated_strategy"
+    },
+    {
+      "name": "registry_version",
+      "available": false,
+      "ref": "10_governance/01_model_registry/registry/index.json",
+      "digest": null,
+      "detail": "registry_empty: no allowlisted model/strategy version"
+    },
+    {
+      "name": "audit_slice",
+      "available": true,
+      "ref": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-d21d45d3d2748544"
+      ],
+      "digest": null,
+      "detail": "1 audit event(s) on 2026-12-24"
+    },
+    {
+      "name": "mode_at_decision",
+      "available": true,
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-d21d45d3d2748544",
+      "digest": null,
+      "detail": "mode=paper"
+    },
+    {
+      "name": "approvals",
+      "available": true,
+      "ref": null,
+      "digest": null,
+      "detail": "not_applicable: no_trade decision — no order approval required"
+    }
+  ],
+  "gaps": [
+    "model_version_not_registered"
+  ],
+  "episode_ref": "09_learning_eval/01_experiment_registry/episodes/ep-38af836bafd092b2.json",
+  "schema": "apex.governance.reconstruction/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,964 @@
+{
+  "layer": "06",
+  "layer_slug": "06_forecasting",
+  "as_of": "2026-12-24",
+  "status": "complete",
+  "headline": "EURUSD: no_trade (3 breach(es)); XAUUSD: no_trade (3 breach(es)) \u2014 calibration skill vs random walk <= 0 on 4/6 horizons",
+  "verdict": "abstain_no_trade",
+  "inputs": [
+    {
+      "name": "daily bars",
+      "patterns": [
+        "tests/fixtures/mt5_eurusd_d1_long.json",
+        "tests/fixtures/mt5_xauusd_d1.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "tests/fixtures/mt5_eurusd_d1_long.json",
+        "tests/fixtures/mt5_xauusd_d1.json"
+      ]
+    },
+    {
+      "name": "realized vol",
+      "patterns": [
+        "04_rates/06_volatility/vol/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "04_rates/06_volatility/vol/EURUSD/2026-12-19.json",
+        "04_rates/06_volatility/vol/XAUUSD/2026-12-19.json"
+      ]
+    },
+    {
+      "name": "fx forward carry",
+      "patterns": [
+        "04_rates/03_fx_forward/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "04_rates/03_fx_forward/forward/EURUSD/2026-12-19.json",
+        "04_rates/03_fx_forward/forward/XAUUSD/2026-12-19.json"
+      ]
+    },
+    {
+      "name": "crowding",
+      "patterns": [
+        "05_positioning/10_crowding/crowding/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "05_positioning/10_crowding/crowding/EURUSD/2026-12-19.json",
+        "05_positioning/10_crowding/crowding/XAUUSD/2026-12-19.json"
+      ]
+    },
+    {
+      "name": "risk appetite",
+      "patterns": [
+        "04_rates/09_risk_appetite/risk/**/*.json"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "04_rates/09_risk_appetite/risk/2026-12-19.json"
+      ]
+    },
+    {
+      "name": "dollar funding",
+      "patterns": [
+        "04_rates/08_dollar_funding/funding/**/*.json"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "04_rates/08_dollar_funding/funding/2026-12-19.json"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "component": "06.01",
+      "tool": "06.01_multi_timeframe",
+      "runner": "_tools/run_timeframe.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/01_multi_timeframe/state/EURUSD/2026-12-20.json",
+          "schema": "apex.timeframe.state/v1",
+          "summary": {
+            "available": true,
+            "horizons": {
+              "1w": {
+                "label": "flat",
+                "return_pct": -1.1
+              },
+              "1m": {
+                "label": "down",
+                "return_pct": -2.7
+              },
+              "3m": {
+                "label": "down",
+                "return_pct": -5.21
+              },
+              "12m": {
+                "label": "down",
+                "return_pct": -9.72
+              }
+            },
+            "conflicts": 0
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/01_multi_timeframe/state/XAUUSD/2026-12-20.json",
+          "schema": "apex.timeframe.state/v1",
+          "summary": {
+            "available": true,
+            "horizons": {
+              "1w": {
+                "label": "flat",
+                "return_pct": -2.16
+              },
+              "1m": {
+                "label": "flat",
+                "return_pct": 2.98
+              },
+              "3m": {
+                "label": "down",
+                "return_pct": -12.22
+              },
+              "12m": {
+                "label": "down",
+                "return_pct": -29.46
+              }
+            },
+            "conflicts": 0
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.02",
+      "tool": "06.02_market_regime",
+      "runner": "_tools/run_regime.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json",
+          "schema": "apex.regime.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "trend_stressed",
+            "trend": "trend",
+            "vol_regime": "stressed"
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/02_market_regime/regime/XAUUSD/2026-12-20.json",
+          "schema": "apex.regime.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "range_normal",
+            "trend": "range",
+            "vol_regime": "normal"
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.03",
+      "tool": "06.03_change_point",
+      "runner": "_tools/run_changepoint.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/03_change_point/changepoint/EURUSD/2026-12-20.json",
+          "schema": "apex.changepoint.report/v1",
+          "summary": {
+            "available": true,
+            "break_state": "historical_break",
+            "active_breaks": 0
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/03_change_point/changepoint/XAUUSD/2026-12-20.json",
+          "schema": "apex.changepoint.report/v1",
+          "summary": {
+            "available": true,
+            "break_state": "no_break",
+            "active_breaks": 0
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.04",
+      "tool": "06.04_trend_momentum",
+      "runner": "_tools/run_trend.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/04_trend_momentum/trend/EURUSD/2026-12-20.json",
+          "schema": "apex.trend.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "trend_stressed",
+            "hypotheses": {
+              "trend_continuation": {
+                "state": "inactive",
+                "direction": "none"
+              },
+              "momentum_persistence": {
+                "state": "active",
+                "direction": "short"
+              },
+              "reversal": {
+                "state": "inactive",
+                "direction": "none"
+              }
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/04_trend_momentum/trend/XAUUSD/2026-12-20.json",
+          "schema": "apex.trend.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "range_normal",
+            "hypotheses": {
+              "trend_continuation": {
+                "state": "inactive",
+                "direction": "none"
+              },
+              "momentum_persistence": {
+                "state": "active",
+                "direction": "short"
+              },
+              "reversal": {
+                "state": "inactive",
+                "direction": "none"
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.05",
+      "tool": "06.05_carry_premium",
+      "runner": "_tools/run_carry_premium.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/05_carry_premium/carry/EURUSD/2026-12-20.json",
+          "schema": "apex.carry_premium.state/v1",
+          "summary": {
+            "available": true,
+            "verdict": {
+              "label": "positive_on_rate_differential_only",
+              "why": "rate differential carry side par positive hai magar broker swap usay nahi deta \u2014 humare account par net carry +0.00%/yr hai"
+            },
+            "net_carry": {
+              "broker_pct_per_year": 0.0,
+              "rate_differential_pct_per_year": 1.587,
+              "broker_minus_rate_bp": -158.7,
+              "positive_broker": false,
+              "positive_rate": true,
+              "note": "broker swap woh hai jo hamara account kamaata hai; rate differential economic carry hai \u2014 gap broker mark-up/asymmetry hai (04_rates/03_fx_forward)"
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/05_carry_premium/carry/XAUUSD/2026-12-20.json",
+          "schema": "apex.carry_premium.state/v1",
+          "summary": {
+            "available": true,
+            "verdict": {
+              "label": "no_rate_benchmark",
+              "why": "metal carry storage aur lease ka function hai \u2014 rate differential benchmark nahi; broker swap best side (+0.00%/yr) ke saath crash tail dekhi jati hai"
+            },
+            "net_carry": {
+              "broker_pct_per_year": 0.0,
+              "rate_differential_pct_per_year": null,
+              "broker_minus_rate_bp": null,
+              "positive_broker": false,
+              "positive_rate": false,
+              "note": "broker swap woh hai jo hamara account kamaata hai; rate differential economic carry hai \u2014 gap broker mark-up/asymmetry hai (04_rates/03_fx_forward)"
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.06",
+      "tool": "06.06_currency_strength",
+      "runner": "_tools/run_strength.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/06_currency_strength/strength/2026-12-20.json",
+          "schema": "apex.strength.state/v1",
+          "summary": {
+            "available": true,
+            "currencies": [
+              "EUR",
+              "USD"
+            ],
+            "pairs_available": 1,
+            "pairs_missing": 44
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.07",
+      "tool": "06.07_mechanism",
+      "runner": "_tools/run_mechanism.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/07_mechanism/mechanism/EURUSD/2026-12-24.json",
+          "schema": "apex.mechanism.state/v1",
+          "summary": {
+            "available": true,
+            "summary": {
+              "levels": {
+                "measured": 3,
+                "contradicted": 0,
+                "theoretical": 0,
+                "untested": 2
+              },
+              "tested": [
+                "real_yield",
+                "risk_appetite",
+                "dollar_funding"
+              ],
+              "falsified": [],
+              "falsification": {
+                "tested": 3,
+                "falsified": 0,
+                "rate": 0.0
+              },
+              "strongest_relationship": {
+                "channel": "dollar_funding",
+                "test": "broad_dollar",
+                "correlation": -0.919,
+                "n": 56,
+                "verdict": "supports"
+              },
+              "directional_theory": {
+                "up": [],
+                "down": [
+                  "rate_differential",
+                  "real_yield",
+                  "risk_appetite",
+                  "dollar_funding"
+                ],
+                "neutral": [
+                  "positioning"
+                ],
+                "unavailable": []
+              },
+              "directional_measured": {
+                "up": [],
+                "down": [
+                  "real_yield",
+                  "risk_appetite",
+                  "dollar_funding"
+                ],
+                "neutral": []
+              },
+              "note": "directional_theory har channel ka theoretical implication hai; directional_measured sirf measured channels ka. Yeh attribution nahi, checklist hai."
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/07_mechanism/mechanism/XAUUSD/2026-12-24.json",
+          "schema": "apex.mechanism.state/v1",
+          "summary": {
+            "available": true,
+            "summary": {
+              "levels": {
+                "measured": 2,
+                "contradicted": 2,
+                "theoretical": 0,
+                "untested": 1
+              },
+              "tested": [
+                "real_yield",
+                "risk_appetite",
+                "dollar_funding",
+                "positioning"
+              ],
+              "falsified": [
+                "risk_appetite",
+                "positioning"
+              ],
+              "falsification": {
+                "tested": 4,
+                "falsified": 2,
+                "rate": 0.5
+              },
+              "strongest_relationship": {
+                "channel": "dollar_funding",
+                "test": "broad_dollar",
+                "correlation": -0.543,
+                "n": 57,
+                "verdict": "supports"
+              },
+              "directional_theory": {
+                "up": [
+                  "risk_appetite"
+                ],
+                "down": [
+                  "real_yield",
+                  "dollar_funding"
+                ],
+                "neutral": [
+                  "positioning"
+                ],
+                "unavailable": [
+                  "rate_differential"
+                ]
+              },
+              "directional_measured": {
+                "up": [],
+                "down": [
+                  "real_yield",
+                  "dollar_funding"
+                ],
+                "neutral": []
+              },
+              "note": "directional_theory har channel ka theoretical implication hai; directional_measured sirf measured channels ka. Yeh attribution nahi, checklist hai."
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.08",
+      "tool": "06.08_scenarios",
+      "runner": "_tools/run_scenarios.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/08_scenarios/scenarios/EURUSD/2026-12-20.json",
+          "schema": "apex.scenarios.state/v1",
+          "summary": {
+            "available": true,
+            "reference": {
+              "date": "2026-12-18",
+              "close": 1.06659
+            },
+            "horizons": {
+              "1w": {
+                "available": true
+              },
+              "1m": {
+                "available": true
+              },
+              "3m": {
+                "available": true
+              }
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/08_scenarios/scenarios/XAUUSD/2026-12-20.json",
+          "schema": "apex.scenarios.state/v1",
+          "summary": {
+            "available": true,
+            "reference": {
+              "date": "2026-12-18",
+              "close": 3656.967
+            },
+            "horizons": {
+              "1w": {
+                "available": true
+              },
+              "1m": {
+                "available": true
+              },
+              "3m": {
+                "available": true
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.09",
+      "tool": "06.09_calibration",
+      "runner": "_tools/run_calibration.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+          "schema": "apex.forecast.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "trend_stressed",
+            "horizons": {
+              "1w": {
+                "p_up": 0.459,
+                "quantiles_pct": {
+                  "10": -1.2767,
+                  "25": -0.8015,
+                  "50": -0.0909,
+                  "75": 0.4354,
+                  "90": 0.9595
+                },
+                "skill_vs_random_walk": -0.0144,
+                "effective_n": 244.0,
+                "coverage_80": 0.763,
+                "random_walk_coverage_80": 0.802
+              },
+              "1m": {
+                "p_up": 0.467,
+                "quantiles_pct": {
+                  "10": -2.8291,
+                  "25": -1.6504,
+                  "50": -0.2126,
+                  "75": 1.3045,
+                  "90": 2.2752
+                },
+                "skill_vs_random_walk": -0.0631,
+                "effective_n": 56.6,
+                "coverage_80": 0.754,
+                "random_walk_coverage_80": 0.779
+              },
+              "3m": {
+                "p_up": 0.538,
+                "quantiles_pct": {
+                  "10": -3.2448,
+                  "25": -1.8912,
+                  "50": 0.5997,
+                  "75": 3.1659,
+                  "90": 4.298
+                },
+                "skill_vs_random_walk": -0.1527,
+                "effective_n": 16.9,
+                "coverage_80": 0.743,
+                "random_walk_coverage_80": 0.778
+              }
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json",
+          "schema": "apex.forecast.state/v1",
+          "summary": {
+            "available": true,
+            "regime": "range_normal",
+            "horizons": {
+              "1w": {
+                "p_up": 0.473,
+                "quantiles_pct": {
+                  "10": -5.0472,
+                  "25": -2.3525,
+                  "50": -0.2057,
+                  "75": 2.9761,
+                  "90": 5.989
+                },
+                "skill_vs_random_walk": 0.0043,
+                "effective_n": 244.0,
+                "coverage_80": 0.759,
+                "random_walk_coverage_80": 0.767
+              },
+              "1m": {
+                "p_up": 0.432,
+                "quantiles_pct": {
+                  "10": -11.8167,
+                  "25": -7.9716,
+                  "50": -1.3879,
+                  "75": 6.2414,
+                  "90": 12.7419
+                },
+                "skill_vs_random_walk": -0.0017,
+                "effective_n": 56.6,
+                "coverage_80": 0.76,
+                "random_walk_coverage_80": 0.724
+              },
+              "3m": {
+                "p_up": 0.507,
+                "quantiles_pct": {
+                  "10": -12.3277,
+                  "25": -9.0079,
+                  "50": 0.3028,
+                  "75": 9.1421,
+                  "90": 22.3691
+                },
+                "skill_vs_random_walk": 0.0688,
+                "effective_n": 16.9,
+                "coverage_80": 0.641,
+                "random_walk_coverage_80": 0.665
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "06.10",
+      "tool": "06.10_abstention",
+      "runner": "_tools/run_abstention.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+          "schema": "apex.abstention.state/v1",
+          "summary": {
+            "available": true,
+            "decision": "no_trade",
+            "decision_reasons": [
+              "model.min_skill_vs_random_walk",
+              "model.min_effective_n",
+              "model.max_regime_coverage_error"
+            ],
+            "uncertainty": {
+              "data": 0.4,
+              "model": 1.0,
+              "disagreement": 0.527,
+              "missing": 0.24
+            },
+            "horizons": {
+              "1w": {
+                "decision": "trade_allowed",
+                "model_uncertainty": 0.37,
+                "reasons": []
+              },
+              "1m": {
+                "decision": "trade_allowed",
+                "model_uncertainty": 0.631,
+                "reasons": []
+              },
+              "3m": {
+                "decision": "no_trade",
+                "model_uncertainty": 1.0,
+                "reasons": [
+                  "min_skill_vs_random_walk",
+                  "min_effective_n",
+                  "max_regime_coverage_error"
+                ]
+              }
+            }
+          },
+          "valid": true
+        },
+        {
+          "path": "06_forecasting/10_abstention/uncertainty/XAUUSD/2026-12-20.json",
+          "schema": "apex.abstention.state/v1",
+          "summary": {
+            "available": true,
+            "decision": "no_trade",
+            "decision_reasons": [
+              "model.max_calibration_error",
+              "model.min_effective_n",
+              "model.max_regime_coverage_error"
+            ],
+            "uncertainty": {
+              "data": 0.4,
+              "model": 1.0,
+              "disagreement": 0.5,
+              "missing": 0.24
+            },
+            "horizons": {
+              "1w": {
+                "decision": "trade_allowed",
+                "model_uncertainty": 0.41,
+                "reasons": []
+              },
+              "1m": {
+                "decision": "trade_allowed",
+                "model_uncertainty": 0.4,
+                "reasons": []
+              },
+              "3m": {
+                "decision": "no_trade",
+                "model_uncertainty": 1.0,
+                "reasons": [
+                  "max_calibration_error",
+                  "min_effective_n",
+                  "max_regime_coverage_error"
+                ]
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "findings": [
+    {
+      "claim": "EURUSD 1w: 06.09 calibration skill vs random walk -0.0144 (effective_n 244.0)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+      "field": "horizons.1w.calibration.brier.skill_vs_random_walk",
+      "value": -0.0144
+    },
+    {
+      "claim": "EURUSD 1m: 06.09 calibration skill vs random walk -0.0631 (effective_n 56.6)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+      "field": "horizons.1m.calibration.brier.skill_vs_random_walk",
+      "value": -0.0631
+    },
+    {
+      "claim": "EURUSD 3m: 06.09 calibration skill vs random walk -0.1527 (effective_n 16.9)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+      "field": "horizons.3m.calibration.brier.skill_vs_random_walk",
+      "value": -0.1527
+    },
+    {
+      "claim": "XAUUSD 1w: 06.09 calibration skill vs random walk +0.0043 (effective_n 244.0)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json",
+      "field": "horizons.1w.calibration.brier.skill_vs_random_walk",
+      "value": 0.0043
+    },
+    {
+      "claim": "XAUUSD 1m: 06.09 calibration skill vs random walk -0.0017 (effective_n 56.6)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json",
+      "field": "horizons.1m.calibration.brier.skill_vs_random_walk",
+      "value": -0.0017
+    },
+    {
+      "claim": "XAUUSD 3m: 06.09 calibration skill vs random walk +0.0688 (effective_n 16.9)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json",
+      "field": "horizons.3m.calibration.brier.skill_vs_random_walk",
+      "value": 0.0688
+    },
+    {
+      "claim": "EURUSD: 06.10 abstention policy decision no_trade (3 breach(es))",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+      "field": "decision",
+      "value": "no_trade"
+    },
+    {
+      "claim": "EURUSD 1w horizon: trade_allowed (model uncertainty 0.37)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+      "field": "horizons.1w.decision",
+      "value": "trade_allowed"
+    },
+    {
+      "claim": "EURUSD 1m horizon: trade_allowed (model uncertainty 0.631)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+      "field": "horizons.1m.decision",
+      "value": "trade_allowed"
+    },
+    {
+      "claim": "EURUSD 3m horizon: no_trade (model uncertainty 1.0)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/EURUSD/2026-12-20.json",
+      "field": "horizons.3m.decision",
+      "value": "no_trade"
+    },
+    {
+      "claim": "XAUUSD: 06.10 abstention policy decision no_trade (3 breach(es))",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/XAUUSD/2026-12-20.json",
+      "field": "decision",
+      "value": "no_trade"
+    },
+    {
+      "claim": "XAUUSD 1w horizon: trade_allowed (model uncertainty 0.41)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/XAUUSD/2026-12-20.json",
+      "field": "horizons.1w.decision",
+      "value": "trade_allowed"
+    },
+    {
+      "claim": "XAUUSD 1m horizon: trade_allowed (model uncertainty 0.4)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/XAUUSD/2026-12-20.json",
+      "field": "horizons.1m.decision",
+      "value": "trade_allowed"
+    },
+    {
+      "claim": "XAUUSD 3m horizon: no_trade (model uncertainty 1.0)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/10_abstention/uncertainty/XAUUSD/2026-12-20.json",
+      "field": "horizons.3m.decision",
+      "value": "no_trade"
+    },
+    {
+      "claim": "EURUSD: regime trend_stressed (trend, stressed)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json",
+      "field": "regime",
+      "value": "trend_stressed"
+    },
+    {
+      "claim": "XAUUSD: regime range_normal (range, normal)",
+      "evidence_tier": "directly_observed",
+      "source": "06_forecasting/02_market_regime/regime/XAUUSD/2026-12-20.json",
+      "field": "regime",
+      "value": "range_normal"
+    }
+  ],
+  "blockers": [
+    "EURUSD model.min_skill_vs_random_walk",
+    "EURUSD model.min_effective_n",
+    "EURUSD model.max_regime_coverage_error",
+    "XAUUSD model.max_calibration_error",
+    "XAUUSD model.min_effective_n",
+    "XAUUSD model.max_regime_coverage_error"
+  ],
+  "guardrails": {
+    "violations": [],
+    "checks": [
+      {
+        "name": "deterministic_outputs_valid",
+        "passed": true,
+        "detail": "every tool record loaded and passed records.validate"
+      },
+      {
+        "name": "no_fabricated_values",
+        "passed": true,
+        "detail": "every cited number/field exists in the deterministic record"
+      },
+      {
+        "name": "verdict_pinned",
+        "passed": true,
+        "detail": "verdict pinned to abstain_no_trade (complete)"
+      },
+      {
+        "name": "unavailable_preserved",
+        "passed": true,
+        "detail": "no finding cites a missing/unavailable record"
+      },
+      {
+        "name": "layer_invariants",
+        "passed": true,
+        "detail": "layer 06 invariants hold"
+      }
+    ],
+    "all_passed": true
+  },
+  "runtime": {
+    "agent": "layer-06-agent",
+    "mode": "dry_run",
+    "model_id": null,
+    "agno_available": true,
+    "fallback_reason": null,
+    "agent_called_tools": [],
+    "engine_completed_tools": [
+      "06.01_multi_timeframe",
+      "06.02_market_regime",
+      "06.03_change_point",
+      "06.04_trend_momentum",
+      "06.05_carry_premium",
+      "06.06_currency_strength",
+      "06.07_mechanism",
+      "06.08_scenarios",
+      "06.09_calibration",
+      "06.10_abstention"
+    ]
+  },
+  "spec": {
+    "layer": "06",
+    "context": "06_forecasting/CONTEXT.md",
+    "verdict_rule": "06.10_abstention_policy_pinned",
+    "tools": [
+      "06.01_multi_timeframe",
+      "06.02_market_regime",
+      "06.03_change_point",
+      "06.04_trend_momentum",
+      "06.05_carry_premium",
+      "06.06_currency_strength",
+      "06.07_mechanism",
+      "06.08_scenarios",
+      "06.09_calibration",
+      "06.10_abstention"
+    ],
+    "instructions": [
+      "Tum layer 06 (Market State, Regime aur Forecasting) ke agent ho.",
+      "Har forecast ka horizon tag lazmi hai (1w, 1m, 3m); horizons ko merge mat karo.",
+      "Calibration khud naapo: 70% confidence ka matlab tab hai jab historically 70% hit hua ho; skill_vs_random_walk ko honestly report karo.",
+      "Uncertainty chaar alag sources mein rakho (data, model, disagreement, missing) \u2014 koi merged confidence score nahi.",
+      "06.10 deterministic abstention policy authoritative hai: koi bhi breach -> no_trade; tum verdict badal nahi sakte.",
+      "Har number deterministic tool records se cite karo (source path + field); record se bahar koi number ya fact mat banao.",
+      "Stale/missing data par forecast nahi \u2014 unavailable ko unavailable rakho."
+    ]
+  },
+  "limits": {
+    "llm_role": "advisory layer orchestrator; deterministic verdict pinned by guardrails",
+    "no_fabrication": "every directly-observed finding cites a deterministic record path + field + value",
+    "unavailable": "unavailable stays unavailable",
+    "dry_run": "APEX_AGENT_MODEL + provider key na ho to koi network call nahi",
+    "layer_limits": [
+      "layer 06 forecast is probabilistic, not a trade intent",
+      "no horizon merge; each horizon is evaluated and reported separately",
+      "06.10 deterministic abstention policy is authoritative \u2014 agent output is advisory"
+    ]
+  },
+  "schema": "apex.layer.agent_report/v1",
+  "schema_version": 1
+}

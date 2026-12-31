@@ -43,7 +43,7 @@ Jawab jo yeh deta hai: "hum aage kya test karein — aur pehle kya?"
 | Calibration (06.09) | **Maujood** — skill vs random walk: EURUSD −0.0144 / −0.0631 / −0.1527, XAUUSD −0.0017 (1w +0.0043, 3m +0.0688 positive) | `calibration_gap` questions = 4 (only skill ≤ 0 cells) |
 | Abstention / uncertainty (06.10) | **Maujood** — EURUSD / XAUUSD `2026-12-20`, `no_trade`, 3 failed rules each | `uncertainty` questions = 2 |
 | Drift alerts (09.04) | **Nahi** | 0 questions |
-| Decay reports (09.05) | **Nahi** | 0 questions |
+| Decay reports (09.05) | **Maujood** — `../05_decay_monitor/decay/2026-12-29.json`, `status: no_strategies`, `signals: []`, 0 monitors | 0 questions (only `signals[]` from a decaying report ask; `no_strategies` / `stable` / `insufficient_history` / `no_history` / `unavailable` reports are non-actionable and ignored) |
 | Mistakes (09.08) | **Nahi** — 0 entries | 0 questions |
 | Knowledge gaps (09.09) | **Maujood** — 13 claims on disk: 8 `observed` / `fact`, 5 `literature` / `hypothesis`, 0 `ungraded` | 0 questions (only ungraded `evidence_grade` claims ask) |
 | Experiment registry (09.01) | **Maujood** — 33 validation experiments, created 2026-12-20 | novelty = 0 + duplicate penalty 0.1 on the 25 validation-derived questions |
@@ -126,7 +126,9 @@ Nullable: `instrument`, `horizon`, `answered_by` (question); `ref` (resolution).
 1. **Load state as-of** — validation latest per hypothesis ≤ `--date`; hypothesis
    records with `created_as_of <= --date`; calibration latest per pair (per horizon cell
    with `calibration.available`); abstention latest per pair; experiment index rows ≤
-   `--date` (latest per hypothesis); optional drift/decay/mistakes/claims filtered by date.
+   `--date` (latest per hypothesis); optional drift/decay/mistakes/claims filtered by date —
+   a decay day report contributes only its `signals[]` (decaying monitors); `no_strategies`,
+   `stable`, `insufficient_history`, `no_history`, `unavailable` reports are skipped.
 2. **Build questions** — per source, deterministic template + numeric values from the
    record; `data_required` from missing hypothesis inputs or the source gap; `links`
    carry the evidence refs (`hypothesis_id`, `validation`, `hypothesis`, `experiment`,
@@ -178,6 +180,7 @@ python -I _tools/paths.py
 | Dropped questions gum | `dropped` resolution + reason record rehta hai; `by_status` count |
 | Priority score data se overfit | weights fixed in `QueueSpec`; components recorded on the question |
 | Look-ahead from a later verdict/calibration | sources and queue rows filtered to `<= as_of` |
+| Non-actionable decay report counts as a question | a decay day report contributes only `signals[]`; `no_strategies` / `stable` / `insufficient_history` / `no_history` / `unavailable` ignored (0 signals → 0 questions) |
 | Queue khud hypothesis pre-register kar de | no writes to 07.01/07.02/08; only questions/ + queue/ |
 
 ## Code
@@ -186,7 +189,7 @@ python -I _tools/paths.py
 |---|---|
 | `research_question_queue.py` | `QueueSpec`, `build_question`, per-source builders (`build_thin_question`, `build_unavailable_question`, `build_blocked_question`, `build_calibration_question`, `build_uncertainty_question`, `build_drift_question`, `build_decay_question`, `build_mistake_question`, `build_knowledge_gap_question`, `build_manual_question`), `load_state`, `questions_from_state`, `build_resolution`, `answer_for_question`, `reconcile_answers`, `effective_status`, `build_queue`, `load_questions`, `load_resolutions`, `write_question`, `write_resolution`, `write_queue` |
 | `../../_tools/run_research_queue.py` | CLI: `--date`, `--out-dir`, `--questions` feed, `--top`, `--no-write` |
-| `../../tests/test_research_question_queue.py` | 67 tests (schemas, deterministic ids/priority, real captures, optional sources, resolutions, queue build, immutability, run tool, look-ahead, on-disk records) |
+| `../../tests/test_research_question_queue.py` | 69 tests (schemas, deterministic ids/priority, real captures, optional sources incl. non-actionable decay reports, resolutions, queue build, immutability, run tool, look-ahead, on-disk records) |
 | `questions/` | 31 real question records (10 thin, 10 unavailable, 5 blocked, 4 calibration gap, 2 uncertainty) |
 | `queue/2026-12-29.json` | pehla real day queue report (`queued`, 31 open) |
 
@@ -216,7 +219,7 @@ research question queue | as_of 2026-12-19 | status empty | open 0 | total 0
   queue_empty: koi upstream source question nahi deta — koi question invent nahi hua
 
 $ python -m unittest tests.test_research_question_queue
-Ran 67 tests — OK
+Ran 69 tests — OK
 ```
 
 Do baatein is output se seedha nikalti hain.
@@ -236,7 +239,7 @@ ho jata hai bina file overwrite kiye.
 ## Status
 
 `implemented` — 3 schemas registered (`apex.research.question/v1`,
-`apex.research.queue/v1`, `apex.research.resolution/v1`), code + run tool + 67 tests +
+`apex.research.queue/v1`, `apex.research.resolution/v1`), code + run tool + 69 tests +
 real records: 31 questions (10 `validation_thin`, 10 `validation_unavailable`,
 5 `blocked_hypothesis`, 4 `calibration_gap`, 2 `uncertainty`), 0 answered, 0 dropped,
 day queue `queue/2026-12-29.json` (`status: queued`, `open_count: 31`,

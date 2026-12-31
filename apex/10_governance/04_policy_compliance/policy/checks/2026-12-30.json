@@ -1,0 +1,82 @@
+[
+  {
+    "check_id": "chk-a419c1f7c858980b",
+    "name": "policy_docs_present",
+    "policy_ref": "_shared/policies/security.md; _shared/policies/data-rights.md",
+    "status": "pass",
+    "evidence_ref": "policies:_shared/policies/security.md=sha256:fc9c44633babf427,_shared/policies/data-rights.md=sha256:c83cf95c43a302a8",
+    "reason": null,
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-72b8b4787c9d0c10",
+    "name": "source_approvals_present",
+    "policy_ref": "_shared/policies/data-rights.md",
+    "status": "pass",
+    "evidence_ref": "sources:4 (cftc_cot=public_domain, ecb=cc_by, fred=fred_services_terms, mt5=broker_agreement)",
+    "reason": null,
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-48aeb02b03da5d3a",
+    "name": "recordkeeping_chain_ok",
+    "policy_ref": "08_risk_execution/10_audit/CONTEXT.md",
+    "status": "pass",
+    "evidence_ref": "audit:files=1;events=5;head=b5b400e53c63;visible_le_2026-12-30=5",
+    "reason": null,
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-f445c06ba15a9855",
+    "name": "mode_is_paper",
+    "policy_ref": "08_risk_execution/09_mode_gate/CONTEXT.md",
+    "status": "pass",
+    "evidence_ref": "mode:paper;live_allowed=false;manual_approval_required=true;as_of=2026-12-29T10:11:51+00:00",
+    "reason": null,
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-16100f267f5629e9",
+    "name": "broker_terms_complete",
+    "policy_ref": "notion_research/layer10.md §7 (broker contract obligations)",
+    "status": "fail",
+    "evidence_ref": "01_integrity/07_instrument_intel/instruments/brokers/exness.json",
+    "reason": "broker_terms_missing: margin_rate, margin_call_level, stop_out_level, commission_schedule",
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-635dbe2914a6de22",
+    "name": "obligations_register",
+    "policy_ref": "10_governance/04_policy_compliance/CONTEXT.md",
+    "status": "unavailable",
+    "evidence_ref": null,
+    "reason": "obligations_register_empty",
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-c74e8be183f6f22f",
+    "name": "compliance_signoff",
+    "policy_ref": "10_governance/10_governance_board/CONTEXT.md",
+    "status": "unavailable",
+    "evidence_ref": null,
+    "reason": "no_compliance_signoff",
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  },
+  {
+    "check_id": "chk-3b54d7bbaf6fcad5",
+    "name": "legal_review",
+    "policy_ref": "notion_research/layer10.md §7 (qualified legal review before live)",
+    "status": "unavailable",
+    "evidence_ref": null,
+    "reason": "no_legal_review",
+    "schema": "apex.compliance.check/v1",
+    "schema_version": 1
+  }
+]

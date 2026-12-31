@@ -1,0 +1,387 @@
+{
+  "as_of": "2026-12-30",
+  "autonomy_level": "paper",
+  "autonomy": {
+    "level": "paper",
+    "source": "mode_state",
+    "ref": "08_risk_execution/09_mode_gate/state/mode.json",
+    "observed_mode": "paper",
+    "next_stage": "micro_live"
+  },
+  "verdict": "not_ready_for_live",
+  "checks": [
+    {
+      "name": "mode_paper_default",
+      "status": "pass",
+      "ref": "08_risk_execution/09_mode_gate/state/mode.json",
+      "reason": null,
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "kill_switch_clear",
+      "status": "pass",
+      "ref": "08_risk_execution/08_kill_switch/state/kill_switch.json",
+      "reason": null,
+      "detail": "status=clear armed=False sequence=0"
+    },
+    {
+      "name": "open_incidents",
+      "status": "pass",
+      "ref": "10_governance/05_incident_log/incidents/index.json",
+      "reason": null,
+      "detail": "0 open incidents"
+    },
+    {
+      "name": "security",
+      "status": "pass",
+      "ref": "10_governance/09_security_monitoring/security/report/2026-12-30.json",
+      "reason": null,
+      "detail": "0 alerts"
+    },
+    {
+      "name": "model_registry",
+      "status": "fail",
+      "ref": "10_governance/01_model_registry/registry/index.json",
+      "reason": "model_registry_empty",
+      "detail": "status=registry_empty allowlist=0"
+    },
+    {
+      "name": "strategy_library",
+      "status": "fail",
+      "ref": "07_strategy/04_strategy_library/library/index.json",
+      "reason": "strategy_library_empty",
+      "detail": "library_state=empty total=0 validated=0"
+    },
+    {
+      "name": "live_access_grant",
+      "status": "fail",
+      "ref": "10_governance/02_access_control/access/report/2026-12-30.json",
+      "reason": "live_access_grant_missing",
+      "detail": "live_grants=0"
+    },
+    {
+      "name": "compliance_signoff",
+      "status": "fail",
+      "ref": "10_governance/04_policy_compliance/policy/report/2026-12-30.json",
+      "reason": "compliance_not_live_ready",
+      "detail": "status=paper_only live_ready=false"
+    },
+    {
+      "name": "secrets_governance",
+      "status": "unavailable",
+      "ref": "10_governance/03_secrets_governance/secrets/report/2026-12-30.json",
+      "reason": "secrets_governance_unavailable",
+      "detail": "status=unavailable"
+    },
+    {
+      "name": "backup_dr",
+      "status": "fail",
+      "ref": "10_governance/07_backup_dr/dr/restart_auth/2026-12-30.json",
+      "reason": "restart_blocked",
+      "detail": "blocked_by=['no_backup', 'restore_not_tested', 'recovery_plan_missing', 'human_approval_missing']"
+    },
+    {
+      "name": "change_control",
+      "status": "unavailable",
+      "ref": "10_governance/08_change_management/changes/index.json",
+      "reason": "change_control_unavailable",
+      "detail": "status=no_changes"
+    },
+    {
+      "name": "observability",
+      "status": "unavailable",
+      "ref": "10_governance/06_observability_tracing/observability/health/2026-12-30.json",
+      "reason": "observability_partial",
+      "detail": "status=partial"
+    },
+    {
+      "name": "human_signoff",
+      "status": "unavailable",
+      "ref": "board/signoffs",
+      "reason": "human_signoff_missing",
+      "detail": "0 go_live sign-offs"
+    }
+  ],
+  "open_conditions": [
+    "model_registry_empty",
+    "strategy_library_empty",
+    "live_access_grant_missing",
+    "compliance_not_live_ready",
+    "secrets_governance_unavailable",
+    "restart_blocked",
+    "change_control_unavailable",
+    "observability_partial",
+    "human_signoff_missing"
+  ],
+  "signoffs": [],
+  "counts": {
+    "signoffs": 0,
+    "by_kind": {
+      "promotion": 0,
+      "go_live": 0,
+      "periodic_review": 0,
+      "incident_closure": 0,
+      "policy_exception": 0
+    },
+    "by_status": {
+      "active": 0,
+      "expired": 0,
+      "rejected": 0,
+      "abstained": 0
+    },
+    "transitions": 0,
+    "reconstructions_possible": 2
+  },
+  "evidence_digest": "99c45414dc21c56a",
+  "sources_checked": [
+    {
+      "name": "mode_gate",
+      "path": "08_risk_execution/09_mode_gate/state/mode.json",
+      "available": true,
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "kill_switch",
+      "path": "08_risk_execution/08_kill_switch/state/kill_switch.json",
+      "available": true,
+      "detail": "status=clear armed=False"
+    },
+    {
+      "name": "model_registry",
+      "path": "10_governance/01_model_registry/registry/index.json",
+      "available": true,
+      "detail": "status=registry_empty allowlist=0"
+    },
+    {
+      "name": "access_report",
+      "path": "10_governance/02_access_control/access/report",
+      "available": true,
+      "detail": "10_governance/02_access_control/access/report/2026-12-30.json"
+    },
+    {
+      "name": "secrets_report",
+      "path": "10_governance/03_secrets_governance/secrets/report",
+      "available": true,
+      "detail": "10_governance/03_secrets_governance/secrets/report/2026-12-30.json"
+    },
+    {
+      "name": "compliance_report",
+      "path": "10_governance/04_policy_compliance/policy/report",
+      "available": true,
+      "detail": "10_governance/04_policy_compliance/policy/report/2026-12-30.json"
+    },
+    {
+      "name": "incident_index",
+      "path": "10_governance/05_incident_log/incidents/index.json",
+      "available": true,
+      "detail": "status=no_incidents open=0"
+    },
+    {
+      "name": "observability_health",
+      "path": "10_governance/06_observability_tracing/observability/health",
+      "available": true,
+      "detail": "10_governance/06_observability_tracing/observability/health/2026-12-30.json"
+    },
+    {
+      "name": "backup_dr",
+      "path": "10_governance/07_backup_dr/dr/restart_auth",
+      "available": true,
+      "detail": "10_governance/07_backup_dr/dr/restart_auth/2026-12-30.json status=blocked"
+    },
+    {
+      "name": "change_index",
+      "path": "10_governance/08_change_management/changes/index.json",
+      "available": true,
+      "detail": "status=no_changes"
+    },
+    {
+      "name": "security_report",
+      "path": "10_governance/09_security_monitoring/security/report",
+      "available": true,
+      "detail": "10_governance/09_security_monitoring/security/report/2026-12-30.json"
+    },
+    {
+      "name": "strategy_library",
+      "path": "07_strategy/04_strategy_library/library/index.json",
+      "available": true,
+      "detail": "library_state=empty total=0"
+    },
+    {
+      "name": "audit_ledger",
+      "path": "08_risk_execution/10_audit/audit",
+      "available": true,
+      "detail": "5 event(s) <= as_of"
+    },
+    {
+      "name": "decision_episodes",
+      "path": "09_learning_eval/01_experiment_registry/episodes",
+      "available": true,
+      "detail": "2 episode(s) <= as_of"
+    },
+    {
+      "name": "promotions",
+      "path": "09_learning_eval/06_retraining_queue/promotions",
+      "available": false,
+      "detail": "0 promotion(s)"
+    },
+    {
+      "name": "board_signoffs",
+      "path": "board/signoffs",
+      "available": false,
+      "detail": "0 sign-off record(s)"
+    },
+    {
+      "name": "board_transitions",
+      "path": "board/autonomy",
+      "available": false,
+      "detail": "0 transition record(s)"
+    }
+  ],
+  "spec": {
+    "component": "10.10_governance_board",
+    "levels": [
+      "observe",
+      "analyse",
+      "recommend",
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "live_levels": [
+      "micro_live",
+      "live"
+    ],
+    "mode_levels": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "signoff_kinds": [
+      "promotion",
+      "go_live",
+      "periodic_review",
+      "incident_closure",
+      "policy_exception"
+    ],
+    "signoff_decisions": [
+      "approve",
+      "reject",
+      "abstain"
+    ],
+    "signoff_statuses": [
+      "active",
+      "expired",
+      "rejected",
+      "abstained"
+    ],
+    "transition_statuses": [
+      "allowed",
+      "blocked"
+    ],
+    "verdicts": [
+      "ready_for_live",
+      "ready_for_paper",
+      "not_ready_for_live"
+    ],
+    "check_order": [
+      "mode_paper_default",
+      "kill_switch_clear",
+      "open_incidents",
+      "security",
+      "model_registry",
+      "strategy_library",
+      "live_access_grant",
+      "compliance_signoff",
+      "secrets_governance",
+      "backup_dr",
+      "change_control",
+      "observability",
+      "human_signoff"
+    ],
+    "paper_checks": [
+      "mode_paper_default",
+      "kill_switch_clear",
+      "open_incidents",
+      "security"
+    ],
+    "live_checks": [
+      "model_registry",
+      "strategy_library",
+      "live_access_grant",
+      "compliance_signoff",
+      "secrets_governance",
+      "backup_dr",
+      "change_control",
+      "observability",
+      "human_signoff"
+    ],
+    "verdict_rule": {
+      "ready_for_live": "every check passes",
+      "ready_for_paper": "paper checks pass and no live check is fail (live gates only unavailable)",
+      "not_ready_for_live": "a live check is fail or a paper safety check is not pass"
+    },
+    "signoff_id": "so-<sha256(kind|subject_ref|signed_at)[:16]>",
+    "transition_id": "tr-<sha256(from|to|authorized_by|authorized_at)[:16]>",
+    "autonomy_level": "latest allowed transition (authorized_at <= as_of) wins; else mode gate mode; else paper",
+    "autonomy_rules": {
+      "step": "escalation is exactly one level up; any step down is a de-escalation and always allowed",
+      "human": "authorized_by must be a human actor; llm/agent/service/broker ids are rejected",
+      "from_must_match": "from must equal the current autonomy level",
+      "live_escalation": "into micro_live or live needs readiness verdict ready_for_live and an active human go_live sign-off",
+      "blocked_is_recorded": "a refused escalation is still recorded (status blocked) with the failed checks"
+    },
+    "signoff_rules": {
+      "human_signer": "signed_by must be a human actor (llm/agent/service/broker/model rejected)",
+      "separation_of_duties": "signed_by != requested_by",
+      "not_future": "requested_at <= signed_at <= as_of",
+      "evidence": "an approve sign-off needs at least one evidence_ref",
+      "expiry": "expires_at (optional) must be after signed_at; expired when expires_at date <= as_of",
+      "immutable": "approve and reject are both immutable records"
+    },
+    "reconstruction_parts": [
+      "decision_record",
+      "pre_trade_snapshot",
+      "registry_version",
+      "audit_slice",
+      "mode_at_decision",
+      "approvals"
+    ],
+    "reconstruction_gaps": {
+      "decision_record": "decision_record_missing",
+      "pre_trade_snapshot": "pre_trade_snapshot_missing",
+      "registry_version": "model_version_not_registered",
+      "audit_slice": "audit_slice_missing",
+      "mode_at_decision": "mode_at_decision_missing",
+      "approvals": "approval_missing"
+    },
+    "writes": {
+      "review": "board/reviews/<date>.json",
+      "signoff": "board/signoffs/<signoff_id>.json",
+      "autonomy": "board/autonomy/<transition_id>.json",
+      "reconstruction": "board/reconstructions/<decision_id>.json"
+    },
+    "schemas": [
+      "apex.governance.signoff/v1",
+      "apex.governance.review/v1",
+      "apex.governance.autonomy/v1",
+      "apex.governance.reconstruction/v1"
+    ],
+    "no_execution": "the board authorizes and records only; it never arms a mode, sends an order or trips the kill switch"
+  },
+  "limits": {
+    "human_signs_only": "signed_by and authorized_by must be a human actor — an llm, agent, service or broker id is rejected with exit 2 and nothing written",
+    "separation_of_duties": "signed_by must differ from requested_by; the requester never approves its own request",
+    "default_deny": "a missing source is unavailable, never pass; ready_for_live requires every check to pass; no override",
+    "no_execution": "this component authorizes and records only; mode arm is 08.09, order routing 08.04, kill switch 08.08, promotion gate 09.06",
+    "immutable_records": "sign-offs, autonomy transitions and reconstructions are create-only; a differing collision is a conflict (exit 1) and nothing is written",
+    "append_only": "a correction is a new record; an existing record is never edited or deleted",
+    "no_look_ahead": "only inputs dated <= as_of are read; sign-offs, transitions and expiries are measured against as_of; the wall clock never enters a verdict",
+    "no_invented_evidence": "missing reports stay unavailable with a named reason; a number is never made up",
+    "autonomy_explicit": "escalation is a single step up with human authorization; skip-ahead is blocked; de-escalation is always allowed",
+    "blocked_is_recorded": "a refused escalation is recorded with status blocked and the failed checks as evidence",
+    "reconstruction_from_snapshot": "explanation is rebuilt from the decision-time records only; each missing part becomes a named gap and completeness partial",
+    "review_day_file": "board/reviews/<date>.json is re-derived from sources on every run; board records are never rewritten"
+  },
+  "schema": "apex.governance.review/v1",
+  "schema_version": 1
+}

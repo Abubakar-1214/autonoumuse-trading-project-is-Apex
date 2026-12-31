@@ -92,6 +92,15 @@ DEFAULT_TOP_N = 10
 
 VERDICT_ANSWERS = ("validated", "rejected")
 
+NON_ACTIONABLE_DECAY_STATUSES = (
+    "no_strategies",
+    "stable",
+    "insufficient_history",
+    "no_history",
+    "unavailable",
+    "retired",
+)
+
 LIMITS = {
     "no_question_invented": "questions come only from real upstream records or an explicit --questions feed; an absent source contributes zero questions",
     "deterministic_priority": "score is a pure function of stored components and spec weights; no LLM, no wall clock, same input -> same rank",
@@ -823,9 +832,13 @@ def load_state(root, day):
             record = read_json(path)
             if not isinstance(record, dict):
                 continue
-            signals = record.get("signals") if isinstance(record.get("signals"), list) else [record]
+            signals = record.get("signals")
+            if not isinstance(signals, list):
+                signals = [record] if str(record.get("status") or "").lower() == "decaying" else []
             for signal in signals:
                 if not isinstance(signal, dict):
+                    continue
+                if str(signal.get("status") or signal.get("state") or "").lower() in NON_ACTIONABLE_DECAY_STATUSES:
                     continue
                 stamp_day = signal.get("as_of") or signal.get("date") or path.stem
                 if str(stamp_day) > day:

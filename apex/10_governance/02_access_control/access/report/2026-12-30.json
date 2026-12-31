@@ -1,0 +1,316 @@
+{
+  "as_of": "2026-12-30",
+  "status": "default_deny",
+  "role_catalogue": [
+    {
+      "role_id": "role-governance",
+      "name": "governance",
+      "scopes": [
+        "data:read",
+        "governance:sign"
+      ],
+      "max_mode": "paper",
+      "human_only": true,
+      "description": "Human governance sign-off and approvals; LLM/agent never holds this role.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    },
+    {
+      "role_id": "role-live_trader",
+      "name": "live_trader",
+      "scopes": [
+        "data:read",
+        "paper:order",
+        "live:order"
+      ],
+      "max_mode": "live",
+      "human_only": true,
+      "description": "Live order scope; human-only, human-granted, time-limited.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    },
+    {
+      "role_id": "role-operator",
+      "name": "operator",
+      "scopes": [
+        "data:read",
+        "paper:order",
+        "ops:control"
+      ],
+      "max_mode": "paper",
+      "human_only": false,
+      "description": "Paper operations control (pause/replay) without governance sign-off.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    },
+    {
+      "role_id": "role-paper_trader",
+      "name": "paper_trader",
+      "scopes": [
+        "data:read",
+        "paper:order"
+      ],
+      "max_mode": "paper",
+      "human_only": false,
+      "description": "Simulated paper orders only; never live.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    },
+    {
+      "role_id": "role-reader",
+      "name": "reader",
+      "scopes": [
+        "data:read"
+      ],
+      "max_mode": "paper",
+      "human_only": false,
+      "description": "Read-only access to market context and records.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    },
+    {
+      "role_id": "role-researcher",
+      "name": "researcher",
+      "scopes": [
+        "data:read",
+        "research:write"
+      ],
+      "max_mode": "paper",
+      "human_only": false,
+      "description": "Read data and write research artifacts; cannot trade.",
+      "as_of": "2026-12-30",
+      "schema": "apex.access.role/v1",
+      "schema_version": 1
+    }
+  ],
+  "actors_observed": 4,
+  "actors": [
+    {
+      "actor_id": "agent:abstention_reviewer",
+      "kind": "agent",
+      "roles": [],
+      "scopes": [],
+      "status": "unassigned",
+      "first_seen": "2026-12-20T00:00:00Z",
+      "last_seen": "2026-12-20T00:00:00Z",
+      "source_refs": [
+        "agents/records/decision_brief/EURUSD/2026-12-20.json",
+        "agents/records/decision_brief/XAUUSD/2026-12-20.json"
+      ],
+      "schema": "apex.access.actor/v1",
+      "schema_version": 1
+    },
+    {
+      "actor_id": "service:decision_gate",
+      "kind": "service",
+      "roles": [],
+      "scopes": [],
+      "status": "unassigned",
+      "first_seen": "2026-12-24T23:59:59Z",
+      "last_seen": "2026-12-24T23:59:59Z",
+      "source_refs": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=1",
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=2"
+      ],
+      "schema": "apex.access.actor/v1",
+      "schema_version": 1
+    },
+    {
+      "actor_id": "service:mode_gate",
+      "kind": "service",
+      "roles": [],
+      "scopes": [],
+      "status": "unassigned",
+      "first_seen": "2026-12-29T10:11:51Z",
+      "last_seen": "2026-12-29T10:11:51Z",
+      "source_refs": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=3"
+      ],
+      "schema": "apex.access.actor/v1",
+      "schema_version": 1
+    },
+    {
+      "actor_id": "service:position_reconciliation",
+      "kind": "service",
+      "roles": [],
+      "scopes": [],
+      "status": "unassigned",
+      "first_seen": "2026-12-29T23:59:59Z",
+      "last_seen": "2026-12-29T23:59:59Z",
+      "source_refs": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=4",
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=5"
+      ],
+      "schema": "apex.access.actor/v1",
+      "schema_version": 1
+    }
+  ],
+  "grants": [],
+  "live_grants": 0,
+  "denied": [
+    {
+      "ts": "2026-12-20T00:00:00Z",
+      "actor": "agent:abstention_reviewer",
+      "action": "decision_brief",
+      "scope": "data:read",
+      "reason": "no_grant",
+      "ref": "agents/records/decision_brief/EURUSD/2026-12-20.json"
+    },
+    {
+      "ts": "2026-12-20T00:00:00Z",
+      "actor": "agent:abstention_reviewer",
+      "action": "decision_brief",
+      "scope": "data:read",
+      "reason": "no_grant",
+      "ref": "agents/records/decision_brief/XAUUSD/2026-12-20.json"
+    },
+    {
+      "ts": "2026-12-24T23:59:59Z",
+      "actor": "service:decision_gate",
+      "action": "intent_seen",
+      "scope": "paper:order",
+      "reason": "no_grant",
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=1"
+    },
+    {
+      "ts": "2026-12-24T23:59:59Z",
+      "actor": "service:decision_gate",
+      "action": "intent_seen",
+      "scope": "paper:order",
+      "reason": "no_grant",
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=2"
+    },
+    {
+      "ts": "2026-12-29T10:11:51Z",
+      "actor": "service:mode_gate",
+      "action": "mode_change",
+      "scope": "ops:control",
+      "reason": "no_grant",
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=3"
+    },
+    {
+      "ts": "2026-12-29T23:59:59Z",
+      "actor": "service:position_reconciliation",
+      "action": "reconciliation",
+      "scope": "data:read",
+      "reason": "no_grant",
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=4"
+    },
+    {
+      "ts": "2026-12-29T23:59:59Z",
+      "actor": "service:position_reconciliation",
+      "action": "reconciliation",
+      "scope": "data:read",
+      "reason": "no_grant",
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=5"
+    }
+  ],
+  "allowed": [],
+  "checks": [
+    {
+      "name": "unknown_actor",
+      "status": "pass",
+      "detail": "0 unknown-actor action(s), all denied"
+    },
+    {
+      "name": "expired_grant",
+      "status": "pass",
+      "detail": "0 grant(s), none effective past expiry"
+    },
+    {
+      "name": "non_human_live_grant",
+      "status": "pass",
+      "detail": "no live:order grant to a non-human actor"
+    },
+    {
+      "name": "role_scope_mismatch",
+      "status": "pass",
+      "detail": "every grant scope is inside its role's scope set"
+    }
+  ],
+  "spec": {
+    "roles": [
+      "reader",
+      "researcher",
+      "paper_trader",
+      "operator",
+      "governance",
+      "live_trader"
+    ],
+    "known_scopes": [
+      "data:read",
+      "research:write",
+      "paper:order",
+      "ops:control",
+      "governance:sign",
+      "live:order"
+    ],
+    "modes": [
+      "paper",
+      "micro_live",
+      "live"
+    ],
+    "live_modes": [
+      "micro_live",
+      "live"
+    ],
+    "live_scope": "live:order",
+    "actor_kinds": [
+      "human",
+      "service",
+      "agent",
+      "llm"
+    ],
+    "non_human_actors": [
+      "llm",
+      "agent",
+      "service",
+      "auto",
+      "system",
+      "bot",
+      "strategy",
+      "capy",
+      "particle",
+      "model"
+    ],
+    "event_scope_map": {
+      "intent_seen": "paper:order",
+      "mode_change": "ops:control",
+      "reconciliation": "data:read",
+      "order_sent": "paper:order",
+      "kill_switch": "ops:control"
+    },
+    "default_event_scope": "data:read",
+    "checks": [
+      "unknown_actor",
+      "expired_grant",
+      "non_human_live_grant",
+      "role_scope_mismatch"
+    ],
+    "grant_id": "grant-<sha256(canonical {actor_id, role, scopes})[:16]>",
+    "order": "default deny; a single matching active grant allows the named scope; live:order additionally needs a human actor/grantor, an expiry, a live mode and mode-gate live_allowed"
+  },
+  "limits": {
+    "default_deny": "unknown actor, unknown scope, missing/expired/revoked grant -> deny with a named reason; nothing is allowed by default",
+    "human_grants_only": "granted_by must be a human actor; llm/agent/auto/system/bot/strategy/model ids are refused; an actor cannot grant to itself",
+    "live_is_human_only": "live:order is granted only to a human actor, only by a human, only with an expiry, and is effective only in a live mode with mode gate live_allowed",
+    "least_privilege": "a grant's scopes are a subset of its role's scopes; roles never grant beyond the catalogue",
+    "immutable_grants": "access/grants/<grant_id>.json is create-only; a differing collision is refused, never overwritten",
+    "append_only_log": "access/log/<date>.jsonl only appends; entries carry a deterministic entry_id so a re-run skips duplicates",
+    "actor_identity_stable": "an actor's kind never changes; first_seen only moves earlier, last_seen only moves later",
+    "no_look_ahead": "grants dated after as_of are refused; expiry is measured against as_of; observed events after as_of are ignored",
+    "no_execution": "Layer 10 authorizes only; this module never places, mutates or cancels an order"
+  },
+  "mode_gate": {
+    "available": true,
+    "mode": "paper",
+    "live_allowed": false
+  },
+  "schema": "apex.access.report/v1",
+  "schema_version": 1
+}

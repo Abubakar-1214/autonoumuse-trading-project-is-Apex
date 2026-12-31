@@ -1,0 +1,54 @@
+{
+  "run_id": "run-0abd4f0b5938063d",
+  "kind": "decision_gate",
+  "actor": "service:decision_gate",
+  "source": "audit_ledger",
+  "source_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl",
+  "started_at": "2026-12-24T23:59:59Z",
+  "ended_at": "2026-12-24T23:59:59Z",
+  "duration_ms": null,
+  "cost": null,
+  "status": "ok",
+  "steps": [
+    {
+      "step": "intent_seen",
+      "actor": "service:decision_gate",
+      "status": "ok",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-d21d45d3d2748544",
+      "event_id": "intent-d21d45d3d2748544",
+      "seq": 1,
+      "outcome": "no_trade"
+    },
+    {
+      "step": "intent_seen",
+      "actor": "service:decision_gate",
+      "status": "ok",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-f753ab3a08e2b5b0",
+      "event_id": "intent-f753ab3a08e2b5b0",
+      "seq": 2,
+      "outcome": "no_trade"
+    }
+  ],
+  "tool_calls": [],
+  "errors": [],
+  "telemetry": {
+    "latency": false,
+    "cost": false,
+    "tool_calls": 0
+  },
+  "caveats": [
+    "derived from audit events only \u2014 no timing or cost recorded"
+  ],
+  "event_ids": [
+    "intent-d21d45d3d2748544",
+    "intent-f753ab3a08e2b5b0"
+  ],
+  "schema": "apex.trace.run/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,60 @@
+{
+  "decision_id": "dec-2cfb5301e3c7f25e",
+  "trade_id": null,
+  "instrument": "EURUSD",
+  "decision_as_of": "2026-12-24",
+  "reconstructed_at": "2026-12-30",
+  "completeness": "partial",
+  "parts": [
+    {
+      "name": "decision_record",
+      "available": true,
+      "ref": "07_strategy/10_decision_gate/decision/EURUSD/2026-12-24.json",
+      "digest": "f753ab3a08e2b5b0",
+      "detail": "decision=no_trade reason=no_validated_strategy"
+    },
+    {
+      "name": "pre_trade_snapshot",
+      "available": true,
+      "ref": "09_learning_eval/01_experiment_registry/episodes/ep-474e925501a6745a.json",
+      "digest": "2e955ffc93c07b2d4e866f9089a204a000b2343e98284906a180a19926209dc7",
+      "detail": "decision=no_trade reason=no_validated_strategy"
+    },
+    {
+      "name": "registry_version",
+      "available": false,
+      "ref": "10_governance/01_model_registry/registry/index.json",
+      "digest": null,
+      "detail": "registry_empty: no allowlisted model/strategy version"
+    },
+    {
+      "name": "audit_slice",
+      "available": true,
+      "ref": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-f753ab3a08e2b5b0"
+      ],
+      "digest": null,
+      "detail": "1 audit event(s) on 2026-12-24"
+    },
+    {
+      "name": "mode_at_decision",
+      "available": true,
+      "ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#intent-f753ab3a08e2b5b0",
+      "digest": null,
+      "detail": "mode=paper"
+    },
+    {
+      "name": "approvals",
+      "available": true,
+      "ref": null,
+      "digest": null,
+      "detail": "not_applicable: no_trade decision — no order approval required"
+    }
+  ],
+  "gaps": [
+    "model_version_not_registered"
+  ],
+  "episode_ref": "09_learning_eval/01_experiment_registry/episodes/ep-474e925501a6745a.json",
+  "schema": "apex.governance.reconstruction/v1",
+  "schema_version": 1
+}

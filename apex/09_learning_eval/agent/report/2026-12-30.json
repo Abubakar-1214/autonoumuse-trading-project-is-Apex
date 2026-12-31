@@ -1,0 +1,701 @@
+{
+  "layer": "09",
+  "layer_slug": "09_learning_eval",
+  "as_of": "2026-12-30",
+  "status": "complete",
+  "headline": "09 learning: review_required \u2014 drift status drift; retrain queued (1 trigger(s), 1 candidate(s) blocked); track record no_track_record; no auto-promotion",
+  "verdict": "review_required",
+  "inputs": [
+    {
+      "name": "hypothesis registry",
+      "patterns": [
+        "07_strategy/01_hypothesis_registry/registry/index.json"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "07_strategy/01_hypothesis_registry/registry/index.json"
+      ]
+    },
+    {
+      "name": "validation",
+      "patterns": [
+        "07_strategy/02_research_protocol/validation/**/*.json"
+      ],
+      "present": true,
+      "count": 33,
+      "paths": [
+        "07_strategy/02_research_protocol/validation/eurusd_1m_carry_premium_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_cross_sectional_momentum_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_dollar_funding_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_implied_vol_surface_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_momentum_persistence_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_positioning_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_rate_differential_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_real_yield_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_reversal_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_risk_appetite_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1m_trend_continuation_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1w_momentum_persistence_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1w_reversal_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_1w_trend_continuation_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_3m_momentum_persistence_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_3m_reversal_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_3m_trend_continuation_two_sided/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/eurusd_3m_uncovered_interest_parity_up/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/xauusd_1m_carry_premium_down/2026-12-20.json",
+        "07_strategy/02_research_protocol/validation/xauusd_1m_dollar_funding_down/2026-12-20.json"
+      ]
+    },
+    {
+      "name": "strategy library",
+      "patterns": [
+        "07_strategy/04_strategy_library/library/index.json"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "07_strategy/04_strategy_library/library/index.json"
+      ]
+    },
+    {
+      "name": "cost model",
+      "patterns": [
+        "07_strategy/06_cost_model/cost/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "07_strategy/06_cost_model/cost/EURUSD/2026-12-20.json",
+        "07_strategy/06_cost_model/cost/XAUUSD/2026-12-20.json"
+      ]
+    },
+    {
+      "name": "decision gate",
+      "patterns": [
+        "07_strategy/10_decision_gate/decision/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "07_strategy/10_decision_gate/decision/EURUSD/2026-12-24.json",
+        "07_strategy/10_decision_gate/decision/XAUUSD/2026-12-24.json"
+      ]
+    },
+    {
+      "name": "forecast calibration",
+      "patterns": [
+        "06_forecasting/09_calibration/forecast/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "06_forecasting/09_calibration/forecast/EURUSD/2026-12-20.json",
+        "06_forecasting/09_calibration/forecast/XAUUSD/2026-12-20.json"
+      ]
+    },
+    {
+      "name": "market regime",
+      "patterns": [
+        "06_forecasting/02_market_regime/regime/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "06_forecasting/02_market_regime/regime/EURUSD/2026-12-20.json",
+        "06_forecasting/02_market_regime/regime/XAUUSD/2026-12-20.json"
+      ]
+    },
+    {
+      "name": "fills",
+      "patterns": [
+        "08_risk_execution/05_fill_tracking/fills/*.jsonl"
+      ],
+      "present": false,
+      "count": 0,
+      "paths": []
+    },
+    {
+      "name": "recon/account snapshot",
+      "patterns": [
+        "08_risk_execution/07_position_reconciliation/recon/**/*.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "08_risk_execution/07_position_reconciliation/recon/2026-12-29.json",
+        "08_risk_execution/07_position_reconciliation/recon/account/2026-12-29.json"
+      ]
+    },
+    {
+      "name": "mode state",
+      "patterns": [
+        "08_risk_execution/09_mode_gate/state/mode.json"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "08_risk_execution/09_mode_gate/state/mode.json"
+      ]
+    },
+    {
+      "name": "audit ledger",
+      "patterns": [
+        "08_risk_execution/10_audit/audit/*.jsonl"
+      ],
+      "present": true,
+      "count": 1,
+      "paths": [
+        "08_risk_execution/10_audit/audit/2026-12.jsonl"
+      ]
+    },
+    {
+      "name": "daily bars",
+      "patterns": [
+        "tests/fixtures/mt5_eurusd_d1_long.json",
+        "tests/fixtures/mt5_xauusd_d1.json"
+      ],
+      "present": true,
+      "count": 2,
+      "paths": [
+        "tests/fixtures/mt5_eurusd_d1_long.json",
+        "tests/fixtures/mt5_xauusd_d1.json"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "component": "09.01",
+      "tool": "09.01_experiment_registry",
+      "runner": "_tools/run_experiment_registry.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/01_experiment_registry/experiments/index.json",
+          "schema": "apex.experiment.index/v1",
+          "summary": {
+            "status": "recorded",
+            "as_of": "2026-12-29",
+            "total_experiments": 33,
+            "total_episodes": 2,
+            "by_kind": {
+              "validation": 33
+            },
+            "by_status": {
+              "unavailable": 15,
+              "recorded": 18
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.02",
+      "tool": "09.02_evaluation_harness",
+      "runner": "_tools/run_eval.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/02_evaluation_harness/evals/2026-12-30.json",
+          "schema": "apex.eval.run/v1",
+          "summary": {
+            "suite_id": "apex_eval_v1",
+            "overall": "fail",
+            "counts": {
+              "pass": 12,
+              "fail": 3,
+              "unavailable": 7
+            },
+            "judge_mode": "advisory_only",
+            "as_of": "2026-12-30"
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.03",
+      "tool": "09.03_backtest_replay",
+      "runner": "_tools/run_backtest_replay.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/03_backtest_replay/replays/2489ef7b5c140920.json",
+          "schema": "apex.backtest.replay/v1",
+          "summary": {
+            "replay_id": "2489ef7b5c140920",
+            "strategy_id": "hypothesis:xauusd_1m_momentum_persistence_two_sided",
+            "instrument": "XAUUSD",
+            "horizon": "1m",
+            "status": "completed",
+            "as_of": "2026-12-20",
+            "simulated": false,
+            "n_trades": 46,
+            "net_edge_bps": 114.901,
+            "checks_ok": true
+          },
+          "valid": true
+        },
+        {
+          "path": "09_learning_eval/03_backtest_replay/replays/3c772133d8234b98.json",
+          "schema": "apex.backtest.replay/v1",
+          "summary": {
+            "replay_id": "3c772133d8234b98",
+            "strategy_id": "hypothesis:eurusd_1w_momentum_persistence_two_sided",
+            "instrument": "EURUSD",
+            "horizon": "1w",
+            "status": "completed",
+            "as_of": "2026-12-20",
+            "simulated": false,
+            "n_trades": 130,
+            "net_edge_bps": -3.4179,
+            "checks_ok": true
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.04",
+      "tool": "09.04_drift_detection",
+      "runner": "_tools/run_drift_detection.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/04_drift_detection/drift/2026-12-30.json",
+          "schema": "apex.drift.report/v1",
+          "summary": {
+            "available": true,
+            "status": "drift",
+            "reason": "drift on XAUUSD (EURUSD=watch, XAUUSD=drift)",
+            "affected_components": [
+              "06.02_market_regime",
+              "06.09_calibration"
+            ]
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.05",
+      "tool": "09.05_decay_monitor",
+      "runner": "_tools/run_decay_monitor.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/05_decay_monitor/decay/2026-12-29.json",
+          "schema": "apex.decay.report/v1",
+          "summary": {
+            "available": false,
+            "status": "no_strategies",
+            "reason": "no strategies in 07.04 library as of 2026-12-29: 0 specs (library_state=empty) \u2014 nothing to monitor; no decay claim",
+            "counts": {
+              "strategies": 0,
+              "monitored": 0,
+              "retired_skipped": 0,
+              "handoff_items": 0,
+              "stable": 0,
+              "decaying": 0,
+              "insufficient_history": 0,
+              "no_history": 0,
+              "unavailable": 0
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.06",
+      "tool": "09.06_retraining_queue",
+      "runner": "_tools/run_retraining_queue.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/06_retraining_queue/queue/2026-12-30.json",
+          "schema": "apex.retrain.queue/v1",
+          "summary": {
+            "status": "queued",
+            "reason": "1 trigger(s), 1 candidate(s) as of 2026-12-30",
+            "counts": {
+              "triggers": 1,
+              "candidates": 1,
+              "by_trigger_type": {
+                "drift": 1
+              },
+              "by_status": {
+                "blocked": 1
+              }
+            },
+            "candidates": [
+              {
+                "candidate_id": "rc-79607e0eafff81c8",
+                "status": "blocked",
+                "reason": "champion_unavailable",
+                "approval": null
+              }
+            ]
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.07",
+      "tool": "09.07_track_record",
+      "runner": "_tools/run_track_record.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/07_track_record/track_record/2026-12-29.json",
+          "schema": "apex.trackrecord.day/v1",
+          "summary": {
+            "available": false,
+            "status": "no_track_record",
+            "reason": "no track record through 2026-12-29: 0 fills and 0 trades across paper / micro_live / live \u2014 no number invented",
+            "counts": {
+              "fills": {
+                "paper": 0,
+                "micro_live": 0,
+                "live": 0
+              },
+              "trades": {
+                "paper": 0,
+                "micro_live": 0,
+                "live": 0
+              },
+              "closed_trades": {
+                "paper": 0,
+                "micro_live": 0,
+                "live": 0
+              },
+              "open_trades": {
+                "paper": 0,
+                "micro_live": 0,
+                "live": 0
+              },
+              "by_mode": {
+                "paper": {
+                  "fills": 0,
+                  "trades": 0,
+                  "closed_trades": 0,
+                  "open_trades": 0
+                },
+                "micro_live": {
+                  "fills": 0,
+                  "trades": 0,
+                  "closed_trades": 0,
+                  "open_trades": 0
+                },
+                "live": {
+                  "fills": 0,
+                  "trades": 0,
+                  "closed_trades": 0,
+                  "open_trades": 0
+                }
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.08",
+      "tool": "09.08_cost_mistake_ledger",
+      "runner": "_tools/run_cost_mistake_ledger.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/08_cost_mistake_ledger/attribution/2026-12-29.json",
+          "schema": "apex.attribution.report/v1",
+          "summary": {
+            "available": false,
+            "status": "no_fills",
+            "reason": "no fills and no closed trades through 2026-12-29 \u2014 nothing to attribute",
+            "counts": {
+              "fills": 0,
+              "closed_trades": 0,
+              "attributed_trades": 0,
+              "cost_entries": 0,
+              "mistake_entries": 0
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.09",
+      "tool": "09.09_knowledge_base",
+      "runner": "_tools/run_knowledge_base.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/09_knowledge_base/index.json",
+          "schema": "apex.knowledge.index/v1",
+          "summary": {
+            "status": "indexed",
+            "as_of": "2026-12-29",
+            "counts": {
+              "claims": 13,
+              "by_grade": {
+                "literature": 5,
+                "observed": 8
+              },
+              "by_status": {
+                "fact": 8,
+                "hypothesis": 5
+              },
+              "entities": 13,
+              "sources": 45,
+              "contradictions": {
+                "open": 0,
+                "resolved": 0
+              }
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    },
+    {
+      "component": "09.10",
+      "tool": "09.10_research_question_queue",
+      "runner": "_tools/run_research_queue.py",
+      "status": "ok",
+      "mode": "reused",
+      "exit_code": null,
+      "records": [
+        {
+          "path": "09_learning_eval/10_research_question_queue/queue/2026-12-29.json",
+          "schema": "apex.research.queue/v1",
+          "summary": {
+            "status": "queued",
+            "as_of": "2026-12-29",
+            "total": 31,
+            "open_count": 31,
+            "by_source": {
+              "blocked_hypothesis": 5,
+              "calibration_gap": 4,
+              "uncertainty": 2,
+              "validation_thin": 10,
+              "validation_unavailable": 10
+            },
+            "by_status": {
+              "open": 31
+            }
+          },
+          "valid": true
+        }
+      ],
+      "missing": [],
+      "errors": []
+    }
+  ],
+  "findings": [
+    {
+      "claim": "09.04 drift: status drift \u2014 drift on XAUUSD (EURUSD=watch, XAUUSD=drift)",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/04_drift_detection/drift/2026-12-30.json",
+      "field": "status",
+      "value": "drift"
+    },
+    {
+      "claim": "09.05 decay: no_strategies \u2014 no strategies in 07.04 library as of 2026-12-29: 0 specs (library_state=empty) \u2014 nothing to monitor; no decay claim",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/05_decay_monitor/decay/2026-12-29.json",
+      "field": "status",
+      "value": "no_strategies"
+    },
+    {
+      "claim": "09.06 retraining queue: queued \u2014 1 trigger(s), 1 candidate(s), 1 blocked; 0 auto-promotions",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/06_retraining_queue/queue/2026-12-30.json",
+      "field": "status",
+      "value": "queued"
+    },
+    {
+      "claim": "09.07 track record: no_track_record \u2014 no track record through 2026-12-29: 0 fills and 0 trades across paper / micro_live / live \u2014 no number invented",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/07_track_record/track_record/2026-12-29.json",
+      "field": "status",
+      "value": "no_track_record"
+    },
+    {
+      "claim": "09.08 cost/mistake ledger: no_fills \u2014 no fills and no closed trades through 2026-12-29 \u2014 nothing to attribute",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/08_cost_mistake_ledger/attribution/2026-12-29.json",
+      "field": "status",
+      "value": "no_fills"
+    },
+    {
+      "claim": "09.02 eval suite: overall fail \u2014 12 pass, 3 fail, 7 unavailable (judge advisory only)",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/02_evaluation_harness/evals/2026-12-30.json",
+      "field": "overall",
+      "value": "fail"
+    },
+    {
+      "claim": "09.01 experiment registry: 33 experiments, 2 episodes recorded",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/01_experiment_registry/experiments/index.json",
+      "field": "total_experiments",
+      "value": 33
+    },
+    {
+      "claim": "09.09 knowledge base: 13 claims, 0 open contradictions",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/09_knowledge_base/index.json",
+      "field": "counts.claims",
+      "value": 13
+    },
+    {
+      "claim": "09.10 research queue: 31 open question(s) of 31",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/10_research_question_queue/queue/2026-12-29.json",
+      "field": "open_count",
+      "value": 31
+    },
+    {
+      "claim": "09.03 backtest replay: 2 replay record(s) (completed), e.g. hypothesis:xauusd_1m_momentum_persistence_two_sided",
+      "evidence_tier": "directly_observed",
+      "source": "09_learning_eval/03_backtest_replay/replays/2489ef7b5c140920.json",
+      "field": "status",
+      "value": "completed"
+    }
+  ],
+  "blockers": [
+    "drift: drift on XAUUSD (EURUSD=watch, XAUUSD=drift)",
+    "retraining: 1 trigger(s), 1 candidate(s) blocked \u2014 human approval gate",
+    "track_record: no_track_record"
+  ],
+  "guardrails": {
+    "violations": [],
+    "checks": [
+      {
+        "name": "deterministic_outputs_valid",
+        "passed": true,
+        "detail": "every tool record loaded and passed records.validate"
+      },
+      {
+        "name": "no_fabricated_values",
+        "passed": true,
+        "detail": "every cited number/field exists in the deterministic record"
+      },
+      {
+        "name": "verdict_pinned",
+        "passed": true,
+        "detail": "verdict pinned to review_required (complete)"
+      },
+      {
+        "name": "unavailable_preserved",
+        "passed": true,
+        "detail": "no finding cites a missing/unavailable record"
+      },
+      {
+        "name": "layer_invariants",
+        "passed": true,
+        "detail": "layer 09 invariants hold"
+      }
+    ],
+    "all_passed": true
+  },
+  "runtime": {
+    "agent": "layer-09-agent",
+    "mode": "dry_run",
+    "model_id": null,
+    "agno_available": true,
+    "fallback_reason": null,
+    "agent_called_tools": [],
+    "engine_completed_tools": [
+      "09.01_experiment_registry",
+      "09.02_evaluation_harness",
+      "09.03_backtest_replay",
+      "09.04_drift_detection",
+      "09.05_decay_monitor",
+      "09.06_retraining_queue",
+      "09.07_track_record",
+      "09.08_cost_mistake_ledger",
+      "09.09_knowledge_base",
+      "09.10_research_question_queue"
+    ]
+  },
+  "spec": {
+    "layer": "09",
+    "context": "09_learning_eval/CONTEXT.md",
+    "verdict_rule": "human_approval_gate_pinned",
+    "tools": [
+      "09.01_experiment_registry",
+      "09.02_evaluation_harness",
+      "09.03_backtest_replay",
+      "09.04_drift_detection",
+      "09.05_decay_monitor",
+      "09.06_retraining_queue",
+      "09.07_track_record",
+      "09.08_cost_mistake_ledger",
+      "09.09_knowledge_base",
+      "09.10_research_question_queue"
+    ],
+    "instructions": [
+      "Tum layer 09 (Learning, Research, Simulation aur Evaluation) ke agent ho.",
+      "Live behaviour kabhi silently nahi badalta: learning sirf proposal + evidence deti hai; promotion shadow evidence + insaan ke approve par hoti hai \u2014 tum promotion nahi kar sakte.",
+      "Jo hua woh wahi yaad rehta hai: pre-trade snapshot immutable hai, post-trade review alag record hai.",
+      "Honest measurement: jahan data nahi wahan unavailable / insufficient_history / no_track_record \u2014 number invent nahi.",
+      "Point-in-time aur no look-ahead; sealed holdout par tuning nahi.",
+      "Layer 09 ka koi authority nahi: order nahi bhejti, risk limit nahi badalti, strategy library/validation verdict khud nahi likhti, kill switch ya mode gate touch nahi karti.",
+      "Har claim deterministic tool record se cite karo (source path + field + value); record se bahar number mat banao."
+    ]
+  },
+  "limits": {
+    "llm_role": "advisory layer orchestrator; deterministic verdict pinned by guardrails",
+    "no_fabrication": "every directly-observed finding cites a deterministic record path + field + value",
+    "unavailable": "unavailable stays unavailable",
+    "dry_run": "APEX_AGENT_MODEL + provider key na ho to koi network call nahi",
+    "layer_limits": [
+      "layer 09 has no authority: no orders, no limit changes, no strategy library edits",
+      "no auto-promotion \u2014 promotions require human approval",
+      "missing history stays unavailable / insufficient_history / no_track_record"
+    ]
+  },
+  "schema": "apex.layer.agent_report/v1",
+  "schema_version": 1
+}

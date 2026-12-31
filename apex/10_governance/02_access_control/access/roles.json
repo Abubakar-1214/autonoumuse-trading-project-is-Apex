@@ -1,0 +1,87 @@
+[
+  {
+    "role_id": "role-governance",
+    "name": "governance",
+    "scopes": [
+      "data:read",
+      "governance:sign"
+    ],
+    "max_mode": "paper",
+    "human_only": true,
+    "description": "Human governance sign-off and approvals; LLM/agent never holds this role.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  },
+  {
+    "role_id": "role-live_trader",
+    "name": "live_trader",
+    "scopes": [
+      "data:read",
+      "paper:order",
+      "live:order"
+    ],
+    "max_mode": "live",
+    "human_only": true,
+    "description": "Live order scope; human-only, human-granted, time-limited.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  },
+  {
+    "role_id": "role-operator",
+    "name": "operator",
+    "scopes": [
+      "data:read",
+      "paper:order",
+      "ops:control"
+    ],
+    "max_mode": "paper",
+    "human_only": false,
+    "description": "Paper operations control (pause/replay) without governance sign-off.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  },
+  {
+    "role_id": "role-paper_trader",
+    "name": "paper_trader",
+    "scopes": [
+      "data:read",
+      "paper:order"
+    ],
+    "max_mode": "paper",
+    "human_only": false,
+    "description": "Simulated paper orders only; never live.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  },
+  {
+    "role_id": "role-reader",
+    "name": "reader",
+    "scopes": [
+      "data:read"
+    ],
+    "max_mode": "paper",
+    "human_only": false,
+    "description": "Read-only access to market context and records.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  },
+  {
+    "role_id": "role-researcher",
+    "name": "researcher",
+    "scopes": [
+      "data:read",
+      "research:write"
+    ],
+    "max_mode": "paper",
+    "human_only": false,
+    "description": "Read data and write research artifacts; cannot trade.",
+    "as_of": "2026-12-30",
+    "schema": "apex.access.role/v1",
+    "schema_version": 1
+  }
+]

@@ -1,6 +1,6 @@
 ---
 title: APEX workspace contract
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # APEX workspace contract
@@ -9,7 +9,7 @@ updated: 2026-12-29
 
 Autonomous Forex / metals / futures trading AI. 10 layers. Har layer ek numbered folder hai.
 
-Abhi **Layers 00–09** bane hue hain. `08_risk_execution` 10/10 implemented hai; `09_learning_eval` scaffolded hai (contracts likhe hue, code/records nahi).
+Abhi **Layers 00–10** bane hue hain. `08_risk_execution` 10/10 implemented hai; `09_learning_eval` aur `10_governance` scaffolded hain (contracts likhe hue, code/records nahi).
 
 ## Layers ka farq
 
@@ -25,6 +25,7 @@ Abhi **Layers 00–09** bane hue hain. `08_risk_execution` 10/10 implemented hai
 | `07_strategy/` | Strategy research aur portfolio construction | "Kya karna chahiye, kitna, aur kya nahi karna?" |
 | `08_risk_execution/` | Risk, execution aur trade lifecycle | "Is trade ko bhejna safe hai, bheja gaya, aur kya hua?" |
 | `09_learning_eval/` | Learning, research, simulation aur evaluation | "Hum behtar kaise hote hain — aur kya hum sach mein behtar ho rahe hain?" |
+| `10_governance/` | Reliability, security aur governance | "Kaun authorize karta hai, kis permission se, aur kis record par?" |
 
 Layer 00 ka output raw bytes hain. Layer 01 ka output **trusted, time-aligned, traceable market context** hai.
 Layer 06 ka output calibrated probability hai; Layer 07 uska **strategy research aur trade intent** hai — evidence, cost aur risk limits ke andar.
@@ -33,6 +34,12 @@ Layer 09 system ke tajrube yaad rakhti hai aur sach par naapti hai — experimen
 backtest replay, drift, decay, retraining proposal, track record, cost/mistake ledger, knowledge base,
 research queue. Yeh live behaviour kabhi silently nahi badalti: promotion sirf shadow evidence aur
 insaan ke approve par.
+Layer 10 un sab ko govern karti hai — model/strategy registry aur lineage, access control aur
+roles, secrets governance, policy aur compliance checks, incident aur postmortem log,
+observability/tracing, backup aur disaster recovery, change management, security monitoring
+aur governance board sign-offs. Yeh execute nahi karti: default-deny authorization evidence
+deti hai, insaan hi sign karta hai, aur live trading aaj `not_ready_for_live` hai
+(`registry_empty`, `paper_only`, `no_backups`).
 
 Layer-to-layer I/O contract (har layer kya leti hai, kise deti hai, aur gaps): [INTERFACES.md](INTERFACES.md)
 
@@ -115,6 +122,7 @@ Number tarteeb batata hai. `01_` pehle, `10_` aakhir mein.
 7. Agno / LLM kisi bhi layer ka ingestion engine nahi hai — yeh deterministic infrastructure hai. Agno agent layer (`agents/`) sirf orchestration aur judgment hai: Workflow backbone + typed agents, deterministic gates ke upar; Layer 08 mein zero LLM.
 8. Ghalat data chupke se theek nahi hota — verdict do, correction naya record hai.
 9. Event time aur receive time kabhi merge nahi hote.
+10. Layer 10 default-deny hai: registry record, role grant, compliance sign-off aur verified backup ke bagair deploy/restart/live allowed nahi — aur insaan hi authorize karta hai, LLM/agent kabhi nahi.
 
 ## Check
 

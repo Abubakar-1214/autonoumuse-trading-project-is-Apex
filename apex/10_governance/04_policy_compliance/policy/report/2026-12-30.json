@@ -1,0 +1,233 @@
+{
+  "as_of": "2026-12-30",
+  "status": "paper_only",
+  "live_ready": false,
+  "checks": [
+    {
+      "check_id": "chk-a419c1f7c858980b",
+      "name": "policy_docs_present",
+      "policy_ref": "_shared/policies/security.md; _shared/policies/data-rights.md",
+      "status": "pass",
+      "evidence_ref": "policies:_shared/policies/security.md=sha256:fc9c44633babf427,_shared/policies/data-rights.md=sha256:c83cf95c43a302a8",
+      "reason": null,
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-72b8b4787c9d0c10",
+      "name": "source_approvals_present",
+      "policy_ref": "_shared/policies/data-rights.md",
+      "status": "pass",
+      "evidence_ref": "sources:4 (cftc_cot=public_domain, ecb=cc_by, fred=fred_services_terms, mt5=broker_agreement)",
+      "reason": null,
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-48aeb02b03da5d3a",
+      "name": "recordkeeping_chain_ok",
+      "policy_ref": "08_risk_execution/10_audit/CONTEXT.md",
+      "status": "pass",
+      "evidence_ref": "audit:files=1;events=5;head=b5b400e53c63;visible_le_2026-12-30=5",
+      "reason": null,
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-f445c06ba15a9855",
+      "name": "mode_is_paper",
+      "policy_ref": "08_risk_execution/09_mode_gate/CONTEXT.md",
+      "status": "pass",
+      "evidence_ref": "mode:paper;live_allowed=false;manual_approval_required=true;as_of=2026-12-29T10:11:51+00:00",
+      "reason": null,
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-16100f267f5629e9",
+      "name": "broker_terms_complete",
+      "policy_ref": "notion_research/layer10.md §7 (broker contract obligations)",
+      "status": "fail",
+      "evidence_ref": "01_integrity/07_instrument_intel/instruments/brokers/exness.json",
+      "reason": "broker_terms_missing: margin_rate, margin_call_level, stop_out_level, commission_schedule",
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-635dbe2914a6de22",
+      "name": "obligations_register",
+      "policy_ref": "10_governance/04_policy_compliance/CONTEXT.md",
+      "status": "unavailable",
+      "evidence_ref": null,
+      "reason": "obligations_register_empty",
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-c74e8be183f6f22f",
+      "name": "compliance_signoff",
+      "policy_ref": "10_governance/10_governance_board/CONTEXT.md",
+      "status": "unavailable",
+      "evidence_ref": null,
+      "reason": "no_compliance_signoff",
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    },
+    {
+      "check_id": "chk-3b54d7bbaf6fcad5",
+      "name": "legal_review",
+      "policy_ref": "notion_research/layer10.md §7 (qualified legal review before live)",
+      "status": "unavailable",
+      "evidence_ref": null,
+      "reason": "no_legal_review",
+      "schema": "apex.compliance.check/v1",
+      "schema_version": 1
+    }
+  ],
+  "obligations_count": 0,
+  "open_issues": 0,
+  "reason": "live_ready false: obligations_register=unavailable, compliance_signoff=unavailable, legal_review=unavailable, broker_terms_complete=fail",
+  "disclaimer": "Policy compliance checks report facts about policy evidence on disk; they are not legal advice. A generic regulation text is not jurisdiction-specific advice. A qualified human legal and compliance review is required before any live deployment.",
+  "sources_checked": [
+    {
+      "name": "policy_docs",
+      "path": "_shared/policies",
+      "available": true,
+      "detail": "policies:_shared/policies/security.md=sha256:fc9c44633babf427,_shared/policies/data-rights.md=sha256:c83cf95c43a302a8"
+    },
+    {
+      "name": "source_approvals",
+      "path": "00_acquisition/01_source_registry/sources",
+      "available": true,
+      "detail": "notes=4"
+    },
+    {
+      "name": "entitlement_ledger",
+      "path": "01_integrity/10_entitlement_cost/ledger",
+      "available": true,
+      "detail": "files=1 records=4 allowed=2 denied=2"
+    },
+    {
+      "name": "mode_state",
+      "path": "08_risk_execution/09_mode_gate/state/mode.json",
+      "available": true,
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "audit_ledger",
+      "path": "08_risk_execution/10_audit/audit",
+      "available": true,
+      "detail": "files=1"
+    },
+    {
+      "name": "broker_config",
+      "path": "01_integrity/07_instrument_intel/instruments/brokers/exness.json",
+      "available": true,
+      "detail": "present"
+    },
+    {
+      "name": "obligations_register",
+      "path": "policy/obligations.json",
+      "available": false,
+      "detail": "obligations=0"
+    },
+    {
+      "name": "governance_signoffs",
+      "path": "10_governance/10_governance_board/board/signoffs",
+      "available": false,
+      "detail": "signoffs=0"
+    }
+  ],
+  "spec": {
+    "component": "10.04 policy_compliance",
+    "areas": [
+      "recordkeeping",
+      "reporting",
+      "market_conduct",
+      "data_licence",
+      "operational",
+      "broker_contract"
+    ],
+    "obligation_statuses": [
+      "open",
+      "met",
+      "waived"
+    ],
+    "check_statuses": [
+      "pass",
+      "fail",
+      "unavailable"
+    ],
+    "report_statuses": [
+      "paper_only",
+      "fail",
+      "unavailable",
+      "compliant"
+    ],
+    "check_order": [
+      "policy_docs_present",
+      "source_approvals_present",
+      "recordkeeping_chain_ok",
+      "mode_is_paper",
+      "broker_terms_complete",
+      "obligations_register",
+      "compliance_signoff",
+      "legal_review"
+    ],
+    "live_relevant_checks": [
+      "obligations_register",
+      "compliance_signoff",
+      "legal_review",
+      "broker_terms_complete",
+      "recordkeeping_chain_ok"
+    ],
+    "violation_checks": [
+      "policy_docs_present",
+      "source_approvals_present",
+      "recordkeeping_chain_ok",
+      "mode_is_paper",
+      "obligations_register",
+      "compliance_signoff",
+      "legal_review"
+    ],
+    "non_human_actors": [
+      "llm",
+      "agent",
+      "auto",
+      "system",
+      "bot",
+      "strategy",
+      "capy",
+      "particle",
+      "model",
+      "service"
+    ],
+    "dir_policy": "policy",
+    "file_obligations": "obligations.json",
+    "schemas": [
+      "apex.compliance.obligation/v1",
+      "apex.compliance.check/v1",
+      "apex.compliance.report/v1"
+    ],
+    "owner": "10.04 policy_compliance",
+    "consumers": [
+      "10.08",
+      "10.10"
+    ]
+  },
+  "limits": {
+    "fail_closed": "every check is pass / fail / unavailable; missing evidence is unavailable, never pass",
+    "live_ready_rule": "live_ready true only when obligations_register, compliance_signoff, legal_review, broker_terms_complete and recordkeeping_chain_ok all pass",
+    "no_legal_advice": "report carries a disclaimer; checks state compliance facts, not a legal opinion",
+    "human_signoff_only": "compliance_signoff and legal_review accept only human signers; llm/agent/service actors are rejected",
+    "human_waiver_only": "an obligation waiver (status: waived) needs a human owner; an agent/service cannot waive a requirement",
+    "immutable_obligations": "obligations are create-only; same id same content -> skip, same id different content -> conflict, never overwritten",
+    "no_look_ahead": "sources dated after as_of are ignored; sign-offs, mode state, broker config, policy docs and prior checks are sliced to as_of",
+    "no_execution": "this component authorizes and reports only; order, risk, kill switch and mode gate stay with Layer 08, promotion with 09.06",
+    "empty_is_honest": "0 obligations / 0 sign-offs today -> unavailable and live_ready false; no number is invented",
+    "policy_change_needs_approval": "a policy doc digest that changed since the previous check set needs an approved change record, otherwise fail",
+    "entitlement_is_evidence": "entitlement ledger presence/counts are recorded in sources_checked; they are evidence, not a compliance gate"
+  },
+  "schema": "apex.compliance.report/v1",
+  "schema_version": 1
+}

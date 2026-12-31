@@ -15,7 +15,8 @@ updated: 2026-12-24
 judgment chahiye wahan ek chhota **typed Agent**. Arithmetic, validation, risk aur
 execution yahan nahi — woh apni layers mein pure Python rehte hain.
 
-Design spec: [DESIGN.md](DESIGN.md). Research: `../../docs/agno-layer-research.md`.
+Design spec: [DESIGN.md](DESIGN.md). Har layer ka apna Agent — architecture, roster, orchestration,
+runtime aur build order: [ARCHITECTURE.md](ARCHITECTURE.md). Research: `../../docs/agno-layer-research.md`.
 
 ## Reads
 
@@ -38,12 +39,17 @@ Design spec: [DESIGN.md](DESIGN.md). Research: `../../docs/agno-layer-research.m
 - **Runtime** (`runtime.py`): Agno availability, model env (`APEX_AGENT_MODEL`), dry-run.
 - **Dry-run:** koi model / key na ho to wahi schema deterministic reviewer bharta hai,
   koi network call nahi.
+- **Per-layer agents** (`layer_specs.py`, `layer_agent.py`, `run_layer_agent.py`): ek agent
+  per layer (00–10) — layer CONTEXT se instructions, layer Reads se inputs, layer ke
+  `_tools/run_*.py` deterministic tools, output `apex.layer.agent_report/v1`. Pilot: 06 aur
+  09. Design: [LAYER_AGENTS.md](LAYER_AGENTS.md).
 
 ## Writes
 
 | Output | Path |
 |---|---|
 | Decision brief (`apex.agents.decision_brief/v1`) | `agents/records/decision_brief/<pair>/<date>.json` |
+| Layer agent report (`apex.layer.agent_report/v1`) | `<layer_slug>/agent/report/<date>.json` (pilot: `06_forecasting/agent/report/2026-12-24.json`, `09_learning_eval/agent/report/2026-12-30.json`) |
 
 ## Check
 

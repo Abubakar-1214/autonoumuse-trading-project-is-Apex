@@ -1,0 +1,178 @@
+{
+  "as_of": "2026-12-30",
+  "status": "no_incidents",
+  "counts": {
+    "total": 0,
+    "by_severity": {
+      "sev1": 0,
+      "sev2": 0,
+      "sev3": 0,
+      "sev4": 0
+    },
+    "by_status": {
+      "open": 0,
+      "contained": 0,
+      "resolved": 0,
+      "closed": 0
+    }
+  },
+  "incidents": [],
+  "mttd": null,
+  "mttr": null,
+  "recurrence": null,
+  "postmortem_due": [],
+  "runbooks": [],
+  "sources_checked": [
+    {
+      "name": "kill_switch",
+      "available": true,
+      "status": "clear",
+      "detail": "status=clear armed=False sequence=0"
+    },
+    {
+      "name": "mode_gate",
+      "available": true,
+      "status": "paper",
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "reconciliation",
+      "available": true,
+      "status": "available",
+      "detail": "1 recon record(s) <= as_of; statuses=['no_book']"
+    },
+    {
+      "name": "audit_ledger",
+      "available": true,
+      "status": "available",
+      "detail": "5 event(s) <= as_of"
+    },
+    {
+      "name": "observability_health",
+      "available": true,
+      "status": "partial",
+      "detail": "1 health report(s) <= as_of; latest=partial"
+    },
+    {
+      "name": "drift_alerts",
+      "available": true,
+      "status": "advisory",
+      "detail": "2 advisory drift alert(s); never auto-incidents"
+    },
+    {
+      "name": "existing_incidents",
+      "available": false,
+      "status": "empty",
+      "detail": "0 existing incident record(s)"
+    },
+    {
+      "name": "existing_postmortems",
+      "available": false,
+      "status": "empty",
+      "detail": "0 existing postmortem record(s)"
+    },
+    {
+      "name": "runbooks",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 runbook(s)"
+    },
+    {
+      "name": "incident_feed",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 feed item(s)"
+    },
+    {
+      "name": "postmortem_feed",
+      "available": false,
+      "status": "unavailable",
+      "detail": "0 feed item(s)"
+    }
+  ],
+  "spec": {
+    "component": "10.05_incident_log",
+    "severities": [
+      "sev1",
+      "sev2",
+      "sev3",
+      "sev4"
+    ],
+    "kinds": [
+      "kill_switch",
+      "recon_mismatch",
+      "broker_unavailable",
+      "feed_outage",
+      "execution_anomaly",
+      "error_spike",
+      "security",
+      "manual"
+    ],
+    "statuses": [
+      "open",
+      "contained",
+      "resolved",
+      "closed"
+    ],
+    "action_item_statuses": [
+      "open",
+      "in_progress",
+      "done",
+      "cancelled"
+    ],
+    "postmortem_required_severities": [
+      "sev1",
+      "sev2"
+    ],
+    "incident_id": "inc-<sha256(detected_at|kind|source_ref)[:16]>",
+    "detection_rules": {
+      "kill_switch": "kill_switch.state armed=true or status=armed or trigger present -> sev1 kill_switch",
+      "recon_mismatch": "recon/<date>.json status=mismatch -> sev2 recon_mismatch; clean/no_book/unavailable are expected states",
+      "mode_change": "audit mode_change where not (from is null and to is paper) -> execution_anomaly; sev2 when to is a live mode, else sev4",
+      "audit_error": "audit event type=error -> sev3 error_spike",
+      "advisory_only": "drift alerts and observability health are read for context only; they never auto-open an incident"
+    },
+    "severity_rules": {
+      "sev1": "live orders/positions affected or kill-switch trip",
+      "sev2": "reconciliation mismatch, broker unavailable, or a transition into a live mode",
+      "sev3": "feed degraded / advisory escalated / audit error",
+      "sev4": "minor operational change"
+    },
+    "metrics": {
+      "mttd": "detected_at - first_signal_at, only when first_signal_at is recorded",
+      "mttr": "resolution.at - opened_at for resolved/closed incidents with a resolution",
+      "recurrence": "same kind within 30 days"
+    },
+    "postmortem": {
+      "reviewed_by": "must be a human actor (llm/agent/service/broker rejected)",
+      "action_items": "non-empty; each item needs item, owner, status",
+      "immutable": "written as a separate file; the incident record is never mutated"
+    },
+    "writes": {
+      "incident": "incidents/<incident_id>.json",
+      "postmortem": "incidents/<incident_id>.postmortem.json",
+      "index": "incidents/index.json"
+    },
+    "schemas": [
+      "apex.incident.record/v1",
+      "apex.incident.postmortem/v1",
+      "apex.incident.index/v1"
+    ],
+    "advisory_only": "records and reports; never trips the kill switch or changes mode",
+    "blameless": "postmortems carry facts and actions, never person blame"
+  },
+  "limits": {
+    "no_incident_invention": "automatic detection only fires on the named evidence rules; recon no_book/unavailable and the null -> paper baseline mode change are expected states, not incidents",
+    "advisory_only": "the incident log records and recommends only; kill switch, mode gate and reconciliation stay in Layer 08",
+    "immutable_records": "incident and postmortem files are create-only; a differing record for the same id is a conflict (exit 1)",
+    "human_review": "postmortem.reviewed_by must be a human actor — an LLM, agent, service or broker id is rejected",
+    "postmortem_required": "sev1/sev2 incidents carry postmortem_required=true; the index lists them in postmortem_due until a postmortem exists",
+    "metrics_honest": "mttd, mttr and recurrence stay null whenever the input data is absent; no number is invented",
+    "no_look_ahead": "only evidence dated <= as_of is read; future feed items and sources are ignored",
+    "no_wall_clock": "as_of comes from --date; no wall clock enters detection, ids or metrics",
+    "blameless": "postmortems record facts and actions, not blame",
+    "dedupe": "same incident_id with the same canonical content is a duplicate skip"
+  },
+  "schema": "apex.incident.index/v1",
+  "schema_version": 1
+}

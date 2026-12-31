@@ -1,6 +1,6 @@
 ---
 title: APEX — Layer-to-layer I/O contract
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # APEX — Layer-to-layer I/O contract
@@ -28,7 +28,7 @@ flowchart TD
     L07["07 Strategy<br/>registry · validation · fusion · library · routing · cost · sizing · portfolio · decision"]
     L08["08 Risk, Execution & Trade Lifecycle<br/>scaffolded · pretrade · stress/margin · orders · routing · fills · lifecycle · recon · kill switch · mode · audit"]
     L09["09 Learning, Research, Simulation & Evaluation<br/>scaffolded · experiment · eval · replay · drift · decay · retrain · track record · cost/mistake · knowledge · questions"]
-    L10["10 Governance (planned)"]
+    L10["10 Governance<br/>scaffolded · registry · access · secrets · compliance · incidents · tracing · backup DR · change · cyber · board"]
 
     L00 -->|"raw objects, index, source registry"| L01
     L00 -.->|"raw objects (direct: bars, FRED/ECB, COT)"| L02
@@ -56,7 +56,11 @@ flowchart TD
     L01 -.->|"broker config, calendar, events"| L08
     L07 -.->|"validation, registry, library, cost, decisions"| L09
     L08 -.->|"fills, trades, account, mode, audit ledger"| L09
-    L09 -.->|"experiments, evals, drift, decay, retraining proposals, claims"| L10
+    L08 -.->|"audit ledger, mode, kill switch, recon, confirmations"| L10
+    L07 -.->|"strategy library, trade decisions"| L10
+    L09 -.->|"experiments, evals, drift, retraining candidates/promotions, episodes"| L10
+    L10 -.->|"registry allowlist, permissions, sign-off (fail-closed refs)"| L09
+    L10 -.->|"compliance / evidence refs (advisory)"| L08
     L09 -.->|"retraining / promotion proposals (future, advisory)"| L07
 ```
 
@@ -438,7 +442,7 @@ bypass nahi kar sakta; HITL confirmation order bhejne se pehle.
 | 08.07 | Reconciliation + account snapshot | `apex.position.recon/v1` | `07_position_reconciliation/recon/<date>.json`, `07_position_reconciliation/recon/account/<date>.json` | 08.08, 08.10; future 07.07/07.08/07.09 account equity |
 | 08.08 | Kill switch state | `apex.killswitch.state/v1` | `08_kill_switch/state/kill_switch.json` | 08.01, 08.04, 08.09, 08.10 |
 | 08.09 | Mode state | `apex.mode.gate/v1` | `09_mode_gate/state/mode.json` | 08.01, 08.04, 08.10 |
-| 08.10 | Audit ledger | `apex.audit.event/v1` | `10_audit/audit/<yyyy-mm>.jsonl` | Layer 10 (planned) governance; sab components |
+| 08.10 | Audit ledger | `apex.audit.event/v1` | `10_audit/audit/<yyyy-mm>.jsonl` | 10_governance (scaffolded) governance; sab components |
 
 ### Gaps
 
@@ -490,14 +494,14 @@ Python se, LLM judge sirf advisory.
 
 | # | Output | Schema (proposed, `records.py` mein register nahi) | Path | Downstream consumers |
 |---|---|---|---|---|
-| 09.01 | Experiment record + episode memory | `apex.experiment.record/v1`, `apex.memory.episode/v1` | `01_experiment_registry/experiments/<experiment_id>.json`, `episodes/<episode_id>.json` | 09.02, 09.05, 09.10; Layer 10 (planned) |
-| 09.02 | Eval suite + eval run | `apex.eval.suite/v1`, `apex.eval.run/v1` | `02_evaluation_harness/suites/<suite_id>.json`, `evals/<date>.json` | 09.06; Layer 10 (planned) |
+| 09.01 | Experiment record + episode memory | `apex.experiment.record/v1`, `apex.memory.episode/v1` | `01_experiment_registry/experiments/<experiment_id>.json`, `episodes/<episode_id>.json` | 09.02, 09.05, 09.10; 10_governance (scaffolded) |
+| 09.02 | Eval suite + eval run | `apex.eval.suite/v1`, `apex.eval.run/v1` | `02_evaluation_harness/suites/<suite_id>.json`, `evals/<date>.json` | 09.06; 10_governance (scaffolded) |
 | 09.03 | Backtest replay + event log | `apex.backtest.replay/v1` | `03_backtest_replay/replays/<replay_id>.json`, `replays/<replay_id>/events.jsonl` | 09.06, 09.07 |
 | 09.04 | Drift report + alerts | `apex.drift.report/v1`, `apex.drift.alert/v1` | `04_drift_detection/drift/<date>.json`, `alerts/<date>.jsonl` | 09.06, 09.10 |
 | 09.05 | Decay report | `apex.decay.report/v1` | `05_decay_monitor/decay/<date>.json` | 09.06, 09.10 |
-| 09.06 | Retraining queue + candidate + promotion | `apex.retrain.queue/v1`, `apex.retrain.candidate/v1`, `apex.retrain.promotion/v1` | `06_retraining_queue/queue/<date>.json`, `candidates/<candidate_id>.json`, `promotions/<promotion_id>.json` | Layer 10 (planned — model registry / deployment) |
+| 09.06 | Retraining queue + candidate + promotion | `apex.retrain.queue/v1`, `apex.retrain.candidate/v1`, `apex.retrain.promotion/v1` | `06_retraining_queue/queue/<date>.json`, `candidates/<candidate_id>.json`, `promotions/<promotion_id>.json` | 10_governance (scaffolded — model registry / deployment) |
 | 09.07 | Track record | `apex.trackrecord.day/v1`, `apex.trackrecord.strategy/v1` | `07_track_record/track_record/<date>.json`, `strategies/<strategy_id>.json` | 08.09 promotion evidence (read-only); 09.05 |
-| 09.08 | Cost / mistake ledger + attribution | `apex.cost.ledger/v1`, `apex.mistake.log/v1`, `apex.attribution.report/v1` | `08_cost_mistake_ledger/ledger/<yyyy-mm>.jsonl`, `mistakes/<yyyy-mm>.jsonl`, `attribution/<date>.json` | 09.10; Layer 10 (planned) |
+| 09.08 | Cost / mistake ledger + attribution | `apex.cost.ledger/v1`, `apex.mistake.log/v1`, `apex.attribution.report/v1` | `08_cost_mistake_ledger/ledger/<yyyy-mm>.jsonl`, `mistakes/<yyyy-mm>.jsonl`, `attribution/<date>.json` | 09.10; 10_governance (scaffolded) |
 | 09.09 | Knowledge claims + entities | `apex.knowledge.claim/v1`, `apex.knowledge.entity/v1` | `09_knowledge_base/claims/<claim_id>.json`, `entities/<entity_id>.json` | 09.10; research retrieval |
 | 09.10 | Research questions + queue | `apex.research.question/v1`, `apex.research.queue/v1` | `10_research_question_queue/questions/<question_id>.json`, `queue/<date>.json` | 09.06; 07.01 pre-registration (manual) |
 
@@ -509,16 +513,75 @@ Python se, LLM judge sirf advisory.
   snapshot per instrument (`2026-12-20`), 1500 daily bars per instrument. Is liye 09.03 replay ka
   aaj ka jawab `no_strategies`, 09.04 drift `insufficient_history`, 09.05 decay `no_history`,
   09.07 track record `no_track_record`, 09.08 cost ledger `no_fills` hain — numbers invent nahi.
-- **Model registry / trained model artifacts nahi** (Layer 10 planned) — 09.06 promotion
+- **Model registry / trained model artifacts nahi** (10_governance scaffolded) — 09.06 promotion
   `unavailable`; koi human approval mechanism (HITL record) abhi nahi.
 - **Intraday / tick data nahi** — backtest replay sirf daily bars par.
 - Proposed schema ids `_shared/records.py` mein register nahi (scaffold ke baad).
 
-## Planned — Layer 10
+## Layer 10 — Reliability, Security & Governance (`10_governance/`)
 
-Layer 10 (Governance) abhi nahi bana — koi folder, `CONTEXT.md`, contract ya schema id nahi.
-08.10 audit ledger aur Layer 09 ke proposals (experiments, evals, retraining/promotion, track
-record, knowledge claims) us ke future inputs hain.
+**Status (2026-12-30 snapshot):** `scaffolded` — 10 contracts likhe hue (`10_governance/CONTEXT.md`),
+koi code, test, record ya `_shared/records.py` schema registration nahi. Layer 10 execute nahi
+karti: default-deny authorization evidence deti hai, insaan hi sign karta hai, aur live trading
+aaj `not_ready_for_live` hai (`registry_empty`, `default_deny`, `paper_only`, `no_incidents`,
+`no_backups`).
+
+### Inputs
+
+| Upstream | Kya | Record / schema | Path |
+|---|---|---|---|
+| 08.10 | Audit ledger | `apex.audit.event/v1` | `08_risk_execution/10_audit/audit/2026-12.jsonl` (5 events) — 10.05, 10.06, 10.09, 10.10 |
+| 08.09 | Mode state | `apex.mode.gate/v1` | `08_risk_execution/09_mode_gate/state/mode.json` (`paper`, `live_allowed: false`) — 10.02, 10.04, 10.05, 10.07, 10.10 |
+| 08.08 | Kill switch state | `apex.killswitch.state/v1` | `08_risk_execution/08_kill_switch/state/kill_switch.json` (`clear`) — 10.05, 10.07, 10.10 |
+| 08.07 | Reconciliation + account snapshot | `apex.position.recon/v1`, `apex.account.snapshot/v1` | `08_risk_execution/07_position_reconciliation/recon/<date>.json` (`no_book`), `recon/account/2026-12-29.json` — 10.06, 10.07, 10.09 |
+| 08.04 | HITL confirmations | `apex.order.routing/v1` | `08_risk_execution/04_order_routing/confirmations/<order_id>.json` — 10.02 (0 records) |
+| 07.04 | Strategy library | `apex.strategy.library/v1` | `07_strategy/04_strategy_library/library/index.json` (0 specs) — 10.01, 10.08 |
+| 07.10 | Trade intent decisions | `apex.decision.intent/v1` | `07_strategy/10_decision_gate/decision/<instrument>/<date>.json` — 10.10 (reconstruction) |
+| 09.01 | Experiment records + episodes | `apex.experiment.record/v1`, `apex.memory.episode/v1` | `09_learning_eval/01_experiment_registry/experiments/<experiment_id>.json`, `episodes/<episode_id>.json` (33 + 2) — 10.01, 10.06, 10.08, 10.10 |
+| 09.02 | Eval runs | `apex.eval.run/v1` | `09_learning_eval/02_evaluation_harness/evals/2026-12-29.json` — 10.01, 10.06 |
+| 09.04 | Drift alerts | `apex.drift.alert/v1` | `09_learning_eval/04_drift_detection/alerts/2026-12-30.jsonl` — 10.05 (advisory) |
+| 09.06 | Retraining queue + candidates + promotions | `apex.retrain.queue/v1`, `apex.retrain.candidate/v1`, `apex.retrain.promotion/v1` | `09_learning_eval/06_retraining_queue/queue/<date>.json`, `candidates/rc-79607e0eafff81c8.json` (`blocked`), `promotions/` (0) — 10.01, 10.08, 10.10 |
+| 09.07 | Track record | `apex.trackrecord.day/v1` | `09_learning_eval/07_track_record/track_record/2026-12-29.json` — 10.10 |
+| 09.08 | Cost / mistake ledger | `apex.cost.ledger/v1` | `09_learning_eval/08_cost_mistake_ledger/ledger/` (empty) — 10.06 |
+| 09.09 | Knowledge claims | `apex.knowledge.claim/v1` | `09_learning_eval/09_knowledge_base/claims/<claim_id>.json` (13) — 10.01 |
+| 09.10 | Research question queue | `apex.research.queue/v1` | `09_learning_eval/10_research_question_queue/queue/<date>.json` — 10.05 |
+| 01.07 | Broker config | — | `01_integrity/07_instrument_intel/instruments/brokers/exness.json` — 10.04 |
+| 00.01 | Source approvals | — (markdown) | `00_acquisition/01_source_registry/sources/` (4: `cftc-cot.md`, `ecb.md`, `fred.md`, `mt5.md`) — 10.03, 10.04 |
+| 01.10 | Entitlement ledger | — | `01_integrity/10_entitlement_cost/ledger/<yyyy-mm>.jsonl` — 10.04 |
+| policies | Security + data rights | policy markdown | `_shared/policies/security.md`, `_shared/policies/data-rights.md` — 10.02, 10.03, 10.04 |
+| agents | Decision briefs | `apex.agents.decision_brief/v1` | `agents/records/decision_brief/<pair>/2026-12-20.json` — 10.02, 10.06 |
+| internal | Registry, access, secrets, compliance, incidents, traces, backup, changes, security alerts, sign-offs | proposed schemas | 10 ke neeche outputs |
+
+### Outputs
+
+| # | Output | Schema (proposed, `records.py` mein register nahi) | Path | Downstream consumers |
+|---|---|---|---|---|
+| 10.01 | Registry entry + index | `apex.registry.entry/v1`, `apex.registry.index/v1` | `01_model_registry/registry/entries/<entry_id>.json`, `registry/index.json` | 09.06 promotion gate (`layer10_registry_present`); 10.08, 10.10 |
+| 10.02 | Roles, actors, grants, access log, report | `apex.access.role/v1`, `apex.access.actor/v1`, `apex.access.grant/v1`, `apex.access.log/v1`, `apex.access.report/v1` | `02_access_control/access/roles.json`, `access/actors/<actor_id>.json`, `access/grants/<grant_id>.json`, `access/log/<date>.jsonl`, `access/report/<date>.json` | 10.09, 10.10 |
+| 10.03 | Secrets inventory + report | `apex.secret.ref/v1`, `apex.secret.report/v1` | `03_secrets_governance/secrets/inventory.json`, `secrets/report/<date>.json` | 10.09, 10.10 |
+| 10.04 | Obligations, checks + compliance report | `apex.compliance.obligation/v1`, `apex.compliance.check/v1`, `apex.compliance.report/v1` | `04_policy_compliance/policy/obligations.json`, `policy/checks/<date>.json`, `policy/report/<date>.json` | 10.08, 10.10 |
+| 10.05 | Incidents, postmortems + index | `apex.incident.record/v1`, `apex.incident.postmortem/v1`, `apex.incident.index/v1` | `05_incident_log/incidents/<incident_id>.json`, `incidents/<incident_id>.postmortem.json`, `incidents/index.json` | 10.10 |
+| 10.06 | Traces, trace index + health | `apex.trace.run/v1`, `apex.trace.index/v1`, `apex.obs.health/v1` | `06_observability_tracing/tracing/runs/<run_id>.json`, `tracing/index.json`, `observability/health/<date>.json` | 10.05, 10.10 |
+| 10.07 | Backup manifests, restore tests, DR plan, restart auth | `apex.backup.manifest/v1`, `apex.backup.restore_test/v1`, `apex.dr.plan/v1`, `apex.dr.restart_auth/v1` | `07_backup_dr/backup/manifests/<backup_id>.json`, `backup/restore_tests/<test_id>.json`, `dr/plans/<plan_id>.json`, `dr/restart_auth/<date>.json` | 10.10 |
+| 10.08 | Change records, verifications + index | `apex.change.record/v1`, `apex.change.verification/v1`, `apex.change.index/v1` | `08_change_management/changes/<change_id>.json`, `changes/verifications/<change_id>.json`, `changes/index.json` | 10.09, 10.10 |
+| 10.09 | Security alerts, report, tasks | `apex.security.alert/v1`, `apex.security.report/v1`, `apex.security.task/v1` | `09_security_monitoring/security/alerts/<date>.jsonl`, `security/report/<date>.json`, `security/tasks/<task_id>.json` | 10.05, 10.10 |
+| 10.10 | Sign-offs, reviews, autonomy transitions, reconstructions | `apex.governance.signoff/v1`, `apex.governance.review/v1`, `apex.governance.autonomy/v1`, `apex.governance.reconstruction/v1` | `10_governance_board/board/signoffs/<signoff_id>.json`, `board/reviews/<date>.json`, `board/autonomy/<transition_id>.json`, `board/reconstructions/<decision_id>.json` | gate reference only — 08.09 mode arm / 09.06 promotion (future); aaj koi reader nahi |
+
+### Gaps
+
+- Saare 10 components `scaffolded` — koi `_tools/run_*.py`, test, record ya `_shared/records.py`
+  schema registration nahi.
+- **Data reality:** 0 registered model/strategy versions (`registry_empty`), 0 role grants
+  (`default_deny`; audit ledger se 3 service actors), secret store `unavailable`, 0 compliance
+  obligations/sign-offs (`paper_only`), 0 incidents, 0 backups (`no_backups`), 0 change records
+  (`no_changes`), 0 security alerts, latency/cost telemetry `unavailable`, 0 governance sign-offs
+  (`not_ready_for_live`). Sirf 5 audit events aur existing Layer 08/09 state se derived records
+  bante hain — numbers invent nahi.
+- **Model registry record nahi** — 09.06 promotion gate `layer10_registry_present` is liye
+  `unavailable` rehta hai (aaj 0 promotion records).
+- **Human identities / approval mechanism nahi** — koi human actor record disk par nahi; grant,
+  approval aur sign-off records implementation par hi banenge.
+- Proposed schema ids `_shared/records.py` mein register nahi (scaffold ke baad).
 
 ## Cross-layer gap summary
 
@@ -536,6 +599,7 @@ record, knowledge claims) us ke future inputs hain.
 | `08_risk_execution` ka equity/fills/stop output | 07.02, 07.07, 07.08 | Layer 08 scaffolded — records nahi (MT5 live bridge only) |
 | `07_strategy/10_decision_gate/decision/<instrument>/<date>.json` | Layer 08 | 07.10 record maujood (`no_trade`, `intents: []`); Layer 08 implemented |
 | `08_risk_execution` ka fills/trades output | 09.07, 09.08 | Layer 08 implemented magar 0 fills / 0 trades (koi order nahi) |
+| `10_governance` registry record (`apex.registry.entry/v1`) | 09.06 promotion gate | 10_governance scaffolded — 0 entries (`registry_empty`) |
 
 ### B. Outputs jinko aaj koi nahi padhta
 
@@ -558,7 +622,8 @@ record, knowledge claims) us ke future inputs hain.
 | 06 | scenario tree (06.08) | `apex.scenarios.state/v1` |
 | 07 | fusion (07.03) — sirf nominal 07.04 Reads, aaj use nahi | `apex.fusion.view/v1` |
 | 07 | decision gate trade intent (07.10) — Layer 08 implemented (0 orders aaj) | `apex.decision.intent/v1` |
-| 09 | saare outputs (09.01–09.10) — Layer 10 planned; aaj koi consumer nahi | proposed ids (Layer 09 CONTEXT) |
+| 09 | saare outputs (09.01–09.10) — 10_governance (scaffolded) inputs; aaj koi record-level consumer nahi | proposed ids (Layer 09 CONTEXT) |
+| 10 | saare outputs (10.01–10.10) — aaj koi consumer nahi (future: 09.06 registry gate, 08.09 mode arm) | proposed ids (Layer 10 CONTEXT) |
 
 ### C. Components bane hi nahi / schema registered nahi
 
@@ -574,7 +639,7 @@ record, knowledge claims) us ke future inputs hain.
 | 05 | 05.08 geopolitical_risk | scaffolded (blocked) | nahi |
 | 08 | 08.01–08.10 risk_execution | scaffolded | nahi (proposed ids CONTEXT mein) |
 | 09 | 09.01–09.10 learning_eval | scaffolded | nahi (proposed ids CONTEXT mein) |
-| 10 | governance | planned | nahi |
+| 10 | 10.01–10.10 governance | scaffolded | nahi (proposed ids CONTEXT mein) |
 
 ### D. Declared path vs actual disk (contract drift)
 
@@ -593,7 +658,7 @@ record, knowledge claims) us ke future inputs hain.
 
 ## Grounding
 
-- Layer-level Reads/Writes: `00_acquisition/CONTEXT.md` … `09_learning_eval/CONTEXT.md`
+- Layer-level Reads/Writes: `00_acquisition/CONTEXT.md` … `10_governance/CONTEXT.md`
 - Component Reads/Writes: har `<layer>/<component>/CONTEXT.md`
 - Schema ids: [`_shared/records.py`](_shared/records.py) (plus `record-envelope` contract [`_shared/contracts/record-envelope.md`](_shared/contracts/record-envelope.md))
 - Importable module paths: [`_tools/apexpath.py`](_tools/apexpath.py)

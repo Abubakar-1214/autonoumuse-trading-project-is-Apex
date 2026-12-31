@@ -94,6 +94,16 @@ MODULE_DIRS = (
     "09_learning_eval/08_cost_mistake_ledger",
     "09_learning_eval/09_knowledge_base",
     "09_learning_eval/10_research_question_queue",
+    "10_governance/01_model_registry",
+    "10_governance/02_access_control",
+    "10_governance/03_secrets_governance",
+    "10_governance/04_policy_compliance",
+    "10_governance/05_incident_log",
+    "10_governance/06_observability_tracing",
+    "10_governance/07_backup_dr",
+    "10_governance/08_change_management",
+    "10_governance/09_security_monitoring",
+    "10_governance/10_governance_board",
 )
 
 

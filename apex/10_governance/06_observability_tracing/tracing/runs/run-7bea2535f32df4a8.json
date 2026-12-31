@@ -1,0 +1,41 @@
+{
+  "run_id": "run-7bea2535f32df4a8",
+  "kind": "mode_gate",
+  "actor": "service:mode_gate",
+  "source": "audit_ledger",
+  "source_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl",
+  "started_at": "2026-12-29T10:11:51Z",
+  "ended_at": "2026-12-29T10:11:51Z",
+  "duration_ms": null,
+  "cost": null,
+  "status": "ok",
+  "steps": [
+    {
+      "step": "mode_change",
+      "actor": "service:mode_gate",
+      "status": "ok",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl#mode-61cadfebd9cdcb3d",
+      "event_id": "mode-61cadfebd9cdcb3d",
+      "seq": 3,
+      "outcome": "mode:paper"
+    }
+  ],
+  "tool_calls": [],
+  "errors": [],
+  "telemetry": {
+    "latency": false,
+    "cost": false,
+    "tool_calls": 0
+  },
+  "caveats": [
+    "derived from audit events only \u2014 no timing or cost recorded"
+  ],
+  "event_ids": [
+    "mode-61cadfebd9cdcb3d"
+  ],
+  "schema": "apex.trace.run/v1",
+  "schema_version": 1
+}

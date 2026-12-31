@@ -1,0 +1,15 @@
+{
+  "actor_id": "service:position_reconciliation",
+  "kind": "service",
+  "roles": [],
+  "scopes": [],
+  "status": "unassigned",
+  "first_seen": "2026-12-29T23:59:59Z",
+  "last_seen": "2026-12-29T23:59:59Z",
+  "source_refs": [
+    "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=4",
+    "08_risk_execution/10_audit/audit/2026-12.jsonl#seq=5"
+  ],
+  "schema": "apex.access.actor/v1",
+  "schema_version": 1
+}

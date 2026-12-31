@@ -1,0 +1,89 @@
+{
+  "as_of": "2026-12-30",
+  "status": "registry_empty",
+  "counts": {
+    "models": 0,
+    "strategies": 0,
+    "configs": 0,
+    "allowlisted": 0
+  },
+  "champions": {},
+  "allowlist": [],
+  "traceability": {
+    "total": 0,
+    "with_hash": 0,
+    "with_training_window": 0,
+    "with_eval_ref": 0,
+    "version_hash_coverage": null
+  },
+  "entries": [],
+  "reason": "registry_empty",
+  "spec": {
+    "kinds": [
+      "model",
+      "strategy",
+      "config",
+      "prompt"
+    ],
+    "deployment_statuses": [
+      "candidate",
+      "shadow",
+      "approved",
+      "active",
+      "retired",
+      "rolled_back"
+    ],
+    "allowlist_deployment_statuses": [
+      "approved",
+      "active"
+    ],
+    "entry_statuses": [
+      "registered",
+      "allowlisted",
+      "blocked"
+    ],
+    "index_statuses": [
+      "registry_empty",
+      "available"
+    ],
+    "allowlist_order": [
+      "deployment_approved",
+      "artifact_hash_present",
+      "training_window_present",
+      "eval_ref_present",
+      "approval_human",
+      "approval_approved",
+      "approval_not_future",
+      "promotion_record_present"
+    ],
+    "non_human_actors": [
+      "llm",
+      "agent",
+      "auto",
+      "system",
+      "bot",
+      "strategy",
+      "capy",
+      "particle",
+      "model"
+    ],
+    "dir_entries": "entries",
+    "file_index": "index.json",
+    "schemas": [
+      "apex.registry.entry/v1",
+      "apex.registry.index/v1"
+    ]
+  },
+  "limits": {
+    "default_deny": "an entry is allowlisted only when every gate passes; a missing artifact hash, eval ref, human approval, promotion record or future approval -> allowlisted false with a named reason",
+    "human_authorizes": "approval.approved_by must be a human actor; llm/agent/auto/system/bot/strategy/model actors are rejected — the registry never signs for a human",
+    "immutable_records": "registry/entries/<entry_id>.json is create-only; a differing collision is refused and nothing is overwritten",
+    "deterministic_id": "entry_id = reg-<sha256(kind|name|version|artifact_hash)[:16]>; same input -> same entry -> duplicate skip",
+    "copy_not_recompute": "training window, data hash and eval refs are copied from upstream records; no number is recomputed or invented",
+    "no_look_ahead": "sources and entries are sliced to as_of <= --date; approval.approved_at and training_window.end must be <= as_of; no wall clock is read",
+    "empty_is_honest": "0 entries today -> status registry_empty, counts 0, champions {}, allowlist [], version_hash_coverage null",
+    "no_gate_authority": "the registry records entries and an index only; promotion is 09.06, deploy/mode gate is 08.09 — it never executes or authorizes a trade"
+  },
+  "schema": "apex.registry.index/v1",
+  "schema_version": 1
+}

@@ -1,0 +1,130 @@
+{
+  "as_of": "2026-12-30",
+  "status": "blocked",
+  "passed": false,
+  "passed_count": 4,
+  "check_count": 8,
+  "checks": [
+    {
+      "name": "backup_verified",
+      "passed": false,
+      "reason": "no_backup",
+      "evidence_ref": null
+    },
+    {
+      "name": "restore_test_pass",
+      "passed": false,
+      "reason": "restore_not_tested",
+      "evidence_ref": null
+    },
+    {
+      "name": "recovery_plan_present",
+      "passed": false,
+      "reason": "recovery_plan_missing",
+      "evidence_ref": null
+    },
+    {
+      "name": "audit_chain_ok",
+      "passed": true,
+      "reason": null,
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl"
+    },
+    {
+      "name": "broker_reconciled",
+      "passed": true,
+      "reason": null,
+      "evidence_ref": "08_risk_execution/07_position_reconciliation/recon/2026-12-29.json"
+    },
+    {
+      "name": "kill_switch_readable",
+      "passed": true,
+      "reason": null,
+      "evidence_ref": "08_risk_execution/08_kill_switch/state/kill_switch.json"
+    },
+    {
+      "name": "mode_default_paper",
+      "passed": true,
+      "reason": null,
+      "evidence_ref": "08_risk_execution/09_mode_gate/state/mode.json"
+    },
+    {
+      "name": "human_restart_approval",
+      "passed": false,
+      "reason": "human_approval_missing",
+      "evidence_ref": null
+    }
+  ],
+  "failed_checks": [
+    "backup_verified",
+    "restore_test_pass",
+    "recovery_plan_present",
+    "human_restart_approval"
+  ],
+  "blocked_by": [
+    "no_backup",
+    "restore_not_tested",
+    "recovery_plan_missing",
+    "human_approval_missing"
+  ],
+  "authorized_by": null,
+  "approval": null,
+  "backup_id": null,
+  "restore_test_id": null,
+  "plan_id": null,
+  "sources_checked": {
+    "audit_chain": {
+      "ok": true,
+      "events": 5,
+      "head_hash": "b5b400e53c634f410a535acf63e73321df7f0628eb70e8f9294e1f0b83ae7678",
+      "ledger_events": 5
+    },
+    "recon": {
+      "available": true,
+      "date": "2026-12-29",
+      "status": "no_book"
+    },
+    "kill_switch": {
+      "available": true,
+      "status": "clear",
+      "armed": false
+    },
+    "mode": {
+      "available": true,
+      "mode": "paper",
+      "live_allowed": false
+    },
+    "manifests": 0,
+    "restore_tests": 0,
+    "plans": 0,
+    "state_inventory": {
+      "files": 138,
+      "bytes": 612862
+    }
+  },
+  "spec": {
+    "component": "10.07_backup_dr",
+    "preconditions": [
+      "backup_verified",
+      "restore_test_pass",
+      "recovery_plan_present",
+      "audit_chain_ok",
+      "broker_reconciled",
+      "kill_switch_readable",
+      "mode_default_paper",
+      "human_restart_approval"
+    ],
+    "recon_ok_statuses": [
+      "clean",
+      "no_book"
+    ],
+    "max_recon_age_days": 7
+  },
+  "limits": {
+    "authorize_only": "this record authorizes; it does not restart anything",
+    "fail_closed": "every precondition must pass; any miss blocks the restart",
+    "default_paper": "an authorized restart still starts in paper; live needs 08.09 human arm and 10.10 sign-off",
+    "human_only": "authorized_by is a human actor; llm / agent / service cannot approve"
+  },
+  "schema": "apex.dr.restart_auth/v1",
+  "schema_version": 1
+}

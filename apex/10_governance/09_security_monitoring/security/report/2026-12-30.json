@@ -1,0 +1,174 @@
+{
+  "as_of": "2026-12-30",
+  "status": "no_alerts",
+  "checks": [
+    {
+      "name": "audit_chain",
+      "status": "pass",
+      "reason": "5 event(s) <= as_of, seq 1..5, head b5b400e53c63",
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl"
+    },
+    {
+      "name": "out_of_scope_actor",
+      "status": "pass",
+      "reason": "7 deny line(s) (no_grant) across 4 actor(s), max 2 per actor; 0 allow line(s); 0 actor(s) outside scope",
+      "evidence_ref": "10_governance/02_access_control/access/log/2026-12-30.jsonl"
+    },
+    {
+      "name": "non_human_privileged",
+      "status": "pass",
+      "reason": "0 allow line(s) and 5 audit event(s) checked; 0 privileged action by a non-human actor",
+      "evidence_ref": "08_risk_execution/10_audit/audit/2026-12.jsonl"
+    },
+    {
+      "name": "secret_leak",
+      "status": "pass",
+      "reason": "0 finding(s) across 145 scanned file(s)",
+      "evidence_ref": "10_governance/03_secrets_governance/secrets/report/2026-12-30.json"
+    },
+    {
+      "name": "credential_overdue",
+      "status": "unavailable",
+      "reason": "0 ref(s) carry last_rotated + rotation_days; rotation state unknown",
+      "evidence_ref": "10_governance/03_secrets_governance/secrets/report/2026-12-30.json"
+    },
+    {
+      "name": "recon_mismatch",
+      "status": "pass",
+      "reason": "recon 2026-12-29 status=no_book, mismatches=0",
+      "evidence_ref": "08_risk_execution/07_position_reconciliation/recon/2026-12-29.json"
+    },
+    {
+      "name": "unexpected_broker_activity",
+      "status": "pass",
+      "reason": "account 2026-12-29: 0 position(s), 0 order(s), internal open trades 0",
+      "evidence_ref": "08_risk_execution/07_position_reconciliation/recon/account/2026-12-29.json"
+    },
+    {
+      "name": "unapproved_change",
+      "status": "pass",
+      "reason": "registry allowlisted 0, change records 0; 0 unapproved",
+      "evidence_ref": "10_governance/08_change_management/changes"
+    },
+    {
+      "name": "vulnerability_scan",
+      "status": "unavailable",
+      "reason": "no vulnerability scan artifact or --finding feed",
+      "evidence_ref": null
+    }
+  ],
+  "alerts": {
+    "total": 0,
+    "new": 0,
+    "open": 0,
+    "triaged": 0,
+    "closed": 0,
+    "by_severity": {},
+    "by_kind": {},
+    "new_ids": []
+  },
+  "open_alerts": 0,
+  "tasks": [],
+  "reason": null,
+  "failing_checks": [],
+  "unavailable_checks": [
+    "credential_overdue",
+    "vulnerability_scan"
+  ],
+  "spec": {
+    "component": "10.09_security_monitoring",
+    "alert_kinds": [
+      "audit_chain_break",
+      "out_of_scope_actor",
+      "non_human_privileged",
+      "secret_leak",
+      "credential_overdue",
+      "unexpected_broker_activity",
+      "recon_mismatch",
+      "unapproved_change",
+      "vulnerability"
+    ],
+    "severities": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "alert_statuses": [
+      "open",
+      "triaged",
+      "closed"
+    ],
+    "task_statuses": [
+      "open",
+      "in_progress",
+      "done"
+    ],
+    "checks": [
+      "audit_chain",
+      "out_of_scope_actor",
+      "non_human_privileged",
+      "secret_leak",
+      "credential_overdue",
+      "recon_mismatch",
+      "unexpected_broker_activity",
+      "unapproved_change",
+      "vulnerability_scan"
+    ],
+    "check_rules": {
+      "audit_chain": "verify_ledger over 08.10: a hash mismatch, seq gap or unreadable ledger file -> critical audit_chain_break",
+      "out_of_scope_actor": "access log denies: a deny outside a grant (reason != no_grant), an unknown actor, or >= 5 denies by one actor -> out_of_scope_actor",
+      "non_human_privileged": "an allow entry in a human_only scope (governance:sign, live:order) by a non-human actor, a live mode_change, or a human-only audit event by a non-human actor -> non_human_privileged",
+      "secret_leak": "10.03 secrets report leak_scan.findings non-empty -> critical secret_leak",
+      "credential_overdue": "10.03 secrets report rotation_due non-empty or a reference status overdue -> credential_overdue; no rotation metadata -> unavailable",
+      "recon_mismatch": "08.07 recon status=mismatch or mismatch_count > 0 -> recon_mismatch; clean / no_book pass; unavailable stays unavailable",
+      "unexpected_broker_activity": "broker positions/orders with no internal open trade, or an equity move over 10% between snapshots with 0 recorded fills -> unexpected_broker_activity",
+      "unapproved_change": "10.08 change record applied without a human approval, or a 10.01 allowlisted entry without a human approval -> unapproved_change",
+      "vulnerability_scan": "a fed finding (--finding) with kind vulnerability, or critical age > 7 days -> vulnerability; no feed -> unavailable"
+    },
+    "alert_id": "sec-<sha256(canonical {kind, source_ref, evidence_refs})[:16]>",
+    "recurrence_id": "sec-<sha256(canonical {kind, source_ref, evidence_refs, recurrence_of})[:16]>",
+    "task_id": "task-<sha256(alert_id)[:16]>",
+    "owner_by_kind": {
+      "audit_chain_break": "security",
+      "out_of_scope_actor": "access_control",
+      "non_human_privileged": "governance",
+      "secret_leak": "secrets_owner",
+      "credential_overdue": "secrets_owner",
+      "unexpected_broker_activity": "operations",
+      "recon_mismatch": "operations",
+      "unapproved_change": "change_manager",
+      "vulnerability": "security"
+    },
+    "sla_days": {
+      "critical": 1,
+      "high": 3,
+      "medium": 7,
+      "low": 30
+    },
+    "deny_spike_threshold": 5,
+    "equity_delta_alert_pct": 10.0,
+    "vuln_critical_max_age_days": 7,
+    "report_statuses": [
+      "no_alerts",
+      "alerts_open",
+      "unavailable"
+    ],
+    "findings_feed": "json / jsonl of {kind, severity, title?, summary?, evidence_refs[], source_ref?, detected_at?}"
+  },
+  "limits": {
+    "observe_and_alert_only": "this component raises alerts and tasks; it never places an order, trips the kill switch, changes mode or edits the audit ledger",
+    "no_invented_alerts": "an alert exists only when a named check fails or an explicit finding is fed in; a missing source is unavailable, not pass",
+    "unavailable_is_not_pass": "report status no_alerts only when at least one check ran and none failed; every source missing -> unavailable",
+    "deterministic_alerts": "alert_id derives from kind + source_ref + evidence_refs; the same alert is skipped, never duplicated",
+    "append_only_alerts": "security/alerts/<date>.jsonl only appends; security/tasks/<task_id>.json is create-only",
+    "recurrence": "a closed alert that re-fires becomes a new alert with recurrence_of naming the closed one",
+    "human_closes_critical": "a critical alert task can only be closed by a human actor; llm / agent / service are refused",
+    "no_look_ahead": "only inputs dated <= as_of are read; timestamps are as-of day end, never the wall clock",
+    "no_secrets": "leak findings are carried by finding_id, rule, path and line only; the matched value never enters an alert or task",
+    "audit_chain_read_only": "the audit ledger is verified, never modified",
+    "alert_carries_a_task": "every alert gets a remediation task with an owner and a severity-based due date"
+  },
+  "schema": "apex.security.report/v1",
+  "schema_version": 1
+}

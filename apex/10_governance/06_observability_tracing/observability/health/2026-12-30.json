@@ -1,0 +1,199 @@
+{
+  "as_of": "2026-12-30",
+  "status": "partial",
+  "sources_checked": [
+    {
+      "name": "audit_ledger",
+      "available": true,
+      "last_event_at": "2026-12-29T23:59:59Z",
+      "status": "pass",
+      "detail": "5 event(s) <= as_of"
+    },
+    {
+      "name": "agent_briefs",
+      "available": true,
+      "last_event_at": "2026-12-20",
+      "status": "available",
+      "detail": "2 decision brief(s) <= as_of"
+    },
+    {
+      "name": "reconciliation",
+      "available": true,
+      "last_event_at": "2026-12-29T23:59:59Z",
+      "status": "no_book",
+      "detail": "recon 2026-12-29 status=no_book mismatches=0"
+    },
+    {
+      "name": "account_snapshot",
+      "available": true,
+      "last_event_at": "2026-12-29T23:59:59Z",
+      "status": "available",
+      "detail": "source=mt5.live equity=5826362.0 USD"
+    },
+    {
+      "name": "mode_gate",
+      "available": true,
+      "last_event_at": "2026-12-29T10:11:51+00:00",
+      "status": "paper",
+      "detail": "mode=paper live_allowed=False"
+    },
+    {
+      "name": "kill_switch",
+      "available": true,
+      "last_event_at": "2026-12-29",
+      "status": "clear",
+      "detail": "status=clear armed=False sequence=0"
+    },
+    {
+      "name": "eval_runs",
+      "available": true,
+      "last_event_at": "2026-12-30",
+      "status": "available",
+      "detail": "eval run 2026-12-30 present, no latency/cost fields"
+    },
+    {
+      "name": "cost_ledger",
+      "available": false,
+      "last_event_at": null,
+      "status": "unavailable",
+      "detail": "0 cost ledger record(s)"
+    },
+    {
+      "name": "scheduler",
+      "available": false,
+      "last_event_at": null,
+      "status": "unavailable",
+      "detail": "0 schedule-kind run(s)"
+    },
+    {
+      "name": "run_feed",
+      "available": false,
+      "last_event_at": null,
+      "status": "unavailable",
+      "detail": "no --runs feed supplied"
+    }
+  ],
+  "checks": [
+    {
+      "name": "audit_chain",
+      "status": "pass",
+      "detail": "5 events, seq 1..5, head b5b400e53c63"
+    },
+    {
+      "name": "trace_coverage",
+      "status": "pass",
+      "detail": "5/5 audit events have a trace step"
+    },
+    {
+      "name": "broker_available",
+      "status": "pass",
+      "detail": "reconciliation 2026-12-29 status=no_book broker=mt5.live connected"
+    },
+    {
+      "name": "mode",
+      "status": "pass",
+      "detail": "mode=paper live_allowed=False manual_approval_required=True"
+    },
+    {
+      "name": "kill_switch",
+      "status": "pass",
+      "detail": "status=clear armed=False sequence=0"
+    },
+    {
+      "name": "latency_available",
+      "status": "unavailable",
+      "detail": "0 of 5 run(s) carry duration_ms/latency_ms"
+    },
+    {
+      "name": "cost_available",
+      "status": "unavailable",
+      "detail": "0 of 5 run(s) carry a cost value"
+    },
+    {
+      "name": "scheduler",
+      "status": "unavailable",
+      "detail": "no schedule-kind run in feed or ledger"
+    }
+  ],
+  "last_event_at": "2026-12-30",
+  "reason": "latency_available: unavailable; cost_available: unavailable; scheduler: unavailable",
+  "spec": {
+    "component": "10.06_observability_tracing",
+    "run_kinds": [
+      "decision_gate",
+      "pre_trade_risk",
+      "order_construction",
+      "order_routing",
+      "fill_tracking",
+      "trade_lifecycle",
+      "reconciliation",
+      "kill_switch",
+      "mode_gate",
+      "retraining_gate",
+      "agent_brief",
+      "schedule",
+      "manual",
+      "error"
+    ],
+    "run_statuses": [
+      "ok",
+      "error",
+      "unknown"
+    ],
+    "step_statuses": [
+      "ok",
+      "error",
+      "unknown",
+      "stopped"
+    ],
+    "audit_type_to_kind": {
+      "intent_seen": "decision_gate",
+      "pretrade_verdict": "pre_trade_risk",
+      "order_planned": "order_construction",
+      "confirmation_recorded": "order_routing",
+      "confirmation_rejected": "order_routing",
+      "send_attempt": "order_routing",
+      "broker_response": "order_routing",
+      "fill_recorded": "fill_tracking",
+      "lifecycle_transition": "trade_lifecycle",
+      "reconciliation": "reconciliation",
+      "kill_switch_armed": "kill_switch",
+      "kill_switch_disarmed": "kill_switch",
+      "kill_switch_disarm_rejected": "kill_switch",
+      "kill_switch_request_rejected": "kill_switch",
+      "mode_change": "mode_gate",
+      "order_cancelled": "order_routing",
+      "error": "error"
+    },
+    "run_id": "run-<sha256(source|source_ref|started_at|actor)[:16]>",
+    "derived_traces": "audit events grouped by (actor, ts); one step per event; only events with ts <= as_of",
+    "agent_brief_traces": "one agent_brief run per decision brief; steps from workflow.steps",
+    "run_feed": "jsonl of {kind, started_at, status, duration_ms, cost, steps[], tool_calls[]}",
+    "tool_call_args": "sha256 over scrubbed args; raw args and secret values are never stored",
+    "health_checks": [
+      "audit_chain",
+      "broker_available",
+      "mode",
+      "kill_switch",
+      "latency_available",
+      "cost_available",
+      "scheduler",
+      "trace_coverage"
+    ],
+    "observe_only": "reads and records; never approves, blocks, routes or mutates any layer"
+  },
+  "limits": {
+    "observe_only": "reads and records; never approves, blocks, routes or mutates any layer",
+    "no_invented_metrics": "duration_ms, latency_ms and cost stay null unless a run or feed supplies them; telemetry flags say available/unavailable",
+    "derived_traces_are_partial": "audit-derived traces are step evidence only (event ts, actor, outcome); they carry no timing or cost",
+    "no_look_ahead": "only inputs dated <= as_of are read; later records are ignored",
+    "no_secrets": "tool-call arguments are scrubbed and stored as a sha256 digest only; the value never enters a trace",
+    "immutable_traces": "an existing run file is never overwritten; same run_id with different content is a conflict (exit 1)",
+    "audit_chain_is_read_only": "the audit ledger is verified, never modified",
+    "fail_closed_health": "health is partial/unavailable whenever a check is unavailable; never green without telemetry",
+    "idempotent": "same input -> same run_ids -> duplicate skipped",
+    "run_feed_required_for_timing": "latency and cost become available only when a --runs feed supplies duration_ms, latency_ms or cost"
+  },
+  "schema": "apex.obs.health/v1",
+  "schema_version": 1
+}

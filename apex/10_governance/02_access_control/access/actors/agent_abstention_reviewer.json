@@ -1,0 +1,15 @@
+{
+  "actor_id": "agent:abstention_reviewer",
+  "kind": "agent",
+  "roles": [],
+  "scopes": [],
+  "status": "unassigned",
+  "first_seen": "2026-12-20T00:00:00Z",
+  "last_seen": "2026-12-20T00:00:00Z",
+  "source_refs": [
+    "agents/records/decision_brief/EURUSD/2026-12-20.json",
+    "agents/records/decision_brief/XAUUSD/2026-12-20.json"
+  ],
+  "schema": "apex.access.actor/v1",
+  "schema_version": 1
+}

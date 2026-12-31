@@ -1,0 +1,60 @@
+{
+  "run_id": "run-b01c378551346507",
+  "kind": "agent_brief",
+  "actor": "agent:decision_cycle",
+  "source": "agent_brief",
+  "source_ref": "agents/records/decision_brief/XAUUSD/2026-12-20.json",
+  "started_at": "2026-12-20",
+  "ended_at": null,
+  "duration_ms": null,
+  "cost": null,
+  "status": "ok",
+  "steps": [
+    {
+      "step": "observe",
+      "actor": "agent:decision_cycle",
+      "status": "ok",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "agents/records/decision_brief/XAUUSD/2026-12-20.json#workflow.steps[0]"
+    },
+    {
+      "step": "review",
+      "actor": "agent:decision_cycle",
+      "status": "ok",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "agents/records/decision_brief/XAUUSD/2026-12-20.json#workflow.steps[1]"
+    },
+    {
+      "step": "gate",
+      "actor": "agent:decision_cycle",
+      "status": "stopped",
+      "tool_calls": [],
+      "latency_ms": null,
+      "cost": null,
+      "evidence_ref": "agents/records/decision_brief/XAUUSD/2026-12-20.json#workflow.steps[2]"
+    }
+  ],
+  "tool_calls": [],
+  "errors": [],
+  "telemetry": {
+    "latency": false,
+    "cost": false,
+    "tool_calls": 0
+  },
+  "caveats": [
+    "derived from agent decision brief \u2014 no timing or cost recorded"
+  ],
+  "attributes": {
+    "instrument": "XAUUSD",
+    "decision": "no_trade",
+    "reason": "abstention_gate",
+    "workflow": "decision_cycle",
+    "runtime": "dry_run"
+  },
+  "schema": "apex.trace.run/v1",
+  "schema_version": 1
+}

@@ -16,7 +16,8 @@ Ek autonomous Forex / metals / futures trading system. 10 layers, har layer apna
 | `07_strategy/` | **Layer 07** — Strategy Research aur Portfolio Construction. Kya karna hai, kitna — evidence, cost aur limits ke saath. |
 | `08_risk_execution/` | **Layer 08** — Risk, Execution & Trade Lifecycle. Trade intent ko pre-trade risk check, order, HITL confirmation, fills, lifecycle aur reconciliation mein le jana. Pure Python, zero LLM. Abhi `implemented` (10/10). |
 | `09_learning_eval/` | **Layer 09** — Learning, Research, Simulation & Evaluation. Tajrube yaad rakhna aur sach par naapna: experiment registry, eval suite, backtest replay, drift, decay, retraining proposal, track record, cost/mistake ledger, knowledge base, research queue. Live behaviour silently nahi badalti. Abhi `scaffolded`. |
-| `agents/` | **Agno agent layer** — orchestration aur judgment (Workflow backbone + typed Agents) layers ke upar. Design: `agents/DESIGN.md`. Deterministic layers iske liye nahi badalti; Layer 08 mein zero LLM. |
+| `10_governance/` | **Layer 10** — Reliability, Security & Governance. Kaun authorize karta hai, kis permission se, aur kis record par: model/strategy registry aur lineage, access control aur roles, secrets governance, policy/compliance checks, incident aur postmortem log, observability/tracing, backup aur disaster recovery, change management, security monitoring, governance board sign-offs. Default-deny, insaan hi sign karta hai. Abhi `scaffolded`. |
+| `agents/` | **Agno agent layer** — orchestration aur judgment (Workflow backbone + typed Agents) layers ke upar; har layer (00–10) ka apna Layer Agent. Architecture: `agents/ARCHITECTURE.md`. Earlier pilot design: `agents/DESIGN.md`. Deterministic layers iske liye nahi badalti; Layer 08 mein zero LLM. |
 | `_shared/contracts/` | Schemas jo sab layers use karti hain (event envelope, connector lifecycle, quality verdict, as-of record, record envelope) |
 | `_shared/records.py` | Record envelope — har output apna schema batata hai, likhne se pehle validate hota hai |
 | `_shared/policies/` | Rules: licensing, security, retention |
@@ -100,8 +101,20 @@ Ek autonomous Forex / metals / futures trading system. 10 layers, har layer apna
 | Cost aur mistake ledger | `09_learning_eval/08_cost_mistake_ledger/CONTEXT.md` |
 | Knowledge base aur research graph | `09_learning_eval/09_knowledge_base/CONTEXT.md` |
 | Research question queue aur active learning | `09_learning_eval/10_research_question_queue/CONTEXT.md` |
+| Layer 10 ka poora scope | `10_governance/CONTEXT.md` |
+| Model / strategy registry aur lineage | `10_governance/01_model_registry/CONTEXT.md` |
+| Access control, roles aur permissions | `10_governance/02_access_control/CONTEXT.md` |
+| Secrets aur credential governance | `10_governance/03_secrets_governance/CONTEXT.md` |
+| Policy, compliance aur control checks | `10_governance/04_policy_compliance/CONTEXT.md` |
+| Incident aur postmortem log | `10_governance/05_incident_log/CONTEXT.md` |
+| Observability aur tracing | `10_governance/06_observability_tracing/CONTEXT.md` |
+| Backup aur disaster recovery | `10_governance/07_backup_dr/CONTEXT.md` |
+| Change management | `10_governance/08_change_management/CONTEXT.md` |
+| Security monitoring (cyber) | `10_governance/09_security_monitoring/CONTEXT.md` |
+| Governance board, sign-off aur autonomy level | `10_governance/10_governance_board/CONTEXT.md` |
 | Agent layer / Agno (workflow, agents, guardrails) | `agents/CONTEXT.md` |
-| Agent layer design spec (roster, LLM vs Python boundary) | `agents/DESIGN.md` |
+| Agent architecture (11 layer agents, orchestration, runtime, build order) | `agents/ARCHITECTURE.md` |
+| Agent layer design spec (earlier pilot: roster, LLM vs Python boundary) | `agents/DESIGN.md` |
 | Layer 05 ka poora scope | `05_positioning/CONTEXT.md` |
 | Layer 04 ka poora scope | `04_rates/CONTEXT.md` |
 | Quality verdict ka shape | `_shared/contracts/quality-verdict.md` |
@@ -127,4 +140,4 @@ Disk par — jo folder bana hua hai woh kaam shuru ho gaya hai. Har component ke
 ## Baaki layers
 
 Layer 09 (`09_learning_eval`) scaffolded hai — 10 contracts likhe hue, code/records baaki.
-Layer 10 abhi nahi bana. Jab banega, root par `10_...` ke naam se aayega.
+Layer 10 (`10_governance`) scaffolded hai — 10 contracts likhe hue, code/records baaki (registry, access, secrets, compliance, incidents, tracing, backup/DR, change, cyber, board).

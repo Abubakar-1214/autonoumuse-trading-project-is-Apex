@@ -1,0 +1,155 @@
+{
+  "as_of": "2026-12-30",
+  "status": "partial",
+  "runs": [
+    {
+      "run_id": "run-90ef349f11cd38bd",
+      "kind": "agent_brief",
+      "actor": "agent:decision_cycle",
+      "started_at": "2026-12-20",
+      "status": "ok",
+      "duration_ms": null,
+      "steps": 3,
+      "tool_calls": 0
+    },
+    {
+      "run_id": "run-b01c378551346507",
+      "kind": "agent_brief",
+      "actor": "agent:decision_cycle",
+      "started_at": "2026-12-20",
+      "status": "ok",
+      "duration_ms": null,
+      "steps": 3,
+      "tool_calls": 0
+    },
+    {
+      "run_id": "run-0abd4f0b5938063d",
+      "kind": "decision_gate",
+      "actor": "service:decision_gate",
+      "started_at": "2026-12-24T23:59:59Z",
+      "status": "ok",
+      "duration_ms": null,
+      "steps": 2,
+      "tool_calls": 0
+    },
+    {
+      "run_id": "run-7bea2535f32df4a8",
+      "kind": "mode_gate",
+      "actor": "service:mode_gate",
+      "started_at": "2026-12-29T10:11:51Z",
+      "status": "ok",
+      "duration_ms": null,
+      "steps": 1,
+      "tool_calls": 0
+    },
+    {
+      "run_id": "run-3d15af044ce381f8",
+      "kind": "reconciliation",
+      "actor": "service:position_reconciliation",
+      "started_at": "2026-12-29T23:59:59Z",
+      "status": "unknown",
+      "duration_ms": null,
+      "steps": 2,
+      "tool_calls": 0
+    }
+  ],
+  "counts": {
+    "total": 5,
+    "by_kind": {
+      "agent_brief": 2,
+      "decision_gate": 1,
+      "mode_gate": 1,
+      "reconciliation": 1
+    },
+    "by_status": {
+      "ok": 4,
+      "unknown": 1
+    }
+  },
+  "telemetry": {
+    "latency": "unavailable",
+    "cost": "unavailable",
+    "tool_calls": 0,
+    "runs_with_latency": 0,
+    "runs_with_cost": 0
+  },
+  "spec": {
+    "component": "10.06_observability_tracing",
+    "run_kinds": [
+      "decision_gate",
+      "pre_trade_risk",
+      "order_construction",
+      "order_routing",
+      "fill_tracking",
+      "trade_lifecycle",
+      "reconciliation",
+      "kill_switch",
+      "mode_gate",
+      "retraining_gate",
+      "agent_brief",
+      "schedule",
+      "manual",
+      "error"
+    ],
+    "run_statuses": [
+      "ok",
+      "error",
+      "unknown"
+    ],
+    "step_statuses": [
+      "ok",
+      "error",
+      "unknown",
+      "stopped"
+    ],
+    "audit_type_to_kind": {
+      "intent_seen": "decision_gate",
+      "pretrade_verdict": "pre_trade_risk",
+      "order_planned": "order_construction",
+      "confirmation_recorded": "order_routing",
+      "confirmation_rejected": "order_routing",
+      "send_attempt": "order_routing",
+      "broker_response": "order_routing",
+      "fill_recorded": "fill_tracking",
+      "lifecycle_transition": "trade_lifecycle",
+      "reconciliation": "reconciliation",
+      "kill_switch_armed": "kill_switch",
+      "kill_switch_disarmed": "kill_switch",
+      "kill_switch_disarm_rejected": "kill_switch",
+      "kill_switch_request_rejected": "kill_switch",
+      "mode_change": "mode_gate",
+      "order_cancelled": "order_routing",
+      "error": "error"
+    },
+    "run_id": "run-<sha256(source|source_ref|started_at|actor)[:16]>",
+    "derived_traces": "audit events grouped by (actor, ts); one step per event; only events with ts <= as_of",
+    "agent_brief_traces": "one agent_brief run per decision brief; steps from workflow.steps",
+    "run_feed": "jsonl of {kind, started_at, status, duration_ms, cost, steps[], tool_calls[]}",
+    "tool_call_args": "sha256 over scrubbed args; raw args and secret values are never stored",
+    "health_checks": [
+      "audit_chain",
+      "broker_available",
+      "mode",
+      "kill_switch",
+      "latency_available",
+      "cost_available",
+      "scheduler",
+      "trace_coverage"
+    ],
+    "observe_only": "reads and records; never approves, blocks, routes or mutates any layer"
+  },
+  "limits": {
+    "observe_only": "reads and records; never approves, blocks, routes or mutates any layer",
+    "no_invented_metrics": "duration_ms, latency_ms and cost stay null unless a run or feed supplies them; telemetry flags say available/unavailable",
+    "derived_traces_are_partial": "audit-derived traces are step evidence only (event ts, actor, outcome); they carry no timing or cost",
+    "no_look_ahead": "only inputs dated <= as_of are read; later records are ignored",
+    "no_secrets": "tool-call arguments are scrubbed and stored as a sha256 digest only; the value never enters a trace",
+    "immutable_traces": "an existing run file is never overwritten; same run_id with different content is a conflict (exit 1)",
+    "audit_chain_is_read_only": "the audit ledger is verified, never modified",
+    "fail_closed_health": "health is partial/unavailable whenever a check is unavailable; never green without telemetry",
+    "idempotent": "same input -> same run_ids -> duplicate skipped",
+    "run_feed_required_for_timing": "latency and cost become available only when a --runs feed supplies duration_ms, latency_ms or cost"
+  },
+  "schema": "apex.trace.index/v1",
+  "schema_version": 1
+}
